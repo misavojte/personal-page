@@ -44,11 +44,11 @@
 			></g
 		></svg
 	>
-	<div>
-		<div class="text-lg font-bold leading-none h-6 inline-flex items-center text-neutral-700">
+	<div class="text-neutral-700 dark:text-neutral-300 transition-all duration-300">
+		<div class="text-lg font-bold leading-none h-6 inline-flex items-center">
 			{$LL.branding.title()}
 		</div>
-		<div class="text-xs font-thin leading-none text-neutral-700">
+		<div class="text-xs font-thin leading-none">
 			{$LL.branding.subtitle()}
 		</div>
 	</div>
