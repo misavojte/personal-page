@@ -1,5 +1,7 @@
 <script lang="ts">
 	import LL from '../i18n/i18n-svelte';
+	import { locale } from '../i18n/i18n-svelte';
+	import { get } from 'svelte/store';
 
 	export let item: {
 		title: string;
@@ -9,10 +11,13 @@
 		keywords: string[];
 	};
 
-	const currentLocale = LL;
+	const localeBaseRoute = get(locale) === 'en' ? '' : `/${locale}`;
 </script>
 
-<a href={`${item.id}`}>
+<a
+	href={`${localeBaseRoute}/bibliography/${item.id}`}
+	class="flex flex-row space-x-4 p-4 bg-white dark:bg-black dark:bg-opacity-10 hover:bg-orange-400 hover:bg-opacity-15 transition duration-300"
+>
 	<article class="flex flex-col space-y-2">
 		<header class="flex flex-row justify-between">
 			<h3 class="text-lg font-bold">{item.title}</h3>
