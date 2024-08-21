@@ -6,4 +6,3 @@
 
 <Hero />
 <BibliographyPreview title="Latest Bibliography" />
-<Arrow />

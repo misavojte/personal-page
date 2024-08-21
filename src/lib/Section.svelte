@@ -4,7 +4,7 @@
 	export let title = 'No title provided';
 </script>
 
-<section class="my-24 flex flex-col gap-6">
+<section class="my-24 flex flex-col gap-12">
 	<HeadingTwo>{title}</HeadingTwo>
 	<slot>No slot content</slot>
 </section>
