@@ -3,8 +3,8 @@
 	import Header from '$lib/Header.svelte';
 	import '../app.css';
 
-	import { setLocale } from '../i18n/i18n-svelte';
-	import { loadLocale } from '../i18n/i18n-util.sync';
+	import { setLocale } from '../../i18n/i18n-svelte';
+	import { loadLocale } from '../../i18n/i18n-util.sync';
 
 	loadLocale('en');
 	setLocale('en');
