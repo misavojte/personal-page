@@ -35,6 +35,16 @@ type RootTranslation = {
 		 */
 		text: string
 	}
+	hero: {
+		/**
+		 * M​i​c​h​a​e​l​a​ ​V​o​j​t​e​c​h​o​v​s​k​a
+		 */
+		title: string
+		/**
+		 * I​ ​a​m​ ​a​ ​c​a​r​t​o​g​r​a​p​h​e​r​ ​a​n​d​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​r​e​s​e​a​r​c​h​e​r​.
+		 */
+		subtitle: string
+	}
 }
 
 export type TranslationFunctions = {
@@ -57,6 +67,16 @@ export type TranslationFunctions = {
 		 * © 2021 Vojtechovska. All rights reserved.
 		 */
 		text: () => LocalizedString
+	}
+	hero: {
+		/**
+		 * Michaela Vojtechovska
+		 */
+		title: () => LocalizedString
+		/**
+		 * I am a cartographer and eye-tracking researcher.
+		 */
+		subtitle: () => LocalizedString
 	}
 }
 
