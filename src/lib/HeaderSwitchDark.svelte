@@ -27,17 +27,32 @@
 	};
 
 	onMount(() => {
+		if (
+			localStorage.theme === 'dark' ||
+			(!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)
+		) {
+			darkMode = true;
+		} else {
+			darkMode = false;
+		}
+	});
+</script>
+
+<svelte:head>
+	<script>
 		// On page load or when changing themes, best to add inline in `head` to avoid FOUC
 		if (
 			localStorage.theme === 'dark' ||
 			(!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)
 		) {
-			setDarkMode();
+			localStorage.theme = 'dark';
+			document.documentElement.classList.add('dark');
 		} else {
-			setLightMode();
+			localStorage.theme = 'light';
+			document.documentElement.classList.remove('dark');
 		}
-	});
-</script>
+	</script>
+</svelte:head>
 
 <button
 	class="w-8 h-8 -mt-8 aspect-square inline-flex items-center justify-center font-bold rounded-full hover:bg-orange-400 hover:bg-opacity-15 transition duration-300 dark:text-neutral-300 text-neutral-700"
