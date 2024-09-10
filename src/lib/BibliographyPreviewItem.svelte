@@ -2,14 +2,15 @@
 	import { locale } from '../i18n/i18n-svelte';
 	import { get } from 'svelte/store';
 	import Arrow from './Arrow.svelte';
+	import { Heading, P } from 'flowbite-svelte';
 
 	export let item: {
 		title: string;
 		authorsShort: string;
 		year: string;
-		id: string;
-		slug: string;
+		id: number;
 		journal: string;
+		slug: string;
 	};
 
 	const localeBaseRoute = get(locale) === 'en' ? '' : `/${locale}`;
@@ -17,19 +18,17 @@
 
 <a
 	href={`${localeBaseRoute}/bibliography/${item.slug}`}
-	class="group flex border-b border-gray-200 dark:border-gray-700 justify-between items-center w-full flex-row space-x-4 py-6 text-neutral-700 dark:text-neutral-300"
+	class="group flex border-b border-gray-200 dark:border-gray-700 justify-between items-center w-full flex-row space-x-4 py-6 text-gray-900 dark:text-neutral-300"
 >
 	<article class="flex flex-col space-y-2">
 		<header class="flex flex-row justify-between">
-			<h3 class="text-lg font-bold text-inherit leading-snug">{item.title}</h3>
+			<Heading tag="h3" class="text-lg font-semibold text-inherit leading-snug"
+				>{item.title}</Heading
+			>
 		</header>
-		<footer class="flex flex-col">
-			<p class="text-sm text-inherit">
-				{item.authorsShort}, {item.year}
-			</p>
-			<p class="text-sm text-inherit">
-				{item.journal}
-			</p>
+		<footer class="font-normal text-gray-500 dark:text-gray-400 leading-tight">
+			<P color="text-inherit">{item.authorsShort}, {item.year}</P>
+			<P color="text-inherit">{item.journal}</P>
 		</footer>
 	</article>
 	<Arrow

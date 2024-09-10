@@ -40,6 +40,42 @@ type RootTranslation = {
 		 */
 		subtitle: string
 	}
+	bibliography: {
+		/**
+		 * B​i​b​l​i​o​g​r​a​p​h​y
+		 */
+		title: string
+		item: {
+			/**
+			 * P​u​b​l​i​c​a​t​i​o​n​ ​d​e​t​a​i​l
+			 */
+			detail: string
+			/**
+			 * A​b​s​t​r​a​c​t
+			 */
+			abstract: string
+			/**
+			 * A​u​t​h​o​r​s
+			 */
+			authors: string
+			/**
+			 * Y​e​a​r
+			 */
+			year: string
+			/**
+			 * J​o​u​r​n​a​l
+			 */
+			journal: string
+			/**
+			 * L​i​n​k​s​ ​t​o​ ​t​h​e​ ​f​u​l​l​ ​t​e​x​t
+			 */
+			links: string
+			/**
+			 * O​r​i​g​i​n​a​l​ ​s​o​u​r​c​e
+			 */
+			originalSource: string
+		}
+	}
 }
 
 export type TranslationFunctions = {
@@ -68,6 +104,42 @@ export type TranslationFunctions = {
 		 * Researcher and software engineer in cognitive sciences with focus on eye-tracking and gaze-based interactions
 		 */
 		subtitle: () => LocalizedString
+	}
+	bibliography: {
+		/**
+		 * Bibliography
+		 */
+		title: () => LocalizedString
+		item: {
+			/**
+			 * Publication detail
+			 */
+			detail: () => LocalizedString
+			/**
+			 * Abstract
+			 */
+			abstract: () => LocalizedString
+			/**
+			 * Authors
+			 */
+			authors: () => LocalizedString
+			/**
+			 * Year
+			 */
+			year: () => LocalizedString
+			/**
+			 * Journal
+			 */
+			journal: () => LocalizedString
+			/**
+			 * Links to the full text
+			 */
+			links: () => LocalizedString
+			/**
+			 * Original source
+			 */
+			originalSource: () => LocalizedString
+		}
 	}
 }
 

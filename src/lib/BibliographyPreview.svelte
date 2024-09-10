@@ -9,31 +9,10 @@
 		title: string;
 		authorsShort: string;
 		year: string;
-		id: string;
+		id: number;
 		journal: string;
-	}[] = [
-		{
-			title: 'No title provided',
-			authorsShort: 'No authors provided',
-			year: 'No year provided',
-			id: 'No id provided',
-			journal: 'No journal provided'
-		},
-		{
-			title: 'No title provided',
-			authorsShort: 'No authors provided',
-			year: 'No year provided',
-			id: 'No id provided',
-			journal: 'No journal provided'
-		},
-		{
-			title: 'No title provided',
-			authorsShort: 'No authors provided',
-			year: 'No year provided',
-			id: 'No id provided',
-			journal: 'No journal provided'
-		}
-	];
+		slug: string;
+	}[];
 </script>
 
 <Section {title}>

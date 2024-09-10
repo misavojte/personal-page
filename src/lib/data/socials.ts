@@ -1,3 +1,41 @@
 export const github = 'https://github.com/misavojte/';
-export const linkedin = 'https://www.linkedin.com/in/vojtechovska/';
-export const researchGate = 'https://www.researchgate.net/profile/Michaela-Vojtechovska';
+export const linkedin = 'https://linkedin.com/in/vojtechovska/';
+export const researchGate = 'https://researchgate.net/profile/Michaela-Vojtechovska';
+export const email = 'mail@vojtechovska.com';
+export const orcid = 'https://orcid.org/0009-0003-6881-1758';
+export const googleScholar = 'https://scholar.google.com/citations?user=9-3pXmMAAAAJ';
+
+const filterOutHttps = (url: string) => url.replace('https://', '');
+
+export const socials = [
+	{
+		label: 'Email',
+		href: `mailto:${email}`,
+		shortHref: email
+	},
+	{
+		label: 'ResearchGate',
+		href: researchGate,
+		shortHref: filterOutHttps(researchGate)
+	},
+	{
+		label: 'ORCID',
+		href: orcid,
+		shortHref: filterOutHttps(orcid)
+	},
+	{
+		label: 'GitHub',
+		href: github,
+		shortHref: filterOutHttps(github)
+	},
+	{
+		label: 'LinkedIn',
+		href: linkedin,
+		shortHref: filterOutHttps(linkedin)
+	},
+	{
+		label: 'Google Scholar',
+		href: googleScholar,
+		shortHref: filterOutHttps(googleScholar)
+	}
+];

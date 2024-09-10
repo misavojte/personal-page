@@ -44,7 +44,7 @@
 			></g
 		></svg
 	>
-	<div class="text-neutral-700 dark:text-neutral-300">
+	<div class="text-gray-700 dark:text-gray-300">
 		<div class="text-lg font-bold leading-none h-6 inline-flex items-center">
 			{$LL.branding.title()}
 		</div>
