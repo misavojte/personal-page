@@ -95,12 +95,14 @@ type ParsedItem = {
 	authorsShort: string;
 	year: string;
 	journal: string;
+	abstract?: string;
 };
 
 type BibliographyItem = ParsedItem & {
 	id: number;
 	researchGate: string;
 	bibtex: string;
+	slug: string;
 };
 
 export function convertToParsedItems(entries: BibTexEntry[]): ParsedItem[] {
@@ -109,6 +111,7 @@ export function convertToParsedItems(entries: BibTexEntry[]): ParsedItem[] {
 		const year = entry.fields['year'] || 'Unknown Year';
 		const id = entry.citationKey;
 		const journal = entry.fields['journal'] || entry.fields['booktitle'] || 'Unknown Journal';
+		const abstract = entry.fields['abstract'] || 'No abstract available';
 
 		// Process authors to create authorsShort (e.g., "J. Smith, A. Doe")
 		const authorsFull = entry.fields['author'] || 'Unknown Author';
@@ -125,16 +128,17 @@ export function convertToParsedItems(entries: BibTexEntry[]): ParsedItem[] {
 			authorsShort,
 			year,
 			id,
-			journal
+			journal,
+			abstract
 		};
 	});
 }
 
-export const getLatestPublications = (limit: number): BibliographyItem[] => {
+export const getLatestPublications = (limit?: number): BibliographyItem[] => {
 	// sort by year, descending
-	const sortedEntries = bibliography.sort((a, b) => b.id - a.id);
+	// const sortedEntries = bibliography.sort((a, b) => b.id - a.id);
 	// slice the array to get the latest publications
-	const latestEntries = sortedEntries.slice(0, limit);
+	const latestEntries = limit ? bibliography.slice(0, limit) : bibliography;
 	// convert to ParsedItem
 	return latestEntries.map((entry) => {
 		const { bibtex } = entry;
@@ -142,7 +146,13 @@ export const getLatestPublications = (limit: number): BibliographyItem[] => {
 		const convertedBibTex = convertToParsedItems(parsedBibTex)[0];
 		return {
 			...convertedBibTex,
-			...entry
+			...entry,
+			slug: createSlug(convertedBibTex.title, convertedBibTex.year)
 		};
 	});
+};
+
+const createSlug = (title: string, year: string): string => {
+	const slug = `${title}-${year}`.toLowerCase().replace(/[^a-z0-9]/g, '-');
+	return slug;
 };

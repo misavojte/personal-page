@@ -11,7 +11,7 @@
 <div class="flex flex-col items-center justify-center gap-12">
 	<HeroImage />
 	<div
-		class="flex flex-col items-center justify-center gap-2 text-neutral-700 dark:text-neutral-300 transition-all duration-300"
+		class="flex flex-col items-center justify-center gap-2 text-neutral-700 dark:text-neutral-300"
 	>
 		<HeadingOne>
 			{$LL.hero.title()}

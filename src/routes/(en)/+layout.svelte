@@ -10,7 +10,7 @@
 </script>
 
 <div
-	class="flex h-full flex-col gap-2 min-h-screen bg-white dark:bg-black text-neutral-700 dark:text-neutral-300 transition-all duration-300"
+	class="flex h-full flex-col gap-2 min-h-screen bg-white dark:bg-black text-neutral-700 dark:text-neutral-300"
 >
 	<Header />
 	<main class="flex-grow w-full max-w-screen-md mx-auto p-6">

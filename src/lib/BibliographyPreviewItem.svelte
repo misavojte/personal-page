@@ -1,5 +1,4 @@
 <script lang="ts">
-	import LL from '../i18n/i18n-svelte';
 	import { locale } from '../i18n/i18n-svelte';
 	import { get } from 'svelte/store';
 	import Arrow from './Arrow.svelte';
@@ -9,6 +8,7 @@
 		authorsShort: string;
 		year: string;
 		id: string;
+		slug: string;
 		journal: string;
 	};
 
@@ -16,8 +16,8 @@
 </script>
 
 <a
-	href={`${localeBaseRoute}/bibliography/${item.id}`}
-	class="group flex border-b border-gray-200 dark:border-gray-700 justify-between items-center w-full flex-row space-x-4 py-6 transition-all duration-300 text-neutral-700 dark:text-neutral-300"
+	href={`${localeBaseRoute}/bibliography/${item.slug}`}
+	class="group flex border-b border-gray-200 dark:border-gray-700 justify-between items-center w-full flex-row space-x-4 py-6 text-neutral-700 dark:text-neutral-300"
 >
 	<article class="flex flex-col space-y-2">
 		<header class="flex flex-row justify-between">
