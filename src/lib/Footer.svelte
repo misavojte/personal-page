@@ -1,6 +1,8 @@
 <script>
 	import Branding from './Branding.svelte';
 	import LL from '../i18n/i18n-svelte';
+
+	const currentYear = new Date().getFullYear();
 </script>
 
 <footer

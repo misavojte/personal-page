@@ -21,11 +21,14 @@
 >
 	<article class="flex flex-col space-y-2">
 		<header class="flex flex-row justify-between">
-			<h3 class="text-lg font-bold text-inherit">{item.title}</h3>
+			<h3 class="text-lg font-bold text-inherit leading-snug">{item.title}</h3>
 		</header>
 		<footer class="flex flex-col">
 			<p class="text-sm text-inherit">
-				{item.authorsShort}, {item.year}, {item.journal}
+				{item.authorsShort}, {item.year}
+			</p>
+			<p class="text-sm text-inherit">
+				{item.journal}
 			</p>
 		</footer>
 	</article>

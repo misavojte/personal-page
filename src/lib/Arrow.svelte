@@ -6,7 +6,7 @@
 <div
 	class="{classList
 		? classList
-		: ''} w-14 h-14 inline-flex relative rounded-full items-center justify-center border border-neutral-300 dark:border-neutral-700 transition-all duration-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 dark:hover:bg-opacity-50"
+		: ''} w-14 h-14 inline-flex relative rounded-full items-center justify-center border border-neutral-300 dark:border-neutral-700 transition-all duration-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 dark:hover:bg-opacity-50 flex-grow-0 flex-shrink-0"
 >
 	<!-- div line with height 1px -->
 	<div
