@@ -92,6 +92,12 @@ type RootTranslation = {
 			 */
 			propertiesTitle: string
 		}
+		list: {
+			/**
+			 * L​i​s​t​ ​o​f​ ​p​u​b​l​i​c​a​t​i​o​n​s
+			 */
+			title: string
+		}
 	}
 	contact: {
 		/**
@@ -292,6 +298,12 @@ export type TranslationFunctions = {
 			 * Publication properties
 			 */
 			propertiesTitle: () => LocalizedString
+		}
+		list: {
+			/**
+			 * List of publications
+			 */
+			title: () => LocalizedString
 		}
 	}
 	contact: {

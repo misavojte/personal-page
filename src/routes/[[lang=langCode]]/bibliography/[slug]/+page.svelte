@@ -10,6 +10,8 @@
 			slug: string;
 			journal: string;
 			abstract: string;
+			doi: string;
+			researchGate: string;
 		} | null;
 	};
 </script>
@@ -21,5 +23,7 @@
 		year={data.publication.year}
 		journal={data.publication.journal}
 		abstract={data.publication.abstract}
+		doi={data.publication.doi}
+		researchGate={data.publication.researchGate}
 	/>
 {/if}

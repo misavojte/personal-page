@@ -2,8 +2,6 @@
 	import { Breadcrumb, BreadcrumbItem, Heading, P } from 'flowbite-svelte';
 	import { UsersOutline, BookOutline, ClockOutline } from 'flowbite-svelte-icons';
 	import LL from '../i18n/i18n-svelte';
-	import { locale } from '../i18n/i18n-svelte';
-	import { base } from '$app/paths';
 	import BibliopgraphyItemSourceLinks from './BibliopgraphyItemSourceLinks.svelte';
 	import LayoutPropertyLine from './LayoutPropertyLine.svelte';
 
@@ -17,7 +15,11 @@
 
 	export let authorsShort: string;
 
-	const baseLocale = $locale === 'en' ? `/` + base : `${base}/${$locale}`;
+	export let researchGate: string;
+
+	export let doi: string;
+
+	$: originalSource = `https://doi.org/${doi}`;
 </script>
 
 <Heading
@@ -34,7 +36,7 @@
 >
 	<BreadcrumbItem
 		homeClass="inline-flex items-center text-sm font-medium text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
-		href={baseLocale}
+		href={$LL.LINK('/')}
 		home
 	>
 		{$LL.hero.title()}
@@ -90,5 +92,5 @@
 		</P>
 	</div>
 </section>
-<BibliopgraphyItemSourceLinks />
+<BibliopgraphyItemSourceLinks {researchGate} {originalSource} />
 <div class="mb-24"></div>

@@ -96,6 +96,7 @@ type ParsedItem = {
 	year: string;
 	journal: string;
 	abstract?: string;
+	doi?: string;
 };
 
 type BibliographyItem = ParsedItem & {
@@ -112,6 +113,7 @@ export function convertToParsedItems(entries: BibTexEntry[]): ParsedItem[] {
 		const id = entry.citationKey;
 		const journal = entry.fields['journal'] || entry.fields['booktitle'] || 'Unknown Journal';
 		const abstract = entry.fields['abstract'] || 'No abstract available';
+		const doi = entry.fields['doi'] || '';
 
 		// Process authors to create authorsShort (e.g., "J. Smith, A. Doe")
 		const authorsFull = entry.fields['author'] || 'Unknown Author';
@@ -129,7 +131,8 @@ export function convertToParsedItems(entries: BibTexEntry[]): ParsedItem[] {
 			year,
 			id,
 			journal,
-			abstract
+			abstract,
+			doi
 		};
 	});
 }

@@ -27,6 +27,9 @@ const en = {
 			links: 'Links to the full text',
 			originalSource: 'Original source',
 			propertiesTitle: 'Publication properties'
+		},
+		list: {
+			title: 'List of publications'
 		}
 	},
 	contact: {

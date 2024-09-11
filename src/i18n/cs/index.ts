@@ -26,6 +26,9 @@ const cs = {
 			links: 'Odkazy na plný text',
 			originalSource: 'Původní zdroj',
 			propertiesTitle: 'Vlastnosti publikace'
+		},
+		list: {
+			title: 'Seznam publikací'
 		}
 	},
 	contact: {

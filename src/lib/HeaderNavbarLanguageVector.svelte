@@ -29,9 +29,12 @@
 		>
 	{:else}
 		<g fill-rule="evenodd">
-			<path fill="#d7141a" d="M0 0h512v512H0z" />
-			<path fill="#fff" d="M0 0h512v341.3H0z" />
-			<path fill="#11457e" d="M0 0h512v170.7H0z" />
+			<path fill="#d7141a" d="M0 256h512v256H0z" />
+			<!-- Red bottom stripe -->
+			<path fill="#fff" d="M0 0h512v256H0z" />
+			<!-- White top stripe -->
+			<path fill="#11457e" d="M0 0l256 256L0 512z" />
+			<!-- Blue triangle on the left -->
 		</g>
 	{/if}
 </svg>
