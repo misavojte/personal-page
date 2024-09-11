@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { text } from '@sveltejs/kit';
 	import LL from '../i18n/i18n-svelte';
 </script>
 
@@ -48,7 +49,7 @@
 		<div class="text-lg font-bold leading-none h-6 inline-flex items-center">
 			{$LL.branding.title()}
 		</div>
-		<div class="text-xs font-thin leading-none">
+		<div class="text-sm font-normal leading-none text-gray-500 dark:text-gray-400">
 			{$LL.branding.subtitle()}
 		</div>
 	</div>

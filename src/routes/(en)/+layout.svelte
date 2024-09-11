@@ -13,7 +13,7 @@
 	class="flex h-full flex-col gap-2 min-h-screen bg-white dark:bg-black text-neutral-700 dark:text-gray-300"
 >
 	<Header />
-	<main class="flex-grow w-full max-w-screen-md mx-auto p-6">
+	<main class="flex-grow w-full max-w-screen-lg mx-auto p-6">
 		<slot />
 	</main>
 	<Footer />

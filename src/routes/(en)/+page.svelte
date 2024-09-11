@@ -8,7 +8,7 @@
 	const bibliography = getLatestPublications(3);
 </script>
 
-<Hero />
+<Hero slot="hero" />
 <BibliographyPreview items={bibliography} title="Latest Bibliography" />
 <LandingEducation />
 <Contact />

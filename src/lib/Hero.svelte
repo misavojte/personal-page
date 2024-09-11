@@ -8,9 +8,11 @@
 </script>
 
 <div class="flex flex-col items-center gap-12 my-12">
-	<div class="flex gap-10 flex-col-reverse md:flex-row md:items-center md:justify-between">
+	<div
+		class="flex gap-x-32 gap-y-6 flex-col-reverse md:flex-row md:items-center w-full md:justify-between"
+	>
 		<div
-			class="flex mt-4 flex-col gap-2 text-neutral-700 dark:text-neutral-300 text-center md:text-left items-center md:items-start"
+			class="flex mt-4 flex-col gap-2 text-neutral-700 dark:text-neutral-300 text-center md:text-left items-center md:items-start max-w-xl md:justify-between"
 		>
 			<Heading
 				tag="h1"
