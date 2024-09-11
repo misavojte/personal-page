@@ -25,7 +25,8 @@ const en = {
 			year: 'Year',
 			journal: 'Journal',
 			links: 'Links to the full text',
-			originalSource: 'Original source'
+			originalSource: 'Original source',
+			propertiesTitle: 'Publication properties'
 		}
 	},
 	contact: {

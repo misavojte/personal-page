@@ -15,13 +15,7 @@
 			>{date}</time
 		>
 		<div class="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">
-			<p>Applying eye-tracking in web applications for gaze interactions</p>
-			<p>
-				<span
-					><strong>PhD.</strong> in Geoinformatics and cartography at
-					<strong>Palacky University Olomouc</strong>, Czechia, EU</span
-				>
-			</p>
+			<slot />
 		</div>
 	</section>
 </li>

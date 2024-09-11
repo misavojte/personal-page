@@ -24,7 +24,8 @@ const cs = {
 			year: 'Rok',
 			journal: 'Časopis',
 			links: 'Odkazy na plný text',
-			originalSource: 'Původní zdroj'
+			originalSource: 'Původní zdroj',
+			propertiesTitle: 'Vlastnosti publikace'
 		}
 	},
 	contact: {

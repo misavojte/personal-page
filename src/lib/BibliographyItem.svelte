@@ -41,7 +41,7 @@
 	</BreadcrumbItem>
 	<BreadcrumbItem
 		linkClass="ms-1 text-sm font-medium text-neutral-600 hover:text-neutral-900 md:ms-2 dark:text-neutral-400 dark:hover:text-white"
-		href="/">{$LL.bibliography.title()}</BreadcrumbItem
+		href={$LL.LINK('/bibliography')}>{$LL.bibliography.title()}</BreadcrumbItem
 	>
 	<BreadcrumbItem
 		spanClass="ms-1 text-sm font-medium text-neutral-400 md:ms-2 dark:text-neutral-400 text-wrap"
@@ -53,7 +53,7 @@
 		tag="h2"
 		color="text-gray-700 dark:text-gray-300"
 		class="my-4 mt-12"
-		customSize="text-2xl font-bold">Properties</Heading
+		customSize="text-2xl font-bold">{$LL.bibliography.item.propertiesTitle()}</Heading
 	>
 	<LayoutPropertyLine>
 		<svelte:fragment slot="left">

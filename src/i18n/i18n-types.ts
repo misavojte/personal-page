@@ -87,6 +87,10 @@ type RootTranslation = {
 			 * O​r​i​g​i​n​a​l​ ​s​o​u​r​c​e
 			 */
 			originalSource: string
+			/**
+			 * P​u​b​l​i​c​a​t​i​o​n​ ​p​r​o​p​e​r​t​i​e​s
+			 */
+			propertiesTitle: string
 		}
 	}
 	contact: {
@@ -284,6 +288,10 @@ export type TranslationFunctions = {
 			 * Original source
 			 */
 			originalSource: () => LocalizedString
+			/**
+			 * Publication properties
+			 */
+			propertiesTitle: () => LocalizedString
 		}
 	}
 	contact: {
