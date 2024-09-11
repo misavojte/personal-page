@@ -55,7 +55,7 @@
 </svelte:head>
 
 <button
-	class="w-8 h-8 -mt-8 aspect-square inline-flex items-center justify-center font-bold rounded-full hover:bg-orange-400 hover:bg-opacity-15 dark:text-neutral-300 text-neutral-700"
+	class="w-8 h-8 aspect-square inline-flex items-center justify-center font-bold rounded-full hover:bg-orange-400 hover:bg-opacity-15 dark:text-neutral-300 text-neutral-700"
 	on:click={toggleDarkMode}
 >
 	<svg

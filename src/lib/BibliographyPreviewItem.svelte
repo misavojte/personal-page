@@ -13,7 +13,7 @@
 		slug: string;
 	};
 
-	const localeBaseRoute = get(locale) === 'en' ? '' : `/${locale}`;
+	const localeBaseRoute = get(locale) === 'en' ? '' : `/${get(locale)}`;
 </script>
 
 <a

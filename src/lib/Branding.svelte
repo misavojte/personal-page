@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { text } from '@sveltejs/kit';
 	import LL from '../i18n/i18n-svelte';
 </script>
 

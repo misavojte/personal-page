@@ -1,4 +1,3 @@
-import { Breadcrumb } from 'flowbite-svelte';
 import type { BaseTranslation } from '../i18n-types';
 
 const en = {
