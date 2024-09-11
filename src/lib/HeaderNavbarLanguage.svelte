@@ -1,7 +1,5 @@
 <script lang="ts">
-	import cs from '../i18n/cs';
 	import HeaderNavbarLanguageVector from './HeaderNavbarLanguageVector.svelte';
-	import Hero from './Hero.svelte';
 
 	import { locale } from '../i18n/i18n-svelte';
 
@@ -38,7 +36,7 @@
 		class:hidden={isHidden}
 		id="language-dropdown-menu"
 	>
-		<ul class="py-2 font-medium" role="none">
+		<ul class="py-2 font-medium" role="none" data-sveltekit-preload-data="false">
 			<li>
 				<a
 					href="/"

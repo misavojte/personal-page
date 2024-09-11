@@ -19,7 +19,7 @@
 			<p>
 				<span
 					><strong>PhD.</strong> in Geoinformatics and cartography at
-					<strong>Palacky University Olomouc</strong>, Czech Republic, EU</span
+					<strong>Palacky University Olomouc</strong>, Czechia, EU</span
 				>
 			</p>
 		</div>

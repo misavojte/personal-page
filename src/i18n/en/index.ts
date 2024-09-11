@@ -1,6 +1,7 @@
 import type { BaseTranslation } from '../i18n-types';
 
 const en = {
+	LINK: '{0}', // No prefix needed
 	branding: {
 		title: 'Vojtechovska',
 		subtitle: 'Eye-tracking & cartography'
@@ -15,6 +16,8 @@ const en = {
 	},
 	bibliography: {
 		title: 'Bibliography',
+		more: 'More publications',
+		latest: 'Latest publications',
 		item: {
 			detail: 'Publication detail',
 			abstract: 'Abstract',
@@ -23,6 +26,45 @@ const en = {
 			journal: 'Journal',
 			links: 'Links to the full text',
 			originalSource: 'Original source'
+		}
+	},
+	contact: {
+		title: 'Contact'
+	},
+	education: {
+		title: 'Education',
+		present: 'present',
+		phd: {
+			title: 'Real-time eye-tracking in map applications',
+			description: 'Applying eye-tracking in web applications for gaze interactions',
+			degree: 'Ph.D.',
+			field: 'Geoinformatics and Cartography',
+			at: 'Palacky University Olomouc',
+			location: 'Czechia, EU'
+		},
+		msc: {
+			title: 'Development of a tool for generating sequence charts from eye-tracking data',
+			description: 'Programming a web tool for visualizing eye-tracking data',
+			field: 'Geoinformatics and Cartography',
+			degree: 'M.Sc.',
+			at: 'Palacky University Olomouc',
+			location: 'Czechia, EU'
+		},
+		erasmus: {
+			title: 'Erasmus+ exchange program at the University in Oslo',
+			degree: 'Study abroad',
+			field: 'Geosciences',
+			description: 'Glacial fieldwork and data analysis in physical geography',
+			at: 'University of Oslo',
+			location: 'Norway, EU'
+		},
+		bsc: {
+			title: 'Modelling distribution of European grassland species',
+			description: 'Large-scale spatial modelling of species distribution',
+			field: 'Applied Geography',
+			degree: 'B.Sc.',
+			at: 'Masaryk University Brno',
+			location: 'Czechia, EU'
 		}
 	}
 } satisfies BaseTranslation;

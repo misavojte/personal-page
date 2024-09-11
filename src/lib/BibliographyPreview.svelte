@@ -1,6 +1,7 @@
 <script lang="ts">
 	import BibliographyPreviewItem from './BibliographyPreviewItem.svelte';
-	import Button from './Button.svelte';
+	import LL from '../i18n/i18n-svelte';
+	import ButtonLink from './ButtonLink.svelte';
 	import Section from './Section.svelte';
 
 	export let title = 'No title provided';
@@ -21,5 +22,7 @@
 			<BibliographyPreviewItem {item} />
 		{/each}
 	</div>
-	<Button>More bibliography</Button>
+	<ButtonLink href={$LL.LINK('/bibliography')}>
+		{$LL.bibliography.more()}
+	</ButtonLink>
 </Section>

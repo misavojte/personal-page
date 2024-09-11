@@ -11,10 +11,12 @@ const cs = {
 	hero: {
 		title: 'Michaela Vojtěchovská',
 		subtitle:
-			'Výzkumnice a programátorka v oblasti kognitivních věd se zaměřením na eye-tracking a interakci s aplikacemi pomocí zraku'
+			'Výzkumnice a programátorka v oblasti kognitivních věd se zaměřením na eye-tracking a ovládání aplikací zrakem'
 	},
 	bibliography: {
 		title: 'Bibliografie',
+		more: 'Další publikace',
+		latest: 'Nejnovější publikace',
 		item: {
 			detail: 'Detail publikace',
 			abstract: 'Abstrakt',
@@ -24,7 +26,47 @@ const cs = {
 			links: 'Odkazy na plný text',
 			originalSource: 'Původní zdroj'
 		}
-	}
+	},
+	contact: {
+		title: 'Kontakt'
+	},
+	education: {
+		title: 'Vzdělání',
+		present: 'současnost',
+		phd: {
+			title: 'Real-time eye-tracking analýza v mapových aplikacích',
+			description: 'Využití eye-trackingu v webových aplikacích pro jejich ovládání zrakem',
+			degree: 'Ph.D.',
+			field: 'Geoinformatika a kartografie',
+			at: 'Univerzita Palackého v Olomouci',
+			location: 'Česko, EU'
+		},
+		msc: {
+			title: 'Tvorba nástroje pro generování sekvenčních grafů z eye-tracking dat',
+			description: 'Programování webového nástroje pro vizualizaci eye-tracking dat',
+			field: 'Geoinformatika a kartografie',
+			degree: 'Mgr.',
+			at: 'Univerzita Palackého v Olomouci',
+			location: 'Česko, EU'
+		},
+		erasmus: {
+			title: 'Erasmus+ studijní pobyt na Univerzitě v Oslu',
+			degree: 'Studium v zahraničí',
+			field: 'Geovědy',
+			description: 'Terénní práce a analýza dat v oblasti glaciologie a geologie',
+			at: 'Univerzita v Oslu',
+			location: 'Norsko, EU'
+		},
+		bsc: {
+			title: 'Modelování distribuce evropských druhů travinných porostů',
+			description: 'Prostorové modelování rozšíření rostlin v Evropě',
+			field: 'Aplikovaná geografie',
+			degree: 'Bc.',
+			at: 'Masarykova univerzita v Brně',
+			location: 'Česko, EU'
+		}
+	},
+	LINK: '/cs{0}' // Prepend with language code
 } satisfies Translation;
 
 export default cs;

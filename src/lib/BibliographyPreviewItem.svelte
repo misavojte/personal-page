@@ -1,8 +1,7 @@
 <script lang="ts">
-	import { locale } from '../i18n/i18n-svelte';
-	import { get } from 'svelte/store';
 	import Arrow from './Arrow.svelte';
 	import { Heading, P } from 'flowbite-svelte';
+	import LL from '../i18n/i18n-svelte';
 
 	export let item: {
 		title: string;
@@ -12,12 +11,10 @@
 		journal: string;
 		slug: string;
 	};
-
-	const localeBaseRoute = get(locale) === 'en' ? '' : `/${get(locale)}`;
 </script>
 
 <a
-	href={`${localeBaseRoute}/bibliography/${item.slug}`}
+	href={$LL.LINK(`/bibliography/${item.slug}`)}
 	class="group flex border-b border-gray-200 dark:border-gray-700 justify-between items-center w-full flex-row space-x-4 py-6 text-gray-900 dark:text-neutral-300"
 >
 	<article class="flex flex-col space-y-2">

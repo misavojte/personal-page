@@ -3,9 +3,10 @@
 	import Section from './Section.svelte';
 	import { socials } from './data/socials';
 	import LayoutPropertyLine from './LayoutPropertyLine.svelte';
+	import LL from '../i18n/i18n-svelte';
 </script>
 
-<Section title="Contact">
+<Section title={$LL.contact.title()}>
 	<section>
 		{#each socials as { label, href, shortHref }}
 			<LayoutPropertyLine>
