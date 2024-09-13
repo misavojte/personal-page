@@ -26,7 +26,8 @@ const en = {
 			journal: 'Journal',
 			links: 'Links to the full text',
 			originalSource: 'Original source',
-			propertiesTitle: 'Publication properties'
+			propertiesTitle: 'Publication properties',
+			otherPublications: 'See others'
 		},
 		list: {
 			title: 'List of publications'

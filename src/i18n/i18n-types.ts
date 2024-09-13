@@ -91,6 +91,10 @@ type RootTranslation = {
 			 * P​u​b​l​i​c​a​t​i​o​n​ ​p​r​o​p​e​r​t​i​e​s
 			 */
 			propertiesTitle: string
+			/**
+			 * S​e​e​ ​o​t​h​e​r​ ​p​u​b​l​i​c​a​t​i​o​n​s
+			 */
+			otherPublications: string
 		}
 		list: {
 			/**
@@ -340,6 +344,10 @@ export type TranslationFunctions = {
 			 * Publication properties
 			 */
 			propertiesTitle: () => LocalizedString
+			/**
+			 * See other publications
+			 */
+			otherPublications: () => LocalizedString
 		}
 		list: {
 			/**

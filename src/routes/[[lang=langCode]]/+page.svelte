@@ -9,6 +9,16 @@
 	const bibliography = getLatestPublications(3);
 </script>
 
+<svelte:head>
+	<title>{$LL.hero.title() + ' | ' + $LL.branding.subtitle()}</title>
+	<meta name="description" content={$LL.hero.subtitle()} />
+	<meta property="og:title" content={$LL.hero.title()} />
+	<meta property="og:description" content={$LL.hero.subtitle()} />
+	<meta property="og:image" content="/michaela_vojtechovska.jpg" />
+	<meta property="og:url" content="https://vojtechovska.com" />
+	<meta property="og:type" content="website" />
+</svelte:head>
+
 <Hero />
 <BibliographyPreview items={bibliography} title={$LL.bibliography.latest()} />
 <LandingEducation />

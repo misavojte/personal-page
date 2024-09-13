@@ -4,9 +4,10 @@
 	import LL from '../i18n/i18n-svelte';
 	import BibliopgraphyItemSourceLinks from './BibliopgraphyItemSourceLinks.svelte';
 	import LayoutPropertyLine from './LayoutPropertyLine.svelte';
-	import LayoutBreadcrumb from './LayoutBreadcrumb.svelte';
 	import LayoutPageHeading from './LayoutPageHeading.svelte';
 	import Section from './Section.svelte';
+	import BibliographyPreview from './BibliographyPreview.svelte';
+	import { getLatestPublications } from './service/bibliographyService';
 
 	export let title: string;
 
@@ -23,6 +24,11 @@
 	export let doi: string;
 
 	$: originalSource = `https://doi.org/${doi}`;
+
+	const newestFourPublications = getLatestPublications(4);
+	const newestThreePublicationsThatAreNotThis = newestFourPublications.filter(
+		(publication) => publication.doi !== doi
+	);
 </script>
 
 <LayoutPageHeading
@@ -33,6 +39,11 @@
 		{ label: $LL.bibliography.item.detail() }
 	]}
 />
+<P class="-mt-12 mb-24" color="text-gray-600 dark:text-gray-400" size="2xl">
+	Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla nec purus feugiat, molestie ipsum
+	et, consequat nibh. Etiam non elit dui. Nulla nec purus feugiat, molestie ipsum et, consequat
+	nibh. Etiam non elit dui.
+</P>
 <Section title={$LL.bibliography.item.propertiesTitle()}>
 	<LayoutPropertyLine>
 		<svelte:fragment slot="left">
@@ -58,11 +69,27 @@
 </Section>
 
 <Section title={$LL.bibliography.item.abstract()}>
-	<div>
-		<P class="mb-3" color="text-gray-700 dark:text-gray-300">
+	<div class="sss">
+		<P class="mb-3 sss" color="text-gray-700 dark:text-gray-300" size="lg">
 			{@html abstract}
 		</P>
 	</div>
 </Section>
 <BibliopgraphyItemSourceLinks {researchGate} {originalSource} />
+<BibliographyPreview
+	title={$LL.bibliography.item.otherPublications()}
+	items={newestThreePublicationsThatAreNotThis}
+/>
 <div class="mb-24"></div>
+
+<style>
+	.sss {
+		column-count: 2;
+		column-gap: 3rem;
+	}
+	@media (max-width: 768px) {
+		.sss {
+			column-count: 1;
+		}
+	}
+</style>

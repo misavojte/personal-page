@@ -25,7 +25,8 @@ const cs = {
 			journal: 'Časopis',
 			links: 'Odkazy na plný text',
 			originalSource: 'Původní zdroj',
-			propertiesTitle: 'Vlastnosti publikace'
+			propertiesTitle: 'Vlastnosti publikace',
+			otherPublications: 'Prohlédnout ostatní'
 		},
 		list: {
 			title: 'Seznam publikací'
