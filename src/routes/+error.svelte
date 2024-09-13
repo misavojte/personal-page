@@ -24,6 +24,6 @@
 	{$LL.error[type].text()}
 </P>
 
-<ButtonLink href="/">
+<ButtonLink href={$LL.LINK('/')}>
 	{$LL.error[type].goBack()}
 </ButtonLink>
