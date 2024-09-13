@@ -1,18 +1,15 @@
 <script lang="ts">
-	import { Heading } from 'flowbite-svelte';
 	import ButtonLink from './ButtonLink.svelte';
 	import LL from '../i18n/i18n-svelte';
+	import Section from './Section.svelte';
 
 	export let researchGate: string;
 	export let originalSource: string;
 </script>
 
-<section class="my-12">
-	<Heading tag="h2" class="my-4" customSize="text-2xl font-bold"
-		>{$LL.bibliography.item.links()}</Heading
-	>
-	<div class="inline-flex gap-4 justify-start items-start">
+<Section title={$LL.bibliography.item.links()}>
+	<div class="inline-flex gap-4 mt-1.5 justify-start items-start">
 		<ButtonLink href={researchGate}>ResearchGate</ButtonLink>
 		<ButtonLink href={originalSource}>{$LL.bibliography.item.originalSource()}</ButtonLink>
 	</div>
-</section>
+</Section>

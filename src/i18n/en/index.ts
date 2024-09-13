@@ -36,6 +36,19 @@ const en = {
 		title: 'Contact',
 		emailNow: 'Email me now'
 	},
+	error: {
+		label: 'Error',
+		notFound: {
+			title: 'Page not found',
+			text: 'The page you are looking for does not exist.',
+			goBack: 'Go to the homepage'
+		},
+		other: {
+			title: 'An error occurred',
+			text: 'An error occurred while processing your request.',
+			goBack: 'Go to the homepage'
+		}
+	},
 	education: {
 		title: 'Education',
 		present: 'present',

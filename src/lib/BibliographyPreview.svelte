@@ -14,15 +14,19 @@
 		journal: string;
 		slug: string;
 	}[];
+
+	export let hideButton = false;
 </script>
 
 <Section {title}>
-	<div class="-mt-6">
+	<div class="-mt-3 mb-6">
 		{#each items as item}
 			<BibliographyPreviewItem {item} />
 		{/each}
 	</div>
-	<ButtonLink href={$LL.LINK('/bibliography')}>
-		{$LL.bibliography.more()}
-	</ButtonLink>
+	{#if !hideButton}
+		<ButtonLink href={$LL.LINK('/bibliography')}>
+			{$LL.bibliography.more()}
+		</ButtonLink>
+	{/if}
 </Section>

@@ -72,6 +72,19 @@ const cs = {
 			location: 'Česko, EU'
 		}
 	},
+	error: {
+		label: 'Chyba',
+		notFound: {
+			title: 'Stránka nenalezena',
+			text: 'Omlouváme se, ale stránka, kterou hledáte, nebyla nalezena.',
+			goBack: 'Zpět na domovskou stránku'
+		},
+		other: {
+			title: 'Došlo k chybě',
+			text: 'Při zpracování vašeho požadavku došlo k chybě.',
+			goBack: 'Zpět na domovskou stránku'
+		}
+	},
 	LINK: '/cs{0}' // Prepend with language code
 } satisfies Translation;
 

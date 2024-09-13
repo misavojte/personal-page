@@ -1,6 +1,5 @@
 <script>
 	import { Breadcrumb, BreadcrumbItem } from 'flowbite-svelte';
-	import LL from '../i18n/i18n-svelte';
 
 	export let items = [
 		{ label: 'Home', href: '/' },

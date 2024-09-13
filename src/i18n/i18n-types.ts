@@ -109,6 +109,40 @@ type RootTranslation = {
 		 */
 		emailNow: string
 	}
+	error: {
+		/**
+		 * E​r​r​o​r
+		 */
+		label: string
+		notFound: {
+			/**
+			 * P​a​g​e​ ​n​o​t​ ​f​o​u​n​d
+			 */
+			title: string
+			/**
+			 * T​h​e​ ​p​a​g​e​ ​y​o​u​ ​a​r​e​ ​l​o​o​k​i​n​g​ ​f​o​r​ ​d​o​e​s​ ​n​o​t​ ​e​x​i​s​t​.
+			 */
+			text: string
+			/**
+			 * G​o​ ​t​o​ ​t​h​e​ ​h​o​m​e​p​a​g​e
+			 */
+			goBack: string
+		}
+		other: {
+			/**
+			 * A​n​ ​e​r​r​o​r​ ​o​c​c​u​r​r​e​d
+			 */
+			title: string
+			/**
+			 * A​n​ ​e​r​r​o​r​ ​o​c​c​u​r​r​e​d​ ​w​h​i​l​e​ ​p​r​o​c​e​s​s​i​n​g​ ​y​o​u​r​ ​r​e​q​u​e​s​t​.
+			 */
+			text: string
+			/**
+			 * G​o​ ​t​o​ ​t​h​e​ ​h​o​m​e​p​a​g​e
+			 */
+			goBack: string
+		}
+	}
 	education: {
 		/**
 		 * E​d​u​c​a​t​i​o​n
@@ -323,6 +357,40 @@ export type TranslationFunctions = {
 		 * Email me now
 		 */
 		emailNow: () => LocalizedString
+	}
+	error: {
+		/**
+		 * Error
+		 */
+		label: () => LocalizedString
+		notFound: {
+			/**
+			 * Page not found
+			 */
+			title: () => LocalizedString
+			/**
+			 * The page you are looking for does not exist.
+			 */
+			text: () => LocalizedString
+			/**
+			 * Go to the homepage
+			 */
+			goBack: () => LocalizedString
+		}
+		other: {
+			/**
+			 * An error occurred
+			 */
+			title: () => LocalizedString
+			/**
+			 * An error occurred while processing your request.
+			 */
+			text: () => LocalizedString
+			/**
+			 * Go to the homepage
+			 */
+			goBack: () => LocalizedString
+		}
 	}
 	education: {
 		/**

@@ -19,7 +19,7 @@
 	// Extract current path without language prefix
 	$: currentPath = $page.url.pathname.replace(/^\/(cs|en)/, '') || '/';
 
-	const pageLink = (locale: string) => {
+	$: pageLink = (locale: string) => {
 		return locale === 'en' ? currentPath : `/${locale}${currentPath}`;
 	};
 </script>

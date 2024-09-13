@@ -1,11 +1,18 @@
 <script lang="ts">
-	import HeadingTwo from './HeadingTwo.svelte';
+	import { Heading } from 'flowbite-svelte';
 
 	export let title = 'No title provided';
 	const id = title.toLowerCase().replace(/\s/g, '-');
 </script>
 
-<section class="my-40 flex flex-col gap-12" {id}>
-	<HeadingTwo>{title}</HeadingTwo>
-	<slot>No slot content</slot>
+<section class="mb-24" {id}>
+	<Heading
+		tag="h2"
+		class="my-6"
+		customSize="text-4xl font-bold"
+		color="text-gray-700 dark:text-gray-300">{title}</Heading
+	>
+	<div>
+		<slot>No slot content</slot>
+	</div>
 </section>

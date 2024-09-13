@@ -7,7 +7,7 @@
 	import { Heading, P } from 'flowbite-svelte';
 </script>
 
-<div class="flex flex-col items-center gap-12 my-12">
+<div class="flex flex-col items-center gap-12 my-12 mb-24">
 	<div
 		class="flex gap-x-32 gap-y-6 flex-col-reverse md:flex-row md:items-center w-full md:justify-between"
 	>
