@@ -19,7 +19,7 @@
 		{#if href}
 			<BreadcrumbItem
 				homeClass="inline-flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
-				href={$LL.LINK(href)}
+				{href}
 				home={index === 0}
 			>
 				{label}
