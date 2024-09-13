@@ -32,11 +32,13 @@ const cs = {
 		}
 	},
 	contact: {
-		title: 'Kontakt'
+		title: 'Kontakt',
+		emailNow: 'Napište mi email'
 	},
 	education: {
 		title: 'Vzdělání',
 		present: 'současnost',
+		more: 'Vzdělávání podrobněji',
 		phd: {
 			title: 'Real-time eye-tracking analýza v mapových aplikacích',
 			description: 'Využití eye-trackingu v webových aplikacích pro jejich ovládání zrakem',

@@ -1,24 +1,34 @@
 <script lang="ts">
 	import HeaderNavbarLanguageVector from './HeaderNavbarLanguageVector.svelte';
-
 	import { locale } from '../i18n/i18n-svelte';
+	import { page } from '$app/stores';
 
 	$: currentLocale = $locale ?? 'en';
 	let isHidden = true;
 
 	const handleDropdown = () => {
-		if (isHidden) {
-			isHidden = false;
-		} else {
-			isHidden = true;
-		}
+		isHidden = !isHidden;
 	};
 
+	// Locales
 	const localeDictionary = {
 		cs: 'Čeština',
 		en: 'English'
 	};
+
+	// Extract current path without language prefix
+	$: currentPath = $page.url.pathname.replace(/^\/(cs|en)/, '') || '/';
+
+	const pageLink = (locale: string) => {
+		return locale === 'en' ? currentPath : `/${locale}${currentPath}`;
+	};
 </script>
+
+<svelte:head>
+	<link rel="alternate" hreflang="en" href={pageLink('en')} />
+	<link rel="alternate" hreflang="x-default" href={pageLink('en')} />
+	<link rel="alternate" hreflang="cs" href={pageLink('cs')} />
+</svelte:head>
 
 <div class="flex items-center md:order-2 space-x-1 md:space-x-0 rtl:space-x-reverse relative">
 	<button
@@ -39,7 +49,7 @@
 		<ul class="py-2 font-medium" role="none" data-sveltekit-preload-data="false">
 			<li>
 				<a
-					href="/"
+					href={pageLink('en')}
 					class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-white"
 					role="menuitem"
 				>
@@ -51,7 +61,7 @@
 			</li>
 			<li>
 				<a
-					href="/cs"
+					href={pageLink('cs')}
 					class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-white"
 					role="menuitem"
 				>

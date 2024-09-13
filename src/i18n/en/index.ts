@@ -33,11 +33,13 @@ const en = {
 		}
 	},
 	contact: {
-		title: 'Contact'
+		title: 'Contact',
+		emailNow: 'Email me now'
 	},
 	education: {
 		title: 'Education',
 		present: 'present',
+		more: 'Education in detail',
 		phd: {
 			title: 'Real-time eye-tracking in map applications',
 			description: 'Applying eye-tracking in web applications for gaze interactions',

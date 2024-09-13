@@ -10,7 +10,7 @@
 	];
 </script>
 
-<header class="border-b border-gray-200 dark:border-gray-800">
+<header class="border-b border-gray-200 dark:border-gray-800 shadow-sm">
 	<div class="flex p-6 lg:px-12 justify-between items-center gap-4 w-full mx-auto relative">
 		<Branding />
 		<div class="flex gap-4 items-center justify-end">

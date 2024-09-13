@@ -4,6 +4,9 @@
 	import { socials } from './data/socials';
 	import LayoutPropertyLine from './LayoutPropertyLine.svelte';
 	import LL from '../i18n/i18n-svelte';
+	import ButtonLink from './ButtonLink.svelte';
+
+	const email = socials[0];
 </script>
 
 <Section title={$LL.contact.title()}>

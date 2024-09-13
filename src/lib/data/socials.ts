@@ -38,4 +38,4 @@ export const socials = [
 		href: googleScholar,
 		shortHref: filterOutHttps(googleScholar)
 	}
-];
+] as const;

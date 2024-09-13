@@ -48,7 +48,7 @@
 		<div class="text-lg font-bold leading-none h-6 inline-flex items-center">
 			{$LL.branding.title()}
 		</div>
-		<div class="text-sm font-normal leading-none text-gray-500 dark:text-gray-400">
+		<div class="text-xs font-normal leading-none text-gray-500 dark:text-gray-400">
 			{$LL.branding.subtitle()}
 		</div>
 	</div>

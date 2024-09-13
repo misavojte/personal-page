@@ -104,6 +104,10 @@ type RootTranslation = {
 		 * C​o​n​t​a​c​t
 		 */
 		title: string
+		/**
+		 * E​m​a​i​l​ ​m​e​ ​n​o​w
+		 */
+		emailNow: string
 	}
 	education: {
 		/**
@@ -114,6 +118,10 @@ type RootTranslation = {
 		 * p​r​e​s​e​n​t
 		 */
 		present: string
+		/**
+		 * E​d​u​c​a​t​i​o​n​ ​i​n​ ​d​e​t​a​i​l
+		 */
+		more: string
 		phd: {
 			/**
 			 * R​e​a​l​-​t​i​m​e​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​i​n​ ​m​a​p​ ​a​p​p​l​i​c​a​t​i​o​n​s
@@ -311,6 +319,10 @@ export type TranslationFunctions = {
 		 * Contact
 		 */
 		title: () => LocalizedString
+		/**
+		 * Email me now
+		 */
+		emailNow: () => LocalizedString
 	}
 	education: {
 		/**
@@ -321,6 +333,10 @@ export type TranslationFunctions = {
 		 * present
 		 */
 		present: () => LocalizedString
+		/**
+		 * Education in detail
+		 */
+		more: () => LocalizedString
 		phd: {
 			/**
 			 * Real-time eye-tracking in map applications

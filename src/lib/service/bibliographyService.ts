@@ -1,5 +1,4 @@
 import { bibliography } from '$lib/data/bibliography';
-
 // Define types for a BibTeX Entry
 type BibTexEntry = {
 	entryType: string;
