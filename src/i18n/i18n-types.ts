@@ -31,9 +31,10 @@ type RootTranslation = {
 	}
 	footer: {
 		/**
-		 * ©​ ​2​0​2​1​ ​V​o​j​t​e​c​h​o​v​s​k​a​.​ ​A​l​l​ ​r​i​g​h​t​s​ ​r​e​s​e​r​v​e​d​.
+		 * ©​{​0​}​ ​V​o​j​t​e​c​h​o​v​s​k​a​.​ ​A​l​l​ ​r​i​g​h​t​s​ ​r​e​s​e​r​v​e​d​.
+		 * @param {unknown} 0
 		 */
-		text: string
+		text: RequiredParams<'0'>
 	}
 	hero: {
 		/**
@@ -58,6 +59,10 @@ type RootTranslation = {
 		 * L​a​t​e​s​t​ ​p​u​b​l​i​c​a​t​i​o​n​s
 		 */
 		latest: string
+		/**
+		 * A​c​a​d​e​m​i​c​ ​p​u​b​l​i​c​a​t​i​o​n​s​,​ ​f​r​o​m​ ​c​o​n​f​e​r​e​n​c​e​ ​p​a​p​e​r​s​ ​t​o​ ​j​o​u​r​n​a​l​ ​a​r​t​i​c​l​e​s​,​ ​w​h​e​r​e​ ​I​ ​a​m​ ​a​n​ ​a​u​t​h​o​r​ ​o​r​ ​c​o​-​a​u​t​h​o​r​.​ ​I​ ​w​r​i​t​e​ ​m​o​s​t​l​y​ ​o​n​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​o​r​ ​t​e​c​h​n​o​l​o​g​i​c​a​l​ ​a​s​p​e​c​t​s​ ​o​f​ ​c​o​g​n​i​t​i​v​e​ ​s​c​i​e​n​c​e​s​.
+		 */
+		description: string
 		item: {
 			/**
 			 * P​u​b​l​i​c​a​t​i​o​n​ ​d​e​t​a​i​l
@@ -92,7 +97,7 @@ type RootTranslation = {
 			 */
 			propertiesTitle: string
 			/**
-			 * S​e​e​ ​o​t​h​e​r​ ​p​u​b​l​i​c​a​t​i​o​n​s
+			 * S​e​e​ ​o​t​h​e​r​s
 			 */
 			otherPublications: string
 		}
@@ -284,9 +289,9 @@ export type TranslationFunctions = {
 	}
 	footer: {
 		/**
-		 * © 2021 Vojtechovska. All rights reserved.
+		 * ©{0} Vojtechovska. All rights reserved.
 		 */
-		text: () => LocalizedString
+		text: (arg0: unknown) => LocalizedString
 	}
 	hero: {
 		/**
@@ -311,6 +316,10 @@ export type TranslationFunctions = {
 		 * Latest publications
 		 */
 		latest: () => LocalizedString
+		/**
+		 * Academic publications, from conference papers to journal articles, where I am an author or co-author. I write mostly on eye-tracking or technological aspects of cognitive sciences.
+		 */
+		description: () => LocalizedString
 		item: {
 			/**
 			 * Publication detail
@@ -345,7 +354,7 @@ export type TranslationFunctions = {
 			 */
 			propertiesTitle: () => LocalizedString
 			/**
-			 * See other publications
+			 * See others
 			 */
 			otherPublications: () => LocalizedString
 		}

@@ -10,7 +10,8 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
-		"typesafe-i18n": "typesafe-i18n"
+		"typesafe-i18n": "typesafe-i18n",
+		"postbuild": "npx svelte-sitemap --domain https://vojtechovska.com"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-static": "^3.0.4",
@@ -30,6 +31,7 @@
 		"prettier-plugin-svelte": "^3.1.2",
 		"svelte": "^4.2.7",
 		"svelte-check": "^3.6.0",
+		"svelte-sitemap": "^2.6.0",
 		"tailwindcss": "^3.4.10",
 		"typescript": "^5.0.0",
 		"typescript-eslint": "^8.0.0",

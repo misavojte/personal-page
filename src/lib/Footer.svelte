@@ -10,6 +10,6 @@
 >
 	<Branding />
 	<p class="text-gray-500 text-sm dark:text-neutral-300">
-		{$LL.footer.text()}
+		{$LL.footer.text(currentYear)}
 	</p>
 </footer>
