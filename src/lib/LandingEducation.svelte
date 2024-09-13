@@ -3,7 +3,6 @@
 	import LayoutTimelineItem from './LayoutTimelineItem.svelte';
 	import Section from './Section.svelte';
 	import LL from '../i18n/i18n-svelte';
-	import ButtonLink from './ButtonLink.svelte';
 </script>
 
 <Section title={$LL.education.title()}>
@@ -11,41 +10,26 @@
 		<LayoutTimelineItem
 			title={$LL.education.phd.degree() + ' ' + $LL.education.phd.field()}
 			date={`2023 - ${$LL.education.present()}`}
-		>
-			<p>{$LL.education.phd.description()}</p>
-			<p>
-				<span>
-					<strong>{$LL.education.phd.degree()}</strong>, {$LL.education.phd.field()}
-					<strong>{$LL.education.phd.at()}</strong>, {$LL.education.phd.location()}
-				</span>
-			</p>
-		</LayoutTimelineItem>
+			location={$LL.education.phd.at() + ', ' + $LL.education.phd.location()}
+			description={$LL.education.phd.description()}
+		/>
 		<LayoutTimelineItem
 			title={$LL.education.msc.degree() + ' ' + $LL.education.msc.field()}
 			date="2021 - 2023"
-		>
-			<p>
-				<span>
-					{$LL.education.msc.degree()}, {$LL.education.msc.field()}
-					{$LL.education.msc.at()}, {$LL.education.msc.location()}
-				</span>
-			</p>
-		</LayoutTimelineItem>
-		<LayoutTimelineItem title={$LL.education.erasmus.title()} date="2019">
-			<p>
-				<span>
-					<strong>{$LL.education.erasmus.degree()}</strong>, {$LL.education.erasmus.field()}
-					<strong>{$LL.education.erasmus.at()}</strong>, {$LL.education.erasmus.location()}
-				</span>
-			</p>
-		</LayoutTimelineItem>
-		<LayoutTimelineItem title={$LL.education.bsc.title()} date="2017 - 2021">
-			<p>
-				<span>
-					<strong>{$LL.education.bsc.degree()}</strong>, {$LL.education.bsc.field()}
-					<strong>{$LL.education.bsc.at()}</strong>, {$LL.education.bsc.location()}
-				</span>
-			</p>
-		</LayoutTimelineItem>
+			description={$LL.education.msc.description()}
+			location={$LL.education.msc.at() + ', ' + $LL.education.msc.location()}
+		/>
+		<LayoutTimelineItem
+			title={$LL.education.erasmus.degree() + ' ' + $LL.education.erasmus.field()}
+			date="2019"
+			description={$LL.education.erasmus.description()}
+			location={$LL.education.erasmus.at() + ', ' + $LL.education.erasmus.location()}
+		/>
+		<LayoutTimelineItem
+			title={$LL.education.bsc.degree() + ' ' + $LL.education.bsc.field()}
+			date="2017 - 2021"
+			description={$LL.education.bsc.description()}
+			location={$LL.education.bsc.at() + ', ' + $LL.education.bsc.location()}
+		/>
 	</LayoutTimeline>
 </Section>
