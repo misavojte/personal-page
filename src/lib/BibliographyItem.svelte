@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Breadcrumb, BreadcrumbItem, Heading, P } from 'flowbite-svelte';
-	import { UsersOutline, BookOutline, ClockOutline } from 'flowbite-svelte-icons';
+	import { P } from 'flowbite-svelte';
+	import { UsersOutline, BookOutline, ClockOutline, LanguageOutline } from 'flowbite-svelte-icons';
 	import LL from '../i18n/i18n-svelte';
 	import BibliopgraphyItemSourceLinks from './BibliopgraphyItemSourceLinks.svelte';
 	import LayoutPropertyLine from './LayoutPropertyLine.svelte';
@@ -27,6 +27,8 @@
 
 	export let doi: string;
 
+	export let lang: 'en' | 'cs';
+
 	$: originalSource = `https://doi.org/${doi}`;
 
 	const newestFourPublications = getLatestPublications(4);
@@ -47,29 +49,37 @@
 	{description[$locale]}
 </P>
 <Section title={$LL.bibliography.item.propertiesTitle()}>
-	<LayoutPropertyLine>
-		<svelte:fragment slot="left">
-			<UsersOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
-			<span class="ms-2">{$LL.bibliography.item.authors()}</span>
-		</svelte:fragment>
-		<svelte:fragment slot="right">{shortAuthors}</svelte:fragment>
-	</LayoutPropertyLine>
-	<LayoutPropertyLine>
-		<svelte:fragment slot="left">
-			<ClockOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
-			<span class="ms-2">{$LL.bibliography.item.year()}</span>
-		</svelte:fragment>
-		<svelte:fragment slot="right">{year}</svelte:fragment>
-	</LayoutPropertyLine>
-	<LayoutPropertyLine>
-		<svelte:fragment slot="left">
-			<BookOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
-			<span class="ms-2">{$LL.bibliography.item.journal()}</span>
-		</svelte:fragment>
-		<svelte:fragment slot="right">{journal}</svelte:fragment>
-	</LayoutPropertyLine>
+	<ul>
+		<LayoutPropertyLine>
+			<svelte:fragment slot="left">
+				<UsersOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
+				<span class="ms-2">{$LL.bibliography.item.authors()}</span>
+			</svelte:fragment>
+			<svelte:fragment slot="right">{shortAuthors}</svelte:fragment>
+		</LayoutPropertyLine>
+		<LayoutPropertyLine>
+			<svelte:fragment slot="left">
+				<ClockOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
+				<span class="ms-2">{$LL.bibliography.item.year()}</span>
+			</svelte:fragment>
+			<svelte:fragment slot="right">{year}</svelte:fragment>
+		</LayoutPropertyLine>
+		<LayoutPropertyLine>
+			<svelte:fragment slot="left">
+				<LanguageOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
+				<span class="ms-2">{$LL.bibliography.item.originalLanguage()}</span>
+			</svelte:fragment>
+			<svelte:fragment slot="right">{$LL.locale[lang]()}</svelte:fragment>
+		</LayoutPropertyLine>
+		<LayoutPropertyLine>
+			<svelte:fragment slot="left">
+				<BookOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
+				<span class="ms-2">{$LL.bibliography.item.journal()}</span>
+			</svelte:fragment>
+			<svelte:fragment slot="right">{journal}</svelte:fragment>
+		</LayoutPropertyLine>
+	</ul>
 </Section>
-
 <Section title={$LL.bibliography.item.abstract()}>
 	<div class="sss">
 		<P class="mb-3 sss" color="text-gray-700 dark:text-gray-300" size="lg">

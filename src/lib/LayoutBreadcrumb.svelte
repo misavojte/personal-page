@@ -1,15 +1,23 @@
 <script>
 	import { Breadcrumb, BreadcrumbItem } from 'flowbite-svelte';
+	import { generateBreadcrumbJsonLd, wrapInJsonLd } from './service/jsonSchemaService';
 
 	export let items = [
 		{ label: 'Home', href: '/' },
-		{ label: 'Bibliography', href: '/bibliography' },
-		{ label: 'Detail' }
+		{ label: 'Bibliography', href: '/bibliography' }
 	];
+
+	const domain = 'https://vojtechovska.com';
+
+	$: jsonScheme = wrapInJsonLd(generateBreadcrumbJsonLd(items, domain));
 </script>
 
+<svelte:head>
+	{@html jsonScheme}
+</svelte:head>
+
 <Breadcrumb
-	aria-label="Solid background breadcrumb example"
+	aria-label="Breadcrumb"
 	solid
 	solidClass="flextext-gray-600"
 	olClass="inline-flex items-center space-x-1 rtl:space-x-reverse md:space-x-3 rtl:space-x-reverse"

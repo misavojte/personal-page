@@ -20,3 +20,4 @@ export const load = (({ url }) => {
 }) satisfies LayoutData;
 
 export const prerender = true;
+export const trailingSlash = 'always'; // or 'never' if the structure is /bibliography.html and not /bibliography/index.html

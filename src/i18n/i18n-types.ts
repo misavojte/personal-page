@@ -19,6 +19,10 @@ type RootTranslation = {
 	 * @param {unknown} 0
 	 */
 	LINK: RequiredParams<'0'>
+	/**
+	 * H​o​m​e
+	 */
+	home: string
 	branding: {
 		/**
 		 * V​o​j​t​e​c​h​o​v​s​k​a
@@ -100,6 +104,10 @@ type RootTranslation = {
 			 * S​e​e​ ​o​t​h​e​r​s
 			 */
 			otherPublications: string
+			/**
+			 * O​r​i​g​i​n​a​l​ ​l​a​n​g​u​a​g​e
+			 */
+			originalLanguage: string
 		}
 		list: {
 			/**
@@ -270,6 +278,16 @@ type RootTranslation = {
 			location: string
 		}
 	}
+	locale: {
+		/**
+		 * C​z​e​c​h
+		 */
+		cs: string
+		/**
+		 * E​n​g​l​i​s​h
+		 */
+		en: string
+	}
 }
 
 export type TranslationFunctions = {
@@ -277,6 +295,10 @@ export type TranslationFunctions = {
 	 * {0}
 	 */
 	LINK: (arg0: unknown) => LocalizedString
+	/**
+	 * Home
+	 */
+	home: () => LocalizedString
 	branding: {
 		/**
 		 * Vojtechovska
@@ -357,6 +379,10 @@ export type TranslationFunctions = {
 			 * See others
 			 */
 			otherPublications: () => LocalizedString
+			/**
+			 * Original language
+			 */
+			originalLanguage: () => LocalizedString
 		}
 		list: {
 			/**
@@ -526,6 +552,16 @@ export type TranslationFunctions = {
 			 */
 			location: () => LocalizedString
 		}
+	}
+	locale: {
+		/**
+		 * Czech
+		 */
+		cs: () => LocalizedString
+		/**
+		 * English
+		 */
+		en: () => LocalizedString
 	}
 }
 

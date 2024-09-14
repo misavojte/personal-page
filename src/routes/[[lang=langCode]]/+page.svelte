@@ -4,9 +4,12 @@
 	import Hero from '$lib/Hero.svelte';
 	import LandingEducation from '$lib/LandingEducation.svelte';
 	import { getLatestPublications } from '$lib/service/bibliographyService';
+	import { getPersonalSchema, wrapInJsonLd } from '$lib/service/jsonSchemaService';
 	import LL from '../../i18n/i18n-svelte';
 
 	const bibliography = getLatestPublications(3);
+
+	const jsonScheme = wrapInJsonLd(getPersonalSchema());
 </script>
 
 <svelte:head>
@@ -17,6 +20,7 @@
 	<meta property="og:image" content="/michaela_vojtechovska.jpg" />
 	<meta property="og:url" content="https://vojtechovska.com" />
 	<meta property="og:type" content="website" />
+	{@html jsonScheme}
 </svelte:head>
 
 <Hero />

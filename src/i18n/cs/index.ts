@@ -5,6 +5,7 @@ const cs = {
 		title: 'Vojtěchovská',
 		subtitle: 'Eye-tracking & kartografie'
 	},
+	home: 'Domů',
 	footer: {
 		text: '©{0} Vojtěchovská. Všechna práva vyhrazena.'
 	},
@@ -28,7 +29,8 @@ const cs = {
 			links: 'Odkazy na plný text',
 			originalSource: 'Původní zdroj',
 			propertiesTitle: 'Vlastnosti publikace',
-			otherPublications: 'Prohlédnout ostatní'
+			otherPublications: 'Prohlédnout ostatní',
+			originalLanguage: 'Původní jazyk'
 		},
 		list: {
 			title: 'Seznam publikací'
@@ -87,6 +89,10 @@ const cs = {
 			text: 'Při zpracování vašeho požadavku došlo k chybě.',
 			goBack: 'Zpět na domovskou stránku'
 		}
+	},
+	locale: {
+		cs: 'Čeština',
+		en: 'Angličtina'
 	},
 	LINK: '/cs{0}' // Prepend with language code
 } satisfies Translation;

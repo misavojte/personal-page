@@ -1,12 +1,15 @@
 <script lang="ts">
 	import BibliographyItem from '$lib/BibliographyItem.svelte';
 	import type { LangEntry } from '$lib/data/bibliography';
+	import { generateJsonSchemaArticle, wrapInJsonLd } from '$lib/service/jsonSchemaService';
 	import LL from '../../../../i18n/i18n-svelte';
+	import { locale } from '../../../../i18n/i18n-svelte';
 
 	export let data: {
 		publication: {
 			title: LangEntry;
 			shortAuthors: string;
+			authors: string[]; // not used in the component
 			year: string;
 			id: string;
 			slug: string;
@@ -15,13 +18,31 @@
 			description: LangEntry;
 			doi: string;
 			researchGate: string;
+			lang: 'en' | 'cs';
 		};
 	};
+
+	$: jsonScheme = wrapInJsonLd(
+		generateJsonSchemaArticle(
+			data.publication.title.en,
+			data.publication.description.en,
+			data.publication.doi,
+			data.publication.lang,
+			data.publication.year,
+			data.publication.journal,
+			data.publication.authors,
+			data.publication.abstract.en,
+			data.publication.researchGate
+		)
+	);
 </script>
 
 <svelte:head>
-	<title>{data.publication.title + ' | ' + $LL.hero.title()}</title>
+	<title>{data.publication.title[$locale] + ' | ' + $LL.hero.title()}</title>
+	<meta name="description" content={data.publication.description[$locale]} />
+	{@html jsonScheme}
 </svelte:head>
+
 <BibliographyItem
 	title={data.publication.title}
 	shortAuthors={data.publication.shortAuthors}
@@ -31,4 +52,5 @@
 	doi={data.publication.doi}
 	researchGate={data.publication.researchGate}
 	description={data.publication.description}
+	lang={data.publication.lang}
 />

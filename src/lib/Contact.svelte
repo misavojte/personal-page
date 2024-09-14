@@ -4,13 +4,10 @@
 	import { socials } from './data/socials';
 	import LayoutPropertyLine from './LayoutPropertyLine.svelte';
 	import LL from '../i18n/i18n-svelte';
-	import ButtonLink from './ButtonLink.svelte';
-
-	const email = socials[0];
 </script>
 
 <Section title={$LL.contact.title()}>
-	<section>
+	<ul>
 		{#each socials as { label, href, shortHref }}
 			<LayoutPropertyLine>
 				<Heading tag="h3" slot="left" class="text-md font-semibold text-inherit leading-snug"
@@ -27,5 +24,5 @@
 				</a>
 			</LayoutPropertyLine>
 		{/each}
-	</section>
+	</ul>
 </Section>

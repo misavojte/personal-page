@@ -2,6 +2,7 @@ import type { BaseTranslation } from '../i18n-types';
 
 const en = {
 	LINK: '{0}', // No prefix needed
+	home: 'Home',
 	branding: {
 		title: 'Vojtechovska',
 		subtitle: 'Eye-tracking & cartography'
@@ -29,7 +30,8 @@ const en = {
 			links: 'Links to the full text',
 			originalSource: 'Original source',
 			propertiesTitle: 'Publication properties',
-			otherPublications: 'See others'
+			otherPublications: 'See others',
+			originalLanguage: 'Original language'
 		},
 		list: {
 			title: 'List of publications'
@@ -88,6 +90,10 @@ const en = {
 			at: 'Masaryk University Brno',
 			location: 'Czechia, EU'
 		}
+	},
+	locale: {
+		cs: 'Czech',
+		en: 'English'
 	}
 } satisfies BaseTranslation;
 
