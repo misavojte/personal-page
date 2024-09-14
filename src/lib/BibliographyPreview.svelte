@@ -3,17 +3,11 @@
 	import LL from '../i18n/i18n-svelte';
 	import ButtonLink from './ButtonLink.svelte';
 	import Section from './Section.svelte';
+	import type { BibliographyItemParsed } from './service/bibliographyService';
 
 	export let title = 'No title provided';
 
-	export let items: {
-		title: string;
-		authorsShort: string;
-		year: string;
-		id: number;
-		journal: string;
-		slug: string;
-	}[];
+	export let items: BibliographyItemParsed[] = [];
 
 	export let hideButton = false;
 </script>

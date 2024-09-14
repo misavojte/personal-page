@@ -1,12 +1,14 @@
-type LangEntry = {
+export type LangEntry = {
 	en: string; // English
 	cs: string; // Czech
 };
 
 type BibliographyItemFirst = {
 	authors: string[];
+	lang: 'en' | 'cs';
 	title: LangEntry;
 	abstract: LangEntry;
+	description: LangEntry; // description of the publication in circa 50 words
 	year: number;
 	journal: string;
 	doi: string;
@@ -16,69 +18,141 @@ type BibliographyItemFirst = {
 	};
 };
 
-/* eslint-disable no-useless-escape */
-export const bibliography = [
+export type BibliographyItem = BibliographyItemFirst & {
+	id: number;
+	researchGate: string;
+};
+
+export const bibliography: BibliographyItem[] = [
 	{
 		id: 1,
+		lang: 'en',
 		researchGate: `https://www.researchgate.net/publication/381154544_Exploring_Geological_Map_Usability_Through_Sequence_Chart_Visualization`,
-		bibtex: `@inproceedings{10.1145/3649902.3653520,
+		authors: ['Stanislav Popelka', 'Jiri Kominek', 'Michaela Vojtechovska'],
+		title: {
+			en: 'Exploring Geological Map Usability Through Sequence Chart Visualization',
+			cs: 'Zkoumání použitelnosti geologických map prostřednictvím sekvenčních grafů'
+		},
+		abstract: {
+			en: 'The paper presents a detailed analysis of how geological maps are read and interpreted differently by experts in geology and those new to the field. It primarily focuses on three eye-tracking experiments. The first experiment employs a remote eye-tracker to evaluate user reading of scans of geological maps presented on the screen. In the second experiment, the usability of the Czech Geological Survey’s (CGS) online map application was also evaluated using a remote eye-tracker. In the last experiment, paper geological maps were used as stimuli, and eye movement data were recorded using eye-tracking glasses. Participants in the study were categorized into three groups: geologists, geographers, and geoinformatics professionals. Recorded data were visualized using a newly developed open-source online tool called GazePlotter to visualize sequence charts. A variety of experiments helped us to showcase the possibilities of GazePlotter. Findings indicate that geologists tend to concentrate more on the map content than the other groups and generally spend less time completing tasks. The study also uncovers several usability issues within the CGS online map application.',
+			cs: 'Článek představuje podrobnou analýzu toho, jak jsou geologické mapy čteny a interpretovány odlišně geology a osobami novými v tomto oboru. Hlavním zaměřením jsou tři experimenty s eye-trackingem. První experiment využívá stacionární eye-tracker k hodnocení čtení skenů geologických map na obrazovce. Druhý experiment zkoumá použitelnost online mapové aplikace České geologické služby (ČGS) také pomocí vzdáleného eye-trackingu. Třetí experiment využívá jako podnět papírové geologické mapy, přičemž pohyb očí je zaznamenán pomocí eye-tracking brýlí. Účastníci studie byli rozděleni do tří skupin: geologové, geografové a geoinformatici. Zaznamenaná data byla vizualizována pomocí nově vyvinutého open-source online nástroje GazePlotter k zobrazení sekvenčních diagramů. Různé experimenty nám pomohly ukázat možnosti GazePlotteru. Zjištění ukazují, že geologové více zaměřují pohled na samotný obsah map než ostatní skupiny a obecně jim tvá méně času dokončit úkoly. Studie také odhaluje několik problémů s použitelností online mapové aplikace ČGS.'
+		},
+		description: {
+			en: 'The paper analyzes geological map usability through eye-tracking experiments with geologists, geographers, and geoinformaticians, using the GazePlotter tool for sequence chart visualization.',
+			cs: 'Článek analyzuje použitelnost geologických map pomocí eye-tracking experimentů s geology, geography a geoinformatiky, využívající nástroj GazePlotter pro vizualizaci sekvenčních diagramů.'
+		},
+		year: 2024,
+		journal: 'Proceedings of the 2024 Symposium on Eye Tracking Research and Applications',
+		doi: '10.1145/3649902.3653520',
+		citation: {
+			bibtex: `
+@inproceedings{10.1145/3649902.3653520,
 author = {Popelka, Stanislav and Kominek, Jiri and Vojtechovska, Michaela},
 title = {Exploring Geological Map Usability Through Sequence Chart Visualization},
 year = {2024},
 isbn = {9798400706073},
 publisher = {Association for Computing Machinery},
 address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3649902.3653520},
 doi = {10.1145/3649902.3653520},
 abstract = {The paper presents a detailed analysis of how geological maps are read and interpreted differently by experts in geology and those new to the field. It primarily focuses on three eye-tracking experiments. The first experiment employs a remote eye-tracker to evaluate user reading of scans of geological maps presented on the screen. In the second experiment, the usability of the Czech Geological Survey’s (CGS) online map application was also evaluated using a remote eye-tracker. In the last experiment, paper geological maps were used as stimuli, and eye movement data were recorded using eye-tracking glasses. Participants in the study were categorized into three groups: geologists, geographers, and geoinformatics professionals. Recorded data were visualized using a newly developed open-source online tool called GazePlotter to visualize sequence charts. A variety of experiments helped us to showcase the possibilities of GazePlotter. Findings indicate that geologists tend to concentrate more on the map content than the other groups and generally spend less time completing tasks. The study also uncovers several usability issues within the CGS online map application.},
-booktitle = {Proceedings of the 2024 Symposium on Eye Tracking Research and Applications},
-articleno = {79},
-numpages = {7},
 keywords = {eye-tracking, geological maps, map usability, user experience},
 location = {Glasgow, United Kingdom},
 series = {ETRA '24}
-}`
+}`,
+			apacite:
+				'Popelka, S., Kominek, J., & Vojtechovska, M. (2024). Exploring Geological Map Usability Through Sequence Chart Visualization. In *Proceedings of the 2024 Symposium on Eye Tracking Research and Applications* (pp. 7). ACM. https://doi.org/10.1145/3649902.3653520'
+		}
 	},
 	{
 		id: 2,
 		researchGate: `https://www.researchgate.net/publication/381254322_Beyond_Evaluation_Utilizing_Gaze-Based_Interactions_for_Digital_Cartography`,
-		bibtex: `@inproceedings{10.1145/3649902.3655102,
-author = {Vojtechovska, Michaela},
-title = {Beyond Evaluation: Utilizing Gaze-Based Interactions for Digital Cartography},
-year = {2024},
-isbn = {9798400706073},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3649902.3655102},
-doi = {10.1145/3649902.3655102},
-abstract = {Despite the established use of eye-tracking in cartographic evaluation, its potential for interactive purposes is underutilized. The described dissertation aims to bridge the existing gap by developing a framework that incorporates gaze-based interactions within digital cartography. Next, we aim to empirically test their effectiveness in improving task completion speed, accuracy, information recall, and user satisfaction compared to traditional controls. Preliminary results using the GazePoint HD 3 eye-tracker within a&nbsp;Leaflet.js map application demonstrate this approach’s technical feasibility and potential benefits. The research methodology includes a&nbsp;PRISMA systematic review of current gaze-based interactions in cartography, the development of a web-based technological framework, and comprehensive empirical testing of hypotheses. Gaze-based interactions in cartography could benefit sectors with intensive map reliance, such as emergency response, by enabling faster task execution or education by simplifying the teaching of complex natural or social processes through gaze-adaptive map applications. By moving eye-tracking use from evaluation to interaction, the dissertation could offer a path for enhancing decision-making, learning, and operational efficiency in a world increasingly dependent on digital mapping solutions.},
-booktitle = {Proceedings of the 2024 Symposium on Eye Tracking Research and Applications},
-articleno = {24},
-numpages = {3},
-keywords = {Cartography, Eye-Tracking, Gaze-Based Interaction, Geoinformatics},
-location = {Glasgow, United Kingdom},
-series = {ETRA '24}
-}`
+		authors: ['Michaela Vojtechovska'],
+		lang: 'en',
+		title: {
+			en: 'Beyond Evaluation: Utilizing Gaze-Based Interactions for Digital Cartography',
+			cs: 'Více než evaluace: Využití interakcí založených na pohledu v digitální kartografii'
+		},
+		abstract: {
+			en: 'Despite the established use of eye-tracking in cartographic evaluation, its potential for interactive purposes is underutilized. The described dissertation aims to bridge the existing gap by developing a framework that incorporates gaze-based interactions within digital cartography. Next, we aim to empirically test their effectiveness in improving task completion speed, accuracy, information recall, and user satisfaction compared to traditional controls. Preliminary results using the GazePoint HD 3 eye-tracker within a Leaflet.js map application demonstrate this approach’s technical feasibility and potential benefits. The research methodology includes a PRISMA systematic review of current gaze-based interactions in cartography, the development of a web-based technological framework, and comprehensive empirical testing of hypotheses. Gaze-based interactions in cartography could benefit sectors with intensive map reliance, such as emergency response, by enabling faster task execution or education by simplifying the teaching of complex natural or social processes through gaze-adaptive map applications. By moving eye-tracking use from evaluation to interaction, the dissertation could offer a path for enhancing decision-making, learning, and operational efficiency in a world increasingly dependent on digital mapping solutions.',
+			cs: 'Přestože je eye-tracking běžně využíván při hodnocení map, jeho potenciál pro interaktivní účely je stále málo využit. Disertační práce si klade za cíl překlenout tuto mezeru vývojem rámce, který zahrnuje interakce založené na pohledu v digitální kartografii. Následně plánujeme empiricky testovat jejich účinnost při zlepšování rychlosti plnění úkolů, přesnosti, zapamatování informací a uživatelské spokojenosti v porovnání s tradičními ovládacími prvky. Předběžné výsledky s využitím eye-trackingu GazePoint HD 3 v mapové aplikaci Leaflet.js ukazují technickou proveditelnost tohoto přístupu a jeho potenciální přínosy. Výzkumná metodologie zahrnuje systematický přehled současných interakcí založených na pohledu v kartografii podle PRISMA, vývoj technologického rámce založeného na webu a komplexní empirické testování hypotéz. Interakce založené na pohledu v kartografii mohou přinést výhody sektorům, které intenzivně spoléhají na mapy, jako je krizové řízení, nebo vzdělávání, kde mohou zjednodušit výuku složitých přírodních či sociálních procesů prostřednictvím map adaptovaných na pohled uživatele. Přesunutím využití eye-trackingu z hodnocení na interakci by disertační práce mohla nabídnout cestu ke zlepšení rozhodování, učení a provozní efektivity ve světě, který se stále více spoléhá na digitální mapová řešení.'
+		},
+		description: {
+			en: 'The dissertation develops a framework for gaze-based interactions in digital cartography and empirically tests their effectiveness. It aims to improve task execution and user experience through innovative interactive methods.',
+			cs: 'Disertační práce rozvíjí rámec pro interakce založené na pohledu v digitální kartografii a empiricky testuje jejich účinnost. Cílem je zlepšit plnění úkolů a uživatelskou zkušenost prostřednictvím inovativních interaktivních metod.'
+		},
+		year: 2024,
+		journal: 'Proceedings of the 2024 Symposium on Eye Tracking Research and Applications',
+		doi: '10.1145/3649902.3655102',
+		citation: {
+			bibtex: `
+      @inproceedings{10.1145/3649902.3655102,
+        author = {Vojtechovska, Michaela},
+        title = {Beyond Evaluation: Utilizing Gaze-Based Interactions for Digital Cartography},
+        year = {2024},
+        isbn = {9798400706073},
+        publisher = {Association for Computing Machinery},
+        address = {New York, NY, USA},
+        doi = {10.1145/3649902.3655102},
+        abstract = {Despite the established use of eye-tracking in cartographic evaluation, its potential for interactive purposes is underutilized. The described dissertation aims to bridge the existing gap by developing a framework that incorporates gaze-based interactions within digital cartography. Next, we aim to empirically test their effectiveness in improving task completion speed, accuracy, information recall, and user satisfaction compared to traditional controls. Preliminary results using the GazePoint HD 3 eye-tracker within a Leaflet.js map application demonstrate this approach’s technical feasibility and potential benefits. The research methodology includes a PRISMA systematic review of current gaze-based interactions in cartography, the development of a web-based technological framework, and comprehensive empirical testing of hypotheses. Gaze-based interactions in cartography could benefit sectors with intensive map reliance, such as emergency response, by enabling faster task execution or education by simplifying the teaching of complex natural or social processes through gaze-adaptive map applications. By moving eye-tracking use from evaluation to interaction, the dissertation could offer a path for enhancing decision-making, learning, and operational efficiency in a world increasingly dependent on digital mapping solutions.},
+        booktitle = {Proceedings of the 2024 Symposium on Eye Tracking Research and Applications},
+        articleno = {24},
+        numpages = {3},
+        keywords = {Cartography, Eye-Tracking, Gaze-Based Interaction, Geoinformatics},
+        location = {Glasgow, United Kingdom},
+        series = {ETRA '24}
+      }
+    `,
+			apacite:
+				'Vojtechovska, M. (2024). Beyond evaluation: Utilizing gaze-based interactions for digital cartography. In *Proceedings of the 2024 Symposium on Eye Tracking Research and Applications* (p. 24). Association for Computing Machinery. https://doi.org/10.1145/3649902.3655102'
+		}
 	},
 	{
 		id: 3,
 		researchGate: `https://www.researchgate.net/publication/381154508_Towards_the_Intervention_of_Dyslexia_a_Complex_Concept_of_Dyslexia_Intervention_System_using_Eye-Tracking`,
-		bibtex: `@inproceedings{10.1145/3649902.3656490,
-author = {Dost\'{a}lov\'{a}, Nicol and P\'{a}tkov\'{a} Da\v{n}sov\'{a}, Petra and Je\v{z}ek, Stanislav and Vojtechovska, Michaela and \v{S}a\v{s}inka, \v{C}en\v{e}k},
-title = {Towards the Intervention of Dyslexia: a Complex Concept of Dyslexia Intervention System using Eye-Tracking},
-year = {2024},
-isbn = {9798400706073},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3649902.3656490},
-doi = {10.1145/3649902.3656490},
-abstract = {Dyslexia is a specific learning disability characterized by difficulties in decoding words and reading, which harms the reading process. A large amount of information is delivered in a text-based form, and therefore stable reading development is crucial. For these reasons, it is necessary to focus on intensive dyslexia intervention based regularly and concerning the individual needs and deficiencies of the dyslexic reader. This paper presents a concept of a comprehensive system for dyslexia intervention based on gaze interactions with a detailed introduction of a paired reading approach. The paper includes a description of this approach, its background, and a proposal for the gaze-based implementation of the paired reading approach. The development of an intervention system based on innovative cognitive models of reading approach would lead to the targeted dyslexia intervention and subsequent development of reading skills for dyslexics whose reading literacy does not meet the standards.},
-booktitle = {Proceedings of the 2024 Symposium on Eye Tracking Research and Applications},
-articleno = {84},
-numpages = {6},
-keywords = {dyslexia, eye-tracking, intervention, paired reading},
-location = {Glasgow, United Kingdom},
-series = {ETRA '24}
-}`
+		authors: [
+			'Nicol Dostálová',
+			'Petra Pátková Daňsová',
+			'Stanislav Ježek',
+			'Michaela Vojtechovska',
+			'Čeněk Šašinka'
+		],
+		lang: 'en',
+		title: {
+			en: 'Towards the Intervention of Dyslexia: a Complex Concept of Dyslexia Intervention System using Eye-Tracking',
+			cs: 'Intervence dyslexie: Komplexní koncept systému intervence dyslexie pomocí eye-trackingu'
+		},
+		abstract: {
+			en: `Dyslexia is a specific learning disability characterized by difficulties in decoding words and reading, which harms the reading process. A large amount of information is delivered in a text-based form, and therefore stable reading development is crucial. For these reasons, it is necessary to focus on intensive dyslexia intervention based regularly and concerning the individual needs and deficiencies of the dyslexic reader. This paper presents a concept of a comprehensive system for dyslexia intervention based on gaze interactions with a detailed introduction of a paired reading approach. The paper includes a description of this approach, its background, and a proposal for the gaze-based implementation of the paired reading approach. The development of an intervention system based on innovative cognitive models of reading approach would lead to the targeted dyslexia intervention and subsequent development of reading skills for dyslexics whose reading literacy does not meet the standards.`,
+			cs: `Dyslexie je specifická porucha učení charakterizovaná obtížemi při dekódování slov a čtení, což negativně ovlivňuje celý proces čtení. Velké množství informací je předáváno v textové podobě, a proto je stabilní vývoj čtení klíčový. Z těchto důvodů je nutné se zaměřit na intenzivní intervenci zaměřenou na dyslexii s ohledem na individuální potřeby a nedostatky dyslektických čtenářů. Tento článek představuje koncept komplexního systému pro intervenci dyslexie na základě interakcí založených na pohledu, s detailním představením metody párového čtení. Článek obsahuje popis tohoto přístupu, jeho pozadí a návrh implementace párového čtení založeného na sledování pohledu. Vývoj intervenčního systému založeného na inovativních kognitivních modelech čtení by vedl k cílené intervenci dyslexie a následnému rozvoji čtenářských dovedností u dyslektiků, jejichž čtenářská gramotnost nesplňuje standardy.`
+		},
+		description: {
+			en: 'This paper introduces a gaze-based dyslexia intervention system, focusing on paired reading. It discusses the cognitive models behind the approach and how this system could improve reading literacy for dyslexic readers.',
+			cs: 'Tento článek představuje systém intervence dyslexie založený na pohledu, využívající úlohu párového čtení. Diskutuje o využití kognitivních modelů a jak by tento systém mohl zlepšit čtenářskou gramotnost dyslektických čtenářů.'
+		},
+		year: 2024,
+		journal: 'Proceedings of the 2024 Symposium on Eye Tracking Research and Applications',
+		doi: '10.1145/3649902.3656490',
+		citation: {
+			bibtex: `
+      @inproceedings{10.1145/3649902.3656490,
+        author = {Dost\'{a}lov\'{a}, Nicol and P\'{a}tkov\'{a} Da\v{n}sov\'{a}, Petra and Je\v{z}ek, Stanislav and Vojtechovska, Michaela and \v{S}a\v{s}inka, \v{C}en\v{e}k},
+        title = {Towards the Intervention of Dyslexia: a Complex Concept of Dyslexia Intervention System using Eye-Tracking},
+        year = {2024},
+        isbn = {9798400706073},
+        publisher = {Association for Computing Machinery},
+        address = {New York, NY, USA},
+        doi = {10.1145/3649902.3656490},
+        abstract = {Dyslexia is a specific learning disability characterized by difficulties in decoding words and reading, which harms the reading process. A large amount of information is delivered in a text-based form, and therefore stable reading development is crucial. For these reasons, it is necessary to focus on intensive dyslexia intervention based regularly and concerning the individual needs and deficiencies of the dyslexic reader. This paper presents a concept of a comprehensive system for dyslexia intervention based on gaze interactions with a detailed introduction of a paired reading approach. The paper includes a description of this approach, its background, and a proposal for the gaze-based implementation of the paired reading approach. The development of an intervention system based on innovative cognitive models of reading approach would lead to the targeted dyslexia intervention and subsequent development of reading skills for dyslexics whose reading literacy does not meet the standards.},
+        booktitle = {Proceedings of the 2024 Symposium on Eye Tracking Research and Applications},
+        articleno = {84},
+        numpages = {6},
+        keywords = {dyslexia, eye-tracking, intervention, paired reading},
+        location = {Glasgow, United Kingdom},
+        series = {ETRA '24}
+      }
+    `,
+			apacite:
+				'Dostálová, N., Pátková Daňsová, P., Ježek, S., Vojtechovska, M., & Šašinka, Č. (2024). Towards the intervention of dyslexia: A complex concept of dyslexia intervention system using eye-tracking. In *Proceedings of the 2024 Symposium on Eye Tracking Research and Applications* (p. 84). Association for Computing Machinery. https://doi.org/10.1145/3649902.3656490'
+		}
 	}
 ];

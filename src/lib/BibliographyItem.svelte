@@ -8,16 +8,20 @@
 	import Section from './Section.svelte';
 	import BibliographyPreview from './BibliographyPreview.svelte';
 	import { getLatestPublications } from './service/bibliographyService';
+	import { locale } from '../i18n/i18n-svelte';
+	import type { LangEntry } from './data/bibliography';
 
-	export let title: string;
+	export let title: LangEntry;
 
 	export let year: string;
 
 	export let journal: string;
 
-	export let abstract: string;
+	export let abstract: LangEntry;
 
-	export let authorsShort: string;
+	export let description: LangEntry;
+
+	export let shortAuthors: string;
 
 	export let researchGate: string;
 
@@ -26,13 +30,13 @@
 	$: originalSource = `https://doi.org/${doi}`;
 
 	const newestFourPublications = getLatestPublications(4);
-	const newestThreePublicationsThatAreNotThis = newestFourPublications.filter(
+	$: newestThreePublicationsThatAreNotThis = newestFourPublications.filter(
 		(publication) => publication.doi !== doi
 	);
 </script>
 
 <LayoutPageHeading
-	{title}
+	title={title[$locale]}
 	items={[
 		{ href: $LL.LINK('/'), label: $LL.hero.title() },
 		{ href: $LL.LINK('/bibliography'), label: $LL.bibliography.title() },
@@ -40,9 +44,7 @@
 	]}
 />
 <P class="-mt-12 mb-24" color="text-gray-600 dark:text-gray-400" size="2xl">
-	Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla nec purus feugiat, molestie ipsum
-	et, consequat nibh. Etiam non elit dui. Nulla nec purus feugiat, molestie ipsum et, consequat
-	nibh. Etiam non elit dui.
+	{description[$locale]}
 </P>
 <Section title={$LL.bibliography.item.propertiesTitle()}>
 	<LayoutPropertyLine>
@@ -50,7 +52,7 @@
 			<UsersOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
 			<span class="ms-2">{$LL.bibliography.item.authors()}</span>
 		</svelte:fragment>
-		<svelte:fragment slot="right">{authorsShort}</svelte:fragment>
+		<svelte:fragment slot="right">{shortAuthors}</svelte:fragment>
 	</LayoutPropertyLine>
 	<LayoutPropertyLine>
 		<svelte:fragment slot="left">
@@ -71,7 +73,7 @@
 <Section title={$LL.bibliography.item.abstract()}>
 	<div class="sss">
 		<P class="mb-3 sss" color="text-gray-700 dark:text-gray-300" size="lg">
-			{@html abstract}
+			{@html abstract[$locale]}
 		</P>
 	</div>
 </Section>

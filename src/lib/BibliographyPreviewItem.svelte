@@ -2,15 +2,10 @@
 	import Arrow from './Arrow.svelte';
 	import { Heading, P } from 'flowbite-svelte';
 	import LL from '../i18n/i18n-svelte';
+	import { locale } from '../i18n/i18n-svelte';
+	import type { BibliographyItemParsed } from './service/bibliographyService';
 
-	export let item: {
-		title: string;
-		authorsShort: string;
-		year: string;
-		id: number;
-		journal: string;
-		slug: string;
-	};
+	export let item: BibliographyItemParsed;
 </script>
 
 <a
@@ -20,11 +15,11 @@
 	<article class="flex flex-col space-y-2">
 		<header class="flex flex-row justify-between">
 			<Heading tag="h3" class="text-lg font-semibold text-inherit leading-snug"
-				>{item.title}</Heading
+				>{item.title[$locale]}</Heading
 			>
 		</header>
 		<footer class="font-normal text-gray-500 dark:text-gray-400 leading-tight">
-			<P color="text-inherit">{item.authorsShort}, {item.year}</P>
+			<P color="text-inherit">{item.shortAuthors}, {item.year}</P>
 			<P color="text-inherit">{item.journal}</P>
 		</footer>
 	</article>
