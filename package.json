@@ -39,7 +39,6 @@
 	},
 	"type": "module",
 	"dependencies": {
-		"svelte-hamburger": "^1.0.1",
 		"typesafe-i18n": "^5.26.2"
 	}
 }
