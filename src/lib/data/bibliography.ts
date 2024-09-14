@@ -1,3 +1,21 @@
+type LangEntry = {
+	en: string; // English
+	cs: string; // Czech
+};
+
+type BibliographyItemFirst = {
+	authors: string[];
+	title: LangEntry;
+	abstract: LangEntry;
+	year: number;
+	journal: string;
+	doi: string;
+	citation: {
+		bibtex: string; // original bibtex for parsing
+		apacite: string; // citation in APA styles
+	};
+};
+
 /* eslint-disable no-useless-escape */
 export const bibliography = [
 	{
