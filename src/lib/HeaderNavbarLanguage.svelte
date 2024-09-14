@@ -2,12 +2,30 @@
 	import HeaderNavbarLanguageVector from './HeaderNavbarLanguageVector.svelte';
 	import { locale } from '../i18n/i18n-svelte';
 	import { page } from '$app/stores';
+	import { onDestroy } from 'svelte';
+	import { browser } from '$app/environment';
 
 	$: currentLocale = $locale ?? 'en';
-	let isHidden = true;
+	$: isHidden = true;
 
 	const handleDropdown = () => {
 		isHidden = !isHidden;
+		// if now open, add event listener to close on click outside
+		if (!isHidden) {
+			document.addEventListener('click', handleClickOutside);
+		} else {
+			document.removeEventListener('click', handleClickOutside);
+		}
+	};
+
+	const handleClickOutside = (event: MouseEvent) => {
+		if (
+			event.target instanceof Element &&
+			!event.target.closest('[data-dropdown-toggle="language-dropdown-menu"]')
+		) {
+			isHidden = true;
+			if (browser) document.removeEventListener('click', handleClickOutside);
+		}
 	};
 
 	// Locales
@@ -22,6 +40,10 @@
 	$: pageLink = (locale: string) => {
 		return locale === 'en' ? currentPath : `/${locale}${currentPath}`;
 	};
+
+	onDestroy(() => {
+		if (browser) document.removeEventListener('click', handleClickOutside);
+	});
 </script>
 
 <svelte:head>
@@ -30,12 +52,12 @@
 	<link rel="alternate" hreflang="cs" href={pageLink('cs')} />
 </svelte:head>
 
-<div class="flex items-center md:order-2 space-x-1 md:space-x-0 rtl:space-x-reverse relative">
+<div class="flex p-4 items-center md:order-2 space-x-1 md:space-x-0 rtl:space-x-reverse relative">
 	<button
 		type="button"
 		on:click={handleDropdown}
 		data-dropdown-toggle="language-dropdown-menu"
-		class="inline-flex items-center font-medium justify-center px-4 py-2 text-sm text-gray-900 rounded-lg cursor-pointer dark:text-gray-200 hover:bg-orange-400 hover:bg-opacity-15 dark:hover:text-gray-200"
+		class="inline-flex items-center font-medium justify-center text-md cursor-pointer text-gray-700 dark:text-gray-300 hover:text-orange-400 dark:hover:text-orange-400"
 	>
 		<HeaderNavbarLanguageVector locale={currentLocale} size="5" />
 		{localeDictionary[currentLocale]}

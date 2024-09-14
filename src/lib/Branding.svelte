@@ -2,7 +2,7 @@
 	import LL from '../i18n/i18n-svelte';
 </script>
 
-<a class="flex gap-2" href={$LL.LINK('/')}>
+<a class="flex gap-2 z-50 shrink-0" href={$LL.LINK('/')}>
 	<svg
 		xmlns="http://www.w3.org/2000/svg"
 		class="w-6 h-6"
@@ -45,10 +45,10 @@
 		></svg
 	>
 	<div class="text-gray-700 dark:text-gray-300">
-		<div class="text-lg font-bold leading-none h-6 inline-flex items-center">
+		<div class="text-lg font-bold leading-none inline-flex items-center">
 			{$LL.branding.title()}
 		</div>
-		<div class="text-xs font-normal leading-none text-gray-500 dark:text-gray-400">
+		<div class="text-xs font-normal leading-none text-gray-500 dark:text-gray-400 -mt-0.5">
 			{$LL.branding.subtitle()}
 		</div>
 	</div>

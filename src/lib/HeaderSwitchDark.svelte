@@ -55,15 +55,15 @@
 </svelte:head>
 
 <button
-	class="w-8 h-8 aspect-square inline-flex items-center justify-center font-bold rounded-full hover:bg-orange-400 hover:bg-opacity-15 dark:text-neutral-300 text-neutral-700"
+	class="p-4 aspect-square inline-flex items-center justify-center font-bold rounded-full text-gray-700 dark:text-gray-300 hover:text-orange-400 dark:hover:text-orange-400"
 	on:click={toggleDarkMode}
 >
 	<svg
 		xmlns="http://www.w3.org/2000/svg"
-		width="16"
-		height="16"
+		width="100%"
+		height="100%"
 		fill="currentColor"
-		class="bi bi-sun-fill z-10"
+		class="bi bi-sun-fill z-10 w-5 h-5"
 		viewBox="0 0 16 16"
 	>
 		<path
