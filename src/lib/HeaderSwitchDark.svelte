@@ -55,6 +55,8 @@
 </svelte:head>
 
 <button
+	type="button"
+	aria-label="Toggle dark mode"
 	class="p-4 aspect-square inline-flex items-center justify-center font-bold rounded-full text-gray-700 dark:text-gray-300 hover:text-orange-400 dark:hover:text-orange-400"
 	on:click={toggleDarkMode}
 >

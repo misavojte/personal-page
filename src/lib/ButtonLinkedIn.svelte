@@ -3,7 +3,7 @@
 	import { linkedin } from './data/socials';
 </script>
 
-<Button isIcon={true} on:click={() => window.open(linkedin)}>
+<Button isIcon={true} on:click={() => window.open(linkedin)} name="LinkedIn">
 	<svg
 		fill="currentColor"
 		xmlns="http://www.w3.org/2000/svg"

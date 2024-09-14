@@ -3,7 +3,7 @@
 	import { github } from './data/socials';
 </script>
 
-<Button isIcon={true} on:click={() => window.open(github)}>
+<Button isIcon={true} on:click={() => window.open(github)} name="GitHub">
 	<svg
 		xmlns="http://www.w3.org/2000/svg"
 		width="24"
