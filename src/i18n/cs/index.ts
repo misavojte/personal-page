@@ -62,7 +62,7 @@ const cs = {
 		},
 		erasmus: {
 			title: 'Erasmus+ studijní pobyt na Univerzitě v Oslu',
-			degree: 'Studium v zahraničí',
+			degree: 'Erasmus+',
 			field: 'Geovědy',
 			description: 'Terénní práce a analýza dat v oblasti glaciologie a geologie',
 			at: 'Univerzita v Oslu',

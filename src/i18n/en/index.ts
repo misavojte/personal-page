@@ -76,7 +76,7 @@ const en = {
 		},
 		erasmus: {
 			title: 'Erasmus+ exchange program at the University in Oslo',
-			degree: 'Study abroad',
+			degree: 'Erasmus+',
 			field: 'Geosciences',
 			description: 'Glacial fieldwork and data analysis in physical geography',
 			at: 'University of Oslo',

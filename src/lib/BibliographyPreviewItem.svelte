@@ -10,7 +10,7 @@
 
 <a
 	href={$LL.LINK(`/bibliography/${item.slug}`)}
-	class="group flex border-b border-gray-200 dark:border-gray-700 justify-between items-center w-full flex-row space-x-4 py-6 last:border-b-0"
+	class="group flex border-b border-gray-200 dark:border-gray-700 justify-between items-center w-full flex-row py-6 last:border-b-0 max-sm:flex-col max-sm:items-start gap-x-6 gap-3"
 >
 	<article class="flex flex-col space-y-2">
 		<header class="flex flex-row justify-between">

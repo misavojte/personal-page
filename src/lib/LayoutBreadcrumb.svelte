@@ -19,13 +19,13 @@
 <Breadcrumb
 	aria-label="Breadcrumb"
 	solid
-	solidClass="flextext-gray-600"
-	olClass="inline-flex items-center space-x-1 rtl:space-x-reverse md:space-x-3 rtl:space-x-reverse"
+	solidClass="flextext-gray-600 flex-wrap"
+	olClass="inline-flex items-center flex-wrap gap-2"
 >
 	{#each items as { label, href }, index (index)}
 		{#if href}
 			<BreadcrumbItem
-				homeClass="inline-flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+				homeClass="inline-flex shrink-0 items-center text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
 				{href}
 				home={index === 0}
 			>
