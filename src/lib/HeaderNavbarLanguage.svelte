@@ -41,15 +41,17 @@
 		return locale === 'en' ? currentPath : `/${locale}${currentPath}`;
 	};
 
+	const domain = 'https://vojtechovska.com';
+
 	onDestroy(() => {
 		if (browser) document.removeEventListener('click', handleClickOutside);
 	});
 </script>
 
 <svelte:head>
-	<link rel="alternate" hreflang="en" href={pageLink('en')} />
-	<link rel="alternate" hreflang="x-default" href={pageLink('en')} />
-	<link rel="alternate" hreflang="cs" href={pageLink('cs')} />
+	<link rel="alternate" hreflang="en" href={domain + pageLink('en')} />
+	<link rel="alternate" hreflang="x-default" href={domain + pageLink('en')} />
+	<link rel="alternate" hreflang="cs" href={domain + pageLink('cs')} />
 </svelte:head>
 
 <div class="flex p-4 items-center md:order-2 space-x-1 md:space-x-0 rtl:space-x-reverse relative">

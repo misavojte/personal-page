@@ -6,7 +6,7 @@
 </script>
 
 <footer
-	class="flex justify-center items-center p-6 gap-6 flex-col border-t border-neutral-200 dark:border-neutral-700"
+	class="flex justify-center items-center p-6 gap-6 flex-col border-t border-gray-200 dark:border-gray-700"
 >
 	<Branding />
 	<p class="text-gray-500 text-sm dark:text-neutral-300">
