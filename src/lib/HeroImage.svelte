@@ -3,12 +3,24 @@
 	<div class="absolute inset-0 bg-orange-500 rounded-2xl shadow-lg transform rotate-6">
 		<picture>
 			<source
-				srcset="/michaela_vojtechovska_0.avif w264, /michaela_vojtechovska_1.avif w317, /michaela_vojtechovska_2.avif w528, /michaela_vojtechovska_3.avif w633"
+				srcset="/michaela_vojtechovska-317w.avif 1x, /michaela_vojtechovska-633w.avif 2x"
 				type="image/avif"
+				media="(min-width: 640px)"
 			/>
 			<source
-				srcset="/michaela_vojtechovska_0.jpg w264, /michaela_vojtechovska_1.jpg w317, /michaela_vojtechovska_2.jpg w528, /michaela_vojtechovska_3.jpg w633"
+				srcset="/michaela_vojtechovska-264w.avif 1x, /michaela_vojtechovska-528w.avif 2x"
+				type="image/avif"
+				media="(max-width: 640px)"
+			/>
+			<source
+				srcset="/michaela_vojtechovska_1.jpg 1x, /michaela_vojtechovska_3.jpg 2x"
 				type="image/jpeg"
+				media="(min-width: 640px)"
+			/>
+			<source
+				srcset="/michaela_vojtechovska_0.jpg 1x, /michaela_vojtechovska_2.jpg 2x"
+				type="image/jpeg"
+				media="(max-width: 640px)"
 			/>
 			<img
 				src="/michaela_vojtechovska_1.jpg"
