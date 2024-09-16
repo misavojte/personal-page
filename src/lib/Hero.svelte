@@ -12,7 +12,7 @@
 		class="flex gap-x-32 gap-y-6 flex-col-reverse md:flex-row md:items-center w-full md:justify-between"
 	>
 		<div
-			class="flex mt-4 flex-col gap-2 text-neutral-700 dark:text-neutral-300 text-center md:text-left items-center md:items-start max-w-xl md:justify-between"
+			class="flex mt-4 flex-col gap-2 text-neutral-700 dark:text-neutral-300 text-center md:text-left items-center md:items-start max-w-xl md:justify-between max-md:mx-auto"
 		>
 			<Heading
 				tag="h1"
