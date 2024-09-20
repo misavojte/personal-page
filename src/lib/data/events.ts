@@ -31,11 +31,103 @@ type ContributionDetails = {
 	doi?: string; // DOI of the publication if it exists
 };
 
-export type EventContribution = EventDetails & {
+export type EventContributionData = EventDetails & {
 	contributions: ContributionDetails[]; // Contributions made at this event
 };
 
-export const events: Record<string, EventContribution> = {
+export class EventContribution {
+	title: LangEntry; // Title of the contribution (talk, poster, etc.)
+	authors: string[]; // Authors of the contribution
+	contributionType: 'talk' | 'poster' | 'workshop'; // Type of the contribution
+	role: 'presenter' | 'coauthor' | 'copresenter'; // Your role in this contribution
+	date: string; // Date of the contribution (YYYY-MM-DD)
+	linkToPublication?: string; // Link to publication if it exists (e.g., a proceedings paper)
+	issn?: string; // ISSN of the publication if it exists
+	doi?: string; // DOI of the publication if it exists
+
+	eventTitle: LangEntry; // Title of the event (conference, workshop, etc.)
+	eventdateFrom: string; // Start date (YYYY-MM-DD)
+	eventdateTo: string; // End date (YYYY-MM-DD)
+	eventlocation: LangEntry; // Location of the event
+	language: 'en' | 'cs'; // Language of the event
+	eventType: 'conference'; // Type of the event
+
+	constructor(contribution: ContributionDetails, event: EventDetails) {
+		this.title = contribution.title;
+		this.authors = contribution.authors;
+		this.contributionType = contribution.contributionType;
+		this.role = contribution.role;
+		this.date = contribution.date;
+		this.linkToPublication = contribution.linkToPublication;
+		this.issn = contribution.issn;
+		this.doi = contribution.doi;
+		this.eventTitle = event.title;
+		this.eventdateFrom = event.dateFrom;
+		this.eventdateTo = event.dateTo;
+		this.eventlocation = event.location;
+		this.language = event.language;
+		this.eventType = event.type;
+	}
+
+	// Helper function to format author list for APA
+	private formatAuthors(): string {
+		return this.authors
+			.map((author) => {
+				const parts = author.split(' ');
+				const lastName = parts.pop();
+				const initials = parts.map((name) => name[0] + '.').join(' ');
+				return `${lastName}, ${initials}`;
+			})
+			.join(', ');
+	}
+
+	// Add APA citation getter here
+	get apa(): string {
+		// Start with author formatting
+		let citation = `${this.formatAuthors()} (${this.date.split('-')[0]}). `;
+
+		// Add title and contribution type
+		const title = this.title.en.endsWith('.') ? this.title.en : `${this.title.en}.`;
+		citation += `${title} `;
+
+		// Add event details
+		const eventDetails = `${this.eventTitle.en}, ${this.eventlocation.en}, ${this.eventdateFrom.split('-')[0]}-${this.eventdateTo.split('-')[0]}. `;
+		citation += eventDetails;
+
+		// Add DOI if available, ISSN if not
+		if (this.doi) {
+			citation += `https://doi.org/${this.doi}`;
+		} else if (this.issn) {
+			citation += `ISSN: ${this.issn}`;
+		}
+
+		return citation;
+	}
+}
+
+export class EventDetail {
+	title: LangEntry; // Title of the event (conference, workshop, etc.)
+	shortTitle: LangEntry; // Short title of the event
+	description: LangEntry; // Description of the event in accessible language
+	dateFrom: string; // Start date (YYYY-MM-DD)
+	dateTo: string; // End date (YYYY-MM-DD)
+	location: LangEntry; // Location of the event
+	contributions: EventContribution[]; // Contributions made at this event
+
+	constructor(data: EventContributionData) {
+		this.title = data.title;
+		this.shortTitle = data.shortTitle;
+		this.description = data.description;
+		this.dateFrom = data.dateFrom;
+		this.dateTo = data.dateTo;
+		this.location = data.location;
+		this.contributions = data.contributions.map(
+			(contribution) => new EventContribution(contribution, data)
+		);
+	}
+}
+
+export const events: Record<string, EventContributionData> = {
 	c1: {
 		title: {
 			en: 'The 22nd European Conference on Eye Movements',
@@ -438,3 +530,5 @@ export const events: Record<string, EventContribution> = {
 		]
 	}
 };
+
+export const eventsArray = Object.keys(events).map((key) => new EventDetail(events[key]));
