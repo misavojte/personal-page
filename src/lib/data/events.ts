@@ -12,11 +12,12 @@ type LangEntry = {
 type EventDetails = {
 	title: LangEntry; // Title of the event (conference, workshop, etc.)
 	shortTitle: LangEntry; // Short title of the event
-	description: LangEntry; // Description of the event in accessible language
+	description: LangEntry; // Description of the event in accessible lang
 	dateFrom: string; // Start date (YYYY-MM-DD)
 	dateTo: string; // End date (YYYY-MM-DD)
 	location: LangEntry; // Location of the event
-	language: 'en' | 'cs'; // Language of the event
+	organizer?: LangEntry; // Organizer of the event
+	lang: 'en' | 'cs'; // lang of the event
 	type: 'conference'; // Type of the event
 };
 
@@ -46,13 +47,15 @@ export class EventContribution {
 	doi?: string; // DOI of the publication if it exists
 
 	eventTitle: LangEntry; // Title of the event (conference, workshop, etc.)
+	eventShortTitle: LangEntry; // Short title of the event
 	eventdateFrom: string; // Start date (YYYY-MM-DD)
 	eventdateTo: string; // End date (YYYY-MM-DD)
 	eventlocation: LangEntry; // Location of the event
-	language: 'en' | 'cs'; // Language of the event
+	lang: 'en' | 'cs'; // lang of the event
 	eventType: 'conference'; // Type of the event
+	eventSlug: string; // URL-friendly slug for the event
 
-	constructor(contribution: ContributionDetails, event: EventDetails) {
+	constructor(contribution: ContributionDetails, event: EventDetails, eventSlug: string) {
 		this.title = contribution.title;
 		this.authors = contribution.authors;
 		this.contributionType = contribution.contributionType;
@@ -62,11 +65,13 @@ export class EventContribution {
 		this.issn = contribution.issn;
 		this.doi = contribution.doi;
 		this.eventTitle = event.title;
+		this.eventShortTitle = event.shortTitle;
 		this.eventdateFrom = event.dateFrom;
 		this.eventdateTo = event.dateTo;
 		this.eventlocation = event.location;
-		this.language = event.language;
+		this.lang = event.lang;
 		this.eventType = event.type;
+		this.eventSlug = eventSlug;
 	}
 
 	// Helper function to format author list for APA
@@ -81,20 +86,20 @@ export class EventContribution {
 			.join(', ');
 	}
 
-	// Add APA citation getter here
 	get apa(): string {
 		// Start with author formatting
-		let citation = `${this.formatAuthors()} (${this.date.split('-')[0]}). `;
+		let citation = `${this.formatAuthors()} (${this.formatDate(this.date)}). `;
 
-		// Add title and contribution type
-		const title = this.title.en.endsWith('.') ? this.title.en : `${this.title.en}.`;
+		// Use the original title based on the selected language
+		const originalTitle = this.title[this.lang];
+		const title = originalTitle.endsWith('.') ? originalTitle : `${originalTitle}.`;
 		citation += `${title} `;
 
 		// Add event details
-		const eventDetails = `${this.eventTitle.en}, ${this.eventlocation.en}, ${this.eventdateFrom.split('-')[0]}-${this.eventdateTo.split('-')[0]}. `;
+		const eventDetails = `${this.eventTitle.en}, ${this.eventlocation.en}, ${this.formatDateRange(this.eventdateFrom, this.eventdateTo)}. `;
 		citation += eventDetails;
 
-		// Add DOI if available, ISSN if not
+		// Add DOI if available, otherwise ISSN if available
 		if (this.doi) {
 			citation += `https://doi.org/${this.doi}`;
 		} else if (this.issn) {
@@ -103,16 +108,53 @@ export class EventContribution {
 
 		return citation;
 	}
+
+	// Helper function to format a single date in APA format (e.g., "April 5, 2023")
+	private formatDate(dateString: string): string {
+		const date = new Date(dateString);
+		const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+		return date.toLocaleDateString(this.lang === 'en' ? 'en-US' : 'cs-CZ', options);
+	}
+
+	// Helper function to format a date range in APA format (e.g., "August 25-29, 2024")
+	private formatDateRange(dateFrom: string, dateTo: string): string {
+		const startDate = new Date(dateFrom);
+		const endDate = new Date(dateTo);
+		//const lang = this.lang === 'en' ? 'en-US' : 'cs-CZ';
+		const lang = 'en-US';
+
+		const optionsMonthDay: Intl.DateTimeFormatOptions = { month: 'long', day: 'numeric' };
+		const optionsFull: Intl.DateTimeFormatOptions = {
+			year: 'numeric',
+			month: 'long',
+			day: 'numeric'
+		};
+
+		if (startDate.getFullYear() === endDate.getFullYear()) {
+			// If the year is the same, only show it once
+			const start = startDate.toLocaleDateString(lang, optionsMonthDay);
+			const end = endDate.toLocaleDateString(lang, optionsMonthDay);
+			return `${start}-${end}, ${startDate.getFullYear()}`;
+		} else {
+			// If the years are different, show both full dates
+			const start = startDate.toLocaleDateString(lang, optionsFull);
+			const end = endDate.toLocaleDateString('en-US', optionsFull);
+			return `${start} - ${end}`;
+		}
+	}
 }
 
 export class EventDetail {
 	title: LangEntry; // Title of the event (conference, workshop, etc.)
 	shortTitle: LangEntry; // Short title of the event
-	description: LangEntry; // Description of the event in accessible language
+	description: LangEntry; // Description of the event in accessible lang
 	dateFrom: string; // Start date (YYYY-MM-DD)
 	dateTo: string; // End date (YYYY-MM-DD)
 	location: LangEntry; // Location of the event
 	contributions: EventContribution[]; // Contributions made at this event
+	lang: 'en' | 'cs'; // lang of the event
+	type: 'conference'; // Type of the event
+	slug: string; // URL-friendly slug for the event
 
 	constructor(data: EventContributionData) {
 		this.title = data.title;
@@ -121,8 +163,11 @@ export class EventDetail {
 		this.dateFrom = data.dateFrom;
 		this.dateTo = data.dateTo;
 		this.location = data.location;
+		this.lang = data.lang;
+		this.type = data.type;
+		this.slug = this.shortTitle.en.toLowerCase().replace(/\s/g, '-');
 		this.contributions = data.contributions.map(
-			(contribution) => new EventContribution(contribution, data)
+			(contribution) => new EventContribution(contribution, data, this.slug)
 		);
 	}
 }
@@ -134,8 +179,8 @@ export const events: Record<string, EventContributionData> = {
 			cs: '22. Evropská konference o pohybech očí'
 		},
 		shortTitle: {
-			en: 'ECEM24',
-			cs: 'ECEM24'
+			en: 'ECEM 24',
+			cs: 'ECEM 24'
 		},
 		description: {
 			en: 'A leading conference focused on research and advances in eye-tracking technology and applications.',
@@ -147,7 +192,7 @@ export const events: Record<string, EventContributionData> = {
 			en: 'Maynooth, Ireland',
 			cs: 'Maynooth, Irsko'
 		},
-		language: 'en', // Based on the location and typical language of ECEM
+		lang: 'en', // Based on the location and typical lang of ECEM
 		type: 'conference',
 		contributions: [
 			{
@@ -204,8 +249,8 @@ export const events: Record<string, EventContributionData> = {
 			cs: 'Kognice a umělý život'
 		},
 		shortTitle: {
-			en: 'CAL2024',
-			cs: 'CAL2024'
+			en: 'CAL 24',
+			cs: 'CAL 24'
 		},
 		description: {
 			en: 'An interdisciplinary conference focused on the intersection of cognition, artificial life, and emerging technologies.',
@@ -217,7 +262,7 @@ export const events: Record<string, EventContributionData> = {
 			en: 'Olomouc, Czech Republic',
 			cs: 'Olomouc, Česká republika'
 		},
-		language: 'cs',
+		lang: 'en',
 		type: 'conference',
 		contributions: [
 			{
@@ -291,8 +336,8 @@ export const events: Record<string, EventContributionData> = {
 			cs: '9. Mezinárodní konference o kartografii a GIS'
 		},
 		shortTitle: {
-			en: 'Cartography and GIS 2024',
-			cs: 'Kartografie a GIS 2024'
+			en: 'Cartography and GIS 24',
+			cs: 'Kartografie a GIS 24'
 		},
 		description: {
 			en: 'A conference focused on advances in cartography and geographic information systems, held in Nessebar, Bulgaria.',
@@ -304,7 +349,7 @@ export const events: Record<string, EventContributionData> = {
 			en: 'Nessebar, Bulgaria',
 			cs: 'Nessebar, Bulharsko'
 		},
-		language: 'en',
+		lang: 'en',
 		type: 'conference',
 		contributions: [
 			{
@@ -331,8 +376,8 @@ export const events: Record<string, EventContributionData> = {
 			cs: '18. Mezinárodní konference o službách založených na lokalizaci'
 		},
 		shortTitle: {
-			en: 'LBS 2023',
-			cs: 'LBS 2023'
+			en: 'ICA LBS 23',
+			cs: 'ICA LBS 23'
 		},
 		description: {
 			en: 'An international conference organized by the ICA (International Cartographic Association) focusing on advances in location-based services, held in Ghent, Belgium.',
@@ -344,7 +389,7 @@ export const events: Record<string, EventContributionData> = {
 			en: 'Ghent, Belgium',
 			cs: 'Gent, Belgie'
 		},
-		language: 'en',
+		lang: 'en',
 		type: 'conference',
 		contributions: [
 			{
@@ -366,8 +411,8 @@ export const events: Record<string, EventContributionData> = {
 			cs: 'Sympozium ACM o výzkumu a aplikacích sledování pohybu očí 2024'
 		},
 		shortTitle: {
-			en: 'ETRA 2024',
-			cs: 'ETRA 2024'
+			en: 'ETRA 24',
+			cs: 'ETRA 24'
 		},
 		description: {
 			en: 'The ACM Symposium on Eye Tracking Research & Applications (ETRA) brings together researchers and practitioners from across fields with a focus on eye tracking research, held in Glasgow, UK.',
@@ -379,7 +424,7 @@ export const events: Record<string, EventContributionData> = {
 			en: 'Glasgow, United Kingdom',
 			cs: 'Glasgow, Spojené království'
 		},
-		language: 'en',
+		lang: 'en',
 		type: 'conference',
 		contributions: [
 			{
@@ -429,8 +474,8 @@ export const events: Record<string, EventContributionData> = {
 			cs: '25. kartografická konference'
 		},
 		shortTitle: {
-			en: 'Czech Cartographic Conference 2023',
-			cs: 'Kartografická konference 2023'
+			en: 'Czech Cartographic Conference 23',
+			cs: 'Kartografická konference 23'
 		},
 		description: {
 			en: 'The 25th Czech Cartographic Conference held at the University of West Bohemia in Pilsen, focused on advancements in cartography and related technologies.',
@@ -442,7 +487,7 @@ export const events: Record<string, EventContributionData> = {
 			en: 'Pilsen, Czech Republic',
 			cs: 'Plzeň, Česká republika'
 		},
-		language: 'cs',
+		lang: 'cs',
 		type: 'conference',
 		contributions: [
 			{
@@ -463,8 +508,8 @@ export const events: Record<string, EventContributionData> = {
 			cs: '31. Mezinárodní kartografická konference'
 		},
 		shortTitle: {
-			en: 'ICC 2023',
-			cs: 'ICC 2023'
+			en: 'ICC 23',
+			cs: 'ICC 23'
 		},
 		description: {
 			en: 'The 31st International Cartographic Conference, organized by the International Cartographic Association (ICA), focused on developments in cartography, held in Cape Town, South Africa.',
@@ -476,7 +521,7 @@ export const events: Record<string, EventContributionData> = {
 			en: 'Cape Town, South Africa',
 			cs: 'Kapské Město, Jihoafrická republika'
 		},
-		language: 'en',
+		lang: 'en',
 		type: 'conference',
 		contributions: [
 			{
@@ -511,7 +556,7 @@ export const events: Record<string, EventContributionData> = {
 			en: 'Olomouc, Czechia',
 			cs: 'Olomouc, Česká republika'
 		},
-		language: 'en',
+		lang: 'en',
 		type: 'conference',
 		contributions: [
 			{

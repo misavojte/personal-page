@@ -94,6 +94,39 @@ const cs = {
 		cs: 'Čeština',
 		en: 'Angličtina'
 	},
+	events: {
+		title: 'Konference',
+		description:
+			'Seznam konferencí, kde jsem já a moji kolegové prezentovali náš výzkum. Jsem buď řečník, nebo spoluautor prezentované práce.',
+		item: {
+			detail: 'Detail konference',
+			propertiesTitle: 'Vlastnosti konference',
+			organizer: 'Organizátor',
+			from: 'Datum od',
+			to: 'Datum do',
+			location: 'Místo konání',
+			originalLanguage: 'Jazyk konference'
+		},
+		output: {
+			title: 'Výstupy z konference',
+			description:
+				'Seznam výstupů ode mě a mých kolegů, většinou prezentace a postery, z akademických konferencí. Některé z nich jsou dostupné jako sborníkové příspěvky.',
+			table: {
+				apa: 'Položka výstupu',
+				conference: 'Konference',
+				publication: 'Publikace',
+				conferenceAvailable: 'Konference',
+				publicationAvailable: 'Publikace',
+				nonExisting: 'Není'
+			},
+			type: {
+				description: 'Typ výstupu',
+				poster: 'Poster',
+				presentation: 'Prezentace',
+				workshop: 'Workshop'
+			}
+		}
+	},
 	LINK: '/cs{0}' // Prepend with language code
 } satisfies Translation;
 

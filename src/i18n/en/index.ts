@@ -94,6 +94,39 @@ const en = {
 	locale: {
 		cs: 'Czech',
 		en: 'English'
+	},
+	events: {
+		title: 'Conferences',
+		description:
+			'List of conferences where my collegues and I presented our research. I am either a speaker or a co-author of the presented work.',
+		item: {
+			detail: 'Conference detail',
+			propertiesTitle: 'Conference properties',
+			organizer: 'Organizer',
+			from: 'Date from',
+			to: 'Date to',
+			location: 'Location',
+			originalLanguage: 'Conference language'
+		},
+		output: {
+			title: 'Conference outputs',
+			description:
+				'List of outputs from me and my colleagues, mostly presentations and posters, from the conference. Some of them are available as proceedings papers.',
+			table: {
+				apa: 'Output item',
+				conference: 'Conference',
+				publication: 'Publication',
+				conferenceAvailable: 'See Conference',
+				publicationAvailable: 'See Publication',
+				nonExisting: 'No'
+			},
+			type: {
+				description: 'Output type',
+				poster: 'Poster',
+				presentation: 'Presentation',
+				workshop: 'Workshop'
+			}
+		}
 	}
 } satisfies BaseTranslation;
 

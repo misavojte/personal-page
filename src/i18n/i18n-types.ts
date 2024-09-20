@@ -288,6 +288,100 @@ type RootTranslation = {
 		 */
 		en: string
 	}
+	events: {
+		/**
+		 * C​o​n​f​e​r​e​n​c​e​s
+		 */
+		title: string
+		/**
+		 * L​i​s​t​ ​o​f​ ​c​o​n​f​e​r​e​n​c​e​s​ ​w​h​e​r​e​ ​m​y​ ​c​o​l​l​e​g​u​e​s​ ​a​n​d​ ​I​ ​p​r​e​s​e​n​t​e​d​ ​o​u​r​ ​r​e​s​e​a​r​c​h​.​ ​I​ ​a​m​ ​e​i​t​h​e​r​ ​a​ ​s​p​e​a​k​e​r​ ​o​r​ ​a​ ​c​o​-​a​u​t​h​o​r​ ​o​f​ ​t​h​e​ ​p​r​e​s​e​n​t​e​d​ ​w​o​r​k​.
+		 */
+		description: string
+		item: {
+			/**
+			 * C​o​n​f​e​r​e​n​c​e​ ​d​e​t​a​i​l
+			 */
+			detail: string
+			/**
+			 * C​o​n​f​e​r​e​n​c​e​ ​p​r​o​p​e​r​t​i​e​s
+			 */
+			propertiesTitle: string
+			/**
+			 * O​r​g​a​n​i​z​e​r
+			 */
+			organizer: string
+			/**
+			 * D​a​t​e​ ​f​r​o​m
+			 */
+			from: string
+			/**
+			 * D​a​t​e​ ​t​o
+			 */
+			to: string
+			/**
+			 * L​o​c​a​t​i​o​n
+			 */
+			location: string
+			/**
+			 * C​o​n​f​e​r​e​n​c​e​ ​l​a​n​g​u​a​g​e
+			 */
+			originalLanguage: string
+		}
+		output: {
+			/**
+			 * C​o​n​f​e​r​e​n​c​e​ ​o​u​t​p​u​t​s
+			 */
+			title: string
+			/**
+			 * L​i​s​t​ ​o​f​ ​o​u​t​p​u​t​s​ ​f​r​o​m​ ​m​e​ ​a​n​d​ ​m​y​ ​c​o​l​l​e​a​g​u​e​s​,​ ​m​o​s​t​l​y​ ​p​r​e​s​e​n​t​a​t​i​o​n​s​ ​a​n​d​ ​p​o​s​t​e​r​s​,​ ​f​r​o​m​ ​t​h​e​ ​c​o​n​f​e​r​e​n​c​e​.​ ​S​o​m​e​ ​o​f​ ​t​h​e​m​ ​a​r​e​ ​a​v​a​i​l​a​b​l​e​ ​a​s​ ​p​r​o​c​e​e​d​i​n​g​s​ ​p​a​p​e​r​s​.
+			 */
+			description: string
+			table: {
+				/**
+				 * O​u​t​p​u​t​ ​i​t​e​m
+				 */
+				apa: string
+				/**
+				 * C​o​n​f​e​r​e​n​c​e
+				 */
+				conference: string
+				/**
+				 * P​u​b​l​i​c​a​t​i​o​n
+				 */
+				publication: string
+				/**
+				 * S​e​e​ ​C​o​n​f​e​r​e​n​c​e
+				 */
+				conferenceAvailable: string
+				/**
+				 * S​e​e​ ​P​u​b​l​i​c​a​t​i​o​n
+				 */
+				publicationAvailable: string
+				/**
+				 * N​o
+				 */
+				nonExisting: string
+			}
+			type: {
+				/**
+				 * O​u​t​p​u​t​ ​t​y​p​e
+				 */
+				description: string
+				/**
+				 * P​o​s​t​e​r
+				 */
+				poster: string
+				/**
+				 * P​r​e​s​e​n​t​a​t​i​o​n
+				 */
+				presentation: string
+				/**
+				 * W​o​r​k​s​h​o​p
+				 */
+				workshop: string
+			}
+		}
+	}
 }
 
 export type TranslationFunctions = {
@@ -562,6 +656,100 @@ export type TranslationFunctions = {
 		 * English
 		 */
 		en: () => LocalizedString
+	}
+	events: {
+		/**
+		 * Conferences
+		 */
+		title: () => LocalizedString
+		/**
+		 * List of conferences where my collegues and I presented our research. I am either a speaker or a co-author of the presented work.
+		 */
+		description: () => LocalizedString
+		item: {
+			/**
+			 * Conference detail
+			 */
+			detail: () => LocalizedString
+			/**
+			 * Conference properties
+			 */
+			propertiesTitle: () => LocalizedString
+			/**
+			 * Organizer
+			 */
+			organizer: () => LocalizedString
+			/**
+			 * Date from
+			 */
+			from: () => LocalizedString
+			/**
+			 * Date to
+			 */
+			to: () => LocalizedString
+			/**
+			 * Location
+			 */
+			location: () => LocalizedString
+			/**
+			 * Conference language
+			 */
+			originalLanguage: () => LocalizedString
+		}
+		output: {
+			/**
+			 * Conference outputs
+			 */
+			title: () => LocalizedString
+			/**
+			 * List of outputs from me and my colleagues, mostly presentations and posters, from the conference. Some of them are available as proceedings papers.
+			 */
+			description: () => LocalizedString
+			table: {
+				/**
+				 * Output item
+				 */
+				apa: () => LocalizedString
+				/**
+				 * Conference
+				 */
+				conference: () => LocalizedString
+				/**
+				 * Publication
+				 */
+				publication: () => LocalizedString
+				/**
+				 * See Conference
+				 */
+				conferenceAvailable: () => LocalizedString
+				/**
+				 * See Publication
+				 */
+				publicationAvailable: () => LocalizedString
+				/**
+				 * No
+				 */
+				nonExisting: () => LocalizedString
+			}
+			type: {
+				/**
+				 * Output type
+				 */
+				description: () => LocalizedString
+				/**
+				 * Poster
+				 */
+				poster: () => LocalizedString
+				/**
+				 * Presentation
+				 */
+				presentation: () => LocalizedString
+				/**
+				 * Workshop
+				 */
+				workshop: () => LocalizedString
+			}
+		}
 	}
 }
 
