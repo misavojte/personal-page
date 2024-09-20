@@ -8,7 +8,7 @@ type BibliographyItemFirst = {
 	lang: 'en' | 'cs';
 	title: LangEntry;
 	abstract: LangEntry;
-	description: LangEntry; // description of the publication in circa 50 words
+	description: LangEntry; // description of the publication in circa 50 words in accessible language for general public, ideally teen-friendly
 	year: number;
 	journal: string;
 	doi: string;
@@ -39,7 +39,7 @@ export const bibliography: BibliographyItem[] = [
 		},
 		description: {
 			en: 'The paper analyzes geological map usability through eye-tracking experiments with geologists, geographers, and geoinformaticians, using the GazePlotter tool for sequence chart visualization.',
-			cs: 'Článek analyzuje použitelnost geologických map pomocí eye-tracking experimentů s geology, geography a geoinformatiky, využívající nástroj GazePlotter pro vizualizaci sekvenčních diagramů.'
+			cs: 'Článek analyzuje použitelnost geologických map pomocí eye-tracking experimentů s geology, geografy a geoinformatiky. K vizualizaci distribuce pohledů využívá nástroj GazePlotter.'
 		},
 		year: 2024,
 		journal: 'Proceedings of the 2024 Symposium on Eye Tracking Research and Applications',
@@ -78,7 +78,7 @@ series = {ETRA '24}
 		},
 		description: {
 			en: 'The dissertation proposes a framework for gaze-based interactions in digital cartography and empirical testing of their effectiveness. It aims to improve task execution and user experience through innovative interactive methods.',
-			cs: 'Disertační práce navrhuje rámec pro interakce založené na pohledu v digitální kartografii a jejich empiricky testování. Cílem je zlepšit plnění úkolů a uživatelskou zkušenost prostřednictvím inovativních interaktivních metod.'
+			cs: 'Disertační práce navrhuje rámec pro interakce založené na pohledu v digitální kartografii a jejich empirické testování. Cílem je zlepšit plnění úkolů a uživatelskou zkušenost prostřednictvím inovativních interaktivních metod.'
 		},
 		year: 2024,
 		journal: 'Proceedings of the 2024 Symposium on Eye Tracking Research and Applications',
@@ -127,7 +127,7 @@ series = {ETRA '24}
 		},
 		description: {
 			en: 'This paper introduces a gaze-based dyslexia intervention system, focusing on paired reading. It discusses the cognitive models behind the approach and how this system could improve reading literacy for dyslexic readers.',
-			cs: 'Tento článek představuje systém intervence dyslexie založený na pohledu, využívající úlohu párového čtení. Diskutuje o využití kognitivních modelů a jak by tento systém mohl zlepšit čtenářskou gramotnost dyslektických čtenářů.'
+			cs: 'Tento článek představuje systém intervence dyslexie založený na očních pohledech a úloze dublovaného čtení. Diskutuje o využití kognitivních modelů a jak by v tomto systému mohly zlepšit čtenářskou gramotnost dyslektických čtenářů.'
 		},
 		year: 2024,
 		journal: 'Proceedings of the 2024 Symposium on Eye Tracking Research and Applications',

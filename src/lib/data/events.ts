@@ -1,0 +1,440 @@
+/**
+ * Create a new EventContribution object from the given data.
+ * If you miss some data, ask me additional questions.
+ * For LangEntries, create own translations.
+ */
+
+type LangEntry = {
+	en: string; // English
+	cs: string; // Czech
+};
+
+type EventDetails = {
+	title: LangEntry; // Title of the event (conference, workshop, etc.)
+	shortTitle: LangEntry; // Short title of the event
+	description: LangEntry; // Description of the event in accessible language
+	dateFrom: string; // Start date (YYYY-MM-DD)
+	dateTo: string; // End date (YYYY-MM-DD)
+	location: LangEntry; // Location of the event
+	language: 'en' | 'cs'; // Language of the event
+	type: 'conference'; // Type of the event
+};
+
+type ContributionDetails = {
+	title: LangEntry; // Title of the contribution (talk, poster, etc.)
+	authors: string[]; // Authors of the contribution
+	contributionType: 'talk' | 'poster' | 'workshop'; // Type of the contribution
+	role: 'presenter' | 'coauthor' | 'copresenter'; // Your role in this contribution
+	date: string; // Date of the contribution (YYYY-MM-DD)
+	linkToPublication?: string; // Link to publication if it exists (e.g., a proceedings paper)
+	issn?: string; // ISSN of the publication if it exists
+	doi?: string; // DOI of the publication if it exists
+};
+
+export type EventContribution = EventDetails & {
+	contributions: ContributionDetails[]; // Contributions made at this event
+};
+
+export const events: Record<string, EventContribution> = {
+	c1: {
+		title: {
+			en: 'The 22nd European Conference on Eye Movements',
+			cs: '22. Evropská konference o pohybech očí'
+		},
+		shortTitle: {
+			en: 'ECEM24',
+			cs: 'ECEM24'
+		},
+		description: {
+			en: 'A leading conference focused on research and advances in eye-tracking technology and applications.',
+			cs: 'Přední konference zaměřená na výzkum a pokroky v technologii a aplikacích sledování pohybu očí.'
+		},
+		dateFrom: '2024-08-25',
+		dateTo: '2024-08-29', // Assuming a possible end date, update if incorrect
+		location: {
+			en: 'Maynooth, Ireland',
+			cs: 'Maynooth, Irsko'
+		},
+		language: 'en', // Based on the location and typical language of ECEM
+		type: 'conference',
+		contributions: [
+			{
+				title: {
+					en: 'Unveiling Religious Imagination Through AI and Eye-Tracking',
+					cs: 'Odhalování náboženské představivosti pomocí AI a sledování pohybu očí'
+				},
+				authors: [
+					'Michaela Vojtechovska',
+					'Markéta Muczková',
+					'Nikola Svobodníková',
+					'Klára Kubálková',
+					'Kamila Fačevicová',
+					'Stanislav Popelka',
+					'Tomáš Bubík'
+				],
+				contributionType: 'poster',
+				role: 'presenter',
+				date: '2024-08-28',
+				linkToPublication: undefined // Since no link to publication was provided
+			},
+			{
+				title: {
+					en: 'Streamlining Scarf Plot Generation for Eye-Tracking Research',
+					cs: 'Zjednodušení generování sekvenčních grafů pro výzkum sledování pohybu očí'
+				},
+				authors: ['Michaela Vojtechovska', 'Stanislav Popelka'],
+				contributionType: 'talk',
+				role: 'presenter',
+				date: '2024-08-27',
+				linkToPublication: undefined // No publication link provided
+			},
+			{
+				title: {
+					en: 'Advancing Dyslexia Intervention with Gaze-Based Interactions in DeveLex Software',
+					cs: 'Rozvoj intervence dyslexie pomocí interakcí založených na sledování pohybu očí v softwaru DeveLex'
+				},
+				authors: [
+					'Stanislav Popelka',
+					'Nicola Dostálová',
+					'Michaela Vojtechovska',
+					'Cenek Šašinka'
+				],
+				contributionType: 'poster',
+				role: 'coauthor',
+				date: '2024-08-26', // Update with the actual date if known
+				linkToPublication: undefined // No link to publication provided in the poster
+			}
+		]
+	},
+	c2: {
+		title: {
+			en: 'Cognition and Artificial Life',
+			cs: 'Kognice a umělý život'
+		},
+		shortTitle: {
+			en: 'CAL2024',
+			cs: 'CAL2024'
+		},
+		description: {
+			en: 'An interdisciplinary conference focused on the intersection of cognition, artificial life, and emerging technologies.',
+			cs: 'Interdisciplinární konference zaměřená na průnik kognice, umělého života a nových technologií.'
+		},
+		dateFrom: '2024-05-15',
+		dateTo: '2024-05-17',
+		location: {
+			en: 'Olomouc, Czech Republic',
+			cs: 'Olomouc, Česká republika'
+		},
+		language: 'cs',
+		type: 'conference',
+		contributions: [
+			{
+				title: {
+					en: 'Democratizing Eye-Tracking Data Visualization with GazePlotter',
+					cs: 'Demokratizace vizualizace dat sledování pohybu očí pomocí GazePlotteru'
+				},
+				authors: ['Michaela Vojtechovska', 'Stanislav Popelka'],
+				contributionType: 'talk',
+				role: 'presenter',
+				date: '2024-05-15',
+				linkToPublication: undefined
+			},
+			{
+				title: {
+					en: 'Investigating Evaluation Techniques for Dynamic and Interactive Cartographic Stimuli',
+					cs: 'Zkoumání hodnotících technik pro dynamické a interaktivní kartografické podněty'
+				},
+				authors: ['Vanicek', 'Beitlova', 'Michaela Vojtechovska', 'Stanislav Popelka'],
+				contributionType: 'talk',
+				role: 'presenter',
+				date: '2024-05-16',
+				linkToPublication: undefined
+			},
+			{
+				title: {
+					en: 'Exploring Subjective Religious Imagery: Artificial Intelligence and Eye-tracking Integration',
+					cs: 'Zkoumání subjektivních náboženských představ: Integrace umělé inteligence a sledování pohybu očí'
+				},
+				authors: [
+					'Markéta Muczková',
+					'Michaela Vojtechovska',
+					'Stanislav Popelka',
+					'Tomáš Bubík',
+					'Klára Kubálková',
+					'Nikola Svobodníková',
+					'Kamila Fačevicová'
+				],
+				contributionType: 'talk',
+				role: 'presenter',
+				date: '2024-05-17',
+				linkToPublication: undefined
+			},
+			{
+				title: {
+					en: 'DeveLex - Reeducation of Dyslexia - workshop',
+					cs: 'DeveLex - reedukace dyslexie - workshop'
+				},
+				authors: ['Nicola Dostálová', 'Michaela Vojtechovska', 'Cenek Šašinka'],
+				contributionType: 'workshop',
+				role: 'copresenter',
+				date: '2024-05-16',
+				linkToPublication: undefined
+			},
+			{
+				title: {
+					en: 'Possibilities of Eye-Tracking Data Visualization and Analyses',
+					cs: 'Možnosti vizualizace a analýzy dat ze sledování pohybu očí'
+				},
+				authors: ['Stanislav Popelka', 'Michaela Vojtechovska', 'Kamila Fačevicová'],
+				contributionType: 'workshop',
+				role: 'copresenter',
+				date: '2024-05-17',
+				linkToPublication: undefined
+			}
+		]
+	},
+	c3: {
+		title: {
+			en: '9th International Conference on Cartography & GIS',
+			cs: '9. Mezinárodní konference o kartografii a GIS'
+		},
+		shortTitle: {
+			en: 'Cartography and GIS 2024',
+			cs: 'Kartografie a GIS 2024'
+		},
+		description: {
+			en: 'A conference focused on advances in cartography and geographic information systems, held in Nessebar, Bulgaria.',
+			cs: 'Konference zaměřená na pokroky v oblasti kartografie a geografických informačních systémů, konaná v Nessebaru, Bulharsko.'
+		},
+		dateFrom: '2024-06-16',
+		dateTo: '2024-06-21',
+		location: {
+			en: 'Nessebar, Bulgaria',
+			cs: 'Nessebar, Bulharsko'
+		},
+		language: 'en',
+		type: 'conference',
+		contributions: [
+			{
+				title: {
+					en: 'Exploring Methods for Evaluation of Dynamic and Interactive Maps',
+					cs: 'Zkoumání metod hodnocení dynamických a interaktivních map'
+				},
+				authors: [
+					'Tomáš Vaníček',
+					'Markéta Beitlová',
+					'Michaela Vojtechovska',
+					'Stanislav Popelka'
+				],
+				contributionType: 'talk',
+				role: 'coauthor',
+				date: '2024-06-19',
+				issn: '1314-0604'
+			}
+		]
+	},
+	c4: {
+		title: {
+			en: '18th International Conference on Location Based Services',
+			cs: '18. Mezinárodní konference o službách založených na lokalizaci'
+		},
+		shortTitle: {
+			en: 'LBS 2023',
+			cs: 'LBS 2023'
+		},
+		description: {
+			en: 'An international conference organized by the ICA (International Cartographic Association) focusing on advances in location-based services, held in Ghent, Belgium.',
+			cs: 'Mezinárodní konference organizovaná Mezinárodní kartografickou asociací (ICA) zaměřená na pokroky v lokalizačních službách, konaná v Gentu, Belgii.'
+		},
+		dateFrom: '2023-11-20',
+		dateTo: '2023-11-22',
+		location: {
+			en: 'Ghent, Belgium',
+			cs: 'Gent, Belgie'
+		},
+		language: 'en',
+		type: 'conference',
+		contributions: [
+			{
+				title: {
+					en: 'Showcase of Gazeplotter – tool for eye movement sequence visualization',
+					cs: 'Představení Gazeplotteru – nástroje pro vizualizaci sekvencí pohybů očí'
+				},
+				authors: ['Michaela Vojtechovska', 'Stanislav Popelka'],
+				contributionType: 'talk',
+				role: 'coauthor',
+				date: '2023-11-20',
+				issn: undefined // No ISSN provided for this talk
+			}
+		]
+	},
+	c5: {
+		title: {
+			en: 'The 2024 ACM Symposium on Eye Tracking Research & Applications (ETRA)',
+			cs: 'Sympozium ACM o výzkumu a aplikacích sledování pohybu očí 2024'
+		},
+		shortTitle: {
+			en: 'ETRA 2024',
+			cs: 'ETRA 2024'
+		},
+		description: {
+			en: 'The ACM Symposium on Eye Tracking Research & Applications (ETRA) brings together researchers and practitioners from across fields with a focus on eye tracking research, held in Glasgow, UK.',
+			cs: 'Sympozium ACM o výzkumu a aplikacích sledování pohybu očí (ETRA) spojuje výzkumníky a odborníky zaměřené na výzkum sledování pohybu očí, konané v Glasgow, Velká Británie.'
+		},
+		dateFrom: '2024-06-04',
+		dateTo: '2024-06-07',
+		location: {
+			en: 'Glasgow, United Kingdom',
+			cs: 'Glasgow, Spojené království'
+		},
+		language: 'en',
+		type: 'conference',
+		contributions: [
+			{
+				title: {
+					en: 'Beyond Evaluation: Utilizing Gaze-Based Interactions for Digital Cartography',
+					cs: 'Více než evaluace: Využití interakcí založených na sledování pohybu očí pro digitální kartografii'
+				},
+				authors: ['Michaela Vojtechovska'],
+				contributionType: 'talk',
+				role: 'presenter',
+				date: '2024-06-06',
+				doi: '10.1145/3649902.3655102'
+			},
+			{
+				title: {
+					en: 'Towards the Intervention of Dyslexia: a Complex Concept of Dyslexia Intervention System using Eye-Tracking',
+					cs: 'Směrem k intervenci dyslexie: Komplexní koncept systému intervence dyslexie pomocí sledování pohybu očí'
+				},
+				authors: [
+					'Nicola Dostálová',
+					'Pavla Pátková Daňsová',
+					'Šárka Ježek',
+					'Michaela Vojtechovska',
+					'Čeněk Šašinka'
+				],
+				contributionType: 'talk',
+				role: 'coauthor',
+				date: '2024-06-04',
+				doi: '10.1145/3649902.3656490'
+			},
+			{
+				title: {
+					en: 'Exploring Geological Map Usability Through Sequence Chart Visualization: Expert vs. Novice Perspectives',
+					cs: 'Zkoumání použitelnosti geologických map prostřednictvím vizualizace sekvenčního grafu: Perspektivy expertů a nováčků'
+				},
+				authors: ['Stanislav Popelka', 'Jiří Komínek', 'Michaela Vojtechovska'],
+				contributionType: 'talk',
+				role: 'coauthor',
+				date: '2024-06-06',
+				doi: '10.1145/3649902.3653520'
+			}
+		]
+	},
+	c6: {
+		title: {
+			en: '25th Czech Cartographic Conference',
+			cs: '25. kartografická konference'
+		},
+		shortTitle: {
+			en: 'Czech Cartographic Conference 2023',
+			cs: 'Kartografická konference 2023'
+		},
+		description: {
+			en: 'The 25th Czech Cartographic Conference held at the University of West Bohemia in Pilsen, focused on advancements in cartography and related technologies.',
+			cs: '25. kartografická konference pořádaná na Západočeské univerzitě v Plzni, zaměřená na pokroky v kartografii a souvisejících technologiích.'
+		},
+		dateFrom: '2023-09-05',
+		dateTo: '2023-09-07',
+		location: {
+			en: 'Pilsen, Czech Republic',
+			cs: 'Plzeň, Česká republika'
+		},
+		language: 'cs',
+		type: 'conference',
+		contributions: [
+			{
+				title: {
+					en: 'Development of a Tool for Generating Sequence Charts from Eye-Tracking Data',
+					cs: 'Tvorba nástroje pro generování sekvenčních grafů z eye-tracking dat'
+				},
+				authors: ['Michaela Vojtechovska', 'Stanislav Popelka'],
+				contributionType: 'talk',
+				role: 'presenter',
+				date: '2023-09-07'
+			}
+		]
+	},
+	c7: {
+		title: {
+			en: '31st International Cartographic Conference',
+			cs: '31. Mezinárodní kartografická konference'
+		},
+		shortTitle: {
+			en: 'ICC 2023',
+			cs: 'ICC 2023'
+		},
+		description: {
+			en: 'The 31st International Cartographic Conference, organized by the International Cartographic Association (ICA), focused on developments in cartography, held in Cape Town, South Africa.',
+			cs: '31. Mezinárodní kartografická konference, organizovaná Mezinárodní kartografickou asociací (ICA), zaměřená na vývoj v oblasti kartografie, konaná v Kapském Městě, Jihoafrická republika.'
+		},
+		dateFrom: '2023-08-13',
+		dateTo: '2023-08-18',
+		location: {
+			en: 'Cape Town, South Africa',
+			cs: 'Kapské Město, Jihoafrická republika'
+		},
+		language: 'en',
+		type: 'conference',
+		contributions: [
+			{
+				title: {
+					en: 'GazePlotter – tool for eye movement sequences visualization',
+					cs: 'GazePlotter – nástroj pro vizualizaci sekvencí pohybů očí'
+				},
+				authors: ['Michaela Vojtechovska', 'Stanislav Popelka'],
+				contributionType: 'talk',
+				role: 'presenter',
+				date: '2023-08-14',
+				doi: 'https://doi.org/10.5194/ica-abs-6-264-2023'
+			}
+		]
+	},
+	c8: {
+		title: {
+			en: 'Symposium ICA Spring Olomouc 2023',
+			cs: 'Jarní sympozium ICA Olomouc 2023'
+		},
+		shortTitle: {
+			en: 'ICA Spring 23',
+			cs: 'ICA Spring 23'
+		},
+		description: {
+			en: 'A joint symposium on the design and use of atlases, organized by the ICA Commissions on Atlases, Map Design, and User Experience, held in Olomouc, Czechia.',
+			cs: 'Společné sympozium komisí ICA pro atlasy, návrh map a UX o návrhu, designu a UX atlasů, konané v Olomouci, Česká republika.'
+		},
+		dateFrom: '2023-04-03',
+		dateTo: '2023-04-05',
+		location: {
+			en: 'Olomouc, Czechia',
+			cs: 'Olomouc, Česká republika'
+		},
+		language: 'en',
+		type: 'conference',
+		contributions: [
+			{
+				title: {
+					en: 'Visualizing User Behavior in Cartography by GazePlotter: New Eye-Tracking Sequence Chart Analysis Tool',
+					cs: 'Vizualizace uživatelského chování v kartografii pomocí GazePlotteru: Nový nástroj pro analýzu sekvencí sledování pohybu očí'
+				},
+				authors: ['Michaela Vojtechovska'],
+				contributionType: 'talk',
+				role: 'presenter',
+				date: '2023-04-03',
+				linkToPublication: undefined, // No link to publication provided
+				issn: undefined, // No ISSN provided
+				doi: undefined // No DOI provided
+			}
+		]
+	}
+};

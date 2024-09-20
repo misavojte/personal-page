@@ -231,7 +231,7 @@ type RootTranslation = {
 			 */
 			title: string
 			/**
-			 * S​t​u​d​y​ ​a​b​r​o​a​d
+			 * E​r​a​s​m​u​s​+
 			 */
 			degree: string
 			/**
@@ -506,7 +506,7 @@ export type TranslationFunctions = {
 			 */
 			title: () => LocalizedString
 			/**
-			 * Study abroad
+			 * Erasmus+
 			 */
 			degree: () => LocalizedString
 			/**
