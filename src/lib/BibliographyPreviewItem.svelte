@@ -34,12 +34,10 @@
 </script>
 
 <LayoutPreview {tags}>
-	<a href={$LL.LINK(`/bibliography/${item.slug}`)} slot="title" class="select-none hover:underline"
-		>{item.title[$locale]}</a
-	>
+	<a href={$LL.LINK(`/bibliography/${item.slug}`)} slot="title" class="select-none hover:underline">
+		{item.title[$locale]}
+	</a>
 	<div slot="content">
-		<P color="text-inherit" class="mb-4"
-			>{item.description[$locale]}<span class="mr-3 inline-block"> </span></P
-		>
+		<P color="text-inherit" class="mb-4">{item.description[$locale]}</P>
 	</div>
 </LayoutPreview>

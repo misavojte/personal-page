@@ -1,0 +1,22 @@
+<script lang="ts">
+	import type { EventDetail } from './data/events';
+	import LayoutPreview from './LayoutPreview.svelte';
+	import LL from '../i18n/i18n-svelte';
+	import { locale } from '../i18n/i18n-svelte';
+	import { dateFormatter } from './utils/dateFormatter';
+	import { P } from 'flowbite-svelte';
+
+	export let conference: EventDetail;
+
+	$: tags = [
+		conference.location[$locale],
+		dateFormatter(conference.dateFrom, $locale) + ' - ' + dateFormatter(conference.dateTo, $locale)
+	];
+</script>
+
+<LayoutPreview {tags}>
+	<a slot="title" href={$LL.LINK(`/conferences/${conference.slug}`)} class="hover:underline">
+		{conference.title[$locale]}
+	</a>
+	<P slot="content" color="text-inherit">{conference.description[$locale]}</P>
+</LayoutPreview>

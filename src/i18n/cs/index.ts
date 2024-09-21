@@ -97,8 +97,9 @@ const cs = {
 	},
 	events: {
 		title: 'Konference',
+		listTitle: 'Seznam konferencí',
 		description:
-			'Seznam konferencí, kde jsem já a moji kolegové prezentovali náš výzkum. Jsem buď řečník, nebo spoluautor prezentované práce.',
+			'Seznam konferencí, kde jsem já a moji kolegové prezentovali náš výzkum. V uvedených konferencích jsem buď řečnice, nebo spoluatorka prezentované práce.',
 		item: {
 			detail: 'Detail konference',
 			propertiesTitle: 'O konferenci',

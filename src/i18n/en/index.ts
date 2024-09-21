@@ -98,6 +98,7 @@ const en = {
 	},
 	events: {
 		title: 'Conferences',
+		listTitle: 'List of conferences',
 		description:
 			'List of conferences where my collegues and I presented our research. I am either a speaker or a co-author of the presented work.',
 		item: {

@@ -12,7 +12,7 @@
 			</Heading>
 			{#if tags.length > 0}
 				<div
-					class="text-xs text-gray-500 dark:text-gray-500 leading-none select-none tracking-wide flex gap-2 items-center flex-wrap"
+					class="text-xs text-gray-500 dark:text-gray-400 leading-none select-none flex gap-2 items-center flex-wrap"
 				>
 					{#each tags as tag}
 						<Badge

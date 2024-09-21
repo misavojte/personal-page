@@ -298,6 +298,10 @@ type RootTranslation = {
 		 */
 		title: string
 		/**
+		 * L​i​s​t​ ​o​f​ ​c​o​n​f​e​r​e​n​c​e​s
+		 */
+		listTitle: string
+		/**
 		 * L​i​s​t​ ​o​f​ ​c​o​n​f​e​r​e​n​c​e​s​ ​w​h​e​r​e​ ​m​y​ ​c​o​l​l​e​g​u​e​s​ ​a​n​d​ ​I​ ​p​r​e​s​e​n​t​e​d​ ​o​u​r​ ​r​e​s​e​a​r​c​h​.​ ​I​ ​a​m​ ​e​i​t​h​e​r​ ​a​ ​s​p​e​a​k​e​r​ ​o​r​ ​a​ ​c​o​-​a​u​t​h​o​r​ ​o​f​ ​t​h​e​ ​p​r​e​s​e​n​t​e​d​ ​w​o​r​k​.
 		 */
 		description: string
@@ -684,6 +688,10 @@ export type TranslationFunctions = {
 		 * Conferences
 		 */
 		title: () => LocalizedString
+		/**
+		 * List of conferences
+		 */
+		listTitle: () => LocalizedString
 		/**
 		 * List of conferences where my collegues and I presented our research. I am either a speaker or a co-author of the presented work.
 		 */
