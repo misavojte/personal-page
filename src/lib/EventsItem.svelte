@@ -17,7 +17,7 @@
 	title={eventItem.title[$locale]}
 	items={[
 		{ href: $LL.LINK('/'), label: $LL.hero.title() },
-		{ href: $LL.LINK('/bibliography'), label: $LL.events.title() },
+		{ href: $LL.LINK('/conferences'), label: $LL.events.title() },
 		{ label: $LL.events.item.detail() }
 	]}
 />

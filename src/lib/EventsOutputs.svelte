@@ -16,7 +16,7 @@
 	title={$LL.events.output.title()}
 	items={[
 		{ href: $LL.LINK('/'), label: $LL.hero.title() },
-		{ label: $LL.events.title(), href: $LL.LINK('/events') },
+		{ label: $LL.events.title(), href: $LL.LINK('/conferences') },
 		{ label: $LL.events.output.title() }
 	]}
 />

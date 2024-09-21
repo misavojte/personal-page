@@ -365,6 +365,10 @@ type RootTranslation = {
 		}
 		output: {
 			/**
+			 * S​e​e​ ​a​l​l​ ​c​o​n​f​e​r​e​n​c​e​ ​o​u​t​p​u​t​s
+			 */
+			goTo: string
+			/**
 			 * C​o​n​f​e​r​e​n​c​e​ ​o​u​t​p​u​t​s
 			 */
 			title: string
@@ -755,6 +759,10 @@ export type TranslationFunctions = {
 			}
 		}
 		output: {
+			/**
+			 * See all conference outputs
+			 */
+			goTo: () => LocalizedString
 			/**
 			 * Conference outputs
 			 */

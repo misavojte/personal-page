@@ -121,6 +121,7 @@ const en = {
 			}
 		},
 		output: {
+			goTo: 'See all conference outputs',
 			title: 'Conference outputs',
 			description:
 				'List of outputs from me and my colleagues, mostly presentations and posters, from the conference. Some of them are available as proceedings papers.',

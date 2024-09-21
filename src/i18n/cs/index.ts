@@ -120,6 +120,7 @@ const cs = {
 			}
 		},
 		output: {
+			goTo: 'Zobrazit všechny výstupy z konference',
 			title: 'Výstupy z konference',
 			description:
 				'Seznam výstupů ode mě a mých kolegů, většinou prezentace a postery, z akademických konferencí. Některé z nich jsou dostupné jako sborníkové příspěvky.',

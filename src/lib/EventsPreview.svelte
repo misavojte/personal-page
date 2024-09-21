@@ -8,8 +8,10 @@
 </script>
 
 <Section title={$LL.events.listTitle()}>
-	{#each conferences as conference}
-		<EventsPreviewItem {conference} />
-	{/each}
+	<ul>
+		{#each conferences as conference}
+			<EventsPreviewItem {conference} />
+		{/each}
+	</ul>
 	<slot />
 </Section>
