@@ -66,7 +66,7 @@
 	</button>
 	<!-- Dropdown -->
 	<div
-		class="z-50 my-4 text-base absolute top-full list-none bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700"
+		class="z-50 my-4 text-base absolute top-full list-none bg-white divide-y divide-gray-100 rounded-lg dark:bg-gray-700"
 		class:hidden={isHidden}
 		id="language-dropdown-menu"
 	>

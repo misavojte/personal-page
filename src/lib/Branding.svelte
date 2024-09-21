@@ -2,7 +2,7 @@
 	import LL from '../i18n/i18n-svelte';
 </script>
 
-<a class="flex gap-2 z-50 shrink-0" href={$LL.LINK('/')}>
+<a class="flex gap-2 z-50 shrink-0 select-none" href={$LL.LINK('/')}>
 	<svg
 		xmlns="http://www.w3.org/2000/svg"
 		class="w-6 h-6"

@@ -19,6 +19,7 @@ const en = {
 		title: 'Bibliography',
 		more: 'More publications',
 		latest: 'Latest publications',
+		seeMore: 'See more',
 		description:
 			'Academic publications, from conference papers to journal articles, where I am an author or co-author. I write mostly on eye-tracking or technological aspects of cognitive sciences.',
 		item: {

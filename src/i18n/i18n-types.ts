@@ -64,6 +64,10 @@ type RootTranslation = {
 		 */
 		latest: string
 		/**
+		 * S​e​e​ ​m​o​r​e
+		 */
+		seeMore: string
+		/**
 		 * A​c​a​d​e​m​i​c​ ​p​u​b​l​i​c​a​t​i​o​n​s​,​ ​f​r​o​m​ ​c​o​n​f​e​r​e​n​c​e​ ​p​a​p​e​r​s​ ​t​o​ ​j​o​u​r​n​a​l​ ​a​r​t​i​c​l​e​s​,​ ​w​h​e​r​e​ ​I​ ​a​m​ ​a​n​ ​a​u​t​h​o​r​ ​o​r​ ​c​o​-​a​u​t​h​o​r​.​ ​I​ ​w​r​i​t​e​ ​m​o​s​t​l​y​ ​o​n​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​o​r​ ​t​e​c​h​n​o​l​o​g​i​c​a​l​ ​a​s​p​e​c​t​s​ ​o​f​ ​c​o​g​n​i​t​i​v​e​ ​s​c​i​e​n​c​e​s​.
 		 */
 		description: string
@@ -303,7 +307,7 @@ type RootTranslation = {
 			 */
 			detail: string
 			/**
-			 * C​o​n​f​e​r​e​n​c​e​ ​p​r​o​p​e​r​t​i​e​s
+			 * A​b​o​u​t​ ​c​o​n​f​e​r​e​n​c​e
 			 */
 			propertiesTitle: string
 			/**
@@ -323,7 +327,7 @@ type RootTranslation = {
 			 */
 			location: string
 			/**
-			 * C​o​n​f​e​r​e​n​c​e​ ​l​a​n​g​u​a​g​e
+			 * L​a​n​g​u​a​g​e
 			 */
 			originalLanguage: string
 			role: {
@@ -446,6 +450,10 @@ export type TranslationFunctions = {
 		 * Latest publications
 		 */
 		latest: () => LocalizedString
+		/**
+		 * See more
+		 */
+		seeMore: () => LocalizedString
 		/**
 		 * Academic publications, from conference papers to journal articles, where I am an author or co-author. I write mostly on eye-tracking or technological aspects of cognitive sciences.
 		 */
@@ -686,7 +694,7 @@ export type TranslationFunctions = {
 			 */
 			detail: () => LocalizedString
 			/**
-			 * Conference properties
+			 * About conference
 			 */
 			propertiesTitle: () => LocalizedString
 			/**
@@ -706,7 +714,7 @@ export type TranslationFunctions = {
 			 */
 			location: () => LocalizedString
 			/**
-			 * Conference language
+			 * Language
 			 */
 			originalLanguage: () => LocalizedString
 			role: {

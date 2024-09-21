@@ -13,11 +13,11 @@
 </script>
 
 <Section {title}>
-	<div class="-mt-3 mb-6">
+	<ul class="my-7">
 		{#each items as item}
 			<BibliographyPreviewItem {item} />
 		{/each}
-	</div>
+	</ul>
 	{#if !hideButton}
 		<ButtonLink href={$LL.LINK('/bibliography')}>
 			{$LL.bibliography.more()}

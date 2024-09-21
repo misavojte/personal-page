@@ -1,29 +1,45 @@
 <script lang="ts">
-	import Arrow from './Arrow.svelte';
-	import { Heading, P } from 'flowbite-svelte';
+	import { P } from 'flowbite-svelte';
 	import LL from '../i18n/i18n-svelte';
 	import { locale } from '../i18n/i18n-svelte';
 	import type { BibliographyItemParsed } from './service/bibliographyService';
+	import LayoutPreview from './LayoutPreview.svelte';
+	import ButtonLink from './ButtonLink.svelte';
 
 	export let item: BibliographyItemParsed;
+
+	// Assuming 'item.authors' is an array of strings in the format "FirstName LastName"
+	$: authorsShortened = formatAuthors(item.authors);
+
+	function formatAuthors(authors: string[]): string {
+		if (!authors || authors.length === 0) return '';
+
+		// Split the first author's name into first and last name
+		const [firstName, ...lastNameParts] = authors[0].split(' ');
+		const lastName = lastNameParts.join(' ');
+		const initial = firstName.charAt(0);
+
+		// Create the formatted name for the first author
+		const formattedName = `${lastName}, ${initial}.`;
+
+		// Add "et al." if there are multiple authors
+		if (authors.length > 1) {
+			return `${formattedName} et al.`;
+		}
+
+		return formattedName;
+	}
+
+	$: tags = [authorsShortened, item.year.toString(), item.journal];
 </script>
 
-<a
-	href={$LL.LINK(`/bibliography/${item.slug}`)}
-	class="group flex border-b border-gray-200 dark:border-gray-700 justify-between items-center w-full flex-row py-6 last:border-b-0 max-sm:flex-col max-sm:items-start gap-x-6 gap-3"
->
-	<article class="flex flex-col space-y-2">
-		<header class="flex flex-row justify-between">
-			<Heading tag="h3" class="text-lg font-semibold text-inherit leading-snug"
-				>{item.title[$locale]}</Heading
-			>
-		</header>
-		<footer class="font-normal text-gray-500 dark:text-gray-400 leading-tight">
-			<P color="text-inherit">{item.shortAuthors}, {item.year}</P>
-			<P color="text-inherit">{item.journal}</P>
-		</footer>
-	</article>
-	<Arrow
-		classList="group-hover:bg-neutral-100 dark:group-hover:bg-neutral-800 dark:group-hover:bg-opacity-50"
-	/>
-</a>
+<LayoutPreview {tags}>
+	<a href={$LL.LINK(`/bibliography/${item.slug}`)} slot="title" class="select-none hover:underline"
+		>{item.title[$locale]}</a
+	>
+	<div slot="content">
+		<P color="text-inherit" class="mb-4"
+			>{item.description[$locale]}<span class="mr-3 inline-block"> </span></P
+		>
+	</div>
+</LayoutPreview>

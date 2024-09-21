@@ -2,14 +2,26 @@
 	import ButtonLink from './ButtonLink.svelte';
 	import LL from '../i18n/i18n-svelte';
 	import Section from './Section.svelte';
+	import LayoutPropertyLine from './LayoutPropertyLine.svelte';
+	import { LinkOutline } from 'flowbite-svelte-icons';
 
 	export let researchGate: string;
 	export let originalSource: string;
 </script>
 
-<Section title={$LL.bibliography.item.links()}>
-	<div class="inline-flex gap-4 mt-1.5 justify-start items-start">
-		<ButtonLink href={researchGate}>ResearchGate</ButtonLink>
-		<ButtonLink href={originalSource}>{$LL.bibliography.item.originalSource()}</ButtonLink>
-	</div>
-</Section>
+<LayoutPropertyLine>
+	<svelte:fragment slot="left">
+		<LinkOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
+		<span class="ms-2">{$LL.bibliography.item.links()}</span>
+	</svelte:fragment>
+	<ul class="inline-flex gap-x-2" slot="right">
+		<li>
+			<ButtonLink href={researchGate} size="sm">ResearchGate</ButtonLink>
+		</li>
+		<li>
+			<ButtonLink href={originalSource} size="sm">
+				{$LL.bibliography.item.originalSource()}
+			</ButtonLink>
+		</li>
+	</ul>
+</LayoutPropertyLine>

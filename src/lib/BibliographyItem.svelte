@@ -10,6 +10,7 @@
 	import { getLatestPublications } from './service/bibliographyService';
 	import { locale } from '../i18n/i18n-svelte';
 	import type { LangEntry } from './data/bibliography';
+	import ButtonLink from './ButtonLink.svelte';
 
 	export let title: LangEntry;
 
@@ -78,6 +79,7 @@
 			</svelte:fragment>
 			<svelte:fragment slot="right">{journal}</svelte:fragment>
 		</LayoutPropertyLine>
+		<BibliopgraphyItemSourceLinks {researchGate} {originalSource} />
 	</ul>
 </Section>
 <Section title={$LL.bibliography.item.abstract()}>
@@ -87,7 +89,6 @@
 		</P>
 	</div>
 </Section>
-<BibliopgraphyItemSourceLinks {researchGate} {originalSource} />
 <BibliographyPreview
 	title={$LL.bibliography.item.otherPublications()}
 	items={newestThreePublicationsThatAreNotThis}

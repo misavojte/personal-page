@@ -7,7 +7,7 @@
 	import { Heading, P } from 'flowbite-svelte';
 </script>
 
-<div class="flex flex-col items-center gap-12 my-12 mb-24">
+<div class="flex flex-col items-center gap-12 my-16 mb-32">
 	<div
 		class="flex gap-x-32 gap-y-6 flex-col-reverse md:flex-row md:items-center w-full md:justify-between"
 	>
@@ -22,7 +22,7 @@
 			<P
 				class="my-4 md:text-xl text-center md:text-left"
 				weight="normal"
-				size="lg"
+				size="xl"
 				color="text-gray-500 dark:text-gray-400">{$LL.hero.subtitle()}</P
 			>
 			<div class="flex gap-2">

@@ -18,6 +18,7 @@ const cs = {
 		title: 'Bibliografie',
 		more: 'Další publikace',
 		latest: 'Nejnovější publikace',
+		seeMore: 'Zobrazit více',
 		description:
 			'Akademické publikace, od konferenčních příspěvků po články ve vědeckých časopisech, kde jsem autorkou nebo spoluautorkou. Zaměřuji se především na eye-tracking a technologické aspekty kognitivních věd.',
 		item: {

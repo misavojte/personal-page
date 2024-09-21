@@ -9,11 +9,11 @@
 </script>
 
 <header class="relative">
-	<div class="flex p-6 lg:px-12 justify-between items-center gap-4 w-full mx-auto">
+	<div class="flex px-6 py-4 lg:px-12 justify-between items-center gap-4 w-full mx-auto">
 		<Branding />
 		<HeaderNavbar {navItems} />
 	</div>
 	<div
-		class="absolute border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-neutral-900 shadow-sm max-md:z-40 w-full h-full top-0 left-0"
+		class="absolute border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-neutral-900 max-md:z-40 w-full h-full top-0 left-0"
 	></div>
 </header>

@@ -50,7 +50,7 @@
 		: 'max-md:opacity-0 max-md:-translate-y-full'} max-md:absolute max-md:z-10 max-md:top-full max-md:p-4"
 >
 	<ul
-		class="flex max-md:flex-col max-md:justify-center items-center gap-x-4 max-md:shadow-sm w-full mx-auto bg-white dark:bg-neutral-900 max-md:rounded-lg max-md:border max-md:border-gray-200 max-md:dark:border-gray-800 justify-end"
+		class="flex max-md:flex-col max-md:justify-center items-center gap-x-4 w-full mx-auto bg-white dark:bg-neutral-900 max-md:rounded-lg max-md:border max-md:border-gray-200 max-md:dark:border-gray-800 justify-end"
 	>
 		{#each navItems as { name, href }, i}
 			<li
