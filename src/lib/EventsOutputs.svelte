@@ -1,9 +1,15 @@
 <script lang="ts">
-	import { P } from 'flowbite-svelte';
+	import { P, Badge } from 'flowbite-svelte';
 	import LL from '../i18n/i18n-svelte';
 	import LayoutPageHeading from './LayoutPageHeading.svelte';
 	import { eventsArray } from '$lib/data/events';
 	import EventsOutputsTable from './EventsOutputsTable.svelte';
+	import Section from './Section.svelte';
+
+	$: contributions = eventsArray
+		.map((event) => event.contributions)
+		.flat()
+		.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 </script>
 
 <LayoutPageHeading
@@ -17,5 +23,7 @@
 <P class="-mt-12 mb-24" color="text-gray-600 dark:text-gray-400" size="2xl">
 	{$LL.events.output.description()}
 </P>
-<EventsOutputsTable {eventsArray} />
+<Section title={$LL.events.output.table.title()}>
+	<EventsOutputsTable {contributions} />
+</Section>
 <div class="mb-24"></div>

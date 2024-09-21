@@ -100,12 +100,22 @@ const cs = {
 			'Seznam konferencí, kde jsem já a moji kolegové prezentovali náš výzkum. Jsem buď řečník, nebo spoluautor prezentované práce.',
 		item: {
 			detail: 'Detail konference',
-			propertiesTitle: 'Vlastnosti konference',
+			propertiesTitle: 'O konferenci',
 			organizer: 'Organizátor',
 			from: 'Datum od',
 			to: 'Datum do',
 			location: 'Místo konání',
-			originalLanguage: 'Jazyk konference'
+			originalLanguage: 'Jazyk',
+			role: {
+				presenter: 'Prezentující',
+				coauthor: 'Spoluautorka',
+				copresenter: 'Spoluprezentující'
+			},
+			type: {
+				poster: 'Poster',
+				presentation: 'Prezentace',
+				workshop: 'Workshop'
+			}
 		},
 		output: {
 			title: 'Výstupy z konference',
@@ -117,13 +127,8 @@ const cs = {
 				publication: 'Publikace',
 				conferenceAvailable: 'Konference',
 				publicationAvailable: 'Publikace',
-				nonExisting: 'Není'
-			},
-			type: {
-				description: 'Typ výstupu',
-				poster: 'Poster',
-				presentation: 'Prezentace',
-				workshop: 'Workshop'
+				nonExisting: 'Není',
+				title: 'Seznam výstupů'
 			}
 		}
 	},

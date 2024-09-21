@@ -7,6 +7,8 @@
 	import { P } from 'flowbite-svelte';
 	import type { EventDetail } from './data/events';
 	import { locale } from '../i18n/i18n-svelte';
+	import EventsOutputsTable from './EventsOutputsTable.svelte';
+	import { dateFormatter } from './utils/dateFormatter';
 
 	export let eventItem: EventDetail;
 </script>
@@ -36,14 +38,14 @@
 				<ClockOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
 				<span class="ms-2">{$LL.events.item.from()}</span>
 			</svelte:fragment>
-			<svelte:fragment slot="right">{eventItem.dateFrom}</svelte:fragment>
+			<svelte:fragment slot="right">{dateFormatter(eventItem.dateFrom, $locale)}</svelte:fragment>
 		</LayoutPropertyLine>
 		<LayoutPropertyLine>
 			<svelte:fragment slot="left">
 				<ClockOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
 				<span class="ms-2">{$LL.events.item.to()}</span>
 			</svelte:fragment>
-			<svelte:fragment slot="right">{eventItem.dateTo}</svelte:fragment>
+			<svelte:fragment slot="right">{dateFormatter(eventItem.dateTo, $locale)}</svelte:fragment>
 		</LayoutPropertyLine>
 		<LayoutPropertyLine>
 			<svelte:fragment slot="left">
@@ -60,4 +62,7 @@
 			<svelte:fragment slot="right">{eventItem.location[$locale]}</svelte:fragment>
 		</LayoutPropertyLine>
 	</ul>
+</Section>
+<Section title={$LL.events.output.title()}>
+	<EventsOutputsTable contributions={eventItem.contributions} showLinkToEvent={false} />
 </Section>

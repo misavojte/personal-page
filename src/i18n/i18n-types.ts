@@ -326,6 +326,34 @@ type RootTranslation = {
 			 * C​o​n​f​e​r​e​n​c​e​ ​l​a​n​g​u​a​g​e
 			 */
 			originalLanguage: string
+			role: {
+				/**
+				 * P​r​e​s​e​n​t​e​r
+				 */
+				presenter: string
+				/**
+				 * C​o​-​a​u​t​h​o​r
+				 */
+				coauthor: string
+				/**
+				 * C​o​-​p​r​e​s​e​n​t​e​r
+				 */
+				copresenter: string
+			}
+			type: {
+				/**
+				 * P​o​s​t​e​r
+				 */
+				poster: string
+				/**
+				 * P​r​e​s​e​n​t​a​t​i​o​n
+				 */
+				presentation: string
+				/**
+				 * W​o​r​k​s​h​o​p
+				 */
+				workshop: string
+			}
 		}
 		output: {
 			/**
@@ -337,6 +365,10 @@ type RootTranslation = {
 			 */
 			description: string
 			table: {
+				/**
+				 * L​i​s​t​ ​o​f​ ​o​u​t​p​u​t​s
+				 */
+				title: string
 				/**
 				 * O​u​t​p​u​t​ ​i​t​e​m
 				 */
@@ -361,24 +393,6 @@ type RootTranslation = {
 				 * N​o
 				 */
 				nonExisting: string
-			}
-			type: {
-				/**
-				 * O​u​t​p​u​t​ ​t​y​p​e
-				 */
-				description: string
-				/**
-				 * P​o​s​t​e​r
-				 */
-				poster: string
-				/**
-				 * P​r​e​s​e​n​t​a​t​i​o​n
-				 */
-				presentation: string
-				/**
-				 * W​o​r​k​s​h​o​p
-				 */
-				workshop: string
 			}
 		}
 	}
@@ -695,6 +709,34 @@ export type TranslationFunctions = {
 			 * Conference language
 			 */
 			originalLanguage: () => LocalizedString
+			role: {
+				/**
+				 * Presenter
+				 */
+				presenter: () => LocalizedString
+				/**
+				 * Co-author
+				 */
+				coauthor: () => LocalizedString
+				/**
+				 * Co-presenter
+				 */
+				copresenter: () => LocalizedString
+			}
+			type: {
+				/**
+				 * Poster
+				 */
+				poster: () => LocalizedString
+				/**
+				 * Presentation
+				 */
+				presentation: () => LocalizedString
+				/**
+				 * Workshop
+				 */
+				workshop: () => LocalizedString
+			}
 		}
 		output: {
 			/**
@@ -706,6 +748,10 @@ export type TranslationFunctions = {
 			 */
 			description: () => LocalizedString
 			table: {
+				/**
+				 * List of outputs
+				 */
+				title: () => LocalizedString
 				/**
 				 * Output item
 				 */
@@ -730,24 +776,6 @@ export type TranslationFunctions = {
 				 * No
 				 */
 				nonExisting: () => LocalizedString
-			}
-			type: {
-				/**
-				 * Output type
-				 */
-				description: () => LocalizedString
-				/**
-				 * Poster
-				 */
-				poster: () => LocalizedString
-				/**
-				 * Presentation
-				 */
-				presentation: () => LocalizedString
-				/**
-				 * Workshop
-				 */
-				workshop: () => LocalizedString
 			}
 		}
 	}

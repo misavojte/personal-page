@@ -22,9 +22,9 @@ type EventDetails = {
 };
 
 type ContributionDetails = {
-	title: LangEntry; // Title of the contribution (talk, poster, etc.)
+	title: LangEntry; // Title of the contribution (presentation, poster, etc.)
 	authors: string[]; // Authors of the contribution
-	contributionType: 'talk' | 'poster' | 'workshop'; // Type of the contribution
+	contributionType: 'presentation' | 'poster' | 'workshop'; // Type of the contribution
 	role: 'presenter' | 'coauthor' | 'copresenter'; // Your role in this contribution
 	date: string; // Date of the contribution (YYYY-MM-DD)
 	linkToPublication?: string; // Link to publication if it exists (e.g., a proceedings paper)
@@ -37,9 +37,9 @@ export type EventContributionData = EventDetails & {
 };
 
 export class EventContribution {
-	title: LangEntry; // Title of the contribution (talk, poster, etc.)
+	title: LangEntry; // Title of the contribution (presentation, poster, etc.)
 	authors: string[]; // Authors of the contribution
-	contributionType: 'talk' | 'poster' | 'workshop'; // Type of the contribution
+	contributionType: 'presentation' | 'poster' | 'workshop'; // Type of the contribution
 	role: 'presenter' | 'coauthor' | 'copresenter'; // Your role in this contribution
 	date: string; // Date of the contribution (YYYY-MM-DD)
 	linkToPublication?: string; // Link to publication if it exists (e.g., a proceedings paper)
@@ -169,6 +169,7 @@ export class EventDetail {
 		this.contributions = data.contributions.map(
 			(contribution) => new EventContribution(contribution, data, this.slug)
 		);
+		this.contributions.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 	}
 }
 
@@ -220,7 +221,7 @@ export const events: Record<string, EventContributionData> = {
 					cs: 'Zjednodušení generování sekvenčních grafů pro výzkum sledování pohybu očí'
 				},
 				authors: ['Michaela Vojtechovska', 'Stanislav Popelka'],
-				contributionType: 'talk',
+				contributionType: 'presentation',
 				role: 'presenter',
 				date: '2024-08-27',
 				linkToPublication: undefined // No publication link provided
@@ -271,7 +272,7 @@ export const events: Record<string, EventContributionData> = {
 					cs: 'Demokratizace vizualizace dat sledování pohybu očí pomocí GazePlotteru'
 				},
 				authors: ['Michaela Vojtechovska', 'Stanislav Popelka'],
-				contributionType: 'talk',
+				contributionType: 'presentation',
 				role: 'presenter',
 				date: '2024-05-15',
 				linkToPublication: undefined
@@ -282,8 +283,8 @@ export const events: Record<string, EventContributionData> = {
 					cs: 'Zkoumání hodnotících technik pro dynamické a interaktivní kartografické podněty'
 				},
 				authors: ['Vanicek', 'Beitlova', 'Michaela Vojtechovska', 'Stanislav Popelka'],
-				contributionType: 'talk',
-				role: 'presenter',
+				contributionType: 'presentation',
+				role: 'coauthor',
 				date: '2024-05-16',
 				linkToPublication: undefined
 			},
@@ -301,8 +302,8 @@ export const events: Record<string, EventContributionData> = {
 					'Nikola Svobodníková',
 					'Kamila Fačevicová'
 				],
-				contributionType: 'talk',
-				role: 'presenter',
+				contributionType: 'presentation',
+				role: 'coauthor',
 				date: '2024-05-17',
 				linkToPublication: undefined
 			},
@@ -363,7 +364,7 @@ export const events: Record<string, EventContributionData> = {
 					'Michaela Vojtechovska',
 					'Stanislav Popelka'
 				],
-				contributionType: 'talk',
+				contributionType: 'presentation',
 				role: 'coauthor',
 				date: '2024-06-19',
 				issn: '1314-0604'
@@ -398,10 +399,10 @@ export const events: Record<string, EventContributionData> = {
 					cs: 'Představení Gazeplotteru – nástroje pro vizualizaci sekvencí pohybů očí'
 				},
 				authors: ['Michaela Vojtechovska', 'Stanislav Popelka'],
-				contributionType: 'talk',
+				contributionType: 'presentation',
 				role: 'coauthor',
 				date: '2023-11-20',
-				issn: undefined // No ISSN provided for this talk
+				issn: undefined // No ISSN provided for this presentation
 			}
 		]
 	},
@@ -433,10 +434,12 @@ export const events: Record<string, EventContributionData> = {
 					cs: 'Více než evaluace: Využití interakcí založených na sledování pohybu očí pro digitální kartografii'
 				},
 				authors: ['Michaela Vojtechovska'],
-				contributionType: 'talk',
+				contributionType: 'presentation',
 				role: 'presenter',
 				date: '2024-06-06',
-				doi: '10.1145/3649902.3655102'
+				doi: '10.1145/3649902.3655102',
+				linkToPublication:
+					'beyond-evaluation--utilizing-gaze-based-interactions-for-digital-cartography-2024/'
 			},
 			{
 				title: {
@@ -450,10 +453,12 @@ export const events: Record<string, EventContributionData> = {
 					'Michaela Vojtechovska',
 					'Čeněk Šašinka'
 				],
-				contributionType: 'talk',
+				contributionType: 'presentation',
 				role: 'coauthor',
 				date: '2024-06-04',
-				doi: '10.1145/3649902.3656490'
+				doi: '10.1145/3649902.3656490',
+				linkToPublication:
+					'towards-the-intervention-of-dyslexia--a-complex-concept-of-dyslexia-intervention-system-using-eye-tracking-2024/'
 			},
 			{
 				title: {
@@ -461,10 +466,12 @@ export const events: Record<string, EventContributionData> = {
 					cs: 'Zkoumání použitelnosti geologických map prostřednictvím vizualizace sekvenčního grafu: Perspektivy expertů a nováčků'
 				},
 				authors: ['Stanislav Popelka', 'Jiří Komínek', 'Michaela Vojtechovska'],
-				contributionType: 'talk',
+				contributionType: 'presentation',
 				role: 'coauthor',
 				date: '2024-06-06',
-				doi: '10.1145/3649902.3653520'
+				doi: '10.1145/364.9902.3653520',
+				linkToPublication:
+					'exploring-geological-map-usability-through-sequence-chart-visualization-2024/'
 			}
 		]
 	},
@@ -496,7 +503,7 @@ export const events: Record<string, EventContributionData> = {
 					cs: 'Tvorba nástroje pro generování sekvenčních grafů z eye-tracking dat'
 				},
 				authors: ['Michaela Vojtechovska', 'Stanislav Popelka'],
-				contributionType: 'talk',
+				contributionType: 'presentation',
 				role: 'presenter',
 				date: '2023-09-07'
 			}
@@ -530,7 +537,7 @@ export const events: Record<string, EventContributionData> = {
 					cs: 'GazePlotter – nástroj pro vizualizaci sekvencí pohybů očí'
 				},
 				authors: ['Michaela Vojtechovska', 'Stanislav Popelka'],
-				contributionType: 'talk',
+				contributionType: 'presentation',
 				role: 'presenter',
 				date: '2023-08-14',
 				doi: 'https://doi.org/10.5194/ica-abs-6-264-2023'
@@ -565,7 +572,7 @@ export const events: Record<string, EventContributionData> = {
 					cs: 'Vizualizace uživatelského chování v kartografii pomocí GazePlotteru: Nový nástroj pro analýzu sekvencí sledování pohybu očí'
 				},
 				authors: ['Michaela Vojtechovska'],
-				contributionType: 'talk',
+				contributionType: 'presentation',
 				role: 'presenter',
 				date: '2023-04-03',
 				linkToPublication: undefined, // No link to publication provided
@@ -576,4 +583,6 @@ export const events: Record<string, EventContributionData> = {
 	}
 };
 
-export const eventsArray = Object.keys(events).map((key) => new EventDetail(events[key]));
+export const eventsArray = Object.keys(events)
+	.map((key) => new EventDetail(events[key]))
+	.sort((a, b) => (a.dateFrom < b.dateFrom ? 1 : a.dateFrom > b.dateFrom ? -1 : 0));

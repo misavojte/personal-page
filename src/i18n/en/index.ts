@@ -101,30 +101,35 @@ const en = {
 			'List of conferences where my collegues and I presented our research. I am either a speaker or a co-author of the presented work.',
 		item: {
 			detail: 'Conference detail',
-			propertiesTitle: 'Conference properties',
+			propertiesTitle: 'About conference',
 			organizer: 'Organizer',
 			from: 'Date from',
 			to: 'Date to',
 			location: 'Location',
-			originalLanguage: 'Conference language'
+			originalLanguage: 'Language',
+			role: {
+				presenter: 'Presenter',
+				coauthor: 'Co-author',
+				copresenter: 'Co-presenter'
+			},
+			type: {
+				poster: 'Poster',
+				presentation: 'Presentation',
+				workshop: 'Workshop'
+			}
 		},
 		output: {
 			title: 'Conference outputs',
 			description:
 				'List of outputs from me and my colleagues, mostly presentations and posters, from the conference. Some of them are available as proceedings papers.',
 			table: {
+				title: 'List of outputs',
 				apa: 'Output item',
 				conference: 'Conference',
 				publication: 'Publication',
 				conferenceAvailable: 'See Conference',
 				publicationAvailable: 'See Publication',
 				nonExisting: 'No'
-			},
-			type: {
-				description: 'Output type',
-				poster: 'Poster',
-				presentation: 'Presentation',
-				workshop: 'Workshop'
 			}
 		}
 	}
