@@ -11,8 +11,8 @@ const cs = {
 	},
 	hero: {
 		title: 'Michaela Vojtěchovská',
-		subtitle:
-			'Výzkumnice a programátorka v oblasti kognitivních věd se zaměřením na eye-tracking a ovládání aplikací zrakem'
+		subtitle: 'Eye-tracking výzkumnice',
+		contact: 'Kontaktujte mě'
 	},
 	bibliography: {
 		title: 'Bibliografie',

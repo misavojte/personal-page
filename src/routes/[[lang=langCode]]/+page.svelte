@@ -1,7 +1,7 @@
 <script lang="ts">
 	import BibliographyPreview from '$lib/BibliographyPreview.svelte';
 	import Contact from '$lib/Contact.svelte';
-	import Hero from '$lib/Hero.svelte';
+	import HeaderHero from '$lib/HeaderHero.svelte';
 	import LandingEducation from '$lib/LandingEducation.svelte';
 	import { getLatestPublications } from '$lib/service/bibliographyService';
 	import { getPersonalSchema, wrapInJsonLd } from '$lib/service/jsonSchemaService';
@@ -23,7 +23,7 @@
 	{@html jsonScheme}
 </svelte:head>
 
-<Hero />
+<HeaderHero />
 <BibliographyPreview items={bibliography} title={$LL.bibliography.latest()} />
 <LandingEducation />
 <Contact />

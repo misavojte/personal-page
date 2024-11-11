@@ -46,9 +46,13 @@ type RootTranslation = {
 		 */
 		title: string
 		/**
-		 * R​e​s​e​a​r​c​h​e​r​ ​a​n​d​ ​s​o​f​t​w​a​r​e​ ​e​n​g​i​n​e​e​r​ ​i​n​ ​c​o​g​n​i​t​i​v​e​ ​s​c​i​e​n​c​e​s​ ​w​i​t​h​ ​f​o​c​u​s​ ​o​n​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​a​n​d​ ​g​a​z​e​-​b​a​s​e​d​ ​i​n​t​e​r​a​c​t​i​o​n​s
+		 * E​y​e​-​t​r​a​c​k​i​n​g​ ​r​e​s​e​a​r​c​h​e​r
 		 */
 		subtitle: string
+		/**
+		 * C​o​n​n​e​c​t​ ​w​i​t​h​ ​m​e
+		 */
+		contact: string
 	}
 	bibliography: {
 		/**
@@ -441,9 +445,13 @@ export type TranslationFunctions = {
 		 */
 		title: () => LocalizedString
 		/**
-		 * Researcher and software engineer in cognitive sciences with focus on eye-tracking and gaze-based interactions
+		 * Eye-tracking researcher
 		 */
 		subtitle: () => LocalizedString
+		/**
+		 * Connect with me
+		 */
+		contact: () => LocalizedString
 	}
 	bibliography: {
 		/**

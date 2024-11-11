@@ -12,8 +12,8 @@ const en = {
 	},
 	hero: {
 		title: 'Michaela Vojtechovska',
-		subtitle:
-			'Researcher and software engineer in cognitive sciences with focus on eye-tracking and gaze-based interactions'
+		subtitle: 'Eye-tracking researcher',
+		contact: 'Connect with me'
 	},
 	bibliography: {
 		title: 'Bibliography',
