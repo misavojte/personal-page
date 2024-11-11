@@ -21,42 +21,42 @@
 		{ label: $LL.events.item.detail() }
 	]}
 />
-<P class="-mt-12 mb-24" color="text-gray-600 dark:text-gray-400" size="2xl">
+<P class="-mt-12 mb-24" color="text-neutral-600 dark:text-neutral-400" size="2xl">
 	{eventItem.description[$locale]}
 </P>
 <Section title={$LL.events.item.propertiesTitle()}>
 	<ul>
 		<!-- 		<LayoutPropertyLine>
 			<svelte:fragment slot="left">
-				<UsersOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
+				<UsersOutline class="w-6 h-6 text-neutral-500 dark:text-neutral-400" />
 				<span class="ms-2">{$LL.events.item.organizer()}</span>
 			</svelte:fragment>
 			<svelte:fragment slot="right">{eventItem.organizer}</svelte:fragment>
 		</LayoutPropertyLine> -->
 		<LayoutPropertyLine>
 			<svelte:fragment slot="left">
-				<ClockOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
+				<ClockOutline class="w-6 h-6 text-neutral-500 dark:text-neutral-400" />
 				<span class="ms-2">{$LL.events.item.from()}</span>
 			</svelte:fragment>
 			<svelte:fragment slot="right">{dateFormatter(eventItem.dateFrom, $locale)}</svelte:fragment>
 		</LayoutPropertyLine>
 		<LayoutPropertyLine>
 			<svelte:fragment slot="left">
-				<ClockOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
+				<ClockOutline class="w-6 h-6 text-neutral-500 dark:text-neutral-400" />
 				<span class="ms-2">{$LL.events.item.to()}</span>
 			</svelte:fragment>
 			<svelte:fragment slot="right">{dateFormatter(eventItem.dateTo, $locale)}</svelte:fragment>
 		</LayoutPropertyLine>
 		<LayoutPropertyLine>
 			<svelte:fragment slot="left">
-				<LanguageOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
+				<LanguageOutline class="w-6 h-6 text-neutral-500 dark:text-neutral-400" />
 				<span class="ms-2">{$LL.events.item.originalLanguage()}</span>
 			</svelte:fragment>
 			<svelte:fragment slot="right">{$LL.locale[eventItem.lang]()}</svelte:fragment>
 		</LayoutPropertyLine>
 		<LayoutPropertyLine>
 			<svelte:fragment slot="left">
-				<MapPinOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
+				<MapPinOutline class="w-6 h-6 text-neutral-500 dark:text-neutral-400" />
 				<span class="ms-2">{$LL.events.item.location()}</span>
 			</svelte:fragment>
 			<svelte:fragment slot="right">{eventItem.location[$locale]}</svelte:fragment>

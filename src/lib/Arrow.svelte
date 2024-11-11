@@ -6,17 +6,19 @@
 <div
 	class="{classList
 		? classList
-		: ''} w-14 h-14 transition-all duration-300 inline-flex relative rounded-full items-center justify-center border border-gray-300 dark:border-gray-700 group flex-grow-0 flex-shrink-0"
+		: ''} w-14 h-14 transition-all duration-300 inline-flex relative rounded-full items-center justify-center border border-neutral-300 dark:border-neutral-700 group flex-grow-0 flex-shrink-0"
 >
 	<!-- div line with height 1px -->
-	<div class="bg-gray-300 transition-all dark:bg-gray-700 absolute line-main duration-200"></div>
-	<!-- div line with height 1px -->
 	<div
-		class="bg-gray-300 transition-all dark:bg-gray-700 absolute line-diagonal-upper duration-200"
+		class="bg-neutral-300 transition-all dark:bg-neutral-700 absolute line-main duration-200"
 	></div>
 	<!-- div line with height 1px -->
 	<div
-		class="bg-gray-300 transition-all dark:bg-gray-700 absolute line-diagonal-lower duration-200"
+		class="bg-neutral-300 transition-all dark:bg-neutral-700 absolute line-diagonal-upper duration-200"
+	></div>
+	<!-- div line with height 1px -->
+	<div
+		class="bg-neutral-300 transition-all dark:bg-neutral-700 absolute line-diagonal-lower duration-200"
 	></div>
 </div>
 

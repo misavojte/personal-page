@@ -7,7 +7,7 @@
 
 <li class="ms-4 mb-4 p-4">
 	<div
-		class="absolute w-3 h-3 bg-gray-200 rounded-full mt-1.5 -start-1.5 border border-white dark:border-gray-900 dark:bg-gray-700"
+		class="absolute w-3 h-3 bg-neutral-200 rounded-full mt-1.5 -start-1.5 border border-white dark:border-neutral-900 dark:bg-neutral-700"
 	></div>
 	<section>
 		<h3 class="text-lg font-semibold">
@@ -15,13 +15,19 @@
 		</h3>
 		<ul>
 			<li>
-				<span class="font-normal leading-none text-gray-500 dark:text-gray-500">{description}</span>
+				<span class="font-normal leading-none text-neutral-500 dark:text-neutral-500"
+					>{description}</span
+				>
 			</li>
 			<li>
-				<span class="font-normal leading-none text-gray-500 dark:text-gray-500">{location}</span>
+				<span class="font-normal leading-none text-neutral-500 dark:text-neutral-500"
+					>{location}</span
+				>
 			</li>
 			<li>
-				<time class="mb-1 font-normal leading-none text-gray-500 dark:text-gray-500">{date}</time>
+				<time class="mb-1 font-normal leading-none text-neutral-500 dark:text-neutral-500"
+					>{date}</time
+				>
 			</li>
 		</ul>
 	</section>

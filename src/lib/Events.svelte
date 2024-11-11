@@ -12,7 +12,7 @@
 	items={[{ href: $LL.LINK('/'), label: $LL.hero.title() }, { label: $LL.events.title() }]}
 />
 <div class="mb-24">
-	<P class="-mt-12 mb-7" color="text-gray-600 dark:text-gray-400" size="2xl">
+	<P class="-mt-12 mb-7" color="text-neutral-600 dark:text-neutral-400" size="2xl">
 		{$LL.events.description()}
 	</P>
 	<ButtonLink href={$LL.LINK('/conferences/outputs')}>

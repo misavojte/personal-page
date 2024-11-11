@@ -4,7 +4,6 @@
 	import { locale } from '../i18n/i18n-svelte';
 	import type { BibliographyItemParsed } from './service/bibliographyService';
 	import LayoutPreview from './LayoutPreview.svelte';
-	import ButtonLink from './ButtonLink.svelte';
 
 	export let item: BibliographyItemParsed;
 
@@ -38,6 +37,8 @@
 		{item.title[$locale]}
 	</a>
 	<div slot="content">
-		<P color="text-inherit" class="mb-4">{item.description[$locale]}</P>
+		<p class="mb-1">
+			{item.description[$locale]}
+		</p>
 	</div>
 </LayoutPreview>

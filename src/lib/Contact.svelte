@@ -18,7 +18,7 @@
 					target="_blank"
 					slot="right"
 					rel="noopener noreferrer"
-					class="font-normal text-gray-500 dark:text-gray-400 text-md hover:text-neutral-900 dark:hover:text-white"
+					class="font-normal text-neutral-500 dark:text-neutral-400 text-md hover:text-neutral-900 dark:hover:text-white"
 				>
 					{shortHref}
 				</a>

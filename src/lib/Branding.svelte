@@ -2,13 +2,14 @@
 	import LL from '../i18n/i18n-svelte';
 </script>
 
-<a class="flex gap-2 z-50 shrink-0 select-none" href={$LL.LINK('/')}>
+<a class="flex gap-2 z-50 shrink-0 select-none items-center" href={$LL.LINK('/')}>
 	<svg
 		xmlns="http://www.w3.org/2000/svg"
-		class="w-6 h-6"
+		class="w-6 h-6 text-primary"
 		width="100"
 		height="100"
 		version="1.0"
+		fill="currentColor"
 		viewBox="0 0 75 75"
 		><defs
 			><clipPath id="a"><path d="M5 7h49v61H5Zm0 0" /></clipPath><clipPath id="b"
@@ -27,28 +28,22 @@
 		><g clip-path="url(#a)"
 			><g clip-path="url(#b)"
 				><g clip-path="url(#c)"
-					><path
-						fill="#ff914d"
-						d="m21.438 7.508 31.757 55.297-27.648 15.879-31.758-55.297Zm0 0"
-					/></g
+					><path d="m21.438 7.508 31.757 55.297-27.648 15.879-31.758-55.297Zm0 0" /></g
 				></g
 			></g
 		><g clip-path="url(#d)"
 			><g clip-path="url(#e)"
 				><g clip-path="url(#f)"
-					><path
-						fill="#ff914d"
-						d="M21.898 62.871 53.516 7.492l27.691 15.813-31.621 55.379Zm0 0"
-					/></g
+					><path d="M21.898 62.871 53.516 7.492l27.691 15.813-31.621 55.379Zm0 0" /></g
 				></g
 			></g
 		></svg
 	>
-	<div class="text-gray-700 dark:text-gray-300">
-		<div class="text-lg font-bold leading-none inline-flex items-center">
+	<div class="text-neutral-700 dark:text-neutral-300 flex flex-col">
+		<div class="text-sm font-semibold leading-none inline-flex items-center">
 			{$LL.branding.title()}
 		</div>
-		<div class="text-xs font-normal leading-none text-gray-500 dark:text-gray-400 -mt-0.5">
+		<div class="text-xs font-normal leading-none">
 			{$LL.branding.subtitle()}
 		</div>
 	</div>

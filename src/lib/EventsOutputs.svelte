@@ -20,7 +20,7 @@
 		{ label: $LL.events.output.title() }
 	]}
 />
-<P class="-mt-12 mb-24" color="text-gray-600 dark:text-gray-400" size="2xl">
+<P class="-mt-12 mb-24" color="text-neutral-600 dark:text-neutral-400" size="2xl">
 	{$LL.events.output.description()}
 </P>
 <Section title={$LL.events.output.table.title()}>

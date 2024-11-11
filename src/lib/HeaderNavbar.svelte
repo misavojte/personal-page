@@ -36,35 +36,32 @@
 </script>
 
 <div
-	class="flex ml-auto gap-4 items-center relative md:hidden z-50 shrink-0 w-fit"
+	class="flex ml-auto gap-4 items-center relative z-50 shrink-0 w-fit fixed"
 	data-dropdown-toggle="dropdown-menu"
-	class:fixed={open}
 >
 	<HeaderNavbarHamburger bind:open on:click={handleHambugerClick} />
 </div>
 
 <nav
 	data-dropdown-toggle="dropdown-menu"
-	class="transition-all md:transition-none z-10 duration-300 w-full left-0 {open
+	class="transition-all z-10 duration-300 w-full left-0 pt-4 {open
 		? ''
-		: 'max-md:opacity-0 max-md:-translate-y-full'} max-md:absolute max-md:z-10 max-md:top-full max-md:p-4"
+		: 'opacity-0 -translate-y-full'} absolute top-full"
 >
 	<ul
-		class="flex max-md:flex-col max-md:justify-center items-center gap-x-4 w-full mx-auto bg-white dark:bg-neutral-900 max-md:rounded-lg max-md:border max-md:border-gray-200 max-md:dark:border-gray-800 justify-end"
+		class="flex flex-col justify-center items-center gap-x-4 w-full mx-auto bg-white dark:bg-neutral-900 rounded-lg border border-neutral-200 dark:border-neutral-800 justify-end"
 	>
 		{#each navItems as { name, href }, i}
-			<li
-				class="p-4 max-md:border-b max-md:border-gray-100 dark:max-md:border-gray-800 max-md:w-full max-md:text-center"
-			>
+			<li class="p-4 border-b border-neutral-100 dark:border-neutral-800 w-full text-center">
 				<a
 					{href}
-					class="text-gray-700 dark:text-gray-300 hover:text-orange-400 dark:hover:text-orange-400 font-semibold"
+					class="text-neutral-700 dark:text-neutral-300 hover:text-orange-400 dark:hover:text-orange-400 font-semibold"
 				>
 					{name}
 				</a>
 			</li>
 		{/each}
-		<li class="flex items-center justify-center gap-4 w-full md:w-fit">
+		<li class="flex items-center justify-center gap-4 w-full">
 			<HeaderNavbarLanguage />
 			<HeaderSwitchDark />
 		</li>

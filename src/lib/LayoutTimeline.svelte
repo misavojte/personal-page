@@ -1,3 +1,3 @@
-<ol class="relative border-s border-gray-200 dark:border-gray-700">
+<ol class="relative border-s border-neutral-200 dark:border-neutral-700">
 	<slot></slot>
 </ol>

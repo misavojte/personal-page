@@ -24,7 +24,7 @@
 		</div>
 		<a
 			href={socials[0].href}
-			class="text-neutral-100 text-lg sm:text-xl underline hover:text-neutral-300 inline-flex leading-none"
+			class="dark:text-neutral-100 text-neutral-800 text-lg sm:text-xl underline hover:text-neutral-500 inline-flex leading-none dark:hover:text-neutral-300"
 		>
 			{socials[0].shortHref}
 		</a>
@@ -43,7 +43,7 @@
 		</div>
 		<a
 			href={socials[1].href}
-			class="text-neutral-100 text-lg sm:text-xl underline hover:text-neutral-300 block whitespace-nowrap overflow-hidden text-ellipsis max-w-[calc(100%-2rem)]"
+			class="dark:text-neutral-100 text-neutral-800 text-lg sm:text-xl underline hover:text-neutral-500 block whitespace-nowrap overflow-hidden text-ellipsis max-w-[calc(100%-2rem)] dark:hover:text-neutral-300"
 			target="_blank"
 			rel="noopener"
 		>

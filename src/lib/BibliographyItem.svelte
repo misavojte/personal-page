@@ -46,35 +46,35 @@
 		{ label: $LL.bibliography.item.detail() }
 	]}
 />
-<P class="-mt-12 mb-24" color="text-gray-600 dark:text-gray-400" size="2xl">
+<P class="-mt-12 mb-24" color="text-neutral-600 dark:text-neutral-400" size="2xl">
 	{description[$locale]}
 </P>
 <Section title={$LL.bibliography.item.propertiesTitle()}>
 	<ul>
 		<LayoutPropertyLine>
 			<svelte:fragment slot="left">
-				<UsersOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
+				<UsersOutline class="w-6 h-6 text-neutral-500 dark:text-neutral-400" />
 				<span class="ms-2">{$LL.bibliography.item.authors()}</span>
 			</svelte:fragment>
 			<svelte:fragment slot="right">{shortAuthors}</svelte:fragment>
 		</LayoutPropertyLine>
 		<LayoutPropertyLine>
 			<svelte:fragment slot="left">
-				<ClockOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
+				<ClockOutline class="w-6 h-6 text-neutral-500 dark:text-neutral-400" />
 				<span class="ms-2">{$LL.bibliography.item.year()}</span>
 			</svelte:fragment>
 			<svelte:fragment slot="right">{year}</svelte:fragment>
 		</LayoutPropertyLine>
 		<LayoutPropertyLine>
 			<svelte:fragment slot="left">
-				<LanguageOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
+				<LanguageOutline class="w-6 h-6 text-neutral-500 dark:text-neutral-400" />
 				<span class="ms-2">{$LL.bibliography.item.originalLanguage()}</span>
 			</svelte:fragment>
 			<svelte:fragment slot="right">{$LL.locale[lang]()}</svelte:fragment>
 		</LayoutPropertyLine>
 		<LayoutPropertyLine>
 			<svelte:fragment slot="left">
-				<BookOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
+				<BookOutline class="w-6 h-6 text-neutral-500 dark:text-neutral-400" />
 				<span class="ms-2">{$LL.bibliography.item.journal()}</span>
 			</svelte:fragment>
 			<svelte:fragment slot="right">{journal}</svelte:fragment>
@@ -84,7 +84,7 @@
 </Section>
 <Section title={$LL.bibliography.item.abstract()}>
 	<div class="sss">
-		<P class="mb-3 sss" color="text-gray-700 dark:text-gray-300" size="lg">
+		<P class="mb-3 sss" color="text-neutral-700 dark:text-neutral-300" size="lg">
 			{@html abstract[$locale]}
 		</P>
 	</div>

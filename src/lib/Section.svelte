@@ -10,7 +10,7 @@
 		tag="h2"
 		class="my-6"
 		customSize="text-4xl font-bold"
-		color="text-gray-700 dark:text-gray-200">{title}</Heading
+		color="text-neutral-700 dark:text-neutral-200">{title}</Heading
 	>
 	<div>
 		<slot>No slot content</slot>

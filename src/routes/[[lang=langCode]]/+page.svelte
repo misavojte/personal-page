@@ -2,6 +2,8 @@
 	import BibliographyPreview from '$lib/BibliographyPreview.svelte';
 	import Contact from '$lib/Contact.svelte';
 	import HeaderHero from '$lib/HeaderHero.svelte';
+	import LandingAbout from '$lib/LandingAbout.svelte';
+	import LandingBibliography from '$lib/LandingBibliography.svelte';
 	import LandingEducation from '$lib/LandingEducation.svelte';
 	import { getLatestPublications } from '$lib/service/bibliographyService';
 	import { getPersonalSchema, wrapInJsonLd } from '$lib/service/jsonSchemaService';
@@ -24,6 +26,6 @@
 </svelte:head>
 
 <HeaderHero />
-<BibliographyPreview items={bibliography} title={$LL.bibliography.latest()} />
+<LandingAbout />
+<LandingBibliography items={bibliography} />
 <LandingEducation />
-<Contact />

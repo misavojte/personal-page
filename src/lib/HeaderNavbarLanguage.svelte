@@ -59,14 +59,14 @@
 		type="button"
 		on:click={handleDropdown}
 		data-dropdown-toggle="language-dropdown-menu"
-		class="inline-flex items-center font-medium justify-center text-md cursor-pointer text-gray-700 dark:text-gray-300 hover:text-orange-400 dark:hover:text-orange-400"
+		class="inline-flex items-center font-medium justify-center text-md cursor-pointer text-neutral-700 dark:text-neutral-300 hover:text-orange-400 dark:hover:text-orange-400"
 	>
 		<HeaderNavbarLanguageVector locale={currentLocale} size="5" />
 		{localeDictionary[currentLocale]}
 	</button>
 	<!-- Dropdown -->
 	<div
-		class="z-50 my-4 text-base absolute top-full list-none bg-white divide-y divide-gray-100 rounded-lg dark:bg-gray-700"
+		class="z-50 my-4 text-base absolute top-full list-none bg-white divide-y divide-neutral-100 rounded-lg dark:bg-neutral-700"
 		class:hidden={isHidden}
 		id="language-dropdown-menu"
 	>
@@ -74,7 +74,7 @@
 			<li>
 				<a
 					href={pageLink('en')}
-					class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-white"
+					class="block px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-600 dark:hover:text-white"
 					role="menuitem"
 				>
 					<div class="inline-flex items-center">
@@ -86,7 +86,7 @@
 			<li>
 				<a
 					href={pageLink('cs')}
-					class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-white"
+					class="block px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-600 dark:hover:text-white"
 					role="menuitem"
 				>
 					<div class="inline-flex items-center">

@@ -15,7 +15,7 @@
 	<Heading
 		tag="h1"
 		class="my-6"
-		color="text-gray-700 dark:text-gray-300"
+		color="text-neutral-700 dark:text-neutral-300"
 		customSize="text-4xl font-bold  md:text-4xl lg:text-5xl text-neutral-700">{title}</Heading
 	>
 	<LayoutBreadcrumb {items} />

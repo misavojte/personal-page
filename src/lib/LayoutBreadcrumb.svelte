@@ -19,13 +19,13 @@
 <Breadcrumb
 	aria-label="Breadcrumb"
 	solid
-	solidClass="flextext-gray-600 flex-wrap"
+	solidClass="flextext-neutral-600 flex-wrap"
 	olClass="inline-flex items-center flex-wrap gap-2"
 >
 	{#each items as { label, href }, index (index)}
 		{#if href}
 			<BreadcrumbItem
-				homeClass="inline-flex shrink-0 items-center text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+				homeClass="inline-flex shrink-0 items-center text-sm font-medium text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
 				{href}
 				home={index === 0}
 			>
@@ -33,7 +33,7 @@
 			</BreadcrumbItem>
 		{:else}
 			<BreadcrumbItem
-				spanClass="ms-1 text-sm font-medium text-gray-400 md:ms-2 dark:text-gray-400 text-wrap"
+				spanClass="ms-1 text-sm font-medium text-neutral-400 md:ms-2 dark:text-neutral-400 text-wrap"
 				>{label}</BreadcrumbItem
 			>
 		{/if}

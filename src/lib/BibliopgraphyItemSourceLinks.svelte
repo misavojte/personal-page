@@ -11,7 +11,7 @@
 
 <LayoutPropertyLine>
 	<svelte:fragment slot="left">
-		<LinkOutline class="w-6 h-6 text-gray-500 dark:text-gray-400" />
+		<LinkOutline class="w-6 h-6 text-neutral-500 dark:text-neutral-400" />
 		<span class="ms-2">{$LL.bibliography.item.links()}</span>
 	</svelte:fragment>
 	<ul class="inline-flex gap-x-2" slot="right">

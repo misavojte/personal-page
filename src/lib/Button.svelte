@@ -8,7 +8,7 @@
 	aria-label={name}
 	on:click
 	class="{isIcon ? 'aspect-square' : 'h-12 w-fit'}
-    bg-orange-400 inline-flex items-center text-white h-12 w-fit font-bold py-2 px-4 rounded-md hover:bg-orange-500 dark:text-black"
+    bg-primary inline-flex items-center text-white h-12 w-fit font-bold py-2 px-4 rounded-md hover:bg-opacity-85"
 >
 	<slot>No slot content</slot>
 </button>
