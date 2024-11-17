@@ -1,6 +1,7 @@
 <script>
-	import { Heading } from 'flowbite-svelte';
-	import LayoutBreadcrumb from './LayoutBreadcrumb.svelte';
+	import Title from './Layout/Title.svelte';
+	import Container from './Layout/Container.svelte';
+	import Breadcrumb from './Layout/Breadcrumb.svelte';
 
 	export let title = 'No title provided';
 
@@ -11,12 +12,9 @@
 	];
 </script>
 
-<div class="my-12 mb-24">
-	<Heading
-		tag="h1"
-		class="my-6"
-		color="text-neutral-700 dark:text-neutral-300"
-		customSize="text-4xl font-bold  md:text-4xl lg:text-5xl text-neutral-700">{title}</Heading
-	>
-	<LayoutBreadcrumb {items} />
-</div>
+<Container>
+	<div class="mt-20 mb-6 pb-2 border-b border-primary">
+		<Title>{title}</Title>
+		<Breadcrumb {items} />
+	</div>
+</Container>

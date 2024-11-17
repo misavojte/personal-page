@@ -15,11 +15,15 @@ const en = {
 		subtitle: 'Eye-tracking researcher',
 		contact: 'Connect with me'
 	},
+	pagination: {
+		title: 'Page {0} of {1}'
+	},
 	bibliography: {
 		title: 'Bibliography',
 		more: 'More publications',
 		latest: 'Latest publications',
 		seeMore: 'See more',
+		subtitle: 'List of academic publications',
 		description:
 			'Academic publications, from conference papers to journal articles, where I am an author or co-author. I write mostly on eye-tracking or technological aspects of cognitive sciences.',
 		item: {

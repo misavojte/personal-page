@@ -3,20 +3,28 @@
 	import EventsPreview from './EventsPreview.svelte';
 	import LL from '../i18n/i18n-svelte';
 	import LayoutPageHeading from './LayoutPageHeading.svelte';
-	import { P } from 'flowbite-svelte';
 	import ButtonLink from './ButtonLink.svelte';
+	import Container from './Layout/Container.svelte';
+	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
+	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
+	import PageHeadingInfo from './Layout/PageHeadingInfo.svelte';
 </script>
 
-<LayoutPageHeading
+<PageHeadingInfo
 	title={$LL.events.title()}
 	items={[{ href: $LL.LINK('/'), label: $LL.hero.title() }, { label: $LL.events.title() }]}
-/>
-<div class="mb-24">
-	<P class="-mt-12 mb-7" color="text-neutral-600 dark:text-neutral-400" size="2xl">
+>
+	<span class="block mb-6">
 		{$LL.events.description()}
-	</P>
-	<ButtonLink href={$LL.LINK('/conferences/outputs')}>
+	</span>
+	<ButtonLink size="sm" href={$LL.LINK('/conferences/outputs')}>
 		{$LL.events.output.goTo()}
 	</ButtonLink>
-</div>
-<EventsPreview conferences={eventsArray} />
+</PageHeadingInfo>
+<section class="mb-24 mt-24">
+	<Container>
+		<TitleSectionFact margin={false}>{$LL.events.listTitle()}</TitleSectionFact>
+		<TitleSectionCatchphrase>{$LL.pagination.title(1, 1)}</TitleSectionCatchphrase>
+		<EventsPreview conferences={eventsArray} />
+	</Container>
+</section>

@@ -54,6 +54,14 @@ type RootTranslation = {
 		 */
 		contact: string
 	}
+	pagination: {
+		/**
+		 * P​a​g​e​ ​{​0​}​ ​o​f​ ​{​1​}
+		 * @param {unknown} 0
+		 * @param {unknown} 1
+		 */
+		title: RequiredParams<'0' | '1'>
+	}
 	bibliography: {
 		/**
 		 * B​i​b​l​i​o​g​r​a​p​h​y
@@ -71,6 +79,10 @@ type RootTranslation = {
 		 * S​e​e​ ​m​o​r​e
 		 */
 		seeMore: string
+		/**
+		 * L​i​s​t​ ​o​f​ ​a​c​a​d​e​m​i​c​ ​p​u​b​l​i​c​a​t​i​o​n​s
+		 */
+		subtitle: string
 		/**
 		 * A​c​a​d​e​m​i​c​ ​p​u​b​l​i​c​a​t​i​o​n​s​,​ ​f​r​o​m​ ​c​o​n​f​e​r​e​n​c​e​ ​p​a​p​e​r​s​ ​t​o​ ​j​o​u​r​n​a​l​ ​a​r​t​i​c​l​e​s​,​ ​w​h​e​r​e​ ​I​ ​a​m​ ​a​n​ ​a​u​t​h​o​r​ ​o​r​ ​c​o​-​a​u​t​h​o​r​.​ ​I​ ​w​r​i​t​e​ ​m​o​s​t​l​y​ ​o​n​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​o​r​ ​t​e​c​h​n​o​l​o​g​i​c​a​l​ ​a​s​p​e​c​t​s​ ​o​f​ ​c​o​g​n​i​t​i​v​e​ ​s​c​i​e​n​c​e​s​.
 		 */
@@ -549,6 +561,12 @@ export type TranslationFunctions = {
 		 */
 		contact: () => LocalizedString
 	}
+	pagination: {
+		/**
+		 * Page {0} of {1}
+		 */
+		title: (arg0: unknown, arg1: unknown) => LocalizedString
+	}
 	bibliography: {
 		/**
 		 * Bibliography
@@ -566,6 +584,10 @@ export type TranslationFunctions = {
 		 * See more
 		 */
 		seeMore: () => LocalizedString
+		/**
+		 * List of academic publications
+		 */
+		subtitle: () => LocalizedString
 		/**
 		 * Academic publications, from conference papers to journal articles, where I am an author or co-author. I write mostly on eye-tracking or technological aspects of cognitive sciences.
 		 */

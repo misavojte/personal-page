@@ -19,9 +19,9 @@
 <LayoutPreview {tags}>
 	<span slot="title" class="select-none">{contribution.title[$locale]}</span>
 	<div slot="content">
-		<div class="mb-2">
+		<p class="mb-2 leading-snug text-neutral-600 dark:text-neutral-400 text-sm">
 			{contribution.apa}
-		</div>
+		</p>
 		{#if contribution.linkToPublication || (contribution.eventShortTitle && contribution.eventSlug && showLinkToEvent)}
 			<div class="flex gap-x-2 items-center text-sm select-none mt-5">
 				{#if contribution.eventShortTitle && contribution.eventSlug && showLinkToEvent}

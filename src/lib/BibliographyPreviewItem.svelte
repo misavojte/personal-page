@@ -29,7 +29,7 @@
 		return formattedName;
 	}
 
-	$: tags = [authorsShortened, item.year.toString(), item.journal];
+	$: tags = [authorsShortened, item.year.toString()];
 </script>
 
 <LayoutPreview {tags}>

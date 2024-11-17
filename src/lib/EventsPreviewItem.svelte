@@ -18,5 +18,11 @@
 	<a slot="title" href={$LL.LINK(`/conferences/${conference.slug}`)} class="hover:underline">
 		{conference.title[$locale]}
 	</a>
+	<p>
+		{conference.location[$locale]} - {dateFormatter(conference.dateFrom, $locale)} - {dateFormatter(
+			conference.dateTo,
+			$locale
+		)}
+	</p>
 	<P slot="content" color="text-inherit">{conference.description[$locale]}</P>
 </LayoutPreview>
