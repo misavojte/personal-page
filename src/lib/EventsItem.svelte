@@ -28,8 +28,8 @@
 </PageHeadingInfo>
 <Container>
 	<section class="mt-24 pb-8 mb-8 border-b border-primary">
-		<TitleSectionFact margin={false}>{$LL.events.item.detail()}</TitleSectionFact>
-		<TitleSectionCatchphrase>{$LL.events.latest()}</TitleSectionCatchphrase>
+		<TitleSectionFact margin={false}>{$LL.events.item.propertiesTitle()}</TitleSectionFact>
+		<TitleSectionCatchphrase>{$LL.events.item.propertiesCatchphrase()}</TitleSectionCatchphrase>
 		<ul>
 			<!-- 		<LayoutPropertyLine>
 			<svelte:fragment slot="left">

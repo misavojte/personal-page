@@ -7,7 +7,12 @@ const cs = {
 	},
 	home: 'Domů',
 	footer: {
-		text: '©{0} Vojtěchovská. Všechna práva vyhrazena.'
+		text: '©{0} Vojtěchovská. Všechna práva vyhrazena.',
+		colleagues: 'Podívejte se na práci mých skvělých kolegů:',
+		links: {
+			1: 'Markéta Muczková (rozhodování, kognitivní zkreslení, EEG)',
+			2: 'Stanislav Popelka (eye-tracking, kognitivní kartografie)'
+		}
 	},
 	hero: {
 		title: 'Michaela Vojtěchovská',
@@ -35,7 +40,9 @@ const cs = {
 			originalSource: 'Původní zdroj',
 			propertiesTitle: 'Vlastnosti publikace',
 			otherPublications: 'Prohlédnout ostatní',
-			originalLanguage: 'Původní jazyk'
+			originalLanguage: 'Původní jazyk',
+			propertiesCatchphrase: 'O článku',
+			otherPublicationsCatchphrase: 'Prozkoumejte další mé články'
 		},
 		list: {
 			title: 'Seznam publikací'
@@ -106,7 +113,8 @@ const cs = {
 			'Seznam konferencí, kde jsem já a moji kolegové prezentovali náš výzkum. V uvedených konferencích jsem buď řečnice, nebo spoluatorka prezentované práce.',
 		item: {
 			detail: 'Detail konference',
-			propertiesTitle: 'O konferenci',
+			propertiesTitle: 'Detail konference',
+			propertiesCatchphrase: 'Více o konferenci',
 			organizer: 'Organizátor',
 			from: 'Datum od',
 			to: 'Datum do',

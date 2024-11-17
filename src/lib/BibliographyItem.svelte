@@ -54,8 +54,10 @@
 
 <section class="mt-24 mb-24">
 	<Container>
-		<TitleSectionFact margin={false}>{$LL.bibliography.item.detail()}</TitleSectionFact>
-		<TitleSectionCatchphrase>{$LL.bibliography.latest()}</TitleSectionCatchphrase>
+		<TitleSectionFact margin={false}>{$LL.bibliography.item.propertiesTitle()}</TitleSectionFact>
+		<TitleSectionCatchphrase
+			>{$LL.bibliography.item.propertiesCatchphrase()}</TitleSectionCatchphrase
+		>
 		<ul class="pb-8 mb-8 border-b border-primary">
 			<section class="mb-2 mt-4">
 				<TitleSectionSub>{$LL.bibliography.item.authors()}</TitleSectionSub>
@@ -125,9 +127,13 @@
 		{@html abstract[$locale]}
 	</Container>
 </section>
-<ContainerLarge>
+<Container>
+	<TitleSectionFact margin={false}>{$LL.bibliography.item.otherPublications()}</TitleSectionFact>
+	<TitleSectionCatchphrase
+		>{$LL.bibliography.item.otherPublicationsCatchphrase()}</TitleSectionCatchphrase
+	>
 	<BibliographyPreview items={newestThreePublicationsThatAreNotThis} />
-</ContainerLarge>
+</Container>
 <div class="mb-24"></div>
 
 <style>

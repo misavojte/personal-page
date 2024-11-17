@@ -8,7 +8,12 @@ const en = {
 		subtitle: 'Eye-tracking & cartography'
 	},
 	footer: {
-		text: '©{0} Vojtechovska. All rights reserved.'
+		text: '©{0} Vojtechovska. All rights reserved.',
+		colleagues: 'Check out my great colleagues:',
+		links: {
+			1: 'Markéta Muczková (decision-making, cognitive bias, EEG)',
+			2: 'Stanislav Popelka (eye-tracking, cognitive cartography)'
+		}
 	},
 	hero: {
 		title: 'Michaela Vojtechovska',
@@ -35,7 +40,9 @@ const en = {
 			links: 'Links to the full text',
 			originalSource: 'Original source',
 			propertiesTitle: 'Publication properties',
-			otherPublications: 'See others',
+			propertiesCatchphrase: 'About the article',
+			otherPublications: 'See other publications',
+			otherPublicationsCatchphrase: 'Explore my other articles',
 			originalLanguage: 'Original language'
 		},
 		list: {
@@ -107,7 +114,8 @@ const en = {
 			'List of conferences where my collegues and I presented our research. I am either a speaker or a co-author of the presented work.',
 		item: {
 			detail: 'Conference detail',
-			propertiesTitle: 'About conference',
+			propertiesTitle: 'Conference details',
+			propertiesCatchphrase: 'About the conference',
 			organizer: 'Organizer',
 			from: 'Date from',
 			to: 'Date to',

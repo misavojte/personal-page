@@ -121,9 +121,17 @@ type RootTranslation = {
 			 */
 			propertiesTitle: string
 			/**
-			 * S​e​e​ ​o​t​h​e​r​s
+			 * A​b​o​u​t​ ​t​h​e​ ​a​r​t​i​c​l​e
+			 */
+			propertiesCatchphrase: string
+			/**
+			 * S​e​e​ ​o​t​h​e​r​ ​p​u​b​l​i​c​a​t​i​o​n​s
 			 */
 			otherPublications: string
+			/**
+			 * E​x​p​l​o​r​e​ ​m​y​ ​o​t​h​e​r​ ​a​r​t​i​c​l​e​s
+			 */
+			otherPublicationsCatchphrase: string
 			/**
 			 * O​r​i​g​i​n​a​l​ ​l​a​n​g​u​a​g​e
 			 */
@@ -327,9 +335,13 @@ type RootTranslation = {
 			 */
 			detail: string
 			/**
-			 * A​b​o​u​t​ ​c​o​n​f​e​r​e​n​c​e
+			 * C​o​n​f​e​r​e​n​c​e​ ​d​e​t​a​i​l​s
 			 */
 			propertiesTitle: string
+			/**
+			 * A​b​o​u​t​ ​t​h​e​ ​c​o​n​f​e​r​e​n​c​e
+			 */
+			propertiesCatchphrase: string
 			/**
 			 * O​r​g​a​n​i​z​e​r
 			 */
@@ -626,9 +638,17 @@ export type TranslationFunctions = {
 			 */
 			propertiesTitle: () => LocalizedString
 			/**
-			 * See others
+			 * About the article
+			 */
+			propertiesCatchphrase: () => LocalizedString
+			/**
+			 * See other publications
 			 */
 			otherPublications: () => LocalizedString
+			/**
+			 * Explore my other articles
+			 */
+			otherPublicationsCatchphrase: () => LocalizedString
 			/**
 			 * Original language
 			 */
@@ -832,9 +852,13 @@ export type TranslationFunctions = {
 			 */
 			detail: () => LocalizedString
 			/**
-			 * About conference
+			 * Conference details
 			 */
 			propertiesTitle: () => LocalizedString
+			/**
+			 * About the conference
+			 */
+			propertiesCatchphrase: () => LocalizedString
 			/**
 			 * Organizer
 			 */

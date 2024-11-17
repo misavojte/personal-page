@@ -59,7 +59,7 @@
 		type="button"
 		on:click={handleDropdown}
 		data-dropdown-toggle="language-dropdown-menu"
-		class="inline-flex items-center font-medium justify-center text-md cursor-pointer text-neutral-700 dark:text-neutral-300 hover:text-orange-400 dark:hover:text-orange-400"
+		class="inline-flex items-center font-medium justify-center text-md cursor-pointer text-neutral-700 dark:text-neutral-300 hover:text-primary dark:hover:text-primary"
 	>
 		<HeaderNavbarLanguageVector locale={currentLocale} size="5" />
 		{localeDictionary[currentLocale]}

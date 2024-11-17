@@ -33,7 +33,7 @@
 </script>
 
 <LayoutPreview {tags}>
-	<a href={$LL.LINK(`/bibliography/${item.slug}`)} slot="title" class="select-none hover:underline">
+	<a href={$LL.LINK(`/bibliography/${item.slug}`)} slot="title" class="underline hover:opacity-75">
 		{item.title[$locale]}
 	</a>
 	<div slot="content">

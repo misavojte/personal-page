@@ -15,7 +15,11 @@
 </script>
 
 <LayoutPreview {tags}>
-	<a slot="title" href={$LL.LINK(`/conferences/${conference.slug}`)} class="hover:underline">
+	<a
+		slot="title"
+		href={$LL.LINK(`/conferences/${conference.slug}`)}
+		class="underline hover:opacity-75"
+	>
 		{conference.title[$locale]}
 	</a>
 	<p>

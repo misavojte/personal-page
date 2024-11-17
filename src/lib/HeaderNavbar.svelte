@@ -55,7 +55,7 @@
 			<li class="p-4 border-b border-neutral-100 dark:border-neutral-800 w-full text-center">
 				<a
 					{href}
-					class="text-neutral-700 dark:text-neutral-300 hover:text-orange-400 dark:hover:text-orange-400 font-semibold"
+					class="text-neutral-700 dark:text-neutral-300 hover:text-primary dark:hover:text-primary font-semibold"
 				>
 					{name}
 				</a>
