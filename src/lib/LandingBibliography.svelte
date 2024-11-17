@@ -14,7 +14,9 @@
 		<TitleSectionFact margin={false}>
 			{$LL.bibliography.title()}
 		</TitleSectionFact>
-		<TitleSectionCatchphrase>Latest scientific articles</TitleSectionCatchphrase>
+		<TitleSectionCatchphrase>
+			{$LL.bibliography.latest()}
+		</TitleSectionCatchphrase>
 		<BibliographyPreview {items} hideButton={false} />
 	</section>
 </ContainerLarge>

@@ -412,6 +412,102 @@ type RootTranslation = {
 			}
 		}
 	}
+	landing: {
+		aboutme: {
+			/**
+			 * A​b​o​u​t​ ​m​e
+			 */
+			title: string
+			/**
+			 * C​o​n​t​r​o​l​l​i​n​g​ ​A​p​p​s​ ​w​i​t​h​ ​E​y​e​s
+			 */
+			subtitle: string
+			/**
+			 * I​ ​s​p​e​c​i​a​l​i​z​e​ ​i​n​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​r​e​s​e​a​r​c​h​,​ ​f​o​c​u​s​i​n​g​ ​o​n​ ​t​h​e​ ​d​e​v​e​l​o​p​m​e​n​t​ ​o​f​ ​w​e​b​ ​a​p​p​l​i​c​a​t​i​o​n​s​ ​e​n​h​a​n​c​e​d​ ​w​i​t​h​ ​g​a​z​e​-​b​a​s​e​d​ ​i​n​t​e​r​a​c​t​i​o​n​s​.​ ​S​u​c​h​ ​a​p​p​l​i​c​a​t​i​o​n​s​ ​c​a​n​ ​b​e​ ​e​i​t​h​e​r​ ​c​o​n​t​r​o​l​l​e​d​ ​b​y​ ​t​h​e​ ​u​s​e​r​'​s​ ​g​a​z​e​ ​o​r​ ​a​d​a​p​t​ ​t​o​ ​i​t​.​ ​I​n​ ​p​s​y​c​h​o​l​o​g​y​ ​e​x​p​e​r​i​m​e​n​t​s​,​ ​t​h​e​y​ ​c​a​n​ ​b​e​ ​u​s​e​d​ ​t​o​ ​s​t​u​d​y​ ​h​u​m​a​n​ ​b​e​h​a​v​i​o​r​ ​a​n​d​ ​c​o​g​n​i​t​i​v​e​ ​p​r​o​c​e​s​s​e​s​.​ ​I​n​ ​c​a​r​t​o​g​r​a​p​h​y​,​ ​t​h​e​y​ ​c​a​n​ ​b​e​ ​u​s​e​d​ ​t​o​ ​i​m​p​r​o​v​e​ ​t​h​e​ ​u​s​a​b​i​l​i​t​y​ ​o​f​ ​m​a​p​s​ ​a​n​d​ ​o​t​h​e​r​ ​g​e​o​s​p​a​t​i​a​l​ ​a​p​p​l​i​c​a​t​i​o​n​s​.
+			 */
+			content: string
+			affiliation: {
+				'1': {
+					/**
+					 * P​a​l​a​c​k​ý​ ​U​n​i​v​e​r​s​i​t​y​ ​O​l​o​m​o​u​c
+					 */
+					title: string
+					/**
+					 * R​e​s​e​a​r​c​h​e​r​ ​a​n​d​ ​P​h​.​D​.​ ​s​t​u​d​e​n​t
+					 */
+					content: string
+				}
+				'2': {
+					/**
+					 * M​a​s​a​r​y​k​ ​U​n​i​v​e​r​s​i​t​y​ ​B​r​n​o
+					 */
+					title: string
+					/**
+					 * R​e​s​e​a​r​c​h​e​r​ ​a​n​d​ ​s​o​f​t​w​a​r​e​ ​d​e​v​e​l​o​p​e​r
+					 */
+					content: string
+				}
+				/**
+				 * A​f​f​i​l​i​a​t​i​o​n
+				 */
+				title: string
+			}
+			focus: {
+				'1': {
+					/**
+					 * E​y​e​-​t​r​a​c​k​i​n​g
+					 */
+					title: string
+					/**
+					 * G​a​z​e​ ​i​n​t​e​r​a​c​t​i​o​n​s​,​ ​D​i​a​g​n​o​s​t​i​c​ ​e​y​e​-​t​r​a​c​k​i​n​g​,​ ​E​x​p​e​r​i​m​e​n​t​ ​d​e​s​i​g​n
+					 */
+					content: string
+				}
+				'2': {
+					/**
+					 * W​e​b​ ​a​p​p​l​i​c​a​t​i​o​n​s
+					 */
+					title: string
+					/**
+					 * W​e​b​ ​d​e​v​e​l​o​p​m​e​n​t​,​ ​U​s​e​r​ ​i​n​t​e​r​f​a​c​e​ ​d​e​s​i​g​n​,​ ​U​s​e​r​ ​e​x​p​e​r​i​e​n​c​e
+					 */
+					content: string
+				}
+				'3': {
+					/**
+					 * C​a​r​t​o​g​r​a​p​h​y
+					 */
+					title: string
+					/**
+					 * M​a​p​ ​d​e​s​i​g​n​,​ ​G​e​o​s​p​a​t​i​a​l​ ​a​p​p​l​i​c​a​t​i​o​n​s​,​ ​S​p​a​t​i​a​l​ ​c​o​g​n​i​t​i​o​n
+					 */
+					content: string
+				}
+				/**
+				 * R​e​s​e​a​r​c​h​ ​f​o​c​u​s
+				 */
+				title: string
+			}
+		}
+		other: {
+			formalEducation: {
+				/**
+				 * F​o​r​m​a​l​ ​e​d​u​c​a​t​i​o​n
+				 */
+				title: string
+				/**
+				 * P​u​r​s​u​i​n​g​ ​a​ ​P​h​.​D​.​ ​i​n​ ​G​a​z​e​-​b​a​s​e​d​ ​I​n​t​e​r​a​c​t​i​o​n​ ​f​o​r​ ​M​a​p​s
+				 */
+				subtitle: string
+			}
+			other: {
+				/**
+				 * O​t​h​e​r​ ​a​c​a​d​e​m​i​c​ ​a​c​t​i​v​i​t​i​e​s
+				 */
+				title: string
+			}
+		}
+	}
 }
 
 export type TranslationFunctions = {
@@ -808,6 +904,102 @@ export type TranslationFunctions = {
 				 * No
 				 */
 				nonExisting: () => LocalizedString
+			}
+		}
+	}
+	landing: {
+		aboutme: {
+			/**
+			 * About me
+			 */
+			title: () => LocalizedString
+			/**
+			 * Controlling Apps with Eyes
+			 */
+			subtitle: () => LocalizedString
+			/**
+			 * I specialize in eye-tracking research, focusing on the development of web applications enhanced with gaze-based interactions. Such applications can be either controlled by the user's gaze or adapt to it. In psychology experiments, they can be used to study human behavior and cognitive processes. In cartography, they can be used to improve the usability of maps and other geospatial applications.
+			 */
+			content: () => LocalizedString
+			affiliation: {
+				'1': {
+					/**
+					 * Palacký University Olomouc
+					 */
+					title: () => LocalizedString
+					/**
+					 * Researcher and Ph.D. student
+					 */
+					content: () => LocalizedString
+				}
+				'2': {
+					/**
+					 * Masaryk University Brno
+					 */
+					title: () => LocalizedString
+					/**
+					 * Researcher and software developer
+					 */
+					content: () => LocalizedString
+				}
+				/**
+				 * Affiliation
+				 */
+				title: () => LocalizedString
+			}
+			focus: {
+				'1': {
+					/**
+					 * Eye-tracking
+					 */
+					title: () => LocalizedString
+					/**
+					 * Gaze interactions, Diagnostic eye-tracking, Experiment design
+					 */
+					content: () => LocalizedString
+				}
+				'2': {
+					/**
+					 * Web applications
+					 */
+					title: () => LocalizedString
+					/**
+					 * Web development, User interface design, User experience
+					 */
+					content: () => LocalizedString
+				}
+				'3': {
+					/**
+					 * Cartography
+					 */
+					title: () => LocalizedString
+					/**
+					 * Map design, Geospatial applications, Spatial cognition
+					 */
+					content: () => LocalizedString
+				}
+				/**
+				 * Research focus
+				 */
+				title: () => LocalizedString
+			}
+		}
+		other: {
+			formalEducation: {
+				/**
+				 * Formal education
+				 */
+				title: () => LocalizedString
+				/**
+				 * Pursuing a Ph.D. in Gaze-based Interaction for Maps
+				 */
+				subtitle: () => LocalizedString
+			}
+			other: {
+				/**
+				 * Other academic activities
+				 */
+				title: () => LocalizedString
 			}
 		}
 	}

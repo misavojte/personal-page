@@ -4,43 +4,47 @@
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import TitleSectionSub from './Layout/TitleSectionSub.svelte';
+	import LL from '../i18n/i18n-svelte';
 </script>
 
 <Container>
 	<section class="py-8 border-b border-primary">
-		<TitleSectionFact margin={false}>About me</TitleSectionFact>
-		<TitleSectionCatchphrase>Looking into Cognitive Biases</TitleSectionCatchphrase>
+		<TitleSectionFact margin={false}>{$LL.landing.aboutme.title()}</TitleSectionFact>
+		<TitleSectionCatchphrase>{$LL.landing.aboutme.subtitle()}</TitleSectionCatchphrase>
 		<p class="text-lg dark:text-neutral-300 text-neutral-600">
-			I specialize in cognitive science, with a focus on cognitive biases and human decision-making
-			processes. My research incorporates EEG and eye-tracking experiments to analyze how biases
-			influence perception, particularly within contexts like superstition, intentionality, and the
-			cognitive science of religion. My interdisciplinary background spans mythology, semiotics, and
-			virtual reality, and I am skilled in utilizing advanced methods such as motion capture and
-			electroencephalography.
+			{$LL.landing.aboutme.content()}
 		</p>
 	</section>
 	<section class="py-8 border-b border-primary">
-		<TitleSectionFact>Affiliation</TitleSectionFact>
-		<TitleSectionSub>Palacký University Olomouc</TitleSectionSub>
-		<p class="text-lg dark:text-neutral-300 text-neutral-600">CO-LAB researcher & Ph.D. student</p>
+		<TitleSectionFact>{$LL.landing.aboutme.affiliation.title()}</TitleSectionFact>
+		<TitleSectionSub>{$LL.landing.aboutme.affiliation[1].title()}</TitleSectionSub>
+		<p class="text-lg dark:text-neutral-300 text-neutral-600 mb-2">
+			{$LL.landing.aboutme.affiliation[1].content()}
+		</p>
+		<TitleSectionSub>{$LL.landing.aboutme.affiliation[2].title()}</TitleSectionSub>
+		<p class="text-lg dark:text-neutral-300 text-neutral-600">
+			{$LL.landing.aboutme.affiliation[2].content()}
+		</p>
 	</section>
 	<section class="py-8 mb-10 sm:mb-12">
-		<TitleSectionFact>Focus</TitleSectionFact>
+		<TitleSectionFact>{$LL.landing.aboutme.focus.title()}</TitleSectionFact>
 		<SectionSubSection>
-			<TitleSectionSub>Cognitive sciences</TitleSectionSub>
+			<TitleSectionSub>{$LL.landing.aboutme.focus[1].title()}</TitleSectionSub>
 			<p class="text-lg dark:text-neutral-300 text-neutral-600">
-				Encephalograph (EEG), Eye-tracking, Cognitive bias
+				{$LL.landing.aboutme.focus[1].content()}
 			</p>
 		</SectionSubSection>
 		<SectionSubSection>
-			<TitleSectionSub>Mythology and Folklore</TitleSectionSub>
+			<TitleSectionSub>{$LL.landing.aboutme.focus[2].title()}</TitleSectionSub>
 			<p class="text-lg dark:text-neutral-300 text-neutral-600">
-				Superstitions and magical belief, Intentionality
+				{$LL.landing.aboutme.focus[2].content()}
 			</p>
 		</SectionSubSection>
 		<SectionSubSection>
-			<TitleSectionSub>Semiotics</TitleSectionSub>
-			<p class="text-lg dark:text-neutral-300 text-neutral-600">Religious Symbology</p>
+			<TitleSectionSub>{$LL.landing.aboutme.focus[3].title()}</TitleSectionSub>
+			<p class="text-lg dark:text-neutral-300 text-neutral-600">
+				{$LL.landing.aboutme.focus[3].content()}
+			</p>
 		</SectionSubSection>
 	</section>
 </Container>

@@ -135,6 +135,49 @@ const en = {
 				nonExisting: 'No'
 			}
 		}
+	},
+	landing: {
+		aboutme: {
+			title: 'About me',
+			subtitle: 'Controlling Apps with Eyes',
+			content:
+				"I specialize in eye-tracking research, focusing on the development of web applications enhanced with gaze-based interactions. Such applications can be either controlled by the user's gaze or adapt to it. In psychology experiments, they can be used to study human behavior and cognitive processes. In cartography, they can be used to improve the usability of maps and other geospatial applications.",
+			affiliation: {
+				title: 'Affiliation',
+				1: {
+					title: 'Palacký University Olomouc',
+					content: 'Researcher and Ph.D. student'
+				},
+				2: {
+					title: 'Masaryk University Brno',
+					content: 'Researcher and software developer'
+				}
+			},
+			focus: {
+				title: 'Research focus',
+				1: {
+					title: 'Eye-tracking',
+					content: 'Gaze interactions, Diagnostic eye-tracking, Experiment design'
+				},
+				2: {
+					title: 'Web applications',
+					content: 'Web development, User interface design, User experience'
+				},
+				3: {
+					title: 'Cartography',
+					content: 'Map design, Geospatial applications, Spatial cognition'
+				}
+			}
+		},
+		other: {
+			formalEducation: {
+				title: 'Formal education',
+				subtitle: 'Pursuing a Ph.D. in Gaze-based Interaction for Maps'
+			},
+			other: {
+				title: 'Other academic activities'
+			}
+		}
 	}
 } satisfies BaseTranslation;
 

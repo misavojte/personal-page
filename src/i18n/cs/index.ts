@@ -135,6 +135,49 @@ const cs = {
 			}
 		}
 	},
+	landing: {
+		aboutme: {
+			title: 'O mně',
+			subtitle: 'Ovládání aplikací očima',
+			content:
+				'Specializuji se na výzkum eye-trackingu se zaměřením na vývoj webových aplikací vylepšených interakcemi na bázi pohledu. Tyto aplikace mohou být buď ovládány pohledem uživatele, nebo se mu přizpůsobovat. V psychologických experimentech mohou být využity ke studiu lidského chování a kognitivních procesů. V kartografii mohou zlepšit použitelnost map a dalších geoprostorových aplikací.',
+			affiliation: {
+				title: 'Afilace',
+				'1': {
+					title: 'Univerzita Palackého v Olomouci',
+					content: 'Výzkumnice a doktorandka'
+				},
+				'2': {
+					title: 'Masarykova univerzita v Brně',
+					content: 'Výzkumnice a vývojářka softwaru'
+				}
+			},
+			focus: {
+				title: 'Výzkumné zaměření',
+				'1': {
+					title: 'Eye-tracking',
+					content: 'Interakce na bázi pohledu, Diagnostický eye-tracking, Návrh experimentů'
+				},
+				'2': {
+					title: 'Webové aplikace',
+					content: 'Vývoj webových aplikací, Návrh uživatelského rozhraní, Uživatelská zkušenost'
+				},
+				'3': {
+					title: 'Kartografie',
+					content: 'Návrh map, Geoprostorové aplikace, Prostorová kognice'
+				}
+			}
+		},
+		other: {
+			formalEducation: {
+				title: 'Formální vzdělání',
+				subtitle: 'Doktorské studium zaměřené na ovládání map pohledem'
+			},
+			other: {
+				title: 'Další akademické aktivity'
+			}
+		}
+	},
 	LINK: '/cs{0}' // Prepend with language code
 } satisfies Translation;
 
