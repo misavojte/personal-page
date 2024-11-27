@@ -39,6 +39,20 @@ type RootTranslation = {
 		 * @param {unknown} 0
 		 */
 		text: RequiredParams<'0'>
+		/**
+		 * C​h​e​c​k​ ​o​u​t​ ​m​y​ ​g​r​e​a​t​ ​c​o​l​l​e​a​g​u​e​s​:
+		 */
+		colleagues: string
+		links: {
+			/**
+			 * M​a​r​k​é​t​a​ ​M​u​c​z​k​o​v​á​ ​(​d​e​c​i​s​i​o​n​-​m​a​k​i​n​g​,​ ​c​o​g​n​i​t​i​v​e​ ​b​i​a​s​,​ ​E​E​G​)
+			 */
+			'1': string
+			/**
+			 * S​t​a​n​i​s​l​a​v​ ​P​o​p​e​l​k​a​ ​(​e​y​e​-​t​r​a​c​k​i​n​g​,​ ​c​o​g​n​i​t​i​v​e​ ​c​a​r​t​o​g​r​a​p​h​y​)
+			 */
+			'2': string
+		}
 	}
 	hero: {
 		/**
@@ -558,6 +572,20 @@ export type TranslationFunctions = {
 		 * ©{0} Vojtechovska. All rights reserved.
 		 */
 		text: (arg0: unknown) => LocalizedString
+		/**
+		 * Check out my great colleagues:
+		 */
+		colleagues: () => LocalizedString
+		links: {
+			/**
+			 * Markéta Muczková (decision-making, cognitive bias, EEG)
+			 */
+			'1': () => LocalizedString
+			/**
+			 * Stanislav Popelka (eye-tracking, cognitive cartography)
+			 */
+			'2': () => LocalizedString
+		}
 	}
 	hero: {
 		/**

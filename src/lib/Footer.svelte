@@ -1,9 +1,19 @@
 <script>
-	import Branding from './Branding.svelte';
 	import LL from '../i18n/i18n-svelte';
 	import ContainerLarge from './Layout/ContainerLarge.svelte';
 
 	const currentYear = new Date().getFullYear();
+
+	const links = [
+		{
+			href: 'https://www.muczkova.com',
+			label: $LL.footer.links['1']()
+		},
+		{
+			href: 'https://www.geoinformatics.upol.cz/lide/stanislav-popelka/',
+			label: $LL.footer.links['2']()
+		}
+	];
 </script>
 
 <footer
@@ -19,24 +29,17 @@
 					{$LL.footer.colleagues()}
 				</p>
 				<ul class="list-disc list-inside mt-2">
-					<li>
-						<a
-							href="https://www.muczkova.com"
-							target="_blank"
-							class="text-neutral-500 dark:text-neutral-300 hover:text-neutral-600 underline dark:hover:text-neutral-200"
-						>
-							{$LL.footer.links[1]()}
-						</a>
-					</li>
-					<li>
-						<a
-							href="https://www.geoinformatics.upol.cz/lide/stanislav-popelka/"
-							target="_blank"
-							class="text-neutral-500 dark:text-neutral-300 hover:text-neutral-600 underline dark:hover:text-neutral-200"
-						>
-							{$LL.footer.links[2]()}
-						</a>
-					</li>
+					{#each links as link}
+						<li>
+							<a
+								href={link.href}
+								target="_blank"
+								class="text-neutral-500 dark:text-neutral-300 hover:text-neutral-600 underline dark:hover:text-neutral-200"
+							>
+								{link.label}
+							</a>
+						</li>
+					{/each}
 				</ul>
 			</div>
 		</div>
