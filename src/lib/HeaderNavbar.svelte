@@ -36,7 +36,7 @@
 </script>
 
 <div
-	class="flex ml-auto gap-4 items-center relative z-50 shrink-0 w-fit fixed"
+	class="flex ml-auto gap-4 items-center z-50 shrink-0 w-fit relative"
 	data-dropdown-toggle="dropdown-menu"
 >
 	<HeaderNavbarHamburger bind:open on:click={handleHambugerClick} />
@@ -49,7 +49,7 @@
 		: 'opacity-0 -translate-y-full'} absolute top-full"
 >
 	<ul
-		class="flex flex-col justify-center items-center gap-x-4 w-full mx-auto bg-white dark:bg-neutral-900 rounded-lg border border-neutral-200 dark:border-neutral-800 justify-end"
+		class="flex flex-col items-center gap-x-4 w-full mx-auto bg-white dark:bg-neutral-900 rounded-lg border border-neutral-200 dark:border-neutral-800 justify-end"
 	>
 		{#each navItems as { name, href }, i}
 			<li class="p-4 border-b border-neutral-100 dark:border-neutral-800 w-full text-center">
