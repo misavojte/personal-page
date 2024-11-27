@@ -52,10 +52,10 @@
 		class="flex flex-col items-center gap-x-4 w-full mx-auto bg-white dark:bg-neutral-900 rounded-lg border border-neutral-200 dark:border-neutral-800 justify-end"
 	>
 		{#each navItems as { name, href }, i}
-			<li class="p-4 border-b border-neutral-100 dark:border-neutral-800 w-full text-center">
+			<li class="w-full">
 				<a
 					{href}
-					class="text-neutral-700 dark:text-neutral-300 hover:text-primary dark:hover:text-primary font-semibold"
+					class="p-4 block text-center border-b border-neutral-100 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:text-primary dark:hover:text-primary font-semibold"
 				>
 					{name}
 				</a>
