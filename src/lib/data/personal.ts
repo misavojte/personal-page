@@ -1,0 +1,190 @@
+export const personal = {
+	name: {
+		en: 'Michaela Vojtěchovská',
+		cs: 'Michaela Vojtěchovská'
+	},
+	title: {
+		en: 'Eye-tracking researcher',
+		cs: 'Eye-tracking výzkumnice'
+	},
+	branding: {
+		title: {
+			en: 'Vojtěchovská',
+			cs: 'Vojtěchovská'
+		},
+		subtitle: {
+			en: 'Eye-tracking & cartography',
+			cs: 'Eye-tracking & kartografie'
+		}
+	},
+	affiliations: [
+		{
+			title: {
+				en: 'Palacký University Olomouc',
+				cs: 'Univerzita Palackého v Olomouci'
+			},
+			url: 'https://www.upol.cz/',
+			role: {
+				en: 'Researcher and Ph.D. student',
+				cs: 'Výzkumnice a doktorandka'
+			}
+		},
+		{
+			title: {
+				en: 'Masaryk University Brno',
+				cs: 'Masarykova univerzita v Brně'
+			},
+			url: 'https://www.muni.cz/',
+			role: {
+				en: 'Researcher and software developer',
+				cs: 'Výzkumnice a vývojářka softwaru'
+			}
+		}
+	],
+	education: [
+		{
+			type: 'phd',
+			isCredential: false,
+			title: {
+				en: 'Real-time eye-tracking in map applications',
+				cs: 'Real-time eye-tracking analýza v mapových aplikacích'
+			},
+			description: {
+				en: 'Applying eye-tracking in web applications for gaze interactions',
+				cs: 'Využití eye-trackingu v webových aplikacích pro jejich ovládání zrakem'
+			},
+			degree: {
+				en: 'Ph.D.',
+				cs: 'Ph.D.'
+			},
+			field: {
+				en: 'Geoinformatics and Cartography',
+				cs: 'Geoinformatika a kartografie'
+			},
+			at: {
+				en: 'Palacky University Olomouc',
+				cs: 'Univerzita Palackého v Olomouci',
+				url: 'https://www.upol.cz/'
+			},
+			location: {
+				en: 'Czechia, EU',
+				cs: 'Česko, EU'
+			},
+			period: {
+				from: '2023',
+				to: 'present'
+			}
+		},
+		{
+			type: 'msc',
+			isCredential: true,
+			credentialCategory: 'degree',
+			educationalLevel: {
+				en: "Master's Degree",
+				cs: 'Magisterský titul'
+			},
+			title: {
+				en: 'Development of a tool for generating sequence charts from eye-tracking data',
+				cs: 'Tvorba nástroje pro generování sekvenčních grafů z eye-tracking dat'
+			},
+			description: {
+				en: 'Programming a web tool for visualizing eye-tracking data',
+				cs: 'Programování webového nástroje pro vizualizaci eye-tracking dat'
+			},
+			field: {
+				en: 'Geoinformatics and Cartography',
+				cs: 'Geoinformatika a kartografie'
+			},
+			degree: {
+				en: 'M.Sc.',
+				cs: 'Mgr.'
+			},
+			at: {
+				en: 'Palacky University Olomouc',
+				cs: 'Univerzita Palackého v Olomouci',
+				url: 'https://www.upol.cz/'
+			},
+			location: {
+				en: 'Czechia, EU',
+				cs: 'Česko, EU'
+			},
+			period: {
+				from: '2021',
+				to: '2023'
+			}
+		},
+		{
+			type: 'erasmus',
+			isCredential: false,
+			title: {
+				en: 'Erasmus+ exchange program at the University in Oslo',
+				cs: 'Erasmus+ studijní pobyt na Univerzitě v Oslu'
+			},
+			degree: {
+				en: 'Erasmus+',
+				cs: 'Erasmus+'
+			},
+			field: {
+				en: 'Geosciences',
+				cs: 'Geovědy'
+			},
+			description: {
+				en: 'Glacial fieldwork and data analysis in physical geography',
+				cs: 'Terénní práce a analýza dat v oblasti glaciologie a geologie'
+			},
+			at: {
+				en: 'University of Oslo',
+				cs: 'Univerzita v Oslu',
+				url: 'https://www.uio.no/'
+			},
+			location: {
+				en: 'Norway, EU',
+				cs: 'Norsko, EU'
+			},
+			period: {
+				from: '2019',
+				to: '2019'
+			}
+		},
+		{
+			type: 'bsc',
+			isCredential: true,
+			credentialCategory: 'degree',
+			educationalLevel: {
+				en: "Bachelor's Degree",
+				cs: 'Bakalářský titul'
+			},
+			title: {
+				en: 'Modelling distribution of European grassland species',
+				cs: 'Modelování distribuce evropských druhů travinných porostů'
+			},
+			description: {
+				en: 'Large-scale spatial modelling of species distribution',
+				cs: 'Prostorové modelování rozšíření rostlin v Evropě'
+			},
+			field: {
+				en: 'Applied Geography',
+				cs: 'Aplikovaná geografie'
+			},
+			degree: {
+				en: 'B.Sc.',
+				cs: 'Bc.'
+			},
+			at: {
+				en: 'Masaryk University Brno',
+				cs: 'Masarykova univerzita v Brně',
+				url: 'https://www.muni.cz/'
+			},
+			location: {
+				en: 'Czechia, EU',
+				cs: 'Česko, EU'
+			},
+			period: {
+				from: '2017',
+				to: '2021'
+			}
+		}
+	]
+} as const;
+
+export type Personal = typeof personal;

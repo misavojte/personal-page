@@ -1,4 +1,5 @@
 import { email, github, googleScholar, linkedin, researchGate } from '$lib/data/socials';
+import { personal } from '$lib/data/personal';
 
 export const wrapInJsonLd = (json: string): string => {
 	return `<script type="application/ld+json">${json}</script>`;
@@ -47,8 +48,8 @@ export const getPersonalSchema = () => {
 	const schema = {
 		'@context': 'https://schema.org/',
 		'@type': 'Person',
-		name: 'Michaela Vojtechovska',
-		additionalName: 'Michaela Vojtěchovská',
+		name: personal.name.en,
+		additionalName: personal.name.cs,
 		url: 'https://vojtechovska.com',
 		sameAs: [github, researchGate, linkedin, googleScholar],
 		email,
@@ -59,15 +60,32 @@ export const getPersonalSchema = () => {
 			addressLocality: 'Olomouc',
 			addressCountry: 'Czech Republic'
 		},
-		affiliation: {
-			'@type': 'Organization',
-			name: 'Palacký University Olomouc'
-		},
 		description:
 			'Researcher and software engineer in cognitive sciences with focus on eye-tracking and gaze-based interactions',
 		image: 'https://vojtechovska.com/michaela_vojtechovska.jpg',
 		knowsAbout: 'Eye-tracking, cognitive sciences, cartography, geoinformatics, web development',
-		identifier: 'https://orcid.org/0000-0003-6881-1758'
+		identifier: 'https://orcid.org/0000-0003-6881-1758',
+		worksFor: personal.affiliations.map((affiliation) => ({
+			'@type': 'Organization',
+			name: affiliation.title.en,
+			url: affiliation.url,
+			jobTitle: affiliation.role.en
+		})),
+		alumniOf: personal.education
+			.filter((edu) => edu.isCredential)
+			.map((edu) => ({
+				'@type': 'CollegeOrUniversity',
+				name: edu.at.en,
+				url: edu.at.url
+			})),
+		hasCredential: personal.education
+			.filter((edu) => edu.isCredential)
+			.map((edu) => ({
+				'@type': 'EducationalOccupationalCredential',
+				credentialCategory: edu.credentialCategory,
+				educationalLevel: edu.educationalLevel.en,
+				name: `${edu.degree.en} in ${edu.field.en}`
+			}))
 	};
 
 	return JSON.stringify(schema, null, 2);
