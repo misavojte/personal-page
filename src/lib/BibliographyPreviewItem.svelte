@@ -4,6 +4,7 @@
 	import { locale } from '../i18n/i18n-svelte';
 	import type { BibliographyItemParsed } from './service/bibliographyService';
 	import LayoutPreview from './LayoutPreview.svelte';
+	import { convertHttpToHtmlLink, makeAuthorBold, markdownToHtml } from './utils/markdownToHtml';
 
 	export let item: BibliographyItemParsed;
 
@@ -38,7 +39,7 @@
 	</a>
 	<div slot="content">
 		<p class="mb-1">
-			{item.description[$locale]}
+			{@html makeAuthorBold(convertHttpToHtmlLink(markdownToHtml(item.citation.apacite)))}
 		</p>
 	</div>
 </LayoutPreview>

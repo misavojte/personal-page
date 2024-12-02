@@ -1,3 +1,5 @@
-<h4 class="text-md font-semibold dark:text-neutral-100 text-neutral-800 sm:text-lg">
+<h4
+	class="text-lg font-semibold leading-snug sm:leading-snug dark:text-neutral-100 text-neutral-800 sm:text-lg"
+>
 	<slot />
 </h4>

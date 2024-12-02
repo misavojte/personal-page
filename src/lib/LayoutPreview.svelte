@@ -7,7 +7,7 @@
 
 <li class="w-full border-b border-primary py-6 last:border-b-0">
 	<article class="gap-x-6 gap-3">
-		<header class="flex justify-between mb-2 flex-col gap-2">
+		<header class="flex justify-between mb-2 flex-col gap-2 select-none">
 			<TitleSectionSub>
 				<slot name="title">Undefined</slot>
 			</TitleSectionSub>
@@ -23,7 +23,7 @@
 				</div>
 			{/if}
 		</header>
-		<footer class="font-normal text-lg text-neutral-700 dark:text-neutral-300">
+		<footer class="font-normal mt-4 text-md leading-snug text-neutral-600 dark:text-neutral-300">
 			<slot name="content"></slot>
 		</footer>
 	</article>

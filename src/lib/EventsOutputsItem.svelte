@@ -19,11 +19,11 @@
 <LayoutPreview {tags}>
 	<span slot="title" class="select-none">{contribution.title[$locale]}</span>
 	<div slot="content">
-		<p class="mb-2 leading-snug text-neutral-600 dark:text-neutral-400 text-sm">
+		<p class="mb-2 leading-snug text-neutral-600 dark:text-neutral-400 text-md">
 			{contribution.apa}
 		</p>
 		{#if contribution.linkToPublication || (contribution.eventShortTitle && contribution.eventSlug && showLinkToEvent)}
-			<div class="flex gap-x-2 items-center text-sm select-none mt-5">
+			<div class="flex gap-x-2 items-center text-md select-none mt-5">
 				{#if contribution.eventShortTitle && contribution.eventSlug && showLinkToEvent}
 					<ButtonLink href={$LL.LINK(`/conferences/${contribution.eventSlug}`)} size={'sm'}>
 						{contribution.eventShortTitle[$locale]}

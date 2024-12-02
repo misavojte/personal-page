@@ -48,10 +48,10 @@
 			<TitleSectionSub
 				>{$LL.education.phd.degree() + ' ' + $LL.education.phd.field()}</TitleSectionSub
 			>
-			<p class="text-lg dark:text-neutral-300 text-neutral-600">
+			<p class="text-md dark:text-neutral-300 text-neutral-600">
 				{`2023 - ${$LL.education.present()}, ${$LL.education.phd.at()} ${$LL.education.phd.location()}`}
 			</p>
-			<p class="text-lg dark:text-neutral-300 text-neutral-600">
+			<p class="text-md dark:text-neutral-300 text-neutral-600">
 				{$LL.education.phd.description()}
 			</p>
 		</SectionSubSection>
@@ -59,10 +59,10 @@
 			<TitleSectionSub
 				>{$LL.education.msc.degree() + ' ' + $LL.education.msc.field()}</TitleSectionSub
 			>
-			<p class="text-lg dark:text-neutral-300 text-neutral-600">
+			<p class="text-md dark:text-neutral-300 text-neutral-600">
 				2021 - 2023, {$LL.education.msc.at() + ', ' + $LL.education.msc.location()}
 			</p>
-			<p class="text-lg dark:text-neutral-300 text-neutral-600">
+			<p class="text-md dark:text-neutral-300 text-neutral-600">
 				{$LL.education.msc.description()}
 			</p>
 		</SectionSubSection>
@@ -70,10 +70,10 @@
 			<TitleSectionSub
 				>{$LL.education.erasmus.degree() + ' ' + $LL.education.erasmus.field()}</TitleSectionSub
 			>
-			<p class="text-lg dark:text-neutral-300 text-neutral-600">
+			<p class="text-md dark:text-neutral-300 text-neutral-600">
 				2019, {$LL.education.erasmus.at() + ', ' + $LL.education.erasmus.location()}
 			</p>
-			<p class="text-lg dark:text-neutral-300 text-neutral-600">
+			<p class="text-md dark:text-neutral-300 text-neutral-600">
 				{$LL.education.erasmus.description()}
 			</p>
 		</SectionSubSection>
@@ -81,10 +81,10 @@
 			<TitleSectionSub
 				>{$LL.education.bsc.degree() + ' ' + $LL.education.bsc.field()}</TitleSectionSub
 			>
-			<p class="text-lg dark:text-neutral-300 text-neutral-600">
+			<p class="text-md dark:text-neutral-300 text-neutral-600">
 				2017 - 2021, {$LL.education.bsc.at() + ', ' + $LL.education.bsc.location()}
 			</p>
-			<p class="text-lg dark:text-neutral-300 text-neutral-600">
+			<p class="text-md dark:text-neutral-300 text-neutral-600">
 				{$LL.education.bsc.description()}
 			</p>
 		</SectionSubSection>

@@ -14,6 +14,7 @@
 	import LinkIcon from './Layout/LinkIcon.svelte';
 	import TitleSectionSub from './Layout/TitleSectionSub.svelte';
 	import PageHeadingInfo from './Layout/PageHeadingInfo.svelte';
+	import { convertHttpToHtmlLink, makeAuthorBold, markdownToHtml } from './utils/markdownToHtml';
 
 	export let title: LangEntry;
 
@@ -32,6 +33,8 @@
 	export let doi: string;
 
 	export let lang: 'en' | 'cs';
+
+	export let apacite: string;
 
 	$: originalSource = `https://doi.org/${doi}`;
 
@@ -83,6 +86,10 @@
 					{journal}
 				</p>
 			</section>
+			<section class="mb-2">
+				<TitleSectionSub>Reference</TitleSectionSub>
+				{@html makeAuthorBold(convertHttpToHtmlLink(markdownToHtml(apacite)))}
+			</section>
 		</ul>
 		<section class="pb-8 mb-8 border-b border-primary">
 			<TitleSectionFact>{$LL.bibliography.item.links()}</TitleSectionFact>
@@ -123,8 +130,12 @@
 				</LinkIcon>
 			</div>
 		</section>
-		<TitleSectionFact>{$LL.bibliography.item.abstract()}</TitleSectionFact>
-		{@html abstract[$locale]}
+		{#if abstract[$locale]}
+			<section class="pb-8 mb-8 text-md">
+				<TitleSectionFact>{$LL.bibliography.item.abstract()}</TitleSectionFact>
+				{@html abstract[$locale]}
+			</section>
+		{/if}
 	</Container>
 </section>
 <Container>

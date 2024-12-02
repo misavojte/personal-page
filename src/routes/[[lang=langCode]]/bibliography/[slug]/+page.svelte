@@ -18,6 +18,9 @@
 			description: LangEntry;
 			doi: string;
 			researchGate: string;
+			citation: {
+				apacite: string;
+			};
 			lang: 'en' | 'cs';
 		};
 	};
@@ -53,4 +56,5 @@
 	researchGate={data.publication.researchGate}
 	description={data.publication.description}
 	lang={data.publication.lang}
+	apacite={data.publication.citation.apacite}
 />

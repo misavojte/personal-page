@@ -9,7 +9,7 @@
 	</div>
 	<a
 		{href}
-		class="dark:text-neutral-100 text-neutral-800 text-lg sm:text-xl underline hover:text-neutral-500 inline-flex leading-none dark:hover:text-neutral-300"
+		class="dark:text-neutral-100 text-neutral-800 text-md sm:text-lg underline hover:text-neutral-500 inline-flex leading-none dark:hover:text-neutral-300"
 	>
 		{content}
 	</a>
