@@ -15,6 +15,7 @@
 	import TitleSectionSub from './Layout/TitleSectionSub.svelte';
 	import PageHeadingInfo from './Layout/PageHeadingInfo.svelte';
 	import { convertHttpToHtmlLink, makeAuthorBold, markdownToHtml } from './utils/markdownToHtml';
+	import PropertyListItem from './Layout/PropertyListItem.svelte';
 
 	export let title: LangEntry;
 
@@ -62,34 +63,21 @@
 			>{$LL.bibliography.item.propertiesCatchphrase()}</TitleSectionCatchphrase
 		>
 		<ul class="pb-8 mb-8 border-b border-primary">
-			<section class="mb-2 mt-4">
-				<TitleSectionSub>{$LL.bibliography.item.authors()}</TitleSectionSub>
-				<p>
-					{shortAuthors}
-				</p>
-			</section>
-			<section class="mb-2">
-				<TitleSectionSub>{$LL.bibliography.item.year()}</TitleSectionSub>
-				<p>
-					{year}
-				</p>
-			</section>
-			<section class="mb-2">
-				<TitleSectionSub>{$LL.bibliography.item.originalLanguage()}</TitleSectionSub>
-				<p>
-					{$LL.locale[lang]()}
-				</p>
-			</section>
-			<section class="mb-2">
-				<TitleSectionSub>{$LL.bibliography.item.journal()}</TitleSectionSub>
-				<p>
-					{journal}
-				</p>
-			</section>
-			<section class="mb-2">
-				<TitleSectionSub>Reference</TitleSectionSub>
+			<PropertyListItem title={$LL.bibliography.item.authors()} marginTop={true}>
+				{shortAuthors}
+			</PropertyListItem>
+			<PropertyListItem title={$LL.bibliography.item.year()}>
+				{year}
+			</PropertyListItem>
+			<PropertyListItem title={$LL.bibliography.item.originalLanguage()}>
+				{$LL.locale[lang]()}
+			</PropertyListItem>
+			<PropertyListItem title={$LL.bibliography.item.journal()}>
+				{journal}
+			</PropertyListItem>
+			<PropertyListItem title="Reference">
 				{@html makeAuthorBold(convertHttpToHtmlLink(markdownToHtml(apacite)))}
-			</section>
+			</PropertyListItem>
 		</ul>
 		<section class="pb-8 mb-8 border-b border-primary">
 			<TitleSectionFact>{$LL.bibliography.item.links()}</TitleSectionFact>
