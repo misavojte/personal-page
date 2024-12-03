@@ -42,7 +42,8 @@ const cs = {
 			otherPublications: 'Prohlédnout ostatní',
 			originalLanguage: 'Původní jazyk',
 			propertiesCatchphrase: 'O článku',
-			otherPublicationsCatchphrase: 'Prozkoumejte další mé články'
+			otherPublicationsCatchphrase: 'Prozkoumejte další mé články',
+			reference: 'Citace'
 		},
 		list: {
 			title: 'Seznam publikací'

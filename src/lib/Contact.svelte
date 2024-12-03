@@ -1,28 +1,19 @@
 <script lang="ts">
-	import { Heading } from 'flowbite-svelte';
-	import Section from './Section.svelte';
+	import Section from './Layout/Section.svelte';
+	import TitleSectionSub from './Layout/TitleSectionSub.svelte';
 	import { socials } from './data/socials';
-	import LayoutPropertyLine from './LayoutPropertyLine.svelte';
+	import PropertyListLink from './Layout/PropertyListLink.svelte';
 	import LL from '../i18n/i18n-svelte';
 </script>
 
-<Section title={$LL.contact.title()}>
-	<ul>
-		{#each socials as { label, href, shortHref }}
-			<LayoutPropertyLine>
-				<Heading tag="h3" slot="left" class="text-md font-semibold text-inherit leading-snug"
-					>{label}</Heading
-				>
-				<a
-					{href}
-					target="_blank"
-					slot="right"
-					rel="noopener noreferrer"
-					class="font-normal text-neutral-500 dark:text-neutral-400 text-md hover:text-neutral-900 dark:hover:text-white"
-				>
-					{shortHref}
-				</a>
-			</LayoutPropertyLine>
-		{/each}
-	</ul>
+<Section>
+	<TitleSectionSub>{$LL.contact.title()}</TitleSectionSub>
+	<PropertyListLink
+		label={$LL.contact.title()}
+		items={socials.map(({ label, href, shortHref }) => ({
+			title: label,
+			href,
+			label: shortHref
+		}))}
+	/>
 </Section>

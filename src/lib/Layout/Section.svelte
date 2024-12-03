@@ -1,0 +1,7 @@
+<script lang="ts">
+	export let borderBottom = true;
+</script>
+
+<section class="pb-8 mb-8 {borderBottom ? 'border-b border-primary' : ''}">
+	<slot />
+</section>

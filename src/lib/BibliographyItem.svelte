@@ -1,21 +1,17 @@
 <script lang="ts">
-	import { UsersOutline, BookOutline, ClockOutline, LanguageOutline } from 'flowbite-svelte-icons';
 	import LL from '../i18n/i18n-svelte';
-	import LayoutPropertyLine from './LayoutPropertyLine.svelte';
-	import LayoutPageHeading from './LayoutPageHeading.svelte';
 	import BibliographyPreview from './BibliographyPreview.svelte';
 	import { getLatestPublications } from './service/bibliographyService';
 	import { locale } from '../i18n/i18n-svelte';
 	import type { LangEntry } from './data/bibliography';
 	import Container from './Layout/Container.svelte';
-	import ContainerLarge from './Layout/ContainerLarge.svelte';
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import LinkIcon from './Layout/LinkIcon.svelte';
-	import TitleSectionSub from './Layout/TitleSectionSub.svelte';
 	import PageHeadingInfo from './Layout/PageHeadingInfo.svelte';
 	import { convertHttpToHtmlLink, makeAuthorBold, markdownToHtml } from './utils/markdownToHtml';
-	import PropertyListItem from './Layout/PropertyListItem.svelte';
+	import ProperList from './Layout/PropertyList.svelte';
+	import Section from './Layout/Section.svelte';
 
 	export let title: LangEntry;
 
@@ -58,72 +54,70 @@
 
 <section class="mt-24 mb-24">
 	<Container>
-		<TitleSectionFact margin={false}>{$LL.bibliography.item.propertiesTitle()}</TitleSectionFact>
-		<TitleSectionCatchphrase
-			>{$LL.bibliography.item.propertiesCatchphrase()}</TitleSectionCatchphrase
-		>
-		<ul class="pb-8 mb-8 border-b border-primary">
-			<PropertyListItem title={$LL.bibliography.item.authors()} marginTop={true}>
-				{shortAuthors}
-			</PropertyListItem>
-			<PropertyListItem title={$LL.bibliography.item.year()}>
-				{year}
-			</PropertyListItem>
-			<PropertyListItem title={$LL.bibliography.item.originalLanguage()}>
-				{$LL.locale[lang]()}
-			</PropertyListItem>
-			<PropertyListItem title={$LL.bibliography.item.journal()}>
-				{journal}
-			</PropertyListItem>
-			<PropertyListItem title="Reference">
-				{@html makeAuthorBold(convertHttpToHtmlLink(markdownToHtml(apacite)))}
-			</PropertyListItem>
-		</ul>
-		<section class="pb-8 mb-8 border-b border-primary">
-			<TitleSectionFact>{$LL.bibliography.item.links()}</TitleSectionFact>
-			<div class="flex flex-col gap-1">
-				<LinkIcon href={researchGate} content="ResearchGate">
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						width="24"
-						height="24"
-						fill="currentColor"
-						class="bi bi-link-45deg"
-						viewBox="0 0 16 16"
-					>
-						<path
-							d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"
-						/>
-						<path
-							d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"
-						/>
-					</svg>
-				</LinkIcon>
-				<LinkIcon href={originalSource} content={$LL.bibliography.item.originalSource()}>
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						width="24"
-						height="24"
-						fill="currentColor"
-						class="bi bi-link-45deg"
-						viewBox="0 0 16 16"
-					>
-						<path
-							d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"
-						/>
-						<path
-							d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"
-						/>
-					</svg>
-				</LinkIcon>
-			</div>
-		</section>
-		{#if abstract[$locale]}
-			<section class="pb-8 mb-8 text-md">
+		<Section borderBottom={false}>
+			<TitleSectionFact margin={false}>{$LL.bibliography.item.propertiesTitle()}</TitleSectionFact>
+			<Section>
+				<TitleSectionCatchphrase
+					>{$LL.bibliography.item.propertiesCatchphrase()}</TitleSectionCatchphrase
+				>
+				<ProperList
+					label={$LL.bibliography.item.propertiesTitle()}
+					items={[
+						{ title: $LL.bibliography.item.authors(), content: shortAuthors },
+						{ title: $LL.bibliography.item.year(), content: year },
+						{ title: $LL.bibliography.item.originalLanguage(), content: $LL.locale[lang]() },
+						{ title: $LL.bibliography.item.journal(), content: journal },
+						{
+							title: $LL.bibliography.item.reference(),
+							content: makeAuthorBold(convertHttpToHtmlLink(markdownToHtml(apacite)))
+						}
+					]}
+				/>
+			</Section>
+			<Section>
+				<TitleSectionFact>{$LL.bibliography.item.links()}</TitleSectionFact>
+				<div class="flex flex-col gap-1">
+					<LinkIcon href={researchGate} content="ResearchGate">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							fill="currentColor"
+							class="bi bi-link-45deg"
+							viewBox="0 0 16 16"
+						>
+							<path
+								d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"
+							/>
+							<path
+								d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"
+							/>
+						</svg>
+					</LinkIcon>
+					<LinkIcon href={originalSource} content={$LL.bibliography.item.originalSource()}>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							fill="currentColor"
+							class="bi bi-link-45deg"
+							viewBox="0 0 16 16"
+						>
+							<path
+								d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"
+							/>
+							<path
+								d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"
+							/>
+						</svg>
+					</LinkIcon>
+				</div>
+			</Section>
+			<Section borderBottom={false}>
 				<TitleSectionFact>{$LL.bibliography.item.abstract()}</TitleSectionFact>
 				{@html abstract[$locale]}
-			</section>
-		{/if}
+			</Section>
+		</Section>
 	</Container>
 </section>
 <Container>

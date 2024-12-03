@@ -43,7 +43,8 @@ const en = {
 			propertiesCatchphrase: 'About the article',
 			otherPublications: 'See other publications',
 			otherPublicationsCatchphrase: 'Explore my other articles',
-			originalLanguage: 'Original language'
+			originalLanguage: 'Original language',
+			reference: 'Citation'
 		},
 		list: {
 			title: 'List of publications'

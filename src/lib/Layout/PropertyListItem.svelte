@@ -2,11 +2,10 @@
 	import TitleSectionSub from './TitleSectionSub.svelte';
 
 	export let title: string;
-	export let marginTop = false;
 </script>
 
 <li
-	class="mb-2 {marginTop ? 'mt-4' : ''}"
+	class="mb-2 first:mt-4"
 	role="listitem"
 	aria-labelledby="property-{title.toLowerCase().replace(/\s+/g, '-')}"
 >
