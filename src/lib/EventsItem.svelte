@@ -1,8 +1,5 @@
 <script lang="ts">
-	import { ClockOutline, LanguageOutline, MapPinOutline } from 'flowbite-svelte-icons';
 	import LL from '../i18n/i18n-svelte';
-	import LayoutPropertyLine from './LayoutPropertyLine.svelte';
-	import Section from './Section.svelte';
 	import type { EventDetail } from './data/events';
 	import { locale } from '../i18n/i18n-svelte';
 	import EventsOutputsTable from './EventsOutputsTable.svelte';
