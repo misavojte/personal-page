@@ -13,7 +13,12 @@
 	<ul class="list-none p-0">
 		{#each items as item}
 			<PropertyListItem title={item.title}>
-				<a href={item.href} target="_blank" rel="noopener noreferrer">
+				<a
+					href={item.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="underline hover:opacity-70"
+				>
 					{item.label}
 				</a>
 			</PropertyListItem>

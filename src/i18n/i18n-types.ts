@@ -150,6 +150,10 @@ type RootTranslation = {
 			 * O​r​i​g​i​n​a​l​ ​l​a​n​g​u​a​g​e
 			 */
 			originalLanguage: string
+			/**
+			 * C​i​t​a​t​i​o​n
+			 */
+			reference: string
 		}
 		list: {
 			/**
@@ -163,10 +167,56 @@ type RootTranslation = {
 		 * C​o​n​t​a​c​t
 		 */
 		title: string
+		address: {
+			/**
+			 * N​a​m​e
+			 */
+			name: string
+			/**
+			 * S​t​r​e​e​t
+			 */
+			street: string
+			/**
+			 * C​i​t​y
+			 */
+			city: string
+			/**
+			 * Z​i​p
+			 */
+			zip: string
+			/**
+			 * C​o​u​n​t​r​y
+			 */
+			country: string
+		}
 		/**
 		 * E​m​a​i​l​ ​m​e​ ​n​o​w
 		 */
 		emailNow: string
+		/**
+		 * H​o​w​ ​t​o​ ​r​e​a​c​h​ ​m​e
+		 */
+		howToReach: string
+		/**
+		 * I​ ​p​r​e​f​e​r​ ​e​m​a​i​l​ ​c​o​m​m​u​n​i​c​a​t​i​o​n​,​ ​b​u​t​ ​y​o​u​ ​c​a​n​ ​a​l​s​o​ ​r​e​a​c​h​ ​m​e​ ​v​i​a​ ​v​a​r​i​o​u​s​ ​s​o​c​i​a​l​ ​m​e​d​i​a​ ​p​l​a​t​f​o​r​m​s​ ​f​o​r​ ​a​ ​q​u​i​c​k​ ​r​e​s​p​o​n​s​e​.​ ​I​ ​a​m​ ​l​o​o​k​i​n​g​ ​f​o​r​w​a​r​d​ ​t​o​ ​y​o​u​r​ ​m​e​s​s​a​g​e​!
+		 */
+		text: string
+		/**
+		 * D​i​g​i​t​a​l​ ​c​o​m​m​u​n​i​c​a​t​i​o​n
+		 */
+		digitalCommunication: string
+		/**
+		 * P​h​y​s​i​c​a​l​ ​a​d​d​r​e​s​s
+		 */
+		physicalAddress: string
+		/**
+		 * W​r​i​t​e​ ​t​o​ ​M​i​c​h​a​e​l​a​ ​V​o​j​t​e​c​h​o​v​s​k​a
+		 */
+		connectWithThePerson: string
+		/**
+		 * C​o​n​t​a​c​t​ ​m​e​ ​f​o​r​ ​m​o​r​e​ ​i​n​f​o​r​m​a​t​i​o​n​ ​a​b​o​u​t​ ​m​y​ ​w​o​r​k​,​ ​c​o​l​l​a​b​o​r​a​t​i​o​n​ ​o​r​ ​o​t​h​e​r​ ​i​n​t​e​r​e​s​t​s​.​ ​I​ ​a​m​ ​h​a​p​p​y​ ​t​o​ ​o​f​f​e​r​ ​m​o​r​e​ ​i​n​f​o​r​m​a​t​i​o​n​ ​a​b​o​u​t​ ​p​o​t​e​n​t​i​a​l​ ​c​o​l​l​a​b​o​r​a​t​i​o​n​,​ ​e​s​p​e​c​i​a​l​l​y​ ​i​n​ ​t​h​e​ ​f​i​e​l​d​ ​o​f​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​r​e​s​e​a​r​c​h​.
+		 */
+		description: string
 	}
 	error: {
 		/**
@@ -681,6 +731,10 @@ export type TranslationFunctions = {
 			 * Original language
 			 */
 			originalLanguage: () => LocalizedString
+			/**
+			 * Citation
+			 */
+			reference: () => LocalizedString
 		}
 		list: {
 			/**
@@ -694,10 +748,56 @@ export type TranslationFunctions = {
 		 * Contact
 		 */
 		title: () => LocalizedString
+		address: {
+			/**
+			 * Name
+			 */
+			name: () => LocalizedString
+			/**
+			 * Street
+			 */
+			street: () => LocalizedString
+			/**
+			 * City
+			 */
+			city: () => LocalizedString
+			/**
+			 * Zip
+			 */
+			zip: () => LocalizedString
+			/**
+			 * Country
+			 */
+			country: () => LocalizedString
+		}
 		/**
 		 * Email me now
 		 */
 		emailNow: () => LocalizedString
+		/**
+		 * How to reach me
+		 */
+		howToReach: () => LocalizedString
+		/**
+		 * I prefer email communication, but you can also reach me via various social media platforms for a quick response. I am looking forward to your message!
+		 */
+		text: () => LocalizedString
+		/**
+		 * Digital communication
+		 */
+		digitalCommunication: () => LocalizedString
+		/**
+		 * Physical address
+		 */
+		physicalAddress: () => LocalizedString
+		/**
+		 * Write to Michaela Vojtechovska
+		 */
+		connectWithThePerson: () => LocalizedString
+		/**
+		 * Contact me for more information about my work, collaboration or other interests. I am happy to offer more information about potential collaboration, especially in the field of eye-tracking research.
+		 */
+		description: () => LocalizedString
 	}
 	error: {
 		/**

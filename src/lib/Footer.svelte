@@ -17,25 +17,21 @@
 </script>
 
 <footer
-	class="flex justify-center items-center p-6 gap-6 mt-20 flex-col border-t border-neutral-200 dark:border-neutral-800"
+	class="flex justify-center items-center p-6 gap-6 mt-20 flex-col border-t border-neutral-200 dark:border-neutral-800 dark:text-neutral-600 text-neutral-400"
 >
 	<ContainerLarge>
 		<div class="flex items-center justify-between gap-4 flex-col flex-wrap">
-			<p class="text-neutral-500 text-sm dark:text-neutral-300 mb-4">
+			<p class="text-sm mb-4">
 				{$LL.footer.text(currentYear)}
 			</p>
-			<div class="text-sm dark:text-neutral-300 text-neutral-500">
+			<div class="text-sm text-center">
 				<p>
 					{$LL.footer.colleagues()}
 				</p>
-				<ul class="list-disc list-inside mt-2">
+				<ul class="mt-2">
 					{#each links as link}
 						<li>
-							<a
-								href={link.href}
-								target="_blank"
-								class="text-neutral-500 dark:text-neutral-300 hover:text-neutral-600 underline dark:hover:text-neutral-200"
-							>
+							<a href={link.href} target="_blank" class="underline hover:opacity-70">
 								{link.label}
 							</a>
 						</li>

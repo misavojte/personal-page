@@ -2,7 +2,6 @@
 	import { eventsArray } from './data/events';
 	import EventsPreview from './EventsPreview.svelte';
 	import LL from '../i18n/i18n-svelte';
-	import LayoutPageHeading from './LayoutPageHeading.svelte';
 	import ButtonLink from './ButtonLink.svelte';
 	import Container from './Layout/Container.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';

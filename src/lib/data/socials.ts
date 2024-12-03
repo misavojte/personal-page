@@ -34,6 +34,11 @@ export const socials = [
 		shortHref: filterOutHttps(linkedin)
 	},
 	{
+		label: 'Bluesky',
+		href: 'https://bsky.app/profile/vojtechovska.com',
+		shortHref: 'bsky.app/profile/vojtechovska.com'
+	},
+	{
 		label: 'Google Scholar',
 		href: googleScholar,
 		shortHref: filterOutHttps(googleScholar)

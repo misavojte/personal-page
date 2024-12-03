@@ -51,7 +51,21 @@ const cs = {
 	},
 	contact: {
 		title: 'Kontakt',
-		emailNow: 'Napište mi email'
+		address: {
+			name: 'Jméno',
+			street: 'Ulice',
+			city: 'Město',
+			zip: 'PSČ',
+			country: 'Stát'
+		},
+		emailNow: 'Napište mi email',
+		text: 'Ráda komunikuji přes email, ale můžete mě kontaktovat i přes různé sociální média pro rychlou odpověď. Těším se na Vaši zprávu!',
+		howToReach: 'Jak mě kontaktovat',
+		digitalCommunication: 'Digitální komunikace',
+		physicalAddress: 'Fyzická adresa',
+		connectWithThePerson: 'Napište Michaele Vojtěchovské',
+		description:
+			'Kontaktujte mě pro více informací o mé práci, spolupráci nebo jiné případné zájmy. Ráda Vám nabídnu více informací o případné spolupráci, zejména v oblasti eye-tracking výzkumu.'
 	},
 	education: {
 		title: 'Vzdělání',

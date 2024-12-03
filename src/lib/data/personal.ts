@@ -7,6 +7,22 @@ export const personal = {
 		en: 'Eye-tracking researcher',
 		cs: 'Eye-tracking výzkumnice'
 	},
+	address: {
+		name: 'Michaela Vojtěchovská',
+		street: {
+			en: 'Department of Geoinformatics, Faculty of Science, Palacký University, 17. listopadu 50',
+			cs: 'Katedra geoinformatiky, PřF UP, 17. listopadu 50'
+		},
+		city: {
+			en: 'Olomouc',
+			cs: 'Olomouc'
+		},
+		zip: '779 00',
+		country: {
+			en: 'Czech Republic',
+			cs: 'Česká republika'
+		}
+	},
 	branding: {
 		title: {
 			en: 'Vojtěchovská',

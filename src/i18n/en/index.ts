@@ -52,7 +52,21 @@ const en = {
 	},
 	contact: {
 		title: 'Contact',
-		emailNow: 'Email me now'
+		address: {
+			name: 'Name',
+			street: 'Street',
+			city: 'City',
+			zip: 'Zip',
+			country: 'Country'
+		},
+		emailNow: 'Email me now',
+		howToReach: 'How to reach me',
+		text: 'I prefer email communication, but you can also reach me via various social media platforms for a quick response. I am looking forward to your message!',
+		digitalCommunication: 'Digital communication',
+		physicalAddress: 'Physical address',
+		connectWithThePerson: 'Write to Michaela Vojtechovska',
+		description:
+			'Contact me for more information about my work, collaboration or other interests. I am happy to offer more information about potential collaboration, especially in the field of eye-tracking research.'
 	},
 	error: {
 		label: 'Error',

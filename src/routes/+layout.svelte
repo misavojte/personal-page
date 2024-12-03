@@ -9,6 +9,7 @@
 
 	$: navItems = [
 		{ href: $LL.LINK('/'), name: $LL.home() },
+		{ href: $LL.LINK('/contact'), name: $LL.contact.title() },
 		{ href: $LL.LINK('/bibliography'), name: $LL.bibliography.title() },
 		{ href: $LL.LINK('/conferences'), name: $LL.events.title() }
 	];
