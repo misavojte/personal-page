@@ -4,7 +4,7 @@
 	import LL from '../i18n/i18n-svelte';
 	import { dateFormatter } from './utils/dateFormatter';
 	import LayoutPreview from './LayoutPreview.svelte';
-	import ButtonLink from './ButtonLink.svelte';
+	import Button from './Button.svelte';
 
 	export let contribution: EventContribution;
 	export let showLinkToEvent: boolean = true;
@@ -25,17 +25,14 @@
 		{#if contribution.linkToPublication || (contribution.eventShortTitle && contribution.eventSlug && showLinkToEvent)}
 			<div class="flex gap-x-2 items-center text-md select-none mt-5">
 				{#if contribution.eventShortTitle && contribution.eventSlug && showLinkToEvent}
-					<ButtonLink href={$LL.LINK(`/conferences/${contribution.eventSlug}`)} size={'sm'}>
+					<Button href={$LL.LINK(`/conferences/${contribution.eventSlug}`)} size="sm">
 						{contribution.eventShortTitle[$locale]}
-					</ButtonLink>
+					</Button>
 				{/if}
 				{#if contribution.linkToPublication}
-					<ButtonLink
-						href={$LL.LINK(`/bibliography/${contribution.linkToPublication}`)}
-						size={'sm'}
-					>
+					<Button href={$LL.LINK(`/bibliography/${contribution.linkToPublication}`)} size="sm">
 						{$LL.events.output.table.publication()}
-					</ButtonLink>
+					</Button>
 				{/if}
 			</div>
 		{/if}

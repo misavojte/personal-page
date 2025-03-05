@@ -2,7 +2,7 @@
 	import { eventsArray } from './data/events';
 	import EventsPreview from './EventsPreview.svelte';
 	import LL from '../i18n/i18n-svelte';
-	import ButtonLink from './ButtonLink.svelte';
+	import Button from './Button.svelte';
 	import Container from './Layout/Container.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
@@ -16,9 +16,9 @@
 	<span class="block mb-6">
 		{$LL.events.description()}
 	</span>
-	<ButtonLink size="sm" href={$LL.LINK('/conferences/outputs')}>
+	<Button size="sm" href={$LL.LINK('/conferences/outputs')}>
 		{$LL.events.output.goTo()}
-	</ButtonLink>
+	</Button>
 </PageHeadingInfo>
 <section class="mb-24 mt-24">
 	<Container>

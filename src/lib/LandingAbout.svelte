@@ -8,14 +8,14 @@
 </script>
 
 <Container>
-	<section class="py-8 border-b border-primary">
+	<section class="py-8 border-b border-primary-dark">
 		<TitleSectionFact margin={false}>{$LL.landing.aboutme.title()}</TitleSectionFact>
 		<TitleSectionCatchphrase>{$LL.landing.aboutme.subtitle()}</TitleSectionCatchphrase>
 		<p class="text-md dark:text-neutral-300 mt-4 text-neutral-600">
 			{$LL.landing.aboutme.content()}
 		</p>
 	</section>
-	<section class="py-8 border-b border-primary">
+	<section class="py-8 border-b border-primary-dark">
 		<TitleSectionFact>{$LL.landing.aboutme.affiliation.title()}</TitleSectionFact>
 		<TitleSectionSub>{$LL.landing.aboutme.affiliation[1].title()}</TitleSectionSub>
 		<p class="text-md dark:text-neutral-300 text-neutral-600 mb-2">

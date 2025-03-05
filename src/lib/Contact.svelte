@@ -1,6 +1,6 @@
 <script lang="ts">
 	import LL from '../i18n/i18n-svelte';
-	import ButtonLink from './ButtonLink.svelte';
+	import Button from './Button.svelte';
 	import TitleSectionSub from './Layout/TitleSectionSub.svelte';
 	import PropertyListLink from './Layout/PropertyListLink.svelte';
 	import Section from './Layout/Section.svelte';
@@ -45,9 +45,9 @@
 	<span class="block mb-6">
 		{$LL.contact.description()}
 	</span>
-	<ButtonLink size="sm" href={socials[0].href}>
+	<Button size="sm" href={socials[0].href}>
 		{$LL.contact.emailNow()}
-	</ButtonLink>
+	</Button>
 </PageHeadingInfo>
 <div class="mb-24 mt-24">
 	<Container>

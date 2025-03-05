@@ -5,7 +5,7 @@
 	export let tags: string[] = [];
 </script>
 
-<li class="w-full border-b border-primary py-6 last:border-b-0">
+<li class="w-full border-b border-primary-dark py-6 last:border-b-0">
 	<article class="gap-x-6 gap-3">
 		<header class="flex justify-between mb-2 flex-col gap-2 select-none">
 			<TitleSectionSub>

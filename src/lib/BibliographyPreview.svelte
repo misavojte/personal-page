@@ -1,7 +1,7 @@
 <script lang="ts">
 	import BibliographyPreviewItem from './BibliographyPreviewItem.svelte';
 	import LL from '../i18n/i18n-svelte';
-	import ButtonLink from './ButtonLink.svelte';
+	import Button from './Button.svelte';
 	import type { BibliographyItemParsed } from './service/bibliographyService';
 
 	export let items: BibliographyItemParsed[] = [];
@@ -15,7 +15,7 @@
 	{/each}
 </ul>
 {#if !hideButton}
-	<ButtonLink href={$LL.LINK('/bibliography')}>
+	<Button href={$LL.LINK('/bibliography')}>
 		{$LL.bibliography.more()}
-	</ButtonLink>
+	</Button>
 {/if}

@@ -24,7 +24,7 @@
 	{eventItem.description[$locale]}
 </PageHeadingInfo>
 <Container>
-	<section class="mt-24 pb-8 mb-8 border-b border-primary">
+	<section class="mt-24 pb-8 mb-8 border-b border-primary-dark">
 		<TitleSectionFact margin={false}>{$LL.events.item.propertiesTitle()}</TitleSectionFact>
 		<TitleSectionCatchphrase>{$LL.events.item.propertiesCatchphrase()}</TitleSectionCatchphrase>
 		<ul>

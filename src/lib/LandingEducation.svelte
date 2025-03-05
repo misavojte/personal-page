@@ -39,7 +39,7 @@
 </script>
 
 <Container>
-	<section class="py-8 border-b border-primary">
+	<section class="py-8 border-b border-primary-dark">
 		<TitleSectionFact margin={false}>{$LL.landing.other.formalEducation.title()}</TitleSectionFact>
 		<TitleSectionCatchphrase>{$LL.landing.other.formalEducation.subtitle()}</TitleSectionCatchphrase
 		>

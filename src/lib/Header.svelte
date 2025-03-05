@@ -8,7 +8,7 @@
 </script>
 
 <header
-	class="h-14 relative flex items-center justify-center custom-grid border-b border-primary-dark"
+	class="backdrop-blur-xl z-50 fixed top-0 h-14 flex items-center justify-center custom-grid border-b border-primary-dark"
 >
 	<div class="left-section">
 		<Branding />

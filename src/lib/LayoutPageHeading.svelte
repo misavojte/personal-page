@@ -13,7 +13,7 @@
 </script>
 
 <Container>
-	<div class="mt-20 mb-6 pb-2 border-b border-primary">
+	<div class="mt-20 mb-6 pb-2 border-b border-primary-dark">
 		<Title>{title}</Title>
 		<Breadcrumb {items} />
 	</div>

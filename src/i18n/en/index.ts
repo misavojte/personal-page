@@ -199,7 +199,7 @@ const en = {
 		other: {
 			formalEducation: {
 				title: 'Formal education',
-				subtitle: 'Pursuing a Ph.D. in Gaze-based Interaction for Maps'
+				subtitle: 'Pursuing Ph.D. in Gaze Interactions'
 			},
 			other: {
 				title: 'Other academic activities'
