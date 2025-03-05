@@ -7,23 +7,23 @@
 	];
 </script>
 
-<header class="relative flex items-center justify-center custom-grid border-b border-primary-dark">
-	<div class="flex items-center h-full ml-auto">
+<header
+	class="h-14 relative flex items-center justify-center custom-grid border-b border-primary-dark"
+>
+	<div class="left-section">
 		<Branding />
-		<div class="w-[1px] self-stretch py-2 ml-6">
-			<div class="w-[1px] h-full bg-primary-dark box-border"></div>
-		</div>
-	</div>
-	<div class="w-full px-6">
-		<div class="relative">
-			<div class="flex py-4 justify-between items-center gap-4 w-full mx-auto">
-				<div class="text-white text-sm">Meet me at ETRA 2025</div>
+		<div class="divider-wrapper">
+			<div class="divider-container">
+				<div class="divider bg-primary-dark"></div>
 			</div>
 		</div>
 	</div>
-	<div class="w-full h-full flex items-center mr-auto">
-		<div class="w-[1px] self-stretch py-2 mr-6">
-			<div class="w-[1px] h-full bg-primary-dark box-border"></div>
+	<div class="center-section">
+		<div class="announcement">Meet me at ETRA 2025</div>
+	</div>
+	<div class="right-section">
+		<div class="divider-container">
+			<div class="divider bg-primary-dark"></div>
 		</div>
 		<HeaderNavbar {navItems} />
 	</div>
@@ -34,5 +34,90 @@
 		display: grid;
 		grid-template-columns: 1fr 48rem 1fr;
 		width: 100%;
+		padding-inline: 1.5rem;
+	}
+
+	.left-section {
+		display: flex;
+		align-items: center;
+		height: 100%;
+		margin-left: auto;
+	}
+
+	.divider-wrapper {
+		display: flex;
+		align-items: stretch;
+		height: 100%;
+	}
+
+	.divider-container {
+		width: 1px;
+		padding: 0.5rem 0;
+		margin-left: 1.5rem;
+		margin-right: 1.5rem;
+		height: 100%;
+		display: flex;
+	}
+
+	.divider {
+		width: 1px;
+		background-color: #5b4529;
+		flex-grow: 1;
+	}
+
+	.center-section {
+		width: 100%;
+		overflow: hidden;
+		line-height: 1;
+		height: 100%;
+		display: flex;
+		align-items: center;
+	}
+
+	.announcement {
+		color: white;
+		font-size: 0.875rem; /* text-sm */
+		flex-grow: 1;
+	}
+
+	.right-section {
+		height: 100%;
+		display: flex;
+		align-items: center;
+		margin-right: auto;
+		flex-grow: 0;
+	}
+
+	@media (max-width: 1080px) {
+		.custom-grid {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+		.right-section {
+			margin-right: 0;
+		}
+		.left-section {
+			margin-left: 0;
+		}
+		/** make margins around dividers half the size */
+		.divider-container {
+			margin-left: 1rem;
+			margin-right: 1rem;
+		}
+	}
+
+	@media (max-width: 719px) {
+		.custom-grid {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+		.right-section .divider-container {
+			display: none;
+		}
+		.center-section {
+			display: none;
+		}
 	}
 </style>
