@@ -5,11 +5,11 @@
 	export let name: string | undefined = undefined;
 
 	const baseClasses =
-		'bg-primary-dark inline-flex items-center justify-center text-white font-semibold transition-all duration-200 ease-in-out hover:bg-opacity-90 hover:shadow-lg hover:shadow-primary-dark/20 active:transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-background';
+		'leading-none bg-primary-dark inline-flex items-center justify-center text-white font-semibold transition-all duration-200 ease-in-out hover:bg-opacity-90 hover:shadow-lg hover:shadow-primary-dark/20 active:transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-background';
 
 	$: classes =
 		size === 'lg'
-			? `${baseClasses} h-12 w-fit py-2 px-6 rounded-lg text-base`
+			? `${baseClasses} h-10 w-fit py-1 px-6 rounded-lg text-base`
 			: `${baseClasses} select-none text-sm px-4 py-2 rounded-md`;
 
 	$: if (isIcon) {

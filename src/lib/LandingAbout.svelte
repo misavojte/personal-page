@@ -11,7 +11,7 @@
 	<section class="py-8 border-b border-primary-dark">
 		<TitleSectionFact margin={false}>{$LL.landing.aboutme.title()}</TitleSectionFact>
 		<TitleSectionCatchphrase>{$LL.landing.aboutme.subtitle()}</TitleSectionCatchphrase>
-		<p class="text-md dark:text-neutral-300 mt-4 text-neutral-600">
+		<p class="text-md dark:text-neutral-300 mt-4 text-neutral-600 lg:columns-2">
 			{$LL.landing.aboutme.content()}
 		</p>
 	</section>
