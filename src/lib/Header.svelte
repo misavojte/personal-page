@@ -59,6 +59,14 @@
 		display: flex;
 	}
 
+	.left-section .divider-container {
+		margin-right: 0;
+	}
+
+	.right-section .divider-container {
+		margin-left: 0;
+	}
+
 	.divider {
 		width: 1px;
 		background-color: #5b4529;
@@ -72,6 +80,7 @@
 		height: 100%;
 		display: flex;
 		align-items: center;
+		padding-inline: 1.5rem;
 	}
 
 	.announcement {
@@ -99,6 +108,9 @@
 		}
 		.left-section {
 			margin-left: 0;
+		}
+		.center-section {
+			padding-inline: 1rem;
 		}
 		/** make margins around dividers half the size */
 		.divider-container {
