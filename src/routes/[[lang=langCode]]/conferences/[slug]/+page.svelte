@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { EventDetail } from '$lib/data/events';
 	import EventsItem from '$lib/EventsItem.svelte';
+	import PageMetadata from '$lib/PageMetadata.svelte';
 	import LL from '../../../../i18n/i18n-svelte';
 	import { locale } from '../../../../i18n/i18n-svelte';
 
@@ -28,5 +29,7 @@
 	<meta name="description" content={data.event.description[$locale]} />
 	<!-- {@html jsonScheme} -->
 </svelte:head>
+
+<PageMetadata title={data.event.title[$locale]} breadcrumbName={data.event.title[$locale]} />
 
 <EventsItem eventItem={data.event} />

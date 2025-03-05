@@ -1,6 +1,7 @@
 <script>
 	import Contact from '$lib/Contact.svelte';
 	import LL from '../../../i18n/i18n-svelte';
+	import PageMetadata from '$lib/PageMetadata.svelte';
 </script>
 
 <svelte:head>
@@ -12,3 +13,5 @@
 </svelte:head>
 
 <Contact />
+
+<PageMetadata title={$LL.contact.title()} breadcrumbName={$LL.contact.title()} />

@@ -11,7 +11,9 @@
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"typesafe-i18n": "typesafe-i18n",
-		"postbuild": "npx svelte-sitemap --domain https://vojtechovska.com"
+		"postbuild": "npx svelte-sitemap --domain https://vojtechovska.com",
+		"check:metadata": "node scripts/check-metadata.js",
+		"prebuild": "npm run check:metadata"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-static": "^3.0.4",

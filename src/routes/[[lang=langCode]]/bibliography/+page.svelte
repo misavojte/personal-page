@@ -1,6 +1,7 @@
 <script>
 	import Bibliography from '$lib/Bibliography.svelte';
 	import LL from '../../../i18n/i18n-svelte';
+	import PageMetadata from '$lib/PageMetadata.svelte';
 </script>
 
 <svelte:head>
@@ -11,3 +12,5 @@
 	<meta property="og:type" content="website" />
 </svelte:head>
 <Bibliography />
+
+<PageMetadata title={$LL.bibliography.title()} breadcrumbName={$LL.bibliography.subtitle()} />

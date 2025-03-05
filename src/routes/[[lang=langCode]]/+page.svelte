@@ -8,7 +8,7 @@
 	import { getLatestPublications } from '$lib/service/bibliographyService';
 	import { getPersonalSchema, wrapInJsonLd } from '$lib/service/jsonSchemaService';
 	import LL from '../../i18n/i18n-svelte';
-
+	import PageMetadata from '$lib/PageMetadata.svelte';
 	const bibliography = getLatestPublications(3);
 
 	const jsonScheme = wrapInJsonLd(getPersonalSchema());
@@ -25,7 +25,8 @@
 	{@html jsonScheme}
 </svelte:head>
 
-<HeaderHero />
 <LandingAbout />
 <LandingBibliography items={bibliography} />
 <LandingEducation />
+
+<PageMetadata title={$LL.hero.title()} breadcrumbName={$LL.hero.title()} />

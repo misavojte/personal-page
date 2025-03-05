@@ -6,6 +6,13 @@
 	import Container from './Layout/Container.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
+	import type { PageMetadata } from './types';
+
+	// Define the page metadata
+	export const metadata: PageMetadata = {
+		title: $LL.events.output.title(),
+		breadcrumbName: $LL.events.output.title()
+	};
 
 	$: contributions = eventsArray
 		.map((event) => event.contributions)

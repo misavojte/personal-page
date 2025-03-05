@@ -41,17 +41,6 @@
 	);
 </script>
 
-<PageHeadingInfo
-	title={title[$locale]}
-	items={[
-		{ href: $LL.LINK('/'), label: $LL.hero.title() },
-		{ href: $LL.LINK('/bibliography'), label: $LL.bibliography.title() },
-		{ label: $LL.bibliography.item.detail() }
-	]}
->
-	{description[$locale]}
-</PageHeadingInfo>
-
 <section class="mt-24 mb-24">
 	<Container>
 		<Section borderBottom={false}>

@@ -3,12 +3,12 @@
 	import Title from './Layout/Title.svelte';
 	import TitleSub from './Layout/TitleSub.svelte';
 	import LL from '../i18n/i18n-svelte';
-	import Breadcrumb from './Layout/Breadcrumb.svelte';
+	import { base } from '$app/paths';
 
 	type BreadcrumbItem = { label: string; href?: string };
 
 	// Props for controlling which layout to show
-	export let layout = 'hero'; // 'hero', 'page', 'page-with-image'
+	export let layout: 'hero' | 'page' | 'page-with-image' = 'hero';
 
 	// Props for page layout
 	export let pageTitle = '';
@@ -33,7 +33,7 @@
 						</div>
 					</div>
 					<img
-						src="mvtransparent.png"
+						src={`${base}/mvtransparent.png`}
 						alt="Michaela Vojtechovska with a cat on her shoulder, transparent background"
 						class="absolute right-0 bottom-0 h-[420px] w-auto -z-1 select-none"
 					/>

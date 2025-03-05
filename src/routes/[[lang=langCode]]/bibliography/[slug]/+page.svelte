@@ -4,7 +4,7 @@
 	import { generateJsonSchemaArticle, wrapInJsonLd } from '$lib/service/jsonSchemaService';
 	import LL from '../../../../i18n/i18n-svelte';
 	import { locale } from '../../../../i18n/i18n-svelte';
-
+	import PageMetadata from '$lib/PageMetadata.svelte';
 	export let data: {
 		publication: {
 			title: LangEntry;
@@ -24,6 +24,8 @@
 			lang: 'en' | 'cs';
 		};
 	};
+
+	$LL.bibliography.item.detail;
 
 	$: jsonScheme = wrapInJsonLd(
 		generateJsonSchemaArticle(
@@ -57,4 +59,9 @@
 	description={data.publication.description}
 	lang={data.publication.lang}
 	apacite={data.publication.citation.apacite}
+/>
+
+<PageMetadata
+	title={data.publication.title[$locale]}
+	breadcrumbName={$LL.bibliography.item.detail()}
 />

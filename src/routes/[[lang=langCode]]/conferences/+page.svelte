@@ -1,6 +1,7 @@
-<script>
+<script lang="ts">
 	import Events from '$lib/Events.svelte';
 	import LL from '../../../i18n/i18n-svelte';
+	import PageMetadata from '$lib/PageMetadata.svelte';
 </script>
 
 <svelte:head>
@@ -11,3 +12,5 @@
 	<meta property="og:type" content="website" />
 </svelte:head>
 <Events />
+
+<PageMetadata title={$LL.events.title()} breadcrumbName={$LL.events.title()} />
