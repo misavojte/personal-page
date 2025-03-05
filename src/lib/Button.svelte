@@ -9,8 +9,8 @@
 
 	$: classes =
 		size === 'lg'
-			? `${baseClasses} h-10 w-fit py-1 px-6 rounded-lg text-base`
-			: `${baseClasses} select-none text-sm px-4 py-2 rounded-md`;
+			? `${baseClasses} h-10 w-fit py-1 px-6 text-base`
+			: `${baseClasses} select-none text-sm px-4 py-2`;
 
 	$: if (isIcon) {
 		classes += ' aspect-square rounded-full p-0 flex items-center justify-center';
