@@ -27,6 +27,7 @@
 		"flowbite": "^2.5.1",
 		"flowbite-svelte": "^0.46.16",
 		"flowbite-svelte-icons": "^1.6.1",
+		"glob": "^11.0.1",
 		"globals": "^15.0.0",
 		"postcss": "^8.4.41",
 		"prettier": "^3.1.1",

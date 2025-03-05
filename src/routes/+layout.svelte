@@ -30,14 +30,19 @@
 	// client-side and server-side metadata
 	$: metadata = $pageMetadata;
 
+	// Check if page has an error
+	$: hasError = !!$page.error;
+
 	// Check if metadata is missing - will show warning in dev mode
-	$: isMissingMetadata = !metadata && !isLandingPage;
+	$: isMissingMetadata = !metadata && !isLandingPage && !hasError;
 
 	// Generate breadcrumb items based on the current path
-	$: breadcrumbItems = generateBreadcrumbs($page.url.pathname, $page.data, metadata);
+	$: breadcrumbItems = generateBreadcrumbs($page.url.pathname, $page.data, metadata, $page.error);
 
-	// Get the page title from metadata or generate it based on the path
-	$: pageTitle = metadata?.title || generatePageTitle($page.url.pathname, $page.data);
+	// Get the page title from metadata, error, or generate it based on the path
+	$: pageTitle = hasError
+		? $page.error?.message || $LL.error.title()
+		: metadata?.title || generatePageTitle($page.url.pathname, $page.data);
 
 	// Get canonical URL from metadata or generate it
 	$: canonical = metadata?.canonical || `${domain}${$page.url.pathname}`;
@@ -45,11 +50,12 @@
 	// Description from metadata or default
 	$: description = metadata?.description || '';
 
-	// Function to generate breadcrumb items from the current path - updated to accept metadata
+	// Function to generate breadcrumb items from the current path - updated to accept metadata and error
 	function generateBreadcrumbs(
 		path: string,
 		pageData: any = {},
-		metadata?: PageMetadata
+		metadata?: PageMetadata,
+		error?: Error
 	): BreadcrumbItem[] {
 		// Always start with home
 		const items: BreadcrumbItem[] = [
@@ -58,6 +64,14 @@
 
 		// Skip processing if we're on the landing page
 		if (isLandingPage) return items;
+
+		// If we have an error, add error breadcrumb
+		if (error) {
+			items.push({
+				label: `${error.message || $LL.error.title()}`
+			});
+			return items;
+		}
 
 		// Remove language prefix if present
 		let processedPath = path;
@@ -85,10 +99,6 @@
 			else if (index === segments.length - 1 && pageData.metadata?.breadcrumbName) {
 				label = pageData.metadata.breadcrumbName;
 			}
-			// Use localized titles for known routes
-			else if (segment === 'bibliography') label = $LL.bibliography.title().toString();
-			else if (segment === 'contact') label = $LL.contact.title().toString();
-			else if (segment === 'conferences') label = $LL.events.title().toString();
 			// Handle bibliography items by slug
 			else if (segments[index - 1] === 'bibliography' && pageData.publication) {
 				// Use publication title from page data

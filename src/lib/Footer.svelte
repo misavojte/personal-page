@@ -8,16 +8,12 @@
 		{
 			href: 'https://www.muczkova.com',
 			label: $LL.footer.links['1']()
-		},
-		{
-			href: 'https://www.geoinformatics.upol.cz/lide/stanislav-popelka/',
-			label: $LL.footer.links['2']()
 		}
 	];
 </script>
 
 <footer
-	class="flex justify-center items-center p-6 gap-6 mt-20 flex-col border-t border-primary/30 dark:text-neutral-600 text-neutral-400"
+	class="flex justify-center items-center p-6 gap-6 mt-20 flex-col border-t border-primary/30 text-neutral-400"
 >
 	<Container>
 		<div class="flex items-center justify-between gap-4 flex-col flex-wrap">

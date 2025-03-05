@@ -8,17 +8,20 @@
 	import { getLatestPublications } from '$lib/service/bibliographyService';
 	import { getPersonalSchema, wrapInJsonLd } from '$lib/service/jsonSchemaService';
 	import LL from '../../i18n/i18n-svelte';
-	import PageMetadata from '$lib/PageMetadata.svelte';
+
+	// Data from +page.ts
+	export let data;
+
 	const bibliography = getLatestPublications(3);
 
 	const jsonScheme = wrapInJsonLd(getPersonalSchema());
 </script>
 
 <svelte:head>
-	<title>{$LL.hero.title() + ' | ' + $LL.branding.subtitle()}</title>
-	<meta name="description" content={$LL.hero.subtitle()} />
-	<meta property="og:title" content={$LL.hero.title()} />
-	<meta property="og:description" content={$LL.hero.subtitle()} />
+	<title>{data.metadata.title + ' | ' + $LL.branding.subtitle()}</title>
+	<meta name="description" content={data.metadata.description} />
+	<meta property="og:title" content={data.metadata.title} />
+	<meta property="og:description" content={data.metadata.description} />
 	<meta property="og:image" content="/michaela_vojtechovska.jpg" />
 	<meta property="og:url" content="https://vojtechovska.com" />
 	<meta property="og:type" content="website" />
@@ -28,5 +31,3 @@
 <LandingAbout />
 <LandingBibliography items={bibliography} />
 <LandingEducation />
-
-<PageMetadata title={$LL.hero.title()} breadcrumbName={$LL.hero.title()} />

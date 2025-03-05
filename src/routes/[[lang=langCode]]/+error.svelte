@@ -12,14 +12,6 @@
 	let type: 'notFound' | 'other' = $page.status === 404 ? 'notFound' : 'other';
 </script>
 
-<LayoutPageHeading
-	{title}
-	items={[
-		{ href: $LL.LINK('/'), label: $LL.hero.title() },
-		{ label: $LL.error.label() + ' ' + $page.status }
-	]}
-/>
-
 <P class="text-2xl -mt-12 mb-14 max-w-96" color="text-neutral-600 dark:text-neutral-400">
 	{$LL.error[type].text()}
 </P>

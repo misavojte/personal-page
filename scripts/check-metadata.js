@@ -8,7 +8,8 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { glob } from 'glob';
+import * as globModule from 'glob';
+const glob = globModule.glob || globModule.default;
 
 // Get the current directory
 const __filename = fileURLToPath(import.meta.url);
@@ -46,7 +47,10 @@ function checkFileForMetadata(filePath) {
 // Function to get all page files in the routes directory
 async function getAllPageFiles() {
 	const pageFiles = await glob('**/*+page.{ts,js,svelte}', { cwd: routesDir });
-	return pageFiles.map((file) => path.join(routesDir, file));
+	// In glob v7, we need to ensure pageFiles is treated as an array
+	return Array.isArray(pageFiles)
+		? pageFiles.map((file) => path.join(routesDir, file))
+		: Object.keys(pageFiles).map((file) => path.join(routesDir, file));
 }
 
 // Main function

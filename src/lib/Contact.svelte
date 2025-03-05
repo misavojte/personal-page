@@ -37,23 +37,20 @@
 	];
 </script>
 
-<Container>
-	<div class="mt-6">
-		<span class="block mb-6">
-			{$LL.contact.description()}
-		</span>
-		<Button size="sm" href={socials[0].href}>
-			{$LL.contact.emailNow()}
-		</Button>
-	</div>
-</Container>
 <div class="mb-24 mt-24">
 	<Container>
 		<Section borderBottom={false}>
 			<TitleSectionFact margin={false}>{$LL.contact.howToReach()}</TitleSectionFact>
 			<Section>
 				<TitleSectionCatchphrase>{$LL.contact.connectWithThePerson()}</TitleSectionCatchphrase>
-				<p>{$LL.contact.text()}</p>
+				<div class="flex flex-col gap-4 my-4 text-neutral-400">
+					<p>{$LL.contact.text()}</p>
+					<p>
+						<span class="block mb-6">
+							{$LL.contact.description()}
+						</span>
+					</p>
+				</div>
 			</Section>
 			<Section>
 				<TitleSectionFact>{$LL.contact.digitalCommunication()}</TitleSectionFact>

@@ -9,11 +9,6 @@
 	const publications = getLatestPublications();
 </script>
 
-<Container>
-	<p class="text-lg dark:text-neutral-300 text-neutral-600 mt-6">
-		{$LL.bibliography.description()}
-	</p>
-</Container>
 <section class="mt-24 mb-24">
 	<Container>
 		<TitleSectionFact>

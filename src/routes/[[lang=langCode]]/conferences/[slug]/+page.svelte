@@ -1,12 +1,14 @@
 <script lang="ts">
 	import type { EventDetail } from '$lib/data/events';
 	import EventsItem from '$lib/EventsItem.svelte';
-	import PageMetadata from '$lib/PageMetadata.svelte';
 	import LL from '../../../../i18n/i18n-svelte';
-	import { locale } from '../../../../i18n/i18n-svelte';
 
 	export let data: {
 		event: EventDetail;
+		metadata: {
+			title: string;
+			description: string;
+		};
 	};
 
 	/* 	$: jsonScheme = wrapInJsonLd(
@@ -25,11 +27,9 @@
 </script>
 
 <svelte:head>
-	<title>{data.event.title[$locale] + ' | ' + $LL.hero.title()}</title>
-	<meta name="description" content={data.event.description[$locale]} />
+	<title>{data.metadata.title + ' | ' + $LL.hero.title()}</title>
+	<meta name="description" content={data.metadata.description} />
 	<!-- {@html jsonScheme} -->
 </svelte:head>
-
-<PageMetadata title={data.event.title[$locale]} breadcrumbName={data.event.title[$locale]} />
 
 <EventsItem eventItem={data.event} />

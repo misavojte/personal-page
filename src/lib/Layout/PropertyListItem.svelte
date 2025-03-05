@@ -11,7 +11,7 @@
 >
 	<TitleSectionSub id="property-{title.toLowerCase().replace(/\s+/g, '-')}">{title}</TitleSectionSub
 	>
-	<p>
+	<p class="text-neutral-400">
 		<slot />
 	</p>
 </li>

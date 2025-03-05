@@ -17,7 +17,7 @@
 					href={item.href}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="underline hover:opacity-70"
+					class="underline hover:opacity-70 text-neutral-400"
 				>
 					{item.label}
 				</a>

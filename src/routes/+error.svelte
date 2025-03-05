@@ -1,9 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import Button from '$lib/Button.svelte';
-	import LayoutPageHeading from '$lib/LayoutPageHeading.svelte';
+	import Container from '$lib/Layout/Container.svelte';
 	import LL from '../i18n/i18n-svelte';
-	import { P } from 'flowbite-svelte';
 
 	// if locale is not set, load and set the default one
 
@@ -12,18 +11,19 @@
 	let type: 'notFound' | 'other' = $page.status === 404 ? 'notFound' : 'other';
 </script>
 
-<LayoutPageHeading
-	{title}
-	items={[
-		{ href: $LL.LINK('/'), label: $LL.hero.title() },
-		{ label: $LL.error.label() + ' ' + $page.status }
-	]}
-/>
+<Container>
+	<p class="text-2xl mt-24 mb-8 max-w-96 text-neutral-400">
+		{$LL.error[type].text()}
+	</p>
 
-<P class="text-2xl -mt-12 mb-14 max-w-96" color="text-neutral-600 dark:text-neutral-400">
-	{$LL.error[type].text()}
-</P>
-
-<Button href={$LL.LINK('/')}>
-	{$LL.error[type].goBack()}
-</Button>
+	<Button href={$LL.LINK('/')}>
+		{$LL.error[type].goBack()}
+	</Button>
+	<br />
+	<br />
+	<br />
+	<br />
+	<br />
+	<br />
+	<br />
+</Container>
