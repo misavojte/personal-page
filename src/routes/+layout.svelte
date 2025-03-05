@@ -21,9 +21,7 @@
 	<link rel="canonical" href={canonical} />
 </svelte:head>
 
-<div
-	class="flex h-full flex-col min-h-screen bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300"
->
+<div class="flex h-full flex-col min-h-screen">
 	<Header {navItems} />
 	<main class="flex-grow">
 		<slot />

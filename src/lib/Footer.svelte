@@ -1,6 +1,6 @@
 <script>
 	import LL from '../i18n/i18n-svelte';
-	import ContainerLarge from './Layout/ContainerLarge.svelte';
+	import Container from './Layout/Container.svelte';
 
 	const currentYear = new Date().getFullYear();
 
@@ -19,7 +19,7 @@
 <footer
 	class="flex justify-center items-center p-6 gap-6 mt-20 flex-col border-t border-neutral-200 dark:border-neutral-800 dark:text-neutral-600 text-neutral-400"
 >
-	<ContainerLarge>
+	<Container>
 		<div class="flex items-center justify-between gap-4 flex-col flex-wrap">
 			<p class="text-sm mb-4">
 				{$LL.footer.text(currentYear)}
@@ -39,5 +39,5 @@
 				</ul>
 			</div>
 		</div>
-	</ContainerLarge>
+	</Container>
 </footer>

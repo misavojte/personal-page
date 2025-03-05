@@ -10,7 +10,14 @@ export default {
 				sans: ['system-ui', 'sans'] // Set Labrada as the default font for `sans`
 			},
 			colors: {
-				primary: '#b16060'
+				primary: {
+					DEFAULT: '#bc9c22',
+					dark: '#5b4529'
+				},
+				background: {
+					DEFAULT: '#000000',
+					90: '#292118'
+				}
 			}
 		}
 	},

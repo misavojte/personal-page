@@ -1,6 +1,6 @@
 <script lang="ts">
 	import BibliographyPreview from './BibliographyPreview.svelte';
-	import ContainerLarge from './Layout/ContainerLarge.svelte';
+	import Container from './Layout/Container.svelte';
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import type { BibliographyItemParsed } from './service/bibliographyService';
@@ -9,7 +9,7 @@
 	export let items: BibliographyItemParsed[] = [];
 </script>
 
-<ContainerLarge>
+<Container>
 	<section class="py-8 mb-10 sm:mb-12">
 		<TitleSectionFact margin={false}>
 			{$LL.bibliography.title()}
@@ -19,4 +19,4 @@
 		</TitleSectionCatchphrase>
 		<BibliographyPreview {items} hideButton={false} />
 	</section>
-</ContainerLarge>
+</Container>

@@ -17,7 +17,7 @@
 </script>
 
 <button
-	class="hamburger {$$props.class || ''}"
+	class="hamburger {$$props.class || ''} text-primary"
 	class:open
 	on:click
 	on:keydown

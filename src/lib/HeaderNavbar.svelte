@@ -1,6 +1,5 @@
 <script lang="ts">
 	import HeaderNavbarLanguage from './HeaderNavbarLanguage.svelte';
-	import HeaderSwitchDark from './HeaderSwitchDark.svelte';
 	import HeaderNavbarHamburger from './HeaderNavbarHamburger.svelte';
 	import { beforeNavigate } from '$app/navigation';
 
@@ -36,7 +35,7 @@
 </script>
 
 <div
-	class="flex ml-auto gap-4 items-center z-50 shrink-0 w-fit relative"
+	class="flex gap-4 items-center z-50 shrink-0 w-fit relative"
 	data-dropdown-toggle="dropdown-menu"
 >
 	<HeaderNavbarHamburger bind:open on:click={handleHambugerClick} />
@@ -63,7 +62,6 @@
 		{/each}
 		<li class="flex items-center justify-center gap-4 w-full">
 			<HeaderNavbarLanguage />
-			<HeaderSwitchDark />
 		</li>
 	</ul>
 </nav>
