@@ -10,7 +10,12 @@
 	import LL from '../../i18n/i18n-svelte';
 
 	// Data from +page.ts
-	export let data;
+	export let data: {
+		metadata: {
+			title: string;
+			description: string;
+		};
+	};
 
 	const bibliography = getLatestPublications(3);
 

@@ -22,6 +22,10 @@
 			};
 			lang: 'en' | 'cs';
 		};
+		metadata: {
+			title: string;
+			description: string;
+		};
 	};
 
 	$LL.bibliography.item.detail;
