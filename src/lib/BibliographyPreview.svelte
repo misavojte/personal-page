@@ -9,7 +9,7 @@
 	export let hideButton = false;
 </script>
 
-<ul>
+<ul class="mb-2">
 	{#each items as item}
 		<BibliographyPreviewItem {item} />
 	{/each}

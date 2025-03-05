@@ -13,11 +13,11 @@
     font-feature-settings: "liga" 1, "kern" 1;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2, h3, h4, h5, h6, .logo {
     font-feature-settings: "liga" 1, "kern" 1, "calt" 1;
     font-weight: 600;
     line-height: 1.25;
-    letter-spacing: -0.015em;
+    letter-spacing: 0.055em;
   }
 
   p {

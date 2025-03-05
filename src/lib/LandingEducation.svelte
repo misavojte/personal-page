@@ -44,50 +44,34 @@
 		<TitleSectionCatchphrase>{$LL.landing.other.formalEducation.subtitle()}</TitleSectionCatchphrase
 		>
 		<br />
-		<SectionSubSection>
-			<TitleSectionSub
-				>{$LL.education.phd.degree() + ' ' + $LL.education.phd.field()}</TitleSectionSub
-			>
-			<p class="text-md dark:text-neutral-300 text-neutral-600">
-				{`2023 - ${$LL.education.present()}, ${$LL.education.phd.at()} ${$LL.education.phd.location()}`}
-			</p>
-			<p class="text-md dark:text-neutral-300 text-neutral-600">
-				{$LL.education.phd.description()}
-			</p>
-		</SectionSubSection>
-		<SectionSubSection>
-			<TitleSectionSub
-				>{$LL.education.msc.degree() + ' ' + $LL.education.msc.field()}</TitleSectionSub
-			>
-			<p class="text-md dark:text-neutral-300 text-neutral-600">
-				2021 - 2023, {$LL.education.msc.at() + ', ' + $LL.education.msc.location()}
-			</p>
-			<p class="text-md dark:text-neutral-300 text-neutral-600">
-				{$LL.education.msc.description()}
-			</p>
-		</SectionSubSection>
-		<SectionSubSection>
-			<TitleSectionSub
-				>{$LL.education.erasmus.degree() + ' ' + $LL.education.erasmus.field()}</TitleSectionSub
-			>
-			<p class="text-md dark:text-neutral-300 text-neutral-600">
-				2019, {$LL.education.erasmus.at() + ', ' + $LL.education.erasmus.location()}
-			</p>
-			<p class="text-md dark:text-neutral-300 text-neutral-600">
-				{$LL.education.erasmus.description()}
-			</p>
-		</SectionSubSection>
-		<SectionSubSection>
-			<TitleSectionSub
-				>{$LL.education.bsc.degree() + ' ' + $LL.education.bsc.field()}</TitleSectionSub
-			>
-			<p class="text-md dark:text-neutral-300 text-neutral-600">
-				2017 - 2021, {$LL.education.bsc.at() + ', ' + $LL.education.bsc.location()}
-			</p>
-			<p class="text-md dark:text-neutral-300 text-neutral-600">
-				{$LL.education.bsc.description()}
-			</p>
-		</SectionSubSection>
+		<SectionSubSection
+			title={$LL.education.phd.degree() + ' ' + $LL.education.phd.field()}
+			paragraphs={[
+				`2023 - ${$LL.education.present()}, ${$LL.education.phd.at()} ${$LL.education.phd.location()}`,
+				$LL.education.phd.description()
+			]}
+		/>
+		<SectionSubSection
+			title={$LL.education.msc.degree() + ' ' + $LL.education.msc.field()}
+			paragraphs={[
+				`2021 - 2023, ${$LL.education.msc.at()} ${$LL.education.msc.location()}`,
+				$LL.education.msc.description()
+			]}
+		/>
+		<SectionSubSection
+			title={$LL.education.erasmus.degree() + ' ' + $LL.education.erasmus.field()}
+			paragraphs={[
+				`2019, ${$LL.education.erasmus.at()} ${$LL.education.erasmus.location()}`,
+				$LL.education.erasmus.description()
+			]}
+		/>
+		<SectionSubSection
+			title={$LL.education.bsc.degree() + ' ' + $LL.education.bsc.field()}
+			paragraphs={[
+				`2017 - 2021, ${$LL.education.bsc.at()} ${$LL.education.bsc.location()}`,
+				$LL.education.bsc.description()
+			]}
+		/>
 	</section>
 	<section class="py-8 mb-10 sm:mb-12">
 		<TitleSectionFact margin={true}>{$LL.landing.other.other.title()}</TitleSectionFact>

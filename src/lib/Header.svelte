@@ -8,22 +8,22 @@
 </script>
 
 <header
-	class="backdrop-blur-xl z-50 fixed top-0 h-14 flex items-center justify-center custom-grid border-b border-primary-dark"
+	class="backdrop-blur-xl z-50 fixed top-0 h-14 flex items-center justify-center custom-grid border-b border-primary/30"
 >
 	<div class="left-section">
 		<Branding />
 		<div class="divider-wrapper">
 			<div class="divider-container">
-				<div class="divider bg-primary-dark"></div>
+				<div class="divider bg-primary/30"></div>
 			</div>
 		</div>
 	</div>
-	<div class="center-section">
+	<div class="center-section text-neutral-400">
 		<div class="announcement">Meet me at ETRA 2025</div>
 	</div>
 	<div class="right-section">
 		<div class="divider-container">
-			<div class="divider bg-primary-dark"></div>
+			<div class="divider bg-primary/30"></div>
 		</div>
 		<HeaderNavbar {navItems} />
 	</div>
@@ -69,7 +69,6 @@
 
 	.divider {
 		width: 1px;
-		background-color: #5b4529;
 		flex-grow: 1;
 	}
 
@@ -84,7 +83,6 @@
 	}
 
 	.announcement {
-		color: white;
 		font-size: 0.875rem; /* text-sm */
 		flex-grow: 1;
 	}
