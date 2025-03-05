@@ -4,7 +4,6 @@
 	import { locale } from '../i18n/i18n-svelte';
 	import EventsOutputsTable from './EventsOutputsTable.svelte';
 	import { dateFormatter } from './utils/dateFormatter';
-	import PageHeadingInfo from './Layout/PageHeadingInfo.svelte';
 	import TitleSectionSub from './Layout/TitleSectionSub.svelte';
 	import Container from './Layout/Container.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
@@ -13,16 +12,6 @@
 	export let eventItem: EventDetail;
 </script>
 
-<PageHeadingInfo
-	title={eventItem.title[$locale]}
-	items={[
-		{ href: $LL.LINK('/'), label: $LL.hero.title() },
-		{ href: $LL.LINK('/conferences'), label: $LL.events.title() },
-		{ label: $LL.events.item.detail() }
-	]}
->
-	{eventItem.description[$locale]}
-</PageHeadingInfo>
 <Container>
 	<section class="mt-24 pb-8 mb-8 border-b border-primary-dark">
 		<TitleSectionFact margin={false}>{$LL.events.item.propertiesTitle()}</TitleSectionFact>

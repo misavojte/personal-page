@@ -13,7 +13,7 @@
 		.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 </script>
 
-<PageHeadingInfo
+<!-- <PageHeadingInfo
 	title={$LL.events.output.title()}
 	items={[
 		{ href: $LL.LINK('/'), label: $LL.hero.title() },
@@ -21,7 +21,7 @@
 		{ label: $LL.events.output.title() }
 	]}
 	>{$LL.events.output.description()}
-</PageHeadingInfo>
+</PageHeadingInfo> -->
 <section class="mb-24 mt-24">
 	<Container>
 		<TitleSectionFact margin={false}>{$LL.events.output.table.title()}</TitleSectionFact>

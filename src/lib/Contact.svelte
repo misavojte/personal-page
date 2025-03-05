@@ -4,7 +4,6 @@
 	import TitleSectionSub from './Layout/TitleSectionSub.svelte';
 	import PropertyListLink from './Layout/PropertyListLink.svelte';
 	import Section from './Layout/Section.svelte';
-	import PageHeadingInfo from './Layout/PageHeadingInfo.svelte';
 	import { socials } from './data/socials';
 	import Container from './Layout/Container.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
@@ -38,17 +37,16 @@
 	];
 </script>
 
-<PageHeadingInfo
-	title={$LL.contact.title()}
-	items={[{ href: $LL.LINK('/'), label: $LL.hero.title() }, { label: $LL.contact.title() }]}
->
-	<span class="block mb-6">
-		{$LL.contact.description()}
-	</span>
-	<Button size="sm" href={socials[0].href}>
-		{$LL.contact.emailNow()}
-	</Button>
-</PageHeadingInfo>
+<Container>
+	<div class="mt-6">
+		<span class="block mb-6">
+			{$LL.contact.description()}
+		</span>
+		<Button size="sm" href={socials[0].href}>
+			{$LL.contact.emailNow()}
+		</Button>
+	</div>
+</Container>
 <div class="mb-24 mt-24">
 	<Container>
 		<Section borderBottom={false}>
