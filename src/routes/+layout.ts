@@ -4,7 +4,7 @@ import { setLocale } from '../i18n/i18n-svelte';
 import { loadLocale } from '../i18n/i18n-util.sync';
 
 /** @type {import('./$types').PageLoad} */
-export const load = (({ url }) => {
+export const load = (({ url }: { url: URL }) => {
 	// Extract the first segment of the pathname as the locale
 	const pathname = url.pathname;
 	const segments = pathname.split('/').filter(Boolean); // Split and filter out empty segments
