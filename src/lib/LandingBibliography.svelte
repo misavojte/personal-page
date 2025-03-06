@@ -5,10 +5,7 @@
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import type { BibliographyItemParsed } from './service/bibliographyService';
 	import LL from '../i18n/i18n-svelte';
-	import SectionSubSection from './Layout/SectionSubSection.svelte';
-	import LinkIcon from './Layout/LinkIcon.svelte';
 	import EnhancedLinkIcon from './Layout/EnhancedLinkIcon.svelte';
-	import Button from './Button.svelte';
 
 	export let items: BibliographyItemParsed[] = [];
 </script>
@@ -16,11 +13,6 @@
 <Container>
 	<!-- Bibliography Section with an elegant introduction -->
 	<section class="mb-16 relative">
-		<!-- Decorative accent line -->
-		<div
-			class="absolute left-0 top-12 w-8 h-1 bg-gradient-to-r from-primary to-primary-dark rounded-full"
-		></div>
-
 		<div class="mb-10">
 			<TitleSectionFact margin={false}>
 				{$LL.bibliography.title()}
@@ -115,11 +107,6 @@
 <!-- Education Section -->
 <Container>
 	<section class="mb-16 relative">
-		<!-- Decorative accent line -->
-		<div
-			class="absolute left-0 top-12 w-8 h-1 bg-gradient-to-r from-primary to-primary-dark rounded-full"
-		></div>
-
 		<div class="flex items-center mb-8">
 			<div
 				class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
@@ -150,11 +137,6 @@
 		</div>
 
 		<div class="relative">
-			<!-- Academic timeline vertical line -->
-			<div
-				class="absolute left-[11px] top-0 bottom-0 w-0.5 bg-gradient-to-b from-transparent via-primary-dark/20 to-transparent"
-			></div>
-
 			<div class="space-y-6 mt-6 relative">
 				<!-- PhD Education -->
 				<div class="education-item pl-10 group relative">
