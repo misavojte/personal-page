@@ -9,11 +9,6 @@
 </script>
 
 <section class="mt-24 mb-24 relative">
-	<!-- Decorative elements -->
-	<div
-		class="absolute left-0 right-0 top-0 h-24 bg-gradient-to-b from-background/10 to-transparent opacity-30 pointer-events-none"
-	></div>
-
 	<Container>
 		<div class="relative">
 			<div class="flex items-center mb-8">
@@ -72,33 +67,8 @@
 			</div>
 
 			<div class="bibliography-container">
-				<BibliographyPreview items={publications} hideButton={true} />
+				<BibliographyPreview items={publications} />
 			</div>
 		</div>
 	</Container>
 </section>
-
-<style>
-	.bibliography-container {
-		position: relative;
-	}
-
-	@media (min-width: 1024px) {
-		.bibliography-container::before {
-			content: '';
-			position: absolute;
-			right: -50px;
-			top: 0;
-			bottom: 0;
-			width: 1px;
-			background: linear-gradient(
-				to bottom,
-				transparent,
-				var(--color-primary-dark, #5b4529) 20%,
-				var(--color-primary-dark, #5b4529) 80%,
-				transparent
-			);
-			opacity: 0.1;
-		}
-	}
-</style>
