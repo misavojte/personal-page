@@ -7,7 +7,6 @@
 	import { page } from '$app/stores';
 	import type { BreadcrumbItem, PageMetadata } from '$lib/types';
 	import { dev } from '$app/environment';
-	import { pageMetadata } from '$lib/stores/pageMetadata';
 
 	import '../app.css';
 
@@ -26,9 +25,8 @@
 		$page.url.pathname === '/cs' ||
 		$page.url.pathname === '/en';
 
-	// Get the page metadata - now uses our derived store which combines
-	// client-side and server-side metadata
-	$: metadata = $pageMetadata;
+	// Get the page metadata exclusively from server-side (+page.ts files)
+	$: metadata = $page.data.metadata;
 
 	// Check if page has an error
 	$: hasError = !!$page.error;
@@ -36,13 +34,11 @@
 	// Check if metadata is missing - will show warning in dev mode
 	$: isMissingMetadata = !metadata && !isLandingPage && !hasError;
 
-	// Generate breadcrumb items based on the current path
-	$: breadcrumbItems = generateBreadcrumbs($page.url.pathname, $page.data, metadata, $page.error);
+	// Generate breadcrumb items based on the current path and data
+	$: breadcrumbItems = generateBreadcrumbs($page.url.pathname, $page.data, $page.error);
 
-	// Get the page title from metadata, error, or generate it based on the path
-	$: pageTitle = hasError
-		? $page.error?.message || $LL.error.title()
-		: metadata?.title || generatePageTitle($page.url.pathname, $page.data);
+	// Get the page title from metadata, error, or default
+	$: pageTitle = hasError ? $page.error?.message || 'Error' : metadata?.title || '';
 
 	// Get canonical URL from metadata or generate it
 	$: canonical = metadata?.canonical || `${domain}${$page.url.pathname}`;
@@ -50,13 +46,11 @@
 	// Description from metadata or default
 	$: description = metadata?.description || '';
 
-	// Function to generate breadcrumb items from the current path - updated to accept metadata and error
-	function generateBreadcrumbs(
-		path: string,
-		pageData: any = {},
-		metadata?: PageMetadata,
-		error?: Error
-	): BreadcrumbItem[] {
+	/**
+	 * Generate breadcrumb items based on the URL path, ensuring all segments are included
+	 * Uses i18n labels from metadata when available
+	 */
+	function generateBreadcrumbs(path: string, pageData: any = {}, error?: any): BreadcrumbItem[] {
 		// Always start with home
 		const items: BreadcrumbItem[] = [
 			{ label: $LL.branding.title().toString(), href: $LL.LINK('/') }
@@ -68,14 +62,17 @@
 		// If we have an error, add error breadcrumb
 		if (error) {
 			items.push({
-				label: `${error.message || $LL.error.title()}`
+				label: error.message || 'Error'
 			});
 			return items;
 		}
 
-		// Remove language prefix if present
+		// Extract language code if present, but only for path processing
+		// We don't add it back for $LL.LINK() since it handles localization
+		let langPrefix = '';
 		let processedPath = path;
 		if (path.startsWith('/en') || path.startsWith('/cs')) {
+			langPrefix = path.substring(0, 3);
 			processedPath = path.substring(3);
 		}
 		if (processedPath === '') return items;
@@ -83,88 +80,57 @@
 		// Split the path into segments
 		const segments = processedPath.split('/').filter((segment) => segment !== '');
 
-		// Build the breadcrumb trail
-		let currentPath = '';
-		segments.forEach((segment, index) => {
-			currentPath += `/${segment}`;
-
-			// Get the page title for this segment
-			let label: string;
-
-			// First check store-provided metadata (highest priority)
-			if (index === segments.length - 1 && metadata?.breadcrumbName) {
-				label = metadata.breadcrumbName;
+		// Create a lookup map for nav items to get their labels
+		// Normalize navItem paths for comparison
+		const navItemMap = new Map();
+		navItems.forEach((item) => {
+			// Strip any language prefix from nav item href
+			let itemPath = item.href;
+			if (itemPath.startsWith('/en/') || itemPath.startsWith('/cs/')) {
+				itemPath = itemPath.substring(3);
 			}
-			// Then check page data metadata
-			else if (index === segments.length - 1 && pageData.metadata?.breadcrumbName) {
-				label = pageData.metadata.breadcrumbName;
-			}
-			// Handle bibliography items by slug
-			else if (segments[index - 1] === 'bibliography' && pageData.publication) {
-				// Use publication title from page data
-				label = pageData.publication.title[$page.url.pathname.startsWith('/cs') ? 'cs' : 'en'];
-			}
-			// Handle conference items by slug
-			else if (segments[index - 1] === 'conferences' && pageData.event) {
-				// Use event title from page data
-				label = pageData.event.title[$page.url.pathname.startsWith('/cs') ? 'cs' : 'en'];
-			} else label = segment.charAt(0).toUpperCase() + segment.slice(1);
-
-			// Add href for all but the last item (current page)
-			const item: BreadcrumbItem =
-				index === segments.length - 1 ? { label } : { label, href: $LL.LINK(currentPath) };
-
-			items.push(item);
+			navItemMap.set(itemPath, item.name);
 		});
 
+		// Build the breadcrumb trail segment by segment
+		let currentPath = '';
+		for (let i = 0; i < segments.length; i++) {
+			const segment = segments[i];
+			currentPath += `/${segment}`;
+
+			// Determine the label for this segment
+			let label: string;
+
+			// Use the current page metadata breadcrumbName for the last segment
+			if (i === segments.length - 1 && pageData.metadata?.breadcrumbName) {
+				label = pageData.metadata.breadcrumbName;
+			}
+			// Check if it's a main nav item
+			else if (navItemMap.has(currentPath)) {
+				const navLabel = navItemMap.get(currentPath);
+				label = navLabel ? navLabel.toString() : segment.charAt(0).toUpperCase() + segment.slice(1);
+			}
+			// Fallback: capitalize the segment
+			else {
+				label = segment.charAt(0).toUpperCase() + segment.slice(1);
+			}
+
+			// Add the breadcrumb item - only the last one lacks an href
+			// Don't include langPrefix here - $LL.LINK will handle it
+			const item: BreadcrumbItem =
+				i === segments.length - 1 ? { label } : { label, href: $LL.LINK(currentPath) };
+
+			items.push(item);
+		}
+
 		return items;
-	}
-
-	// Function to generate a page title from the current path
-	function generatePageTitle(path: string, pageData: any = {}): string {
-		// Remove language prefix if present
-		let processedPath = path;
-		if (path.startsWith('/en') || path.startsWith('/cs')) {
-			processedPath = path.substring(3);
-		}
-
-		// Landing page doesn't need a title
-		if (processedPath === '' || processedPath === '/') return '';
-
-		// Split the path into segments and get the last segment
-		const segments = processedPath.split('/').filter((segment) => segment !== '');
-		const lastSegment = segments[segments.length - 1];
-
-		// Check if we're on a bibliography item page
-		if (
-			segments.length > 1 &&
-			segments[segments.length - 2] === 'bibliography' &&
-			pageData.publication
-		) {
-			// Use the publication title from page data
-			return pageData.publication.title[$page.url.pathname.startsWith('/cs') ? 'cs' : 'en'];
-		}
-
-		// Check if we're on a conference item page
-		if (segments.length > 1 && segments[segments.length - 2] === 'conferences' && pageData.event) {
-			// Use the event title from page data
-			return pageData.event.title[$page.url.pathname.startsWith('/cs') ? 'cs' : 'en'];
-		}
-
-		// Use localized titles for known routes
-		if (lastSegment === 'bibliography') return $LL.bibliography.title().toString();
-		if (lastSegment === 'contact') return $LL.contact.title().toString();
-		if (lastSegment === 'conferences') return $LL.events.title().toString();
-
-		// Default to capitalized segment name
-		return lastSegment.charAt(0).toUpperCase() + lastSegment.slice(1);
 	}
 </script>
 
 {#if dev && isMissingMetadata}
 	<div class="fixed top-0 left-0 right-0 p-4 bg-red-600 text-white z-50 text-center font-bold">
-		Missing page metadata! This page needs to define metadata with title and optional
-		breadcrumbName.
+		Missing page metadata! Each page must define metadata in its +page.ts file with title and
+		breadcrumbName using i18n variables.
 	</div>
 {/if}
 

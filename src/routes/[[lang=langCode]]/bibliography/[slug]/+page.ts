@@ -2,6 +2,8 @@ import { validatePageMetadata } from '$lib/utils/pageMetadata';
 import type { PageMetadata } from '$lib/types';
 import { error } from '@sveltejs/kit';
 import { getLatestPublications } from '$lib/service/bibliographyService';
+import { LL } from '../../../../i18n/i18n-svelte';
+import { get } from 'svelte/store';
 
 interface ParentData {
 	locale: string;
@@ -31,19 +33,18 @@ export const load = async ({
 
 	// Get localized title and description
 	const pubTitle = locale === 'en' ? publication.title.en : publication.title.cs;
+	const breadcrumbName = get(LL).bibliography.item.detail();
 	const pubDescription = publication.abstract
 		? locale === 'en'
 			? publication.abstract.en
 			: publication.abstract.cs
-		: locale === 'en'
-			? 'Publicaion deails'
-			: 'Detail publikace';
+		: breadcrumbName;
 
 	// Define page metadata with strict validation
 	const metadata: PageMetadata = validatePageMetadata(
 		{
 			title: pubTitle,
-			breadcrumbName: pubTitle,
+			breadcrumbName: breadcrumbName,
 			description: pubDescription
 		},
 		route.id

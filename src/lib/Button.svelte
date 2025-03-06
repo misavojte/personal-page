@@ -5,7 +5,7 @@
 	export let name: string | undefined = undefined;
 
 	const baseClasses =
-		'leading-none bg-primary-dark px-4 inline-flex items-center justify-center text-white font-semibold transition-all duration-200 ease-in-out hover:bg-opacity-90 hover:shadow-lg hover:shadow-primary-dark/20 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-background';
+		'shrink-0 leading-none bg-primary-dark px-4 inline-flex items-center justify-center text-white font-semibold transition-all duration-200 ease-in-out hover:bg-opacity-90 hover:shadow-lg hover:shadow-primary-dark/20 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-background';
 
 	$: classes =
 		size === 'lg'

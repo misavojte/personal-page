@@ -7,24 +7,64 @@
 	import Button from './Button.svelte';
 
 	export let item: BibliographyItemParsed;
+
+	// Get publication year for display
+	$: year = item.year || new Date().getFullYear().toString();
 </script>
 
-<LayoutPreview tags={[]}>
-	<a
-		href={$LL.LINK(`/bibliography/${item.slug}`)}
-		slot="title"
-		class="text-lg font-medium hover:text-primary-600 transition-colors duration-200 block"
+<div
+	class="publication-item bg-white/60 dark:bg-background-90/30 backdrop-blur-sm rounded-lg overflow-hidden hover:shadow-md transition-all duration-300"
+>
+	<!-- Year marker -->
+	<div
+		class="publication-year bg-primary-dark/10 dark:bg-primary-dark/20 px-3 py-1 text-xs font-medium text-primary-dark inline-block absolute top-0 right-0 rounded-bl-lg"
 	>
-		{item.title[$locale]}
-	</a>
-	<div slot="content" class="text-sm text-neutral-600 dark:text-neutral-400 space-y-4">
-		<p class="leading-relaxed">
+		{year}
+	</div>
+
+	<div class="p-5 relative">
+		<!-- Title -->
+		<h3 class="text-xl font-semibold text-neutral-800 dark:text-neutral-100 mb-3 pr-14">
+			<a
+				href={$LL.LINK(`/bibliography/${item.slug}`)}
+				class="hover:text-primary transition-colors duration-200"
+			>
+				{item.title[$locale]}
+			</a>
+		</h3>
+
+		<!-- Citation -->
+		<div class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
 			{@html makeAuthorBold(convertHttpToHtmlLink(markdownToHtml(item.citation.apacite)))}
-		</p>
-		<div>
-			<a href={$LL.LINK(`/bibliography/${item.slug}`)}>
-				<Button size="sm">Read more</Button>
+		</div>
+
+		<!-- Action button -->
+		<div class="flex items-center">
+			<a
+				href={$LL.LINK(`/bibliography/${item.slug}`)}
+				class="inline-flex items-center text-primary-dark hover:text-primary text-sm font-medium transition-colors duration-200"
+			>
+				<span>Read more</span>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 20 20"
+					fill="currentColor"
+					class="w-4 h-4 ml-1"
+				>
+					<path
+						fill-rule="evenodd"
+						d="M2 10a.75.75 0 01.75-.75h12.59l-2.1-1.95a.75.75 0 111.02-1.1l3.5 3.25a.75.75 0 010 1.1l-3.5 3.25a.75.75 0 11-1.02-1.1l2.1-1.95H2.75A.75.75 0 012 10z"
+						clip-rule="evenodd"
+					/>
+				</svg>
 			</a>
 		</div>
 	</div>
-</LayoutPreview>
+</div>
+
+<style>
+	.publication-item {
+		position: relative;
+		border: 1px solid rgba(91, 69, 41, 0.1);
+	}
+</style>

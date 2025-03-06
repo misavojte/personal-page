@@ -5,18 +5,295 @@
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import type { BibliographyItemParsed } from './service/bibliographyService';
 	import LL from '../i18n/i18n-svelte';
+	import SectionSubSection from './Layout/SectionSubSection.svelte';
+	import LinkIcon from './Layout/LinkIcon.svelte';
+	import EnhancedLinkIcon from './Layout/EnhancedLinkIcon.svelte';
+	import Button from './Button.svelte';
 
 	export let items: BibliographyItemParsed[] = [];
 </script>
 
 <Container>
-	<section class="py-8 mb-10 sm:mb-12">
-		<TitleSectionFact margin={false}>
-			{$LL.bibliography.title()}
-		</TitleSectionFact>
-		<TitleSectionCatchphrase>
-			{$LL.bibliography.latest()}
-		</TitleSectionCatchphrase>
-		<BibliographyPreview {items} hideButton={false} />
+	<!-- Bibliography Section with an elegant introduction -->
+	<section class="mb-16 relative">
+		<!-- Decorative accent line -->
+		<div
+			class="absolute left-0 top-12 w-8 h-1 bg-gradient-to-r from-primary to-primary-dark rounded-full"
+		></div>
+
+		<div class="mb-10">
+			<TitleSectionFact margin={false}>
+				{$LL.bibliography.title()}
+			</TitleSectionFact>
+			<TitleSectionCatchphrase>
+				{$LL.bibliography.latest()}
+			</TitleSectionCatchphrase>
+
+			<p class="mt-4 text-neutral-600 dark:text-neutral-300 max-w-prose">
+				Explore my recent academic publications spanning computer science, human-computer
+				interaction, and cognition. These works represent ongoing research efforts at the
+				intersection of technology and human experience.
+			</p>
+		</div>
+
+		<!-- Bibliography preview with enhanced styling -->
+		<div class="relative">
+			<BibliographyPreview {items} />
+		</div>
+	</section>
+
+	<!-- Academic Resources Section -->
+	<section class="mb-14 sm:mb-16">
+		<div class="flex items-center mb-8">
+			<div
+				class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
+			>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="24"
+					height="24"
+					fill="currentColor"
+					viewBox="0 0 16 16"
+				>
+					<path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+					<path
+						d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"
+					/>
+				</svg>
+			</div>
+			<div>
+				<TitleSectionFact margin={false}>{$LL.landing.other.other.title()}</TitleSectionFact>
+				<p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
+					Additional resources and academic activities
+				</p>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+			<EnhancedLinkIcon
+				href={$LL.LINK('/conferences/')}
+				content={$LL.events.title()}
+				description="Browse upcoming and past academic conferences, workshops, and events"
+			>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="28"
+					height="28"
+					fill="currentColor"
+					viewBox="0 0 16 16"
+				>
+					<path
+						d="M16 8c0 3.866-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.584.296-1.925.864-4.181 1.234-.2.032-.352-.176-.273-.362.354-.836.674-1.95.77-2.966C.744 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7M5 8a1 1 0 1 0-2 0 1 1 0 0 0 2 0m4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"
+					/>
+				</svg>
+			</EnhancedLinkIcon>
+
+			<EnhancedLinkIcon
+				href={$LL.LINK('/conferences/outputs')}
+				content={$LL.events.output.title()}
+				description="Access presentations, posters, and other materials from academic events"
+			>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="28"
+					height="28"
+					fill="currentColor"
+					viewBox="0 0 16 16"
+				>
+					<path
+						d="M14 9.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0m-6 5.7c0 .8.8.8.8.8h6.4s.8 0 .8-.8-.8-3.2-4-3.2-4 2.4-4 3.2"
+					/>
+					<path
+						d="M2 2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h5.243c.122-.326.295-.668.526-1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v7.81c.353.23.656.496.91.783Q16 12.312 16 12V4a2 2 0 0 0-2-2z"
+					/>
+				</svg>
+			</EnhancedLinkIcon>
+		</div>
+	</section>
+</Container>
+
+<!-- Education Section -->
+<Container>
+	<section class="mb-16 relative">
+		<!-- Decorative accent line -->
+		<div
+			class="absolute left-0 top-12 w-8 h-1 bg-gradient-to-r from-primary to-primary-dark rounded-full"
+		></div>
+
+		<div class="flex items-center mb-8">
+			<div
+				class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
+			>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="24"
+					height="24"
+					fill="currentColor"
+					viewBox="0 0 16 16"
+				>
+					<path
+						d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917l-7.5-3.5Z"
+					/>
+					<path
+						d="M4.176 9.032a.5.5 0 0 0-.656.327l-.5 1.7a.5.5 0 0 0 .294.605l4.5 1.8a.5.5 0 0 0 .372 0l4.5-1.8a.5.5 0 0 0 .294-.605l-.5-1.7a.5.5 0 0 0-.656-.327L8 10.466 4.176 9.032Z"
+					/>
+				</svg>
+			</div>
+			<div>
+				<TitleSectionFact margin={false}
+					>{$LL.landing.other.formalEducation.title()}</TitleSectionFact
+				>
+				<p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
+					Academic qualifications and educational journey
+				</p>
+			</div>
+		</div>
+
+		<div class="relative">
+			<!-- Academic timeline vertical line -->
+			<div
+				class="absolute left-[11px] top-0 bottom-0 w-0.5 bg-gradient-to-b from-transparent via-primary-dark/20 to-transparent"
+			></div>
+
+			<div class="space-y-6 mt-6 relative">
+				<!-- PhD Education -->
+				<div class="education-item pl-10 group relative">
+					<!-- Timeline dot - perfectly aligned with title -->
+					<div
+						class="absolute left-0 top-[1.35rem] w-6 h-6 rounded-full border-2 border-primary-dark/30 bg-white dark:bg-background-90 flex items-center justify-center"
+					>
+						<div
+							class="w-2 h-2 rounded-full bg-primary-dark group-hover:scale-150 transition-transform duration-300"
+						></div>
+					</div>
+
+					<div
+						class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm p-4 pt-5 rounded-lg border border-primary-dark/10 hover:shadow-md transition-all duration-300 relative overflow-hidden"
+					>
+						<!-- Year marker in top-right corner -->
+						<div
+							class="absolute top-0 right-0 bg-primary-dark/10 dark:bg-primary-dark/20 px-3 py-1 text-xs font-medium text-primary-dark rounded-bl-lg"
+						>
+							2023 - {$LL.education.present()}
+						</div>
+
+						<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100 mb-2 pr-16">
+							{$LL.education.phd.degree() + ' ' + $LL.education.phd.field()}
+						</h3>
+
+						<p class="text-primary-dark font-medium text-sm mb-2">
+							{$LL.education.phd.at()}
+							{$LL.education.phd.location()}
+						</p>
+
+						<p class="text-sm dark:text-neutral-300 text-neutral-600 leading-relaxed">
+							{$LL.education.phd.description()}
+						</p>
+					</div>
+				</div>
+
+				<!-- Master's Education -->
+				<div class="education-item pl-10 group relative">
+					<div
+						class="absolute left-0 top-[1.35rem] w-6 h-6 rounded-full border-2 border-primary-dark/30 bg-white dark:bg-background-90 flex items-center justify-center"
+					>
+						<div
+							class="w-2 h-2 rounded-full bg-primary-dark group-hover:scale-150 transition-transform duration-300"
+						></div>
+					</div>
+
+					<div
+						class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm p-4 pt-5 rounded-lg border border-primary-dark/10 hover:shadow-md transition-all duration-300 relative overflow-hidden"
+					>
+						<div
+							class="absolute top-0 right-0 bg-primary-dark/10 dark:bg-primary-dark/20 px-3 py-1 text-xs font-medium text-primary-dark rounded-bl-lg"
+						>
+							2021 - 2023
+						</div>
+
+						<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100 mb-2 pr-16">
+							{$LL.education.msc.degree() + ' ' + $LL.education.msc.field()}
+						</h3>
+
+						<p class="text-primary-dark font-medium text-sm mb-2">
+							{$LL.education.msc.at()}
+							{$LL.education.msc.location()}
+						</p>
+
+						<p class="text-sm dark:text-neutral-300 text-neutral-600 leading-relaxed">
+							{$LL.education.msc.description()}
+						</p>
+					</div>
+				</div>
+
+				<!-- Erasmus Education -->
+				<div class="education-item pl-10 group relative">
+					<div
+						class="absolute left-0 top-[1.35rem] w-6 h-6 rounded-full border-2 border-primary-dark/30 bg-white dark:bg-background-90 flex items-center justify-center"
+					>
+						<div
+							class="w-2 h-2 rounded-full bg-primary-dark group-hover:scale-150 transition-transform duration-300"
+						></div>
+					</div>
+
+					<div
+						class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm p-4 pt-5 rounded-lg border border-primary-dark/10 hover:shadow-md transition-all duration-300 relative overflow-hidden"
+					>
+						<div
+							class="absolute top-0 right-0 bg-primary-dark/10 dark:bg-primary-dark/20 px-3 py-1 text-xs font-medium text-primary-dark rounded-bl-lg"
+						>
+							2019
+						</div>
+
+						<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100 mb-2 pr-16">
+							{$LL.education.erasmus.degree() + ' ' + $LL.education.erasmus.field()}
+						</h3>
+
+						<p class="text-primary-dark font-medium text-sm mb-2">
+							{$LL.education.erasmus.at()}
+							{$LL.education.erasmus.location()}
+						</p>
+
+						<p class="text-sm dark:text-neutral-300 text-neutral-600 leading-relaxed">
+							{$LL.education.erasmus.description()}
+						</p>
+					</div>
+				</div>
+
+				<!-- Bachelor's Education -->
+				<div class="education-item pl-10 group relative">
+					<div
+						class="absolute left-0 top-[1.35rem] w-6 h-6 rounded-full border-2 border-primary-dark/30 bg-white dark:bg-background-90 flex items-center justify-center"
+					>
+						<div
+							class="w-2 h-2 rounded-full bg-primary-dark group-hover:scale-150 transition-transform duration-300"
+						></div>
+					</div>
+
+					<div
+						class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm p-4 pt-5 rounded-lg border border-primary-dark/10 hover:shadow-md transition-all duration-300 relative overflow-hidden"
+					>
+						<div
+							class="absolute top-0 right-0 bg-primary-dark/10 dark:bg-primary-dark/20 px-3 py-1 text-xs font-medium text-primary-dark rounded-bl-lg"
+						>
+							2017 - 2021
+						</div>
+
+						<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100 mb-2 pr-16">
+							{$LL.education.bsc.degree() + ' ' + $LL.education.bsc.field()}
+						</h3>
+
+						<p class="text-primary-dark font-medium text-sm mb-2">
+							{$LL.education.bsc.at()}
+							{$LL.education.bsc.location()}
+						</p>
+
+						<p class="text-sm dark:text-neutral-300 text-neutral-600 leading-relaxed">
+							{$LL.education.bsc.description()}
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
 	</section>
 </Container>
