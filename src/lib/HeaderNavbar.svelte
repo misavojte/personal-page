@@ -43,18 +43,18 @@
 
 <nav
 	data-dropdown-toggle="dropdown-menu"
-	class="transition-all z-10 duration-300 w-full left-0 pt-4 {open
-		? ''
-		: 'opacity-0 -translate-y-full'} absolute top-full"
+	class="custom-nav transition-all z-10 duration-300 w-full left-0 right-0 pt-20 px-6 max-w-screen-md mx-auto {open
+		? '-translate-y-[0px]'
+		: 'opacity-0 -translate-y-[400px]'} absolute top-0"
 >
 	<ul
-		class="flex flex-col items-center gap-x-4 w-full mx-auto bg-white dark:bg-neutral-900 rounded-lg border border-neutral-200 dark:border-neutral-800 justify-end"
+		class="flex flex-col items-center gap-x-4 w-full mx-auto bg-white dark:bg-background-90 rounded-lg border border-background justify-end"
 	>
 		{#each navItems as { name, href }, i}
 			<li class="w-full">
 				<a
 					{href}
-					class="p-4 block text-center border-b border-neutral-100 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:text-primary dark:hover:text-primary font-semibold"
+					class="p-4 block text-center border-b border-background text-neutral-700 dark:text-neutral-300 hover:text-primary dark:hover:text-primary font-semibold"
 				>
 					{name}
 				</a>
