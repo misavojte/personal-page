@@ -235,9 +235,7 @@
 </section>
 
 <!-- Related publications -->
-<div
-	class="bg-gradient-to-b from-background/5 to-background-90/10 dark:from-background/20 dark:to-background-90/30 py-16"
->
+<div class="py-16">
 	<Container>
 		<div class="flex items-center mb-10">
 			<div
