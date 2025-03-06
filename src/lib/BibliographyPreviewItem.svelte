@@ -5,6 +5,7 @@
 	import LayoutPreview from './LayoutPreview.svelte';
 	import { convertHttpToHtmlLink, makeAuthorBold, markdownToHtml } from './utils/markdownToHtml';
 	import Button from './Button.svelte';
+	import UnderlyingCard from './Layout/UnderlyingCard.svelte';
 
 	export let item: BibliographyItemParsed;
 
@@ -12,8 +13,9 @@
 	$: year = item.year || new Date().getFullYear().toString();
 </script>
 
-<div
-	class="publication-item bg-white/60 dark:bg-background-90/30 backdrop-blur-sm rounded-lg overflow-hidden hover:shadow-md transition-all duration-300"
+<UnderlyingCard
+	variant="light"
+	additionalClasses="publication-item relative overflow-hidden hover:shadow-md transition-all duration-300"
 >
 	<!-- Year marker -->
 	<div
@@ -22,7 +24,7 @@
 		{year}
 	</div>
 
-	<div class="p-5 relative">
+	<div class="relative">
 		<!-- Title -->
 		<h3 class="text-xl font-semibold text-neutral-800 dark:text-neutral-100 mb-3 pr-14">
 			<a
@@ -60,11 +62,10 @@
 			</a>
 		</div>
 	</div>
-</div>
+</UnderlyingCard>
 
 <style>
 	.publication-item {
-		position: relative;
 		border: 1px solid rgba(91, 69, 41, 0.1);
 	}
 </style>

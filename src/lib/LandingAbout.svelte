@@ -4,6 +4,7 @@
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import TitleSectionSub from './Layout/TitleSectionSub.svelte';
+	import UnderlyingCard from './Layout/UnderlyingCard.svelte';
 	import LL from '../i18n/i18n-svelte';
 </script>
 
@@ -71,27 +72,23 @@
 		</div>
 
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
-			<div
-				class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm p-5 rounded-lg border border-primary-dark/10 shadow-sm"
-			>
+			<UnderlyingCard variant="light">
 				<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100">
 					{$LL.landing.aboutme.affiliation[1].title()}
 				</h3>
 				<p class="text-sm dark:text-neutral-300 text-neutral-600 mt-3 leading-relaxed">
 					{$LL.landing.aboutme.affiliation[1].content()}
 				</p>
-			</div>
+			</UnderlyingCard>
 
-			<div
-				class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm p-5 rounded-lg border border-primary-dark/10 shadow-sm"
-			>
+			<UnderlyingCard variant="light">
 				<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100">
 					{$LL.landing.aboutme.affiliation[2].title()}
 				</h3>
 				<p class="text-sm dark:text-neutral-300 text-neutral-600 mt-3 leading-relaxed">
 					{$LL.landing.aboutme.affiliation[2].content()}
 				</p>
-			</div>
+			</UnderlyingCard>
 		</div>
 	</section>
 
@@ -125,9 +122,7 @@
 		</div>
 
 		<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-			<div
-				class="bg-gradient-to-br from-white/70 to-white/90 dark:from-background-90/50 dark:to-background/70 p-5 rounded-lg shadow-sm backdrop-blur-sm border border-primary-dark/5"
-			>
+			<UnderlyingCard>
 				<div
 					class="w-10 h-10 rounded-full bg-primary-dark/10 flex items-center justify-center mb-3"
 				>
@@ -153,11 +148,9 @@
 				<p class="text-sm dark:text-neutral-300 text-neutral-600 mt-2 leading-relaxed">
 					{$LL.landing.aboutme.focus[1].content()}
 				</p>
-			</div>
+			</UnderlyingCard>
 
-			<div
-				class="bg-gradient-to-br from-white/70 to-white/90 dark:from-background-90/50 dark:to-background/70 p-5 rounded-lg shadow-sm backdrop-blur-sm border border-primary-dark/5"
-			>
+			<UnderlyingCard>
 				<div
 					class="w-10 h-10 rounded-full bg-primary-dark/10 flex items-center justify-center mb-3"
 				>
@@ -181,11 +174,9 @@
 				<p class="text-sm dark:text-neutral-300 text-neutral-600 mt-2 leading-relaxed">
 					{$LL.landing.aboutme.focus[2].content()}
 				</p>
-			</div>
+			</UnderlyingCard>
 
-			<div
-				class="bg-gradient-to-br from-white/70 to-white/90 dark:from-background-90/50 dark:to-background/70 p-5 rounded-lg shadow-sm backdrop-blur-sm border border-primary-dark/5"
-			>
+			<UnderlyingCard>
 				<div
 					class="w-10 h-10 rounded-full bg-primary-dark/10 flex items-center justify-center mb-3"
 				>
@@ -208,7 +199,7 @@
 				<p class="text-sm dark:text-neutral-300 text-neutral-600 mt-2 leading-relaxed">
 					{$LL.landing.aboutme.focus[3].content()}
 				</p>
-			</div>
+			</UnderlyingCard>
 		</div>
 	</section>
 </Container>
