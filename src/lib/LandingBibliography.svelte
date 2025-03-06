@@ -138,11 +138,14 @@
 
 		<div class="relative">
 			<div class="space-y-6 mt-6 relative">
+				<!-- Timeline vertical line -->
+				<div class="absolute left-[11px] top-0 bottom-0 w-[2px] bg-primary-dark/30"></div>
+
 				<!-- PhD Education -->
 				<div class="education-item pl-10 group relative">
 					<!-- Timeline dot - perfectly aligned with title -->
 					<div
-						class="absolute left-0 top-[1.35rem] w-6 h-6 rounded-full border-2 border-primary-dark/30 bg-white dark:bg-background-90 flex items-center justify-center"
+						class="absolute left-0 top-[1.35rem] w-6 h-6 rounded-full border-2 border-primary-dark/30 bg-white dark:bg-background-90 flex items-center justify-center z-10"
 					>
 						<div
 							class="w-2 h-2 rounded-full bg-primary-dark group-hover:scale-150 transition-transform duration-300"
@@ -177,7 +180,7 @@
 				<!-- Master's Education -->
 				<div class="education-item pl-10 group relative">
 					<div
-						class="absolute left-0 top-[1.35rem] w-6 h-6 rounded-full border-2 border-primary-dark/30 bg-white dark:bg-background-90 flex items-center justify-center"
+						class="absolute left-0 top-[1.35rem] w-6 h-6 rounded-full border-2 border-primary-dark/30 bg-white dark:bg-background-90 flex items-center justify-center z-10"
 					>
 						<div
 							class="w-2 h-2 rounded-full bg-primary-dark group-hover:scale-150 transition-transform duration-300"
@@ -211,7 +214,7 @@
 				<!-- Erasmus Education -->
 				<div class="education-item pl-10 group relative">
 					<div
-						class="absolute left-0 top-[1.35rem] w-6 h-6 rounded-full border-2 border-primary-dark/30 bg-white dark:bg-background-90 flex items-center justify-center"
+						class="absolute left-0 top-[1.35rem] w-6 h-6 rounded-full border-2 border-primary-dark/30 bg-white dark:bg-background-90 flex items-center justify-center z-10"
 					>
 						<div
 							class="w-2 h-2 rounded-full bg-primary-dark group-hover:scale-150 transition-transform duration-300"
@@ -245,7 +248,7 @@
 				<!-- Bachelor's Education -->
 				<div class="education-item pl-10 group relative">
 					<div
-						class="absolute left-0 top-[1.35rem] w-6 h-6 rounded-full border-2 border-primary-dark/30 bg-white dark:bg-background-90 flex items-center justify-center"
+						class="absolute left-0 top-[1.35rem] w-6 h-6 rounded-full border-2 border-primary-dark/30 bg-white dark:bg-background-90 flex items-center justify-center z-10"
 					>
 						<div
 							class="w-2 h-2 rounded-full bg-primary-dark group-hover:scale-150 transition-transform duration-300"
