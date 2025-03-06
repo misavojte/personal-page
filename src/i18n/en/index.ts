@@ -159,7 +159,8 @@ const en = {
 				publication: 'Publication',
 				conferenceAvailable: 'See Conference',
 				publicationAvailable: 'See Publication',
-				nonExisting: 'No'
+				nonExisting: 'No',
+				total: 'Total'
 			}
 		}
 	},

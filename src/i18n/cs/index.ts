@@ -158,7 +158,8 @@ const cs = {
 				conferenceAvailable: 'Konference',
 				publicationAvailable: 'Publikace',
 				nonExisting: 'Není',
-				title: 'Seznam výstupů'
+				title: 'Seznam výstupů',
+				total: 'Celkem'
 			}
 		}
 	},

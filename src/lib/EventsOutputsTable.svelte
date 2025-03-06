@@ -6,7 +6,7 @@
 	export let showLinkToEvent: boolean = true;
 </script>
 
-<ul>
+<ul class="space-y-4">
 	{#each contributions as contribution (contribution)}
 		<EventsOutputsItem {contribution} {showLinkToEvent} />
 	{/each}

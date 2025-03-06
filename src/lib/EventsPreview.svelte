@@ -5,7 +5,7 @@
 	export let conferences: EventDetail[] = [];
 </script>
 
-<ul>
+<ul class="space-y-4">
 	{#each conferences as conference}
 		<EventsPreviewItem {conference} />
 	{/each}
