@@ -64,14 +64,14 @@ const cs = {
 			zip: 'PSČ',
 			country: 'Stát'
 		},
-		emailNow: 'Napište mi email',
-		text: 'Ráda komunikuji přes email, ale můžete mě kontaktovat i přes různé sociální média pro rychlou odpověď. Těším se na Vaši zprávu!',
-		howToReach: 'Jak mě kontaktovat',
-		digitalCommunication: 'Digitální komunikace',
-		physicalAddress: 'Fyzická adresa',
-		connectWithThePerson: 'Napište Michaele Vojtěchovské',
+		emailNow: 'Poslat email',
+		howToReach: 'Kontaktní informace',
+		text: 'Vítám profesní dotazy a možnosti spolupráce. Preferuji komunikaci prostřednictvím emailu, jsem však dostupná i přes různé profesní sítě.',
+		digitalCommunication: 'Profesní sítě',
+		physicalAddress: 'Pracoviště',
+		connectWithThePerson: 'Spojte se se mnou',
 		description:
-			'Kontaktujte mě pro více informací o mé práci, spolupráci nebo jiné případné zájmy. Ráda Vám nabídnu více informací o případné spolupráci, zejména v oblasti eye-tracking výzkumu.'
+			'Ať už máte zájem o výzkumnou spolupráci, konzultace v oblasti eye-trackingu nebo akademickou diskuzi, těším se na spojení s Vámi. Zvláště vítám příležitosti v oblasti výzkumu eye-trackingu a vývoje webových aplikací.'
 	},
 	education: {
 		title: 'Vzdělání',

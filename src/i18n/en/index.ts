@@ -59,14 +59,14 @@ const en = {
 			zip: 'Zip',
 			country: 'Country'
 		},
-		emailNow: 'Email me now',
-		howToReach: 'How to reach me',
-		text: 'I prefer email communication, but you can also reach me via various social media platforms for a quick response. I am looking forward to your message!',
-		digitalCommunication: 'Digital communication',
-		physicalAddress: 'Physical address',
-		connectWithThePerson: 'Write to Michaela Vojtechovska',
+		emailNow: 'Send Email',
+		howToReach: 'Contact Information',
+		text: 'I welcome professional inquiries and collaboration opportunities. Email is my preferred method of communication, though I am also accessible through various professional networks.',
+		digitalCommunication: 'Professional Networks',
+		physicalAddress: 'Office Location',
+		connectWithThePerson: 'Get in Touch',
 		description:
-			'Contact me for more information about my work, collaboration or other interests. I am happy to offer more information about potential collaboration, especially in the field of eye-tracking research.'
+			'Whether you are interested in research collaboration, eye-tracking consultancy, or academic discussions, I look forward to connecting with you. I am particularly keen to explore opportunities in eye-tracking research and web application development.'
 	},
 	error: {
 		label: 'Error',
