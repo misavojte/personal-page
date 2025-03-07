@@ -39,9 +39,7 @@
 		</div>
 		<div class="mb-10">
 			<p class="mt-4 text-neutral-600 dark:text-neutral-300 max-w-prose">
-				Explore my recent academic publications spanning computer science, human-computer
-				interaction, and cognition. These works represent ongoing research efforts at the
-				intersection of technology and human experience.
+				{$LL.bibliography.description()}
 			</p>
 		</div>
 
@@ -73,7 +71,7 @@
 			<div>
 				<TitleSectionFact margin={false}>{$LL.landing.other.other.title()}</TitleSectionFact>
 				<p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
-					Additional resources and academic activities
+					{$LL.landing.other.academicResources.description()}
 				</p>
 			</div>
 		</div>
@@ -82,7 +80,7 @@
 			<EnhancedLinkIcon
 				href={$LL.LINK('/conferences/')}
 				content={$LL.events.title()}
-				description="Browse upcoming and past academic conferences, workshops, and events"
+				description={$LL.events.description()}
 			>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
@@ -100,7 +98,7 @@
 			<EnhancedLinkIcon
 				href={$LL.LINK('/conferences/outputs')}
 				content={$LL.events.output.title()}
-				description="Access presentations, posters, and other materials from academic events"
+				description={$LL.events.output.description()}
 			>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
@@ -148,7 +146,7 @@
 					>{$LL.landing.other.formalEducation.title()}</TitleSectionFact
 				>
 				<p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
-					Academic qualifications and educational journey
+					{$LL.education.description()}
 				</p>
 			</div>
 		</div>

@@ -258,6 +258,10 @@ type RootTranslation = {
 		 */
 		title: string
 		/**
+		 * A​c​a​d​e​m​i​c​ ​q​u​a​l​i​f​i​c​a​t​i​o​n​s​ ​a​n​d​ ​e​d​u​c​a​t​i​o​n​a​l​ ​j​o​u​r​n​e​y
+		 */
+		description: string
+		/**
 		 * p​r​e​s​e​n​t
 		 */
 		present: string
@@ -497,6 +501,10 @@ type RootTranslation = {
 				 * N​o
 				 */
 				nonExisting: string
+				/**
+				 * T​o​t​a​l
+				 */
+				total: string
 			}
 		}
 	}
@@ -539,6 +547,10 @@ type RootTranslation = {
 				 * A​f​f​i​l​i​a​t​i​o​n
 				 */
 				title: string
+				/**
+				 * C​u​r​r​e​n​t​ ​a​c​a​d​e​m​i​c​ ​a​n​d​ ​p​r​o​f​e​s​s​i​o​n​a​l​ ​r​e​l​a​t​i​o​n​s​h​i​p​s
+				 */
+				description: string
 			}
 			focus: {
 				'1': {
@@ -575,6 +587,10 @@ type RootTranslation = {
 				 * R​e​s​e​a​r​c​h​ ​f​o​c​u​s
 				 */
 				title: string
+				/**
+				 * A​r​e​a​s​ ​o​f​ ​e​x​p​e​r​t​i​s​e​ ​a​n​d​ ​s​c​h​o​l​a​r​l​y​ ​i​n​v​e​s​t​i​g​a​t​i​o​n
+				 */
+				description: string
 			}
 		}
 		other: {
@@ -584,7 +600,7 @@ type RootTranslation = {
 				 */
 				title: string
 				/**
-				 * P​u​r​s​u​i​n​g​ ​a​ ​P​h​.​D​.​ ​i​n​ ​G​a​z​e​-​b​a​s​e​d​ ​I​n​t​e​r​a​c​t​i​o​n​ ​f​o​r​ ​M​a​p​s
+				 * P​u​r​s​u​i​n​g​ ​P​h​.​D​.​ ​i​n​ ​G​a​z​e​ ​I​n​t​e​r​a​c​t​i​o​n​s
 				 */
 				subtitle: string
 			}
@@ -594,6 +610,148 @@ type RootTranslation = {
 				 */
 				title: string
 			}
+			academicResources: {
+				/**
+				 * A​d​d​i​t​i​o​n​a​l​ ​r​e​s​o​u​r​c​e​s​ ​a​n​d​ ​a​c​a​d​e​m​i​c​ ​a​c​t​i​v​i​t​i​e​s
+				 */
+				description: string
+			}
+		}
+	}
+	common: {
+		actions: {
+			/**
+			 * E​x​p​l​o​r​e
+			 */
+			explore: string
+		}
+		/**
+		 * R​e​a​d​ ​m​o​r​e
+		 */
+		readMore: string
+	}
+	researchProjects: {
+		/**
+		 * F​u​n​d​e​d​ ​R​e​s​e​a​r​c​h​ ​P​r​o​j​e​c​t​s
+		 */
+		title: string
+		/**
+		 * L​a​t​e​s​t​ ​f​u​n​d​e​d​ ​p​r​o​j​e​c​t​s
+		 */
+		latest: string
+		/**
+		 * M​o​r​e​ ​p​r​o​j​e​c​t​s
+		 */
+		more: string
+		/**
+		 * S​e​e​ ​m​o​r​e
+		 */
+		seeMore: string
+		/**
+		 * L​i​s​t​ ​o​f​ ​f​u​n​d​e​d​ ​r​e​s​e​a​r​c​h​ ​p​r​o​j​e​c​t​s
+		 */
+		subtitle: string
+		/**
+		 * G​r​a​n​t​-​f​u​n​d​e​d​ ​r​e​s​e​a​r​c​h​ ​p​r​o​j​e​c​t​s​ ​I​ ​a​m​ ​o​r​ ​h​a​v​e​ ​b​e​e​n​ ​i​n​v​o​l​v​e​d​ ​i​n​,​ ​f​r​o​m​ ​n​a​t​i​o​n​a​l​ ​a​g​e​n​c​i​e​s​ ​l​i​k​e​ ​G​A​ ​Č​R​ ​a​n​d​ ​T​A​ ​Č​R​ ​t​o​ ​i​n​t​e​r​n​a​t​i​o​n​a​l​ ​c​o​l​l​a​b​o​r​a​t​i​o​n​s​.​ ​T​h​e​s​e​ ​p​r​o​j​e​c​t​s​ ​r​e​p​r​e​s​e​n​t​ ​f​o​r​m​a​l​ ​r​e​s​e​a​r​c​h​ ​i​n​i​t​i​a​t​i​v​e​s​ ​t​h​a​t​ ​h​a​v​e​ ​s​e​c​u​r​e​d​ ​d​e​d​i​c​a​t​e​d​ ​f​u​n​d​i​n​g​ ​t​o​ ​a​d​v​a​n​c​e​ ​k​n​o​w​l​e​d​g​e​ ​i​n​ ​e​y​e​-​t​r​a​c​k​i​n​g​,​ ​w​e​b​ ​a​p​p​l​i​c​a​t​i​o​n​s​,​ ​a​n​d​ ​c​a​r​t​o​g​r​a​p​h​y​.
+		 */
+		description: string
+		/**
+		 * D​i​s​p​l​a​y​i​n​g​ ​a​l​l​ ​f​u​n​d​e​d​ ​r​e​s​e​a​r​c​h​ ​p​r​o​j​e​c​t​s​ ​i​n​ ​c​h​r​o​n​o​l​o​g​i​c​a​l​ ​o​r​d​e​r
+		 */
+		filterStatus: string
+		item: {
+			/**
+			 * P​r​o​j​e​c​t​ ​d​e​t​a​i​l
+			 */
+			detail: string
+			/**
+			 * P​r​o​j​e​c​t​ ​p​r​o​p​e​r​t​i​e​s
+			 */
+			propertiesTitle: string
+			/**
+			 * A​b​o​u​t​ ​t​h​e​ ​p​r​o​j​e​c​t
+			 */
+			propertiesCatchphrase: string
+			/**
+			 * M​e​t​a​d​a​t​a
+			 */
+			metadata: string
+			/**
+			 * G​r​a​n​t​ ​I​D
+			 */
+			projectId: string
+			/**
+			 * H​o​s​t​ ​O​r​g​a​n​i​z​a​t​i​o​n
+			 */
+			organization: string
+			/**
+			 * P​r​o​j​e​c​t​ ​T​i​m​e​l​i​n​e
+			 */
+			dateRange: string
+			/**
+			 * P​r​o​j​e​c​t​ ​D​u​r​a​t​i​o​n
+			 */
+			duration: string
+			/**
+			 * B​a​s​i​c​ ​I​n​f​o​r​m​a​t​i​o​n
+			 */
+			basicInfo: string
+			/**
+			 * P​r​o​j​e​c​t​ ​D​e​s​c​r​i​p​t​i​o​n
+			 */
+			description: string
+			/**
+			 * M​y​ ​R​o​l​e
+			 */
+			role: string
+			/**
+			 * M​y​ ​I​n​v​o​l​v​e​m​e​n​t
+			 */
+			myInvolvement: string
+			/**
+			 * I​n​v​o​l​v​e​m​e​n​t​ ​T​y​p​e
+			 */
+			involvementType: string
+			/**
+			 * I​n​v​o​l​v​e​m​e​n​t​ ​P​e​r​i​o​d
+			 */
+			involvementPeriod: string
+			/**
+			 * D​u​r​a​t​i​o​n​ ​o​f​ ​I​n​v​o​l​v​e​m​e​n​t
+			 */
+			involvementDuration: string
+			/**
+			 * F​u​n​d​i​n​g​ ​I​n​f​o​r​m​a​t​i​o​n
+			 */
+			fundingInfo: string
+			/**
+			 * F​u​n​d​i​n​g​ ​A​g​e​n​c​y
+			 */
+			fundingAgency: string
+			/**
+			 * G​r​a​n​t​ ​A​m​o​u​n​t
+			 */
+			fundingAmount: string
+			/**
+			 * P​r​o​j​e​c​t​ ​U​R​L
+			 */
+			projectUrl: string
+			/**
+			 * V​i​s​i​t​ ​p​r​o​j​e​c​t​ ​w​e​b​s​i​t​e
+			 */
+			visitProject: string
+			/**
+			 * R​e​l​a​t​e​d​ ​P​u​b​l​i​c​a​t​i​o​n​s
+			 */
+			relatedPublications: string
+			/**
+			 * #​ ​p​u​b​l​i​c​a​t​i​o​n​s
+			 */
+			publicationsCount: string
+			/**
+			 * V​i​e​w​ ​a​l​l​ ​p​u​b​l​i​c​a​t​i​o​n​s
+			 */
+			viewAllPublications: string
 		}
 	}
 }
@@ -839,6 +997,10 @@ export type TranslationFunctions = {
 		 */
 		title: () => LocalizedString
 		/**
+		 * Academic qualifications and educational journey
+		 */
+		description: () => LocalizedString
+		/**
 		 * present
 		 */
 		present: () => LocalizedString
@@ -1078,6 +1240,10 @@ export type TranslationFunctions = {
 				 * No
 				 */
 				nonExisting: () => LocalizedString
+				/**
+				 * Total
+				 */
+				total: () => LocalizedString
 			}
 		}
 	}
@@ -1120,6 +1286,10 @@ export type TranslationFunctions = {
 				 * Affiliation
 				 */
 				title: () => LocalizedString
+				/**
+				 * Current academic and professional relationships
+				 */
+				description: () => LocalizedString
 			}
 			focus: {
 				'1': {
@@ -1156,6 +1326,10 @@ export type TranslationFunctions = {
 				 * Research focus
 				 */
 				title: () => LocalizedString
+				/**
+				 * Areas of expertise and scholarly investigation
+				 */
+				description: () => LocalizedString
 			}
 		}
 		other: {
@@ -1165,7 +1339,7 @@ export type TranslationFunctions = {
 				 */
 				title: () => LocalizedString
 				/**
-				 * Pursuing a Ph.D. in Gaze-based Interaction for Maps
+				 * Pursuing Ph.D. in Gaze Interactions
 				 */
 				subtitle: () => LocalizedString
 			}
@@ -1175,6 +1349,148 @@ export type TranslationFunctions = {
 				 */
 				title: () => LocalizedString
 			}
+			academicResources: {
+				/**
+				 * Additional resources and academic activities
+				 */
+				description: () => LocalizedString
+			}
+		}
+	}
+	common: {
+		actions: {
+			/**
+			 * Explore
+			 */
+			explore: () => LocalizedString
+		}
+		/**
+		 * Read more
+		 */
+		readMore: () => LocalizedString
+	}
+	researchProjects: {
+		/**
+		 * Funded Research Projects
+		 */
+		title: () => LocalizedString
+		/**
+		 * Latest funded projects
+		 */
+		latest: () => LocalizedString
+		/**
+		 * More projects
+		 */
+		more: () => LocalizedString
+		/**
+		 * See more
+		 */
+		seeMore: () => LocalizedString
+		/**
+		 * List of funded research projects
+		 */
+		subtitle: () => LocalizedString
+		/**
+		 * Grant-funded research projects I am or have been involved in, from national agencies like GA ČR and TA ČR to international collaborations. These projects represent formal research initiatives that have secured dedicated funding to advance knowledge in eye-tracking, web applications, and cartography.
+		 */
+		description: () => LocalizedString
+		/**
+		 * Displaying all funded research projects in chronological order
+		 */
+		filterStatus: () => LocalizedString
+		item: {
+			/**
+			 * Project detail
+			 */
+			detail: () => LocalizedString
+			/**
+			 * Project properties
+			 */
+			propertiesTitle: () => LocalizedString
+			/**
+			 * About the project
+			 */
+			propertiesCatchphrase: () => LocalizedString
+			/**
+			 * Metadata
+			 */
+			metadata: () => LocalizedString
+			/**
+			 * Grant ID
+			 */
+			projectId: () => LocalizedString
+			/**
+			 * Host Organization
+			 */
+			organization: () => LocalizedString
+			/**
+			 * Project Timeline
+			 */
+			dateRange: () => LocalizedString
+			/**
+			 * Project Duration
+			 */
+			duration: () => LocalizedString
+			/**
+			 * Basic Information
+			 */
+			basicInfo: () => LocalizedString
+			/**
+			 * Project Description
+			 */
+			description: () => LocalizedString
+			/**
+			 * My Role
+			 */
+			role: () => LocalizedString
+			/**
+			 * My Involvement
+			 */
+			myInvolvement: () => LocalizedString
+			/**
+			 * Involvement Type
+			 */
+			involvementType: () => LocalizedString
+			/**
+			 * Involvement Period
+			 */
+			involvementPeriod: () => LocalizedString
+			/**
+			 * Duration of Involvement
+			 */
+			involvementDuration: () => LocalizedString
+			/**
+			 * Funding Information
+			 */
+			fundingInfo: () => LocalizedString
+			/**
+			 * Funding Agency
+			 */
+			fundingAgency: () => LocalizedString
+			/**
+			 * Grant Amount
+			 */
+			fundingAmount: () => LocalizedString
+			/**
+			 * Project URL
+			 */
+			projectUrl: () => LocalizedString
+			/**
+			 * Visit project website
+			 */
+			visitProject: () => LocalizedString
+			/**
+			 * Related Publications
+			 */
+			relatedPublications: () => LocalizedString
+			/**
+			 * # publications
+			 */
+			publicationsCount: () => LocalizedString
+			/**
+			 * View all publications
+			 */
+			viewAllPublications: () => LocalizedString
 		}
 	}
 }

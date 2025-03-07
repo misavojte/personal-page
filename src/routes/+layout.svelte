@@ -14,6 +14,7 @@
 		{ href: $LL.LINK('/'), name: $LL.home() },
 		{ href: $LL.LINK('/contact'), name: $LL.contact.title() },
 		{ href: $LL.LINK('/bibliography'), name: $LL.bibliography.title() },
+		{ href: $LL.LINK('/research-projects'), name: $LL.researchProjects.title() },
 		{ href: $LL.LINK('/conferences'), name: $LL.events.title() }
 	];
 
@@ -86,10 +87,12 @@
 		navItems.forEach((item) => {
 			// Strip any language prefix from nav item href
 			let itemPath = item.href;
-			if (itemPath.startsWith('/en/') || itemPath.startsWith('/cs/')) {
-				itemPath = itemPath.substring(3);
+			const pathStr = String(itemPath);
+			if (pathStr.startsWith('/en/') || pathStr.startsWith('/cs/')) {
+				navItemMap.set(pathStr.substring(3), item.name);
+			} else {
+				navItemMap.set(itemPath, item.name);
 			}
-			navItemMap.set(itemPath, item.name);
 		});
 
 		// Build the breadcrumb trail segment by segment

@@ -5,6 +5,12 @@ const cs = {
 		title: 'Vojtěchovská',
 		subtitle: 'Eye-tracking & kartografie'
 	},
+	common: {
+		actions: {
+			explore: 'Prozkoumat'
+		},
+		readMore: 'Číst více'
+	},
 	home: 'Domů',
 	footer: {
 		text: '©{0} Vojtěchovská. Všechna práva vyhrazena.',
@@ -69,6 +75,7 @@ const cs = {
 	},
 	education: {
 		title: 'Vzdělání',
+		description: 'Akademická kvalifikace a vzdělávací cesta',
 		present: 'současnost',
 		more: 'Vzdělávání podrobněji',
 		phd: {
@@ -171,6 +178,7 @@ const cs = {
 				'Specializuji se na výzkum eye-trackingu se zaměřením na vývoj webových aplikací vylepšených interakcemi na bázi pohledu. Tyto aplikace mohou být buď ovládány pohledem uživatele, nebo se mu přizpůsobovat. V psychologických experimentech mohou být využity ke studiu lidského chování a kognitivních procesů. V kartografii mohou zlepšit použitelnost map a dalších geoprostorových aplikací.',
 			affiliation: {
 				title: 'Afilace',
+				description: 'Současné akademické a profesní vztahy',
 				'1': {
 					title: 'Univerzita Palackého v Olomouci',
 					content: 'Výzkumnice a doktorandka'
@@ -182,6 +190,7 @@ const cs = {
 			},
 			focus: {
 				title: 'Výzkumné zaměření',
+				description: 'Oblasti odbornosti a vědeckého zkoumání',
 				'1': {
 					title: 'Eye-tracking',
 					content: 'Interakce na bázi pohledu, Diagnostický eye-tracking, Návrh experimentů'
@@ -203,7 +212,45 @@ const cs = {
 			},
 			other: {
 				title: 'Další akademické aktivity'
+			},
+			academicResources: {
+				description: 'Další zdroje a akademické aktivity'
 			}
+		}
+	},
+	researchProjects: {
+		title: 'Financované výzkumné projekty',
+		latest: 'Nejnovější financované projekty',
+		more: 'Více projektů',
+		seeMore: 'Zobrazit více',
+		subtitle: 'Seznam financovaných výzkumných projektů',
+		description:
+			'Grantově financované výzkumné projekty, na kterých se podílím nebo jsem se podílela, od národních agentur jako GA ČR a TA ČR až po mezinárodní spolupráce. Tyto projekty představují formální výzkumné iniciativy, které získaly vyhrazené financování pro pokrok v oblasti eye-trackingu, webových aplikací a kartografie.',
+		filterStatus: 'Zobrazeny všechny financované výzkumné projekty v chronologickém pořadí',
+		item: {
+			detail: 'Detail projektu',
+			propertiesTitle: 'Vlastnosti projektu',
+			propertiesCatchphrase: 'O projektu',
+			metadata: 'Metadata',
+			projectId: 'ID grantu',
+			organization: 'Hostitelská organizace',
+			dateRange: 'Časový rámec projektu',
+			duration: 'Trvání projektu',
+			basicInfo: 'Základní informace',
+			description: 'Popis projektu',
+			role: 'Moje role',
+			myInvolvement: 'Moje zapojení',
+			involvementType: 'Typ zapojení',
+			involvementPeriod: 'Období zapojení',
+			involvementDuration: 'Délka zapojení',
+			fundingInfo: 'Informace o financování',
+			fundingAgency: 'Financující agentura',
+			fundingAmount: 'Částka grantu',
+			projectUrl: 'URL projektu',
+			visitProject: 'Navštívit webové stránky projektu',
+			relatedPublications: 'Související publikace',
+			publicationsCount: '# publikací',
+			viewAllPublications: 'Zobrazit všechny publikace'
 		}
 	},
 	LINK: '/cs{0}' // Prepend with language code

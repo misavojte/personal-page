@@ -83,6 +83,7 @@ const en = {
 	},
 	education: {
 		title: 'Education',
+		description: 'Academic qualifications and educational journey',
 		present: 'present',
 		more: 'Education in detail',
 		phd: {
@@ -172,6 +173,7 @@ const en = {
 				"I specialize in eye-tracking research, focusing on the development of web applications enhanced with gaze-based interactions. Such applications can be either controlled by the user's gaze or adapt to it. In psychology experiments, they can be used to study human behavior and cognitive processes. In cartography, they can be used to improve the usability of maps and other geospatial applications.",
 			affiliation: {
 				title: 'Affiliation',
+				description: 'Current academic and professional relationships',
 				1: {
 					title: 'Palacký University Olomouc',
 					content: 'Researcher and Ph.D. student'
@@ -183,6 +185,7 @@ const en = {
 			},
 			focus: {
 				title: 'Research focus',
+				description: 'Areas of expertise and scholarly investigation',
 				1: {
 					title: 'Eye-tracking',
 					content: 'Gaze interactions, Diagnostic eye-tracking, Experiment design'
@@ -204,7 +207,51 @@ const en = {
 			},
 			other: {
 				title: 'Other academic activities'
+			},
+			academicResources: {
+				description: 'Additional resources and academic activities'
 			}
+		}
+	},
+	common: {
+		actions: {
+			explore: 'Explore'
+		},
+		readMore: 'Read more'
+	},
+	researchProjects: {
+		title: 'Funded Research Projects',
+		latest: 'Latest funded projects',
+		more: 'More projects',
+		seeMore: 'See more',
+		subtitle: 'List of funded research projects',
+		description:
+			'Grant-funded research projects I am or have been involved in, from national agencies like GA ČR and TA ČR to international collaborations. These projects represent formal research initiatives that have secured dedicated funding to advance knowledge in eye-tracking, web applications, and cartography.',
+		filterStatus: 'Displaying all funded research projects in chronological order',
+		item: {
+			detail: 'Project detail',
+			propertiesTitle: 'Project properties',
+			propertiesCatchphrase: 'About the project',
+			metadata: 'Metadata',
+			projectId: 'Grant ID',
+			organization: 'Host Organization',
+			dateRange: 'Project Timeline',
+			duration: 'Project Duration',
+			basicInfo: 'Basic Information',
+			description: 'Project Description',
+			role: 'My Role',
+			myInvolvement: 'My Involvement',
+			involvementType: 'Involvement Type',
+			involvementPeriod: 'Involvement Period',
+			involvementDuration: 'Duration of Involvement',
+			fundingInfo: 'Funding Information',
+			fundingAgency: 'Funding Agency',
+			fundingAmount: 'Grant Amount',
+			projectUrl: 'Project URL',
+			visitProject: 'Visit project website',
+			relatedPublications: 'Related Publications',
+			publicationsCount: '# publications',
+			viewAllPublications: 'View all publications'
 		}
 	}
 } satisfies BaseTranslation;

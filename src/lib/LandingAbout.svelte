@@ -66,7 +66,7 @@
 				<TitleSectionFact margin={false}>{$LL.landing.aboutme.affiliation.title()}</TitleSectionFact
 				>
 				<p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
-					Current academic and professional relationships
+					{$LL.landing.aboutme.affiliation.description()}
 				</p>
 			</div>
 		</div>
@@ -116,7 +116,7 @@
 			<div>
 				<TitleSectionFact margin={false}>{$LL.landing.aboutme.focus.title()}</TitleSectionFact>
 				<p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
-					Areas of expertise and scholarly investigation
+					{$LL.landing.aboutme.focus.description()}
 				</p>
 			</div>
 		</div>

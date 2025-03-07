@@ -45,7 +45,7 @@
 					class="inline-flex items-center text-primary-dark group-hover:text-primary text-sm font-medium"
 					style="align-items: center;"
 				>
-					<span>Read more</span>
+					<span>{$LL.common.readMore()}</span>
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
 						viewBox="0 0 20 20"
