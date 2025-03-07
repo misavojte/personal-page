@@ -7,6 +7,8 @@
 	import LL from '../i18n/i18n-svelte';
 	import EnhancedLinkIcon from './Layout/EnhancedLinkIcon.svelte';
 	import Icon from './Layout/Icon.svelte';
+	import { BODY_LARGE, BODY_SMALL, HEADING_THREE, BADGE } from './styles/typography';
+
 	export let items: BibliographyItemParsed[] = [];
 </script>
 
@@ -36,7 +38,7 @@
 			</div>
 		</div>
 		<div class="mb-10">
-			<p class="mt-4 text-neutral-600 dark:text-neutral-300 max-w-prose">
+			<p class={BODY_LARGE + ' mt-4 max-w-prose'}>
 				{$LL.bibliography.description()}
 			</p>
 		</div>
@@ -66,7 +68,7 @@
 			</Icon>
 			<div>
 				<TitleSectionFact margin={false}>{$LL.landing.other.other.title()}</TitleSectionFact>
-				<p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
+				<p class={BODY_SMALL + ' mt-1'}>
 					{$LL.landing.other.academicResources.description()}
 				</p>
 			</div>
@@ -179,7 +181,7 @@
 				<TitleSectionFact margin={false}
 					>{$LL.landing.other.formalEducation.title()}</TitleSectionFact
 				>
-				<p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
+				<p class={BODY_SMALL + ' mt-1'}>
 					{$LL.education.description()}
 				</p>
 			</div>
@@ -205,22 +207,20 @@
 						class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm p-4 pt-5 rounded-lg border border-primary-dark/10 hover:shadow-md transition-all duration-300 relative overflow-hidden"
 					>
 						<!-- Year marker in top-right corner -->
-						<div
-							class="absolute top-0 right-0 bg-primary-dark/10 dark:bg-primary-dark/20 px-3 py-1 text-xs font-medium text-primary-dark rounded-bl-lg"
-						>
+						<div class={BADGE + ' absolute top-0 right-0 rounded-bl-lg'}>
 							2023 - {$LL.education.present()}
 						</div>
 
-						<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100 mb-2 pr-16">
+						<h3 class={HEADING_THREE + ' mb-2 pr-16'}>
 							{$LL.education.phd.degree() + ' ' + $LL.education.phd.field()}
 						</h3>
 
-						<p class="text-primary-dark font-medium text-sm mb-2">
+						<p class="text-primary-dark font-medium text-sm mb-1">
 							{$LL.education.phd.at()}
 							{$LL.education.phd.location()}
 						</p>
 
-						<p class="text-sm dark:text-neutral-300 text-neutral-600 leading-relaxed">
+						<p class={BODY_SMALL}>
 							{$LL.education.phd.description()}
 						</p>
 					</div>
@@ -239,22 +239,18 @@
 					<div
 						class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm p-4 pt-5 rounded-lg border border-primary-dark/10 hover:shadow-md transition-all duration-300 relative overflow-hidden"
 					>
-						<div
-							class="absolute top-0 right-0 bg-primary-dark/10 dark:bg-primary-dark/20 px-3 py-1 text-xs font-medium text-primary-dark rounded-bl-lg"
-						>
-							2021 - 2023
-						</div>
+						<div class={BADGE + ' absolute top-0 right-0 rounded-bl-lg'}>2021 - 2023</div>
 
-						<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100 mb-2 pr-16">
+						<h3 class={HEADING_THREE + ' mb-2 pr-16'}>
 							{$LL.education.msc.degree() + ' ' + $LL.education.msc.field()}
 						</h3>
 
-						<p class="text-primary-dark font-medium text-sm mb-2">
+						<p class="text-primary-dark font-medium text-sm mb-1">
 							{$LL.education.msc.at()}
 							{$LL.education.msc.location()}
 						</p>
 
-						<p class="text-sm dark:text-neutral-300 text-neutral-600 leading-relaxed">
+						<p class={BODY_SMALL}>
 							{$LL.education.msc.description()}
 						</p>
 					</div>
@@ -283,7 +279,7 @@
 							{$LL.education.erasmus.degree() + ' ' + $LL.education.erasmus.field()}
 						</h3>
 
-						<p class="text-primary-dark font-medium text-sm mb-2">
+						<p class="text-primary-dark font-medium text-sm mb-1">
 							{$LL.education.erasmus.at()}
 							{$LL.education.erasmus.location()}
 						</p>
@@ -317,7 +313,7 @@
 							{$LL.education.bsc.degree() + ' ' + $LL.education.bsc.field()}
 						</h3>
 
-						<p class="text-primary-dark font-medium text-sm mb-2">
+						<p class="text-primary-dark font-medium text-sm mb-1">
 							{$LL.education.bsc.at()}
 							{$LL.education.bsc.location()}
 						</p>

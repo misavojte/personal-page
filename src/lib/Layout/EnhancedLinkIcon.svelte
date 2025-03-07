@@ -1,6 +1,8 @@
 <script lang="ts">
 	import LL from '../../i18n/i18n-svelte';
 	import UnderlyingCard from './UnderlyingCard.svelte';
+	import { HEADING_THREE, BODY_SMALL, ACTION_LINK } from '../styles/typography';
+
 	export let href: string;
 	export let content: string;
 	export let description: string | undefined = undefined;
@@ -18,18 +20,19 @@
 				<slot />
 			</div>
 			<div class="flex-1">
-				<span class="dark:text-neutral-100 text-neutral-800 text-md sm:text-lg leading-none block">
+				<span class={HEADING_THREE}>
 					{content}
 				</span>
 				{#if description}
-					<p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1.5 leading-snug">
+					<p class={BODY_SMALL + ' mt-1.5'}>
 						{description}
 					</p>
 				{/if}
 
 				<!-- Integrated action text below description -->
 				<div
-					class="inline-flex items-center mt-2.5 text-primary-dark text-sm font-medium group-hover:text-primary transform group-hover:scale-105 transition-all duration-200"
+					class={ACTION_LINK +
+						' mt-2.5 transform group-hover:scale-105 transition-all duration-200'}
 				>
 					<span class="mr-1">{$LL.common.actions.explore()}</span>
 					<svg

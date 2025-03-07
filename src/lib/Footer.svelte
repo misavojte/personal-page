@@ -2,6 +2,7 @@
 	import LL from '../i18n/i18n-svelte';
 	import Container from './Layout/Container.svelte';
 	import { page } from '$app/stores';
+	import { BODY_SMALL, ACTION_LINK, META_LABEL } from './styles/typography';
 
 	const currentYear = new Date().getFullYear();
 
@@ -27,9 +28,7 @@
 
 				<!-- Navigation Section -->
 				<div class="space-y-6 md:pr-12 text-center md:text-left">
-					<h3
-						class="text-sm font-semibold text-neutral-600 dark:text-neutral-300 tracking-wide uppercase"
-					>
+					<h3 class={META_LABEL}>
 						{$LL.footer.navigation()}
 					</h3>
 					<nav>
@@ -38,7 +37,8 @@
 								<li class="-translate-x-[12px] sm:-translate-x-[24px]">
 									<a
 										href={item.href}
-										class="text-sm hover:text-primary transition-colors duration-200 flex items-center group justify-center md:justify-start"
+										class={BODY_SMALL +
+											' hover:text-primary transition-colors duration-200 flex items-center group justify-center md:justify-start'}
 										aria-current={$page.url.pathname === item.href ? 'page' : undefined}
 									>
 										<span
@@ -57,9 +57,7 @@
 				<div
 					class="space-y-6 md:pl-12 max-sm:border-t max-sm:border-primary-dark/30 max-sm:pt-6 max-sm:-mt-6"
 				>
-					<h3
-						class="text-sm font-semibold text-neutral-600 dark:text-neutral-300 tracking-wide uppercase text-center md:text-left"
-					>
+					<h3 class={META_LABEL + ' text-center md:text-left'}>
 						{$LL.footer.colleagues()}
 					</h3>
 
@@ -81,14 +79,10 @@
 							/>
 						</div>
 						<div class="flex-grow flex flex-col items-center md:items-start md:pt-1">
-							<p
-								class="text-sm text-neutral-600 dark:text-neutral-300 mb-3 leading-relaxed text-center md:text-left max-w-xs md:max-w-none"
-							>
+							<p class={BODY_SMALL + ' mb-3 text-center md:text-left max-w-xs md:max-w-none'}>
 								{$LL.footer.colleagueEEG()}
 							</p>
-							<span
-								class="inline-flex items-center text-sm text-primary-dark group-hover:text-primary transition-all duration-200 group"
-							>
+							<span class={ACTION_LINK + ' transition-all duration-200 group'}>
 								{$LL.footer.visitSite()}
 								<svg
 									class="w-4 h-4 ml-1 transform transition-transform duration-200 group-hover:translate-x-1"
@@ -112,7 +106,7 @@
 
 			<!-- Copyright -->
 			<div class="pt-8 mt-8 border-t border-primary/10 text-center">
-				<p class="text-sm">
+				<p class={BODY_SMALL}>
 					{$LL.footer.text(currentYear)}
 				</p>
 			</div>

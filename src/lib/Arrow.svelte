@@ -5,7 +5,7 @@
 <!-- Arrow in circle using HTML tags and tailwind CSS -->
 <div
 	class="{classList
-		? classList
+		? `${classList}`
 		: ''} w-14 h-14 transition-all duration-300 inline-flex relative rounded-full items-center justify-center border border-neutral-300 dark:border-neutral-700 group flex-grow-0 flex-shrink-0"
 >
 	<!-- div line with height 1px -->

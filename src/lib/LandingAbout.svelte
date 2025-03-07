@@ -3,15 +3,15 @@
 	import SectionSubSection from './Layout/SectionSubSection.svelte';
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
-	import TitleSectionSub from './Layout/TitleSectionSub.svelte';
 	import UnderlyingCard from './Layout/UnderlyingCard.svelte';
 	import LL from '../i18n/i18n-svelte';
 	import Icon from './Layout/Icon.svelte';
+	import { BODY_REGULAR, HEADING_THREE, BODY_SMALL } from './styles/typography';
 </script>
 
 <Container>
 	<!-- About Me Section with enhanced decoration -->
-	<section class="mb-16 relative">
+	<section class="mb-32 relative">
 		<div class="flex items-center mb-8">
 			<Icon size="lg">
 				<svg
@@ -33,15 +33,13 @@
 				<TitleSectionCatchphrase>{$LL.landing.aboutme.subtitle()}</TitleSectionCatchphrase>
 			</div>
 		</div>
-		<p
-			class="text-md dark:text-neutral-300 text-neutral-600 lg:columns-2 gap-8 mt-4 leading-relaxed"
-		>
+		<p class={BODY_REGULAR + ' lg:columns-2 gap-8 mt-4'}>
 			{$LL.landing.aboutme.content()}
 		</p>
 	</section>
 
 	<!-- Affiliation Section with visual enhancements -->
-	<section class="mb-16 relative">
+	<section class="mb-24 relative">
 		<div class="flex items-center mb-8">
 			<Icon size="lg">
 				<svg
@@ -62,7 +60,7 @@
 			<div>
 				<TitleSectionFact margin={false}>{$LL.landing.aboutme.affiliation.title()}</TitleSectionFact
 				>
-				<p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
+				<p class={BODY_SMALL + ' mt-1'}>
 					{$LL.landing.aboutme.affiliation.description()}
 				</p>
 			</div>
@@ -70,19 +68,19 @@
 
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
 			<UnderlyingCard variant="light">
-				<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100">
+				<h3 class={HEADING_THREE}>
 					{$LL.landing.aboutme.affiliation[1].title()}
 				</h3>
-				<p class="text-sm dark:text-neutral-300 text-neutral-600 mt-3 leading-relaxed">
+				<p class={BODY_SMALL + ' mt-1'}>
 					{$LL.landing.aboutme.affiliation[1].content()}
 				</p>
 			</UnderlyingCard>
 
 			<UnderlyingCard variant="light">
-				<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100">
+				<h3 class={HEADING_THREE}>
 					{$LL.landing.aboutme.affiliation[2].title()}
 				</h3>
-				<p class="text-sm dark:text-neutral-300 text-neutral-600 mt-3 leading-relaxed">
+				<p class={BODY_SMALL + ' mt-1'}>
 					{$LL.landing.aboutme.affiliation[2].content()}
 				</p>
 			</UnderlyingCard>
@@ -90,7 +88,7 @@
 	</section>
 
 	<!-- Research Focus Section with elegant cards -->
-	<section class="mb-16 relative">
+	<section class="mb-24 relative">
 		<div class="flex items-center mb-8">
 			<Icon size="lg">
 				<svg
@@ -110,7 +108,7 @@
 			</Icon>
 			<div>
 				<TitleSectionFact margin={false}>{$LL.landing.aboutme.focus.title()}</TitleSectionFact>
-				<p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
+				<p class={BODY_SMALL + ' mt-1'}>
 					{$LL.landing.aboutme.focus.description()}
 				</p>
 			</div>
@@ -137,10 +135,10 @@
 						/>
 					</svg>
 				</div>
-				<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100">
+				<h3 class={HEADING_THREE}>
 					{$LL.landing.aboutme.focus[1].title()}
 				</h3>
-				<p class="text-sm dark:text-neutral-300 text-neutral-600 mt-2 leading-relaxed">
+				<p class={BODY_SMALL + ' mt-2'}>
 					{$LL.landing.aboutme.focus[1].content()}
 				</p>
 			</UnderlyingCard>
@@ -163,10 +161,10 @@
 						/>
 					</svg>
 				</div>
-				<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100">
+				<h3 class={HEADING_THREE}>
 					{$LL.landing.aboutme.focus[2].title()}
 				</h3>
-				<p class="text-sm dark:text-neutral-300 text-neutral-600 mt-2 leading-relaxed">
+				<p class={BODY_SMALL + ' mt-2'}>
 					{$LL.landing.aboutme.focus[2].content()}
 				</p>
 			</UnderlyingCard>
@@ -188,10 +186,10 @@
 						/>
 					</svg>
 				</div>
-				<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100">
+				<h3 class={HEADING_THREE}>
 					{$LL.landing.aboutme.focus[3].title()}
 				</h3>
-				<p class="text-sm dark:text-neutral-300 text-neutral-600 mt-2 leading-relaxed">
+				<p class={BODY_SMALL + ' mt-2'}>
 					{$LL.landing.aboutme.focus[3].content()}
 				</p>
 			</UnderlyingCard>
