@@ -4,8 +4,6 @@
 	import TitleSub from './Layout/TitleSub.svelte';
 	import LL from '../i18n/i18n-svelte';
 	import { base } from '$app/paths';
-	import { fade, fly, scale } from 'svelte/transition';
-	import { onMount } from 'svelte';
 
 	type BreadcrumbItem = { label: string; href?: string };
 
@@ -19,13 +17,6 @@
 	// Props for page-with-image layout
 	export let imageSrc = '';
 	export let imageAlt = '';
-
-	// Animation controls
-	let mounted = false;
-
-	onMount(() => {
-		mounted = true;
-	});
 </script>
 
 <div class="mb-10 sm:mb-12 h-[450px] mt-14">
@@ -35,134 +26,70 @@
 				<!-- Original hero layout -->
 				<div class="flex flex-row overflow-visible relative h-full items-center">
 					<div>
-						{#if mounted}
-							<div class="flex flex-col py-4 sm:py-5 gap-1 w-3/5 z-10">
-								<div in:fly={{ y: -20, duration: 600, delay: 100 }}>
-									<Title>{$LL.hero.title()}</Title>
-								</div>
-								<div in:fly={{ y: -10, duration: 500, delay: 300 }}>
-									<TitleSub>{$LL.hero.subtitle()}</TitleSub>
-								</div>
-								<div in:fade={{ duration: 400, delay: 500 }}>
-									<HeaderHeroContact />
-								</div>
-							</div>
-						{:else}
-							<div class="flex flex-col py-4 sm:py-5 gap-1 w-3/5 z-10">
+						<div class="flex flex-col py-4 sm:py-5 gap-1 w-3/5 z-10">
+							<div class="title-animation">
 								<Title>{$LL.hero.title()}</Title>
+							</div>
+							<div class="subtitle-animation">
 								<TitleSub>{$LL.hero.subtitle()}</TitleSub>
+							</div>
+							<div class="contact-animation">
 								<HeaderHeroContact />
 							</div>
-						{/if}
+						</div>
 					</div>
-					{#if mounted}
-						<img
-							src={`${base}/mvtransparent.png`}
-							alt="Michaela Vojtechovska with a cat on her shoulder, transparent background"
-							class="absolute right-0 bottom-0 h-[420px] w-auto -z-1 select-none"
-							in:scale={{ start: 0.9, duration: 800, delay: 200, opacity: 0.5 }}
-						/>
-					{:else}
-						<img
-							src={`${base}/mvtransparent.png`}
-							alt="Michaela Vojtechovska with a cat on her shoulder, transparent background"
-							class="absolute right-0 bottom-0 h-[420px] w-auto -z-1 select-none"
-						/>
-					{/if}
+					<img
+						src={`${base}/mvtransparent.png`}
+						alt="Michaela Vojtechovska with a cat on her shoulder, transparent background"
+						class={`absolute right-0 bottom-0 h-[420px] w-auto -z-1 select-none image-animation`}
+					/>
 				</div>
 			{:else if layout === 'page'}
 				<!-- Page layout with vertical breadcrumbs -->
 				<div class="flex flex-col justify-center h-full">
-					{#if mounted}
-						<div in:fade={{ duration: 300 }}>
-							<Title>{pageTitle}</Title>
-						</div>
-					{:else}
+					<div class="title-animation">
 						<Title>{pageTitle}</Title>
-					{/if}
+					</div>
 
 					<div class="flex flex-col mt-4">
 						{#each breadcrumbItems as item, index (index)}
-							{#if mounted}
-								<div
-									class="py-1 flex items-center"
-									in:fly={{ x: -15, duration: 300, delay: 150 + index * 100 }}
-								>
-									{#if index === 0}
-										<svg
-											xmlns="http://www.w3.org/2000/svg"
-											width="23"
-											height="23"
-											fill="currentColor"
-											class="mr-2 text-primary"
-											viewBox="0 0 16 16"
-										>
-											<path
-												d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"
-											/>
-										</svg>
-									{:else}
-										<svg
-											xmlns="http://www.w3.org/2000/svg"
-											width="23"
-											height="18"
-											fill="currentColor"
-											class="mr-2 text-primary"
-											viewBox="0 0 16 16"
-										>
-											<path
-												fill-rule="evenodd"
-												d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-											/>
-										</svg>
-									{/if}
-									{#if item.href}
-										<a href={item.href} class="text-primary font-medium hover:opacity-75">
-											{item.label}
-										</a>
-									{:else}
-										<span class="text-primary font-medium">{item.label}</span>
-									{/if}
-								</div>
-							{:else}
-								<div class="py-1 flex items-center">
-									{#if index === 0}
-										<svg
-											xmlns="http://www.w3.org/2000/svg"
-											width="23"
-											height="23"
-											fill="currentColor"
-											class="mr-2 text-primary"
-											viewBox="0 0 16 16"
-										>
-											<path
-												d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"
-											/>
-										</svg>
-									{:else}
-										<svg
-											xmlns="http://www.w3.org/2000/svg"
-											width="23"
-											height="18"
-											fill="currentColor"
-											class="mr-2 text-primary"
-											viewBox="0 0 16 16"
-										>
-											<path
-												fill-rule="evenodd"
-												d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-											/>
-										</svg>
-									{/if}
-									{#if item.href}
-										<a href={item.href} class="text-primary font-medium hover:opacity-75">
-											{item.label}
-										</a>
-									{:else}
-										<span class="text-primary font-medium">{item.label}</span>
-									{/if}
-								</div>
-							{/if}
+							<div class={`py-1 flex items-center breadcrumb-animation-${index}`}>
+								{#if index === 0}
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										width="23"
+										height="23"
+										fill="currentColor"
+										class="mr-2 text-primary"
+										viewBox="0 0 16 16"
+									>
+										<path
+											d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"
+										/>
+									</svg>
+								{:else}
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										width="23"
+										height="18"
+										fill="currentColor"
+										class="mr-2 text-primary"
+										viewBox="0 0 16 16"
+									>
+										<path
+											fill-rule="evenodd"
+											d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
+										/>
+									</svg>
+								{/if}
+								{#if item.href}
+									<a href={item.href} class="text-primary font-medium hover:opacity-75">
+										{item.label}
+									</a>
+								{:else}
+									<span class="text-primary font-medium">{item.label}</span>
+								{/if}
+							</div>
 						{/each}
 					</div>
 				</div>
@@ -170,120 +97,184 @@
 				<!-- Page layout with vertical breadcrumbs and image -->
 				<div class="flex flex-row justify-between h-full relative">
 					<div class="flex flex-col justify-center">
-						{#if mounted}
-							<div in:fade={{ duration: 300 }}>
-								<Title>{pageTitle}</Title>
-							</div>
-						{:else}
+						<div class="title-animation">
 							<Title>{pageTitle}</Title>
-						{/if}
+						</div>
 
 						<div class="flex flex-col mt-4">
 							{#each breadcrumbItems as item, index (index)}
-								{#if mounted}
-									<div
-										class="py-1 flex items-center"
-										in:fly={{ x: -15, duration: 300, delay: 150 + index * 100 }}
-									>
-										{#if index === 0}
-											<svg
-												xmlns="http://www.w3.org/2000/svg"
-												width="23"
-												height="23"
-												fill="currentColor"
-												class="mr-2 text-primary"
-												viewBox="0 0 16 16"
-											>
-												<path
-													d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"
-												/>
-											</svg>
-										{:else}
-											<svg
-												xmlns="http://www.w3.org/2000/svg"
-												width="23"
-												height="18"
-												fill="currentColor"
-												class="mr-2 text-primary"
-												viewBox="0 0 16 16"
-											>
-												<path
-													fill-rule="evenodd"
-													d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-												/>
-											</svg>
-										{/if}
-										{#if item.href}
-											<a href={item.href} class="text-primary font-medium hover:opacity-75">
-												{item.label}
-											</a>
-										{:else}
-											<span class="text-primary font-medium">{item.label}</span>
-										{/if}
-									</div>
-								{:else}
-									<div class="py-1 flex items-center">
-										{#if index === 0}
-											<svg
-												xmlns="http://www.w3.org/2000/svg"
-												width="23"
-												height="23"
-												fill="currentColor"
-												class="mr-2 text-primary"
-												viewBox="0 0 16 16"
-											>
-												<path
-													d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"
-												/>
-											</svg>
-										{:else}
-											<svg
-												xmlns="http://www.w3.org/2000/svg"
-												width="23"
-												height="18"
-												fill="currentColor"
-												class="mr-2 text-primary"
-												viewBox="0 0 16 16"
-											>
-												<path
-													fill-rule="evenodd"
-													d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-												/>
-											</svg>
-										{/if}
-										{#if item.href}
-											<a href={item.href} class="text-primary font-medium hover:opacity-75">
-												{item.label}
-											</a>
-										{:else}
-											<span class="text-primary font-medium">{item.label}</span>
-										{/if}
-									</div>
-								{/if}
+								<div class={`py-1 flex items-center breadcrumb-animation-${index}`}>
+									{#if index === 0}
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											width="23"
+											height="23"
+											fill="currentColor"
+											class="mr-2 text-primary"
+											viewBox="0 0 16 16"
+										>
+											<path
+												d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"
+											/>
+										</svg>
+									{:else}
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											width="23"
+											height="18"
+											fill="currentColor"
+											class="mr-2 text-primary"
+											viewBox="0 0 16 16"
+										>
+											<path
+												fill-rule="evenodd"
+												d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
+											/>
+										</svg>
+									{/if}
+									{#if item.href}
+										<a href={item.href} class="text-primary font-medium hover:opacity-75">
+											{item.label}
+										</a>
+									{:else}
+										<span class="text-primary font-medium">{item.label}</span>
+									{/if}
+								</div>
 							{/each}
 						</div>
 					</div>
 					{#if imageSrc}
-						{#if mounted}
-							<div class="flex items-center justify-end" in:fade={{ duration: 500, delay: 300 }}>
-								<img
-									src={imageSrc}
-									alt={imageAlt}
-									class="object-cover w-auto h-[200px] aspect-[4/3]"
-								/>
-							</div>
-						{:else}
-							<div class="flex items-center justify-end">
-								<img
-									src={imageSrc}
-									alt={imageAlt}
-									class="object-cover w-auto h-[200px] aspect-[4/3]"
-								/>
-							</div>
-						{/if}
+						<div class="flex items-center justify-end">
+							<img
+								src={imageSrc}
+								alt={imageAlt}
+								class={`object-cover w-auto h-[200px] aspect-[4/3]`}
+							/>
+						</div>
 					{/if}
 				</div>
 			{/if}
 		</div>
 	</div>
 </div>
+
+<style>
+	@keyframes fadeIn {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	@keyframes fadeInUp {
+		from {
+			opacity: 0;
+			transform: translateY(20px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes slideInLeft {
+		from {
+			opacity: 0;
+			transform: translateX(-50px);
+		}
+		to {
+			opacity: 1;
+			transform: translateX(0);
+		}
+	}
+
+	@keyframes slideInRight {
+		from {
+			opacity: 0;
+			transform: translateX(50px);
+		}
+		to {
+			opacity: 1;
+			transform: translateX(0);
+		}
+	}
+
+	@keyframes zoomIn {
+		from {
+			transform: scale(0.9);
+			opacity: 0;
+		}
+		to {
+			transform: scale(1);
+			opacity: 1;
+		}
+	}
+
+	@keyframes floatAnimation {
+		0% {
+			transform: translateY(0px);
+		}
+		50% {
+			transform: translateY(-10px);
+		}
+		100% {
+			transform: translateY(0px);
+		}
+	}
+
+	@keyframes pulse {
+		0% {
+			transform: scale(1);
+		}
+		50% {
+			transform: scale(1.03);
+		}
+		100% {
+			transform: scale(1);
+		}
+	}
+
+	.title-animation {
+		animation: slideInLeft 0.7s ease-out forwards;
+	}
+
+	.subtitle-animation {
+		animation: slideInLeft 0.7s ease-out 0.2s forwards;
+		opacity: 0;
+	}
+
+	.contact-animation {
+		animation: fadeInUp 0.7s ease-out 0.4s forwards;
+		opacity: 0;
+	}
+
+	.image-animation {
+		animation: fadeIn 1.5s ease-out forwards;
+	}
+
+	.breadcrumb-animation-0 {
+		animation: fadeInUp 0.5s ease-out forwards;
+	}
+
+	.breadcrumb-animation-1 {
+		animation: fadeInUp 0.5s ease-out 0.1s forwards;
+		opacity: 0;
+	}
+
+	.breadcrumb-animation-2 {
+		animation: fadeInUp 0.5s ease-out 0.2s forwards;
+		opacity: 0;
+	}
+
+	.breadcrumb-animation-3 {
+		animation: fadeInUp 0.5s ease-out 0.3s forwards;
+		opacity: 0;
+	}
+
+	.breadcrumb-animation-4 {
+		animation: fadeInUp 0.5s ease-out 0.4s forwards;
+		opacity: 0;
+	}
+</style>
