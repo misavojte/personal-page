@@ -1,9 +1,6 @@
 <script lang="ts">
 	import LL from '../i18n/i18n-svelte';
-	import Button from './Button.svelte';
-	import TitleSectionSub from './Layout/TitleSectionSub.svelte';
 	import PropertyListLink from './Layout/PropertyListLink.svelte';
-	import Section from './Layout/Section.svelte';
 	import { socials } from './data/socials';
 	import Container from './Layout/Container.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
@@ -11,6 +8,7 @@
 	import PropertyList from './Layout/PropertyList.svelte';
 	import { locale } from '../i18n/i18n-svelte';
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
+	import Icon from './Layout/Icon.svelte';
 
 	const { address } = personal;
 	$: addressEntries = [
@@ -42,9 +40,7 @@
 		<section class="relative">
 			<!-- Header with icon -->
 			<div class="flex items-center mb-8">
-				<div
-					class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
-				>
+				<Icon size="lg">
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
 						width="24"
@@ -56,7 +52,7 @@
 							d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"
 						/>
 					</svg>
-				</div>
+				</Icon>
 				<div>
 					<TitleSectionFact margin={false}>{$LL.contact.howToReach()}</TitleSectionFact>
 					<TitleSectionCatchphrase>{$LL.contact.connectWithThePerson()}</TitleSectionCatchphrase>

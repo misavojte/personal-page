@@ -9,7 +9,7 @@
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import { convertHttpToHtmlLink, makeAuthorBold, markdownToHtml } from './utils/markdownToHtml';
 	import Button from './Button.svelte';
-
+	import Icon from './Layout/Icon.svelte';
 	export let title: LangEntry;
 
 	export let year: string;
@@ -42,9 +42,7 @@
 	<Container>
 		<div class="publication-header mb-16 relative">
 			<div class="flex items-center mb-8">
-				<div
-					class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
-				>
+				<Icon size="lg">
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
 						width="24"
@@ -56,7 +54,7 @@
 							d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811V2.828zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z"
 						/>
 					</svg>
-				</div>
+				</Icon>
 				<div class="max-w-4xl">
 					<TitleSectionFact margin={false}
 						>{$LL.bibliography.item.propertiesTitle()}</TitleSectionFact
@@ -89,9 +87,7 @@
 			<!-- Left sidebar with publication metadata -->
 			<div class="lg:col-span-1 flex flex-col">
 				<div class="flex items-center mb-6">
-					<div
-						class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-3 shadow-md"
-					>
+					<Icon size="md">
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
 							width="18"
@@ -104,7 +100,7 @@
 								d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"
 							/>
 						</svg>
-					</div>
+					</Icon>
 					<TitleSectionFact margin={false}>Metadata</TitleSectionFact>
 				</div>
 
@@ -154,9 +150,7 @@
 			<!-- Abstract section -->
 			<div class="lg:col-span-2 flex flex-col">
 				<div class="flex items-center mb-6">
-					<div
-						class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-3 shadow-md"
-					>
+					<Icon size="md">
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
 							width="18"
@@ -168,7 +162,7 @@
 								d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4.414a1 1 0 0 0-.707.293L.854 15.146A.5.5 0 0 1 0 14.793V2zm5 4a1 1 0 1 0-2 0 1 1 0 0 0 2 0zm4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0zm3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"
 							/>
 						</svg>
-					</div>
+					</Icon>
 					<TitleSectionFact margin={false}>{$LL.bibliography.item.abstract()}</TitleSectionFact>
 				</div>
 
@@ -226,9 +220,7 @@
 <div class="py-16">
 	<Container>
 		<div class="flex items-center mb-10">
-			<div
-				class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
-			>
+			<Icon size="lg">
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
 					width="24"
@@ -243,7 +235,7 @@
 						d="M1 6v-.5a.5.5 0 0 1 1 0V6h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0V9h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 2.5v.5H.5a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1H2v-.5a.5.5 0 0 0-1 0z"
 					/>
 				</svg>
-			</div>
+			</Icon>
 			<div>
 				<TitleSectionFact margin={false}
 					>{$LL.bibliography.item.otherPublications()}</TitleSectionFact

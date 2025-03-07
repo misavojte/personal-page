@@ -8,7 +8,7 @@
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
 	import SectionSubSection from './Layout/SectionSubSection.svelte';
-	import UnderlyingCard from './Layout/UnderlyingCard.svelte';
+	import Icon from './Layout/Icon.svelte';
 
 	export let eventItem: EventDetail;
 </script>
@@ -16,9 +16,7 @@
 <Container>
 	<section class="mb-16 relative">
 		<div class="flex items-center mb-8">
-			<div
-				class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
-			>
+			<Icon size="lg">
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
 					width="24"
@@ -31,7 +29,7 @@
 						d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"
 					/>
 				</svg>
-			</div>
+			</Icon>
 			<div>
 				<TitleSectionFact margin={false}>{$LL.events.item.propertiesTitle()}</TitleSectionFact>
 				<TitleSectionCatchphrase>{$LL.events.item.propertiesCatchphrase()}</TitleSectionCatchphrase>
@@ -64,9 +62,7 @@
 
 	<section class="mb-16 relative">
 		<div class="flex items-center mb-8">
-			<div
-				class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
-			>
+			<Icon size="lg">
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
 					width="24"
@@ -81,7 +77,7 @@
 						d="M2 2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h5.243c.122-.326.295-.668.526-1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v7.81c.353.23.656.496.91.783Q16 12.312 16 12V4a2 2 0 0 0-2-2z"
 					/>
 				</svg>
-			</div>
+			</Icon>
 			<div>
 				<TitleSectionFact margin={false}>{$LL.events.output.table.title()}</TitleSectionFact>
 			</div>

@@ -7,6 +7,7 @@
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
 	import type { PageMetadata } from './types';
 	import EnhancedLinkIcon from './Layout/EnhancedLinkIcon.svelte';
+	import Icon from './Layout/Icon.svelte';
 	// Define the page metadata
 	export const metadata: PageMetadata = {
 		title: $LL.events.output.title(),
@@ -35,9 +36,7 @@
 	<Container>
 		<div class="relative">
 			<div class="flex items-center mb-8">
-				<div
-					class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
-				>
+				<Icon size="lg">
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
 						width="24"
@@ -52,7 +51,7 @@
 							d="M2 2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h5.243c.122-.326.295-.668.526-1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v7.81c.353.23.656.496.91.783Q16 12.312 16 12V4a2 2 0 0 0-2-2z"
 						/>
 					</svg>
-				</div>
+				</Icon>
 				<div>
 					<TitleSectionFact margin={false}>{$LL.events.output.title()}</TitleSectionFact>
 					<TitleSectionCatchphrase>{$LL.pagination.title(1, 1)}</TitleSectionCatchphrase>
@@ -119,9 +118,7 @@
 
 			<!-- Filtration controls section -->
 			<div class="flex items-center mb-10">
-				<div
-					class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-dark/70 flex items-center justify-center text-white mr-4 shadow-sm"
-				>
+				<Icon size="md">
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
 						width="18"
@@ -133,7 +130,7 @@
 							d="M6 10.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5zm-2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5z"
 						/>
 					</svg>
-				</div>
+				</Icon>
 				<p class="text-sm font-medium text-primary-dark dark:text-primary-dark/80">
 					All outputs ordered by date (from newest to oldest)
 				</p>

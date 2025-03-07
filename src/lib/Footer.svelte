@@ -26,7 +26,7 @@
 				/>
 
 				<!-- Navigation Section -->
-				<div class="space-y-6 md:pr-12">
+				<div class="space-y-6 md:pr-12 text-center md:text-left">
 					<h3
 						class="text-sm font-semibold text-neutral-600 dark:text-neutral-300 tracking-wide uppercase"
 					>
@@ -35,13 +35,14 @@
 					<nav>
 						<ul class="space-y-3">
 							{#each navItems as item}
-								<li>
+								<li class="-translate-x-[12px] sm:-translate-x-[24px]">
 									<a
 										href={item.href}
-										class="text-sm hover:text-primary transition-colors duration-200 flex items-center group"
+										class="text-sm hover:text-primary transition-colors duration-200 flex items-center group justify-center md:justify-start"
 										aria-current={$page.url.pathname === item.href ? 'page' : undefined}
 									>
-										<span class="opacity-0 group-hover:opacity-100 transition-opacity -ml-4 mr-2"
+										<span
+											class="w-4 invisible md:visible opacity-0 group-hover:opacity-100 transition-opacity mr-2"
 											>→</span
 										>
 										{item.name}
@@ -53,30 +54,36 @@
 				</div>
 
 				<!-- Colleague Section -->
-				<div class="space-y-6 md:pl-12">
+				<div
+					class="space-y-6 md:pl-12 max-sm:border-t max-sm:border-primary-dark/30 max-sm:pt-6 max-sm:-mt-6"
+				>
 					<h3
-						class="text-sm font-semibold text-neutral-600 dark:text-neutral-300 tracking-wide uppercase"
+						class="text-sm font-semibold text-neutral-600 dark:text-neutral-300 tracking-wide uppercase text-center md:text-left"
 					>
 						{$LL.footer.colleagues()}
 					</h3>
+
+					<!-- Single layout with responsive adjustments -->
 					<a
-						class="flex items-start space-x-4 group"
+						class="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-4 group"
 						href="https://www.muczkova.com"
 						target="_blank"
 						rel="noopener noreferrer"
 					>
-						<div class="flex-shrink-0 relative group mt-3">
+						<div class="flex-shrink-0 relative group md:mt-3">
 							<img
 								src="/Marketa_Muczkova.png"
 								alt="Markéta Muczková"
-								class="w-14 h-14 rounded-full object-cover border-2 border-primary/20 transition-transform duration-300 group-hover:scale-105"
+								class="w-20 h-20 md:w-14 md:h-14 rounded-full object-cover border-2 border-primary/20 transition-transform duration-300 group-hover:scale-105"
 							/>
 							<div
 								class="absolute inset-0 rounded-full ring-2 ring-primary/20 ring-offset-2 ring-offset-background group-hover:ring-primary transition-all duration-300"
 							/>
 						</div>
-						<div class="flex-grow pt-1">
-							<p class="text-sm text-neutral-600 dark:text-neutral-300 mb-3 leading-relaxed">
+						<div class="flex-grow flex flex-col items-center md:items-start md:pt-1">
+							<p
+								class="text-sm text-neutral-600 dark:text-neutral-300 mb-3 leading-relaxed text-center md:text-left max-w-xs md:max-w-none"
+							>
 								{$LL.footer.colleagueEEG()}
 							</p>
 							<span

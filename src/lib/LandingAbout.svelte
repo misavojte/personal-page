@@ -6,15 +6,14 @@
 	import TitleSectionSub from './Layout/TitleSectionSub.svelte';
 	import UnderlyingCard from './Layout/UnderlyingCard.svelte';
 	import LL from '../i18n/i18n-svelte';
+	import Icon from './Layout/Icon.svelte';
 </script>
 
 <Container>
 	<!-- About Me Section with enhanced decoration -->
 	<section class="mb-16 relative">
 		<div class="flex items-center mb-8">
-			<div
-				class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
-			>
+			<Icon size="lg">
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
 					width="24"
@@ -28,7 +27,7 @@
 						d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"
 					/>
 				</svg>
-			</div>
+			</Icon>
 			<div>
 				<TitleSectionFact margin={false}>{$LL.landing.aboutme.title()}</TitleSectionFact>
 				<TitleSectionCatchphrase>{$LL.landing.aboutme.subtitle()}</TitleSectionCatchphrase>
@@ -44,9 +43,7 @@
 	<!-- Affiliation Section with visual enhancements -->
 	<section class="mb-16 relative">
 		<div class="flex items-center mb-8">
-			<div
-				class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
-			>
+			<Icon size="lg">
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
 					width="24"
@@ -61,7 +58,7 @@
 						d="M2 13c0 1 1 1 1 1h5.256A4.493 4.493 0 0 1 8 12.5a4.49 4.49 0 0 1 1.544-3.393C9.077 9.038 8.564 9 8 9c-5 0-6 3-6 4Z"
 					/>
 				</svg>
-			</div>
+			</Icon>
 			<div>
 				<TitleSectionFact margin={false}>{$LL.landing.aboutme.affiliation.title()}</TitleSectionFact
 				>
@@ -95,9 +92,7 @@
 	<!-- Research Focus Section with elegant cards -->
 	<section class="mb-16 relative">
 		<div class="flex items-center mb-8">
-			<div
-				class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
-			>
+			<Icon size="lg">
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
 					width="24"
@@ -112,7 +107,7 @@
 						d="M5 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"
 					/>
 				</svg>
-			</div>
+			</Icon>
 			<div>
 				<TitleSectionFact margin={false}>{$LL.landing.aboutme.focus.title()}</TitleSectionFact>
 				<p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">

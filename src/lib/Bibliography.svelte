@@ -5,6 +5,7 @@
 	import Container from './Layout/Container.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
+	import Icon from './Layout/Icon.svelte';
 	const publications = getLatestPublications();
 </script>
 
@@ -12,9 +13,7 @@
 	<Container>
 		<div class="relative">
 			<div class="flex items-center mb-8">
-				<div
-					class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
-				>
+				<Icon size="lg">
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
 						width="24"
@@ -29,7 +28,7 @@
 							d="M1 6v-.5a.5.5 0 0 1 1 0V6h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0V9h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 2.5v.5H.5a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1H2v-.5a.5.5 0 0 0-1 0z"
 						/>
 					</svg>
-				</div>
+				</Icon>
 				<div>
 					<TitleSectionFact margin={false}>
 						{$LL.bibliography.latest()}

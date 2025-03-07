@@ -6,7 +6,7 @@
 	import type { BibliographyItemParsed } from './service/bibliographyService';
 	import LL from '../i18n/i18n-svelte';
 	import EnhancedLinkIcon from './Layout/EnhancedLinkIcon.svelte';
-
+	import Icon from './Layout/Icon.svelte';
 	export let items: BibliographyItemParsed[] = [];
 </script>
 
@@ -14,9 +14,7 @@
 	<!-- Bibliography Section with an elegant introduction -->
 	<section class="mb-16 relative">
 		<div class="flex items-center mb-6">
-			<div
-				class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
-			>
+			<Icon size="lg">
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
 					width="24"
@@ -31,7 +29,7 @@
 						d="M1 6v-.5a.5.5 0 0 1 1 0V6h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0V9h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 2.5v.5H.5a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1H2v-.5a.5.5 0 0 0-1 0z"
 					/>
 				</svg>
-			</div>
+			</Icon>
 			<div>
 				<TitleSectionFact margin={false}>{$LL.bibliography.title()}</TitleSectionFact>
 				<TitleSectionCatchphrase>{$LL.bibliography.latest()}</TitleSectionCatchphrase>
@@ -52,9 +50,7 @@
 	<!-- Academic Resources Section -->
 	<section class="mb-14 sm:mb-16">
 		<div class="flex items-center mb-8">
-			<div
-				class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
-			>
+			<Icon size="lg">
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
 					width="24"
@@ -67,7 +63,7 @@
 						d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"
 					/>
 				</svg>
-			</div>
+			</Icon>
 			<div>
 				<TitleSectionFact margin={false}>{$LL.landing.other.other.title()}</TitleSectionFact>
 				<p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
@@ -163,9 +159,7 @@
 <Container>
 	<section class="mb-16 relative">
 		<div class="flex items-center mb-8">
-			<div
-				class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
-			>
+			<Icon size="lg">
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
 					width="24"
@@ -180,7 +174,7 @@
 						d="M4.176 9.032a.5.5 0 0 0-.656.327l-.5 1.7a.5.5 0 0 0 .294.605l4.5 1.8a.5.5 0 0 0 .372 0l4.5-1.8a.5.5 0 0 0 .294-.605l-.5-1.7a.5.5 0 0 0-.656-.327L8 10.466 4.176 9.032Z"
 					/>
 				</svg>
-			</div>
+			</Icon>
 			<div>
 				<TitleSectionFact margin={false}
 					>{$LL.landing.other.formalEducation.title()}</TitleSectionFact
