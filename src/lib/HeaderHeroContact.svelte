@@ -4,7 +4,7 @@
 	import Button from './Button.svelte';
 </script>
 
-<div class="py-4 sm:py-5 flex flex-col gap-1">
+<div class="py-4 sm:py-5 flex flex-col gap-1 items-center sm:items-start">
 	<Button href={socials[0].href} size="lg">
 		{socials[0].shortHref}
 	</Button>

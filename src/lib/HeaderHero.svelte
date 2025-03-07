@@ -19,15 +19,21 @@
 	export let imageAlt = '';
 </script>
 
-<div class="mb-10 sm:mb-12 h-[450px] mt-14">
+<div
+	class="mb-10 sm:mb-12 w-full mt-14 {layout === 'hero'
+		? 'h-[575px] sm:h-[450px]'
+		: 'h-[300px] sm:h-[450px]'}"
+>
 	<div class="border-b border-primary-dark max-w-screen-lg h-full mx-auto">
 		<div class="max-w-sm w-full mx-auto px-6 sm:max-w-3xl h-full">
 			{#key pageTitle}
 				{#if layout === 'hero'}
-					<!-- Original hero layout -->
-					<div class="flex flex-row overflow-visible relative h-full items-center">
-						<div>
-							<div class="flex flex-col py-4 sm:py-5 gap-1 w-3/5 z-10">
+					<!-- Hero layout with better spacing for small screens -->
+					<div class="flex flex-col sm:flex-row overflow-visible relative h-full w-full">
+						<div
+							class="w-full sm:w-3/5 z-10 text-center sm:text-left pt-10 sm:pt-0 sm:flex sm:items-center"
+						>
+							<div class="flex flex-col py-4 sm:py-5 gap-1">
 								<div class="title-animation">
 									<Title>{$LL.hero.title()}</Title>
 								</div>
@@ -39,15 +45,19 @@
 								</div>
 							</div>
 						</div>
-						<img
-							src={`${base}/mvtransparent.png`}
-							alt="Michaela Vojtechovska with a cat on her shoulder, transparent background"
-							class={`absolute right-0 bottom-0 h-[420px] w-auto -z-1 select-none image-animation`}
-						/>
+						<div
+							class="flex justify-center absolute sm:right-0 sm:bottom-0 mt-8 sm:mt-0 bottom-0 right-0 left-0 sm:left-auto"
+						>
+							<img
+								src={`${base}/mvtransparent.png`}
+								alt="Michaela Vojtechovska with a cat on her shoulder, transparent background"
+								class="h-[250px] sm:h-[420px] w-auto -z-1 select-none image-animation"
+							/>
+						</div>
 					</div>
 				{:else if layout === 'page'}
 					<!-- Page layout with vertical breadcrumbs -->
-					<div class="flex flex-col justify-center h-full">
+					<div class="flex flex-col justify-center h-full w-full">
 						<div class="title-animation">
 							<Title>{pageTitle}</Title>
 						</div>
@@ -95,9 +105,9 @@
 						</div>
 					</div>
 				{:else if layout === 'page-with-image'}
-					<!-- Page layout with vertical breadcrumbs and image -->
-					<div class="flex flex-row justify-between h-full relative">
-						<div class="flex flex-col justify-center">
+					<!-- Page layout with better spacing for small screens -->
+					<div class="flex flex-col sm:flex-row justify-between h-full relative">
+						<div class="flex flex-col justify-center mb-8 sm:mb-0 pt-10 sm:pt-0">
 							<div class="title-animation">
 								<Title>{pageTitle}</Title>
 							</div>
@@ -108,8 +118,10 @@
 										{#if index === 0}
 											<svg
 												xmlns="http://www.w3.org/2000/svg"
-												width="23"
-												height="23"
+												width="20"
+												height="20"
+												sm:width="23"
+												sm:height="23"
 												fill="currentColor"
 												class="mr-2 text-primary"
 												viewBox="0 0 16 16"
@@ -145,11 +157,11 @@
 							</div>
 						</div>
 						{#if imageSrc}
-							<div class="flex items-center justify-end">
+							<div class="flex items-center justify-center sm:justify-end mt-2 sm:mt-0">
 								<img
 									src={imageSrc}
 									alt={imageAlt}
-									class={`object-cover w-auto h-[200px] aspect-[4/3]`}
+									class="object-cover w-auto h-[150px] sm:h-[200px] aspect-[4/3]"
 								/>
 							</div>
 						{/if}
