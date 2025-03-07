@@ -1,15 +1,16 @@
 <script lang="ts">
 	import LL from '../../i18n/i18n-svelte';
+	import UnderlyingCard from './UnderlyingCard.svelte';
 	export let href: string;
 	export let content: string;
 	export let description: string | undefined = undefined;
 </script>
 
-<a
-	{href}
-	class="group block bg-gradient-to-br from-white/70 to-white/90 dark:from-background-90/50 dark:to-background/70 p-4 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 ease-out backdrop-blur-sm hover:translate-y-[-4px] transform"
->
-	<div class="flex items-start w-full justify-between">
+<a {href} class="group block hover:translate-y-[-4px] transition-all duration-300 ease-out">
+	<UnderlyingCard
+		variant="light"
+		additionalClasses="flex items-start w-full justify-between h-full"
+	>
 		<div class="flex gap-x-4 items-start">
 			<div
 				class="w-8 h-8 inline-flex items-center justify-center text-primary-dark group-hover:text-primary transition-all group-hover:scale-110 duration-200"
@@ -48,5 +49,5 @@
 				</div>
 			</div>
 		</div>
-	</div>
+	</UnderlyingCard>
 </a>

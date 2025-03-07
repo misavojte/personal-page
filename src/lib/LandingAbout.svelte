@@ -117,7 +117,7 @@
 		</div>
 
 		<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-			<UnderlyingCard>
+			<UnderlyingCard variant="light">
 				<div
 					class="w-10 h-10 rounded-full bg-primary-dark/10 flex items-center justify-center mb-3"
 				>
@@ -145,7 +145,7 @@
 				</p>
 			</UnderlyingCard>
 
-			<UnderlyingCard>
+			<UnderlyingCard variant="light">
 				<div
 					class="w-10 h-10 rounded-full bg-primary-dark/10 flex items-center justify-center mb-3"
 				>
@@ -171,7 +171,7 @@
 				</p>
 			</UnderlyingCard>
 
-			<UnderlyingCard>
+			<UnderlyingCard variant="light">
 				<div
 					class="w-10 h-10 rounded-full bg-primary-dark/10 flex items-center justify-center mb-3"
 				>

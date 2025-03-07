@@ -24,7 +24,11 @@
 		? 'h-[575px] sm:h-[450px]'
 		: 'sm:h-[450px]'}"
 >
-	<div class="border-b border-primary-dark max-w-screen-lg h-full mx-auto max-sm:py-20">
+	<div
+		class="border-b border-primary-dark max-w-screen-lg h-full mx-auto {layout === 'hero'
+			? ''
+			: 'max-sm:py-20'}"
+	>
 		<div class="max-w-sm w-full mx-auto px-6 sm:max-w-3xl h-full">
 			{#key pageTitle}
 				{#if layout === 'hero'}
