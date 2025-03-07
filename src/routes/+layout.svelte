@@ -149,7 +149,25 @@
 	<Header {navItems} />
 	<main class="flex-grow">
 		<HeaderHero layout={isLandingPage ? 'hero' : 'page'} {pageTitle} {breadcrumbItems} />
-		<slot />
+		{#key pageTitle}
+			<div class="mb-24 mt-24 animateen">
+				<slot />
+			</div>
+		{/key}
 	</main>
 	<Footer />
 </div>
+
+<style>
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+	.animateen {
+		animation: fade-in ease-in 1s;
+	}
+</style>

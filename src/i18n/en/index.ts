@@ -9,7 +9,11 @@ const en = {
 	},
 	footer: {
 		text: '©{0} Vojtechovska. All rights reserved.',
-		colleagues: 'Check out my great colleagues:',
+		navigation: 'Navigation',
+		colleagues: 'Research Network',
+		colleagueEEG:
+			'Interested in EEG and decision-making research? Connect with my colleague Markéta Muczková.',
+		visitSite: 'Visit website',
 		links: {
 			1: 'Markéta Muczková (decision-making, cognitive bias, EEG)',
 			2: 'Stanislav Popelka (eye-tracking, cognitive cartography)'

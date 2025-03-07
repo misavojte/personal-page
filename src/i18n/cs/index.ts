@@ -14,7 +14,11 @@ const cs = {
 	home: 'Domů',
 	footer: {
 		text: '©{0} Vojtěchovská. Všechna práva vyhrazena.',
-		colleagues: 'Podívejte se na práci mých skvělých kolegů:',
+		navigation: 'Navigace',
+		colleagues: 'Výzkumná síť',
+		colleagueEEG:
+			'Zajímá vás výzkum EEG a rozhodování? Spojte se s mojí kolegyní Markétou Muczkovou.',
+		visitSite: 'Navštívit web',
 		links: {
 			1: 'Markéta Muczková (rozhodování, kognitivní zkreslení, EEG)',
 			2: 'Stanislav Popelka (eye-tracking, kognitivní kartografie)'

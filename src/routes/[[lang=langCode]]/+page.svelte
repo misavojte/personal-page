@@ -29,5 +29,7 @@
 	{@html jsonScheme}
 </svelte:head>
 
-<LandingAbout />
-<LandingBibliography items={bibliography} />
+<div class="mb-24 mt-24">
+	<LandingAbout />
+	<LandingBibliography items={bibliography} />
+</div>
