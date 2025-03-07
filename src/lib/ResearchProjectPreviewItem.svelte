@@ -7,7 +7,7 @@
 	export let item: ResearchProjectParsed;
 
 	// Item URL for navigation
-	$: itemUrl = $LL.LINK(`/research-projects/${item.slug}`);
+	$: itemUrl = $LL.LINK(`/research-grants/${item.slug}`);
 </script>
 
 <a href={itemUrl} class="block no-underline group">

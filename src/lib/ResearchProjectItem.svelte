@@ -53,8 +53,8 @@
 			</div>
 		</div>
 
-		<p class="text-neutral-600 dark:text-neutral-300 leading-relaxed mb-8">
-			{project.shortDescription[$locale]}
+		<p class="text-neutral-600 dark:text-neutral-300 leading-relaxed mb-8 lg:columns-2">
+			{project.description[$locale]}
 		</p>
 
 		<!-- Project Basic Information Grid -->

@@ -220,14 +220,14 @@ const en = {
 		readMore: 'Read more'
 	},
 	researchProjects: {
-		title: 'Funded Research Projects',
-		latest: 'Latest funded projects',
-		more: 'More projects',
+		title: 'Research Grants',
+		latest: 'Latest grants',
+		more: 'More grants',
 		seeMore: 'See more',
-		subtitle: 'List of funded research projects',
+		subtitle: 'List of research grants',
 		description:
-			'Grant-funded research projects I am or have been involved in, from national agencies like GA ČR and TA ČR to international collaborations. These projects represent formal research initiatives that have secured dedicated funding to advance knowledge in eye-tracking, web applications, and cartography.',
-		filterStatus: 'Displaying all funded research projects in chronological order',
+			'Research grants I am or have been involved in, from national agencies like GA ČR and TA ČR to international collaborations. These focus on advancing knowledge in eye-tracking, web applications, and cartography.',
+		filterStatus: 'Displaying all research grants in chronological order',
 		item: {
 			detail: 'Project detail',
 			propertiesTitle: 'Project properties',

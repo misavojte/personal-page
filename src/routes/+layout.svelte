@@ -5,7 +5,7 @@
 	import LL from '../i18n/i18n-svelte';
 	import { domain } from '$lib/data/domain';
 	import { page } from '$app/stores';
-	import type { BreadcrumbItem, PageMetadata } from '$lib/types';
+	import type { BreadcrumbItem } from '$lib/types';
 	import { dev } from '$app/environment';
 
 	import '../app.css';
@@ -14,7 +14,7 @@
 		{ href: $LL.LINK('/'), name: $LL.home() },
 		{ href: $LL.LINK('/contact'), name: $LL.contact.title() },
 		{ href: $LL.LINK('/bibliography'), name: $LL.bibliography.title() },
-		{ href: $LL.LINK('/research-projects'), name: $LL.researchProjects.title() },
+		{ href: $LL.LINK('/research-grants'), name: $LL.researchProjects.title() },
 		{ href: $LL.LINK('/conferences'), name: $LL.events.title() }
 	];
 

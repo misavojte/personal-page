@@ -219,14 +219,14 @@ const cs = {
 		}
 	},
 	researchProjects: {
-		title: 'Financované výzkumné projekty',
-		latest: 'Nejnovější financované projekty',
-		more: 'Více projektů',
+		title: 'Výzkumné granty',
+		latest: 'Nejnovější granty',
+		more: 'Více grantů',
 		seeMore: 'Zobrazit více',
-		subtitle: 'Seznam financovaných výzkumných projektů',
+		subtitle: 'Seznam výzkumných grantů',
 		description:
-			'Grantově financované výzkumné projekty, na kterých se podílím nebo jsem se podílela, od národních agentur jako GA ČR a TA ČR až po mezinárodní spolupráce. Tyto projekty představují formální výzkumné iniciativy, které získaly vyhrazené financování pro pokrok v oblasti eye-trackingu, webových aplikací a kartografie.',
-		filterStatus: 'Zobrazeny všechny financované výzkumné projekty v chronologickém pořadí',
+			'Výzkumné granty, na kterých se podílím nebo jsem se podílela, od národních agentur jako GA ČR a TA ČR až po mezinárodní spolupráce. Zaměřují se na oblasti eye-trackingu, webových aplikací a kartografie.',
+		filterStatus: 'Zobrazeny všechny výzkumné granty v chronologickém pořadí',
 		item: {
 			detail: 'Detail projektu',
 			propertiesTitle: 'Vlastnosti projektu',
