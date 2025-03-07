@@ -40,20 +40,7 @@
 		<section class="relative">
 			<!-- Header with icon -->
 			<div class="flex items-center mb-8">
-				<Icon size="lg">
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						width="24"
-						height="24"
-						fill="currentColor"
-						viewBox="0 0 16 16"
-					>
-						<path
-							d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"
-						/>
-					</svg>
-				</Icon>
-				<div>
+				<div class="border-l-4 border-primary-dark pl-4">
 					<TitleSectionFact margin={false}>{$LL.contact.howToReach()}</TitleSectionFact>
 					<TitleSectionCatchphrase>{$LL.contact.connectWithThePerson()}</TitleSectionCatchphrase>
 				</div>
@@ -72,7 +59,9 @@
 			<!-- Digital Communication Section -->
 			<section class="mb-12">
 				<div class="flex items-center mb-6">
-					<TitleSectionFact>{$LL.contact.digitalCommunication()}</TitleSectionFact>
+					<div class="border-l-4 border-primary-dark pl-4">
+						<TitleSectionFact>{$LL.contact.digitalCommunication()}</TitleSectionFact>
+					</div>
 				</div>
 				<div
 					class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm rounded-lg border border-primary-dark/10 p-6"
@@ -91,7 +80,9 @@
 			<!-- Physical Address Section -->
 			<section class="mb-8">
 				<div class="flex items-center mb-6">
-					<TitleSectionFact>{$LL.contact.physicalAddress()}</TitleSectionFact>
+					<div class="border-l-4 border-primary-dark pl-4">
+						<TitleSectionFact>{$LL.contact.physicalAddress()}</TitleSectionFact>
+					</div>
 				</div>
 				<div
 					class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm rounded-lg border border-primary-dark/10 p-6"

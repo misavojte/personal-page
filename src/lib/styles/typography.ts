@@ -34,9 +34,9 @@ export const ACTION_LINK =
 
 // Buttons
 export const BUTTON_LG =
-	'h-10 w-fit py-1 text-base shrink-0 leading-none bg-primary-dark px-4 inline-flex items-center justify-center text-white font-semibold';
+	'h-10 w-fit py-1 text-base shrink-0 leading-none bg-primary-dark px-4 inline-flex items-center justify-center text-white font-semibold hover:bg-primary-dark/80 transition-all duration-200 hover:scale-105';
 export const BUTTON_SM =
-	'h-8 w-fit select-none text-sm py-1 shrink-0 leading-none bg-primary-dark px-4 inline-flex items-center justify-center text-white font-semibold';
+	'h-8 w-fit select-none text-sm py-1 shrink-0 leading-none bg-primary-dark px-4 inline-flex items-center justify-center text-white font-semibold hover:bg-primary-dark/80 transition-all duration-200 hover:scale-105';
 
 /**
  * Usage examples:

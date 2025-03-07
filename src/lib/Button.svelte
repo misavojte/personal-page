@@ -5,6 +5,7 @@
 	export let size: 'sm' | 'lg' = 'lg';
 	export let isIcon = false;
 	export let name: string | undefined = undefined;
+	export let additionalClasses: string | undefined = undefined;
 
 	// Use the typography constants
 	$: classes = size === 'lg' ? BUTTON_LG : BUTTON_SM;
@@ -15,11 +16,11 @@
 </script>
 
 {#if href}
-	<a {href} class={classes}>
+	<a {href} class={classes + ' ' + additionalClasses}>
 		<slot />
 	</a>
 {:else}
-	<button {name} aria-label={name} on:click class={classes}>
+	<button {name} aria-label={name} on:click class={classes + ' ' + additionalClasses}>
 		<slot>No slot content</slot>
 	</button>
 {/if}

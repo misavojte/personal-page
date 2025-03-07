@@ -15,27 +15,10 @@
 <Container>
 	<!-- Bibliography Section with an elegant introduction -->
 	<section class="mb-16 relative">
-		<div class="flex items-center mb-6">
-			<Icon size="lg">
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="24"
-					height="24"
-					fill="currentColor"
-					viewBox="0 0 16 16"
-				>
-					<path
-						d="M5 0h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2 2 2 0 0 1-2 2H3a2 2 0 0 1-2-2h1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1H1a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1H3a2 2 0 0 1 2-2z"
-					/>
-					<path
-						d="M1 6v-.5a.5.5 0 0 1 1 0V6h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0V9h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 2.5v.5H.5a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1H2v-.5a.5.5 0 0 0-1 0z"
-					/>
-				</svg>
-			</Icon>
-			<div>
-				<TitleSectionFact margin={false}>{$LL.bibliography.title()}</TitleSectionFact>
-				<TitleSectionCatchphrase>{$LL.bibliography.latest()}</TitleSectionCatchphrase>
-			</div>
+		<!-- Refined section header -->
+		<div class="mb-8 border-l-4 border-primary pl-4">
+			<TitleSectionFact margin={false}>{$LL.bibliography.title()}</TitleSectionFact>
+			<TitleSectionCatchphrase>{$LL.bibliography.latest()}</TitleSectionCatchphrase>
 		</div>
 		<div class="mb-10">
 			<p class={BODY_LARGE + ' mt-4 max-w-prose'}>
@@ -49,29 +32,14 @@
 		</div>
 	</section>
 
-	<!-- Academic Resources Section -->
+	<!-- Academic Resources Section with refined header -->
 	<section class="mb-14 sm:mb-16">
-		<div class="flex items-center mb-8">
-			<Icon size="lg">
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="24"
-					height="24"
-					fill="currentColor"
-					viewBox="0 0 16 16"
-				>
-					<path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
-					<path
-						d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"
-					/>
-				</svg>
-			</Icon>
-			<div>
-				<TitleSectionFact margin={false}>{$LL.landing.other.other.title()}</TitleSectionFact>
-				<p class={BODY_SMALL + ' mt-1'}>
-					{$LL.landing.other.academicResources.description()}
-				</p>
-			</div>
+		<!-- Refined section header -->
+		<div class="mb-8 border-l-4 border-primary pl-4">
+			<TitleSectionFact margin={false}>{$LL.landing.other.other.title()}</TitleSectionFact>
+			<p class={BODY_SMALL + ' mt-1'}>
+				{$LL.landing.other.academicResources.description()}
+			</p>
 		</div>
 
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
@@ -160,31 +128,13 @@
 <!-- Education Section -->
 <Container>
 	<section class="mb-16 relative">
-		<div class="flex items-center mb-8">
-			<Icon size="lg">
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="24"
-					height="24"
-					fill="currentColor"
-					viewBox="0 0 16 16"
-				>
-					<path
-						d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917l-7.5-3.5Z"
-					/>
-					<path
-						d="M4.176 9.032a.5.5 0 0 0-.656.327l-.5 1.7a.5.5 0 0 0 .294.605l4.5 1.8a.5.5 0 0 0 .372 0l4.5-1.8a.5.5 0 0 0 .294-.605l-.5-1.7a.5.5 0 0 0-.656-.327L8 10.466 4.176 9.032Z"
-					/>
-				</svg>
-			</Icon>
-			<div>
-				<TitleSectionFact margin={false}
-					>{$LL.landing.other.formalEducation.title()}</TitleSectionFact
-				>
-				<p class={BODY_SMALL + ' mt-1'}>
-					{$LL.education.description()}
-				</p>
-			</div>
+		<!-- Refined section header -->
+		<div class="mb-8 border-l-4 border-primary pl-4">
+			<TitleSectionFact margin={false}>{$LL.landing.other.formalEducation.title()}</TitleSectionFact
+			>
+			<p class={BODY_SMALL + ' mt-1'}>
+				{$LL.education.description()}
+			</p>
 		</div>
 
 		<div class="relative">

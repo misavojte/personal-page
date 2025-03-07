@@ -10,60 +10,25 @@
 </script>
 
 <Container>
-	<!-- About Me Section with enhanced decoration -->
+	<!-- About Me Section with refined header design -->
 	<section class="mb-32 relative">
-		<div class="flex items-center mb-8">
-			<Icon size="lg">
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="24"
-					height="24"
-					fill="currentColor"
-					viewBox="0 0 16 16"
-				>
-					<path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
-					<path
-						fill-rule="evenodd"
-						d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"
-					/>
-				</svg>
-			</Icon>
-			<div>
-				<TitleSectionFact margin={false}>{$LL.landing.aboutme.title()}</TitleSectionFact>
-				<TitleSectionCatchphrase>{$LL.landing.aboutme.subtitle()}</TitleSectionCatchphrase>
-			</div>
+		<!-- Refined section header -->
+		<div class="mb-8 border-l-4 border-primary pl-4">
+			<TitleSectionFact margin={false}>{$LL.landing.aboutme.title()}</TitleSectionFact>
+			<TitleSectionCatchphrase>{$LL.landing.aboutme.subtitle()}</TitleSectionCatchphrase>
 		</div>
 		<p class={BODY_REGULAR + ' lg:columns-2 gap-8 mt-4'}>
 			{$LL.landing.aboutme.content()}
 		</p>
 	</section>
 
-	<!-- Affiliation Section with visual enhancements -->
+	<!-- Affiliation Section with refined header -->
 	<section class="mb-24 relative">
-		<div class="flex items-center mb-8">
-			<Icon size="lg">
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="24"
-					height="24"
-					fill="currentColor"
-					viewBox="0 0 16 16"
-				>
-					<path
-						d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm.5-5v1h1a.5.5 0 0 1 0 1h-1v1a.5.5 0 0 1-1 0v-1h-1a.5.5 0 0 1 0-1h1v-1a.5.5 0 0 1 1 0Zm-2-6a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
-					/>
-					<path
-						d="M2 13c0 1 1 1 1 1h5.256A4.493 4.493 0 0 1 8 12.5a4.49 4.49 0 0 1 1.544-3.393C9.077 9.038 8.564 9 8 9c-5 0-6 3-6 4Z"
-					/>
-				</svg>
-			</Icon>
-			<div>
-				<TitleSectionFact margin={false}>{$LL.landing.aboutme.affiliation.title()}</TitleSectionFact
-				>
-				<p class={BODY_SMALL + ' mt-1'}>
-					{$LL.landing.aboutme.affiliation.description()}
-				</p>
-			</div>
+		<div class="mb-8 border-l-4 border-primary pl-4">
+			<TitleSectionFact margin={false}>{$LL.landing.aboutme.affiliation.title()}</TitleSectionFact>
+			<p class={BODY_SMALL + ' mt-1'}>
+				{$LL.landing.aboutme.affiliation.description()}
+			</p>
 		</div>
 
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
@@ -71,7 +36,7 @@
 				<h3 class={HEADING_THREE}>
 					{$LL.landing.aboutme.affiliation[1].title()}
 				</h3>
-				<p class={BODY_SMALL + ' mt-1'}>
+				<p class={BODY_SMALL + ' mt-3'}>
 					{$LL.landing.aboutme.affiliation[1].content()}
 				</p>
 			</UnderlyingCard>
@@ -80,38 +45,20 @@
 				<h3 class={HEADING_THREE}>
 					{$LL.landing.aboutme.affiliation[2].title()}
 				</h3>
-				<p class={BODY_SMALL + ' mt-1'}>
+				<p class={BODY_SMALL + ' mt-3'}>
 					{$LL.landing.aboutme.affiliation[2].content()}
 				</p>
 			</UnderlyingCard>
 		</div>
 	</section>
 
-	<!-- Research Focus Section with elegant cards -->
+	<!-- Research Focus Section with refined header -->
 	<section class="mb-24 relative">
-		<div class="flex items-center mb-8">
-			<Icon size="lg">
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="24"
-					height="24"
-					fill="currentColor"
-					viewBox="0 0 16 16"
-				>
-					<path
-						d="M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13a.5.5 0 0 1 0 1 .5.5 0 0 1 0 1h-5a.5.5 0 0 1 0-1 .5.5 0 0 1 0-1 .5.5 0 0 1-.46-.302l-.761-1.77a1.964 1.964 0 0 0-.453-.618A5.984 5.984 0 0 1 2 6zm3 8.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1-.5-.5z"
-					/>
-					<path
-						d="M5 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"
-					/>
-				</svg>
-			</Icon>
-			<div>
-				<TitleSectionFact margin={false}>{$LL.landing.aboutme.focus.title()}</TitleSectionFact>
-				<p class={BODY_SMALL + ' mt-1'}>
-					{$LL.landing.aboutme.focus.description()}
-				</p>
-			</div>
+		<div class="mb-8 border-l-4 border-primary pl-4">
+			<TitleSectionFact margin={false}>{$LL.landing.aboutme.focus.title()}</TitleSectionFact>
+			<p class={BODY_SMALL + ' mt-1'}>
+				{$LL.landing.aboutme.focus.description()}
+			</p>
 		</div>
 
 		<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
