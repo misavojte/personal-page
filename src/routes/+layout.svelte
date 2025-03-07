@@ -168,6 +168,6 @@
 		}
 	}
 	.animateen {
-		animation: fade-in ease-in 1s;
+		animation: fade-in ease-in 0.8s;
 	}
 </style>
