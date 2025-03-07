@@ -13,14 +13,31 @@
 <Container>
 	<!-- Bibliography Section with an elegant introduction -->
 	<section class="mb-16 relative">
+		<div class="flex items-center mb-6">
+			<div
+				class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md"
+			>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="24"
+					height="24"
+					fill="currentColor"
+					viewBox="0 0 16 16"
+				>
+					<path
+						d="M5 0h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2 2 2 0 0 1-2 2H3a2 2 0 0 1-2-2h1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1H1a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1H3a2 2 0 0 1 2-2z"
+					/>
+					<path
+						d="M1 6v-.5a.5.5 0 0 1 1 0V6h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0V9h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 2.5v.5H.5a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1H2v-.5a.5.5 0 0 0-1 0z"
+					/>
+				</svg>
+			</div>
+			<div>
+				<TitleSectionFact margin={false}>{$LL.bibliography.title()}</TitleSectionFact>
+				<TitleSectionCatchphrase>{$LL.bibliography.latest()}</TitleSectionCatchphrase>
+			</div>
+		</div>
 		<div class="mb-10">
-			<TitleSectionFact margin={false}>
-				{$LL.bibliography.title()}
-			</TitleSectionFact>
-			<TitleSectionCatchphrase>
-				{$LL.bibliography.latest()}
-			</TitleSectionCatchphrase>
-
 			<p class="mt-4 text-neutral-600 dark:text-neutral-300 max-w-prose">
 				Explore my recent academic publications spanning computer science, human-computer
 				interaction, and cognition. These works represent ongoing research efforts at the
