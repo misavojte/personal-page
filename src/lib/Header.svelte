@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Branding from './Branding.svelte';
 	import HeaderNavbar from './HeaderNavbar.svelte';
+	import LL from '../i18n/i18n-svelte';
 	export let navItems: { name: string; href: string }[] = [
 		{ name: 'Home', href: '/' },
 		{ name: 'Bibliography', href: '/bibliography' }
@@ -19,7 +20,7 @@
 		</div>
 	</div>
 	<div class="center-section text-neutral-400">
-		<div class="announcement">Meet me at ETRA 2025</div>
+		<div class="announcement">{$LL.branding.subtitle()}</div>
 	</div>
 	<div class="right-section">
 		<div class="divider-container">
