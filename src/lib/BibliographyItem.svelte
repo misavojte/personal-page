@@ -42,7 +42,7 @@
 	<Container>
 		<div class="publication-header mb-16 relative">
 			<div class="flex items-center mb-8">
-				<div class="border-l-4 border-primary-dark pl-4">
+				<div>
 					<TitleSectionFact margin={false}>
 						{$LL.bibliography.item.propertiesTitle()}
 					</TitleSectionFact>
@@ -52,7 +52,7 @@
 				</div>
 			</div>
 
-			<div class="text-lg text-neutral-600 dark:text-neutral-300 mb-8 max-w-prose">
+			<div class="text-lg text-neutral-600 dark:text-neutral-300 mb-8">
 				{description[$locale]}
 			</div>
 
@@ -74,7 +74,7 @@
 			<!-- Left sidebar with publication metadata -->
 			<div class="lg:col-span-1 flex flex-col">
 				<div class="flex items-center mb-6">
-					<div class="border-l-4 border-primary-dark pl-4">
+					<div>
 						<TitleSectionFact margin={false}>Metadata</TitleSectionFact>
 					</div>
 				</div>
@@ -125,7 +125,7 @@
 			<!-- Abstract section -->
 			<div class="lg:col-span-2 flex flex-col">
 				<div class="flex items-center mb-6">
-					<div class="border-l-4 border-primary-dark pl-4">
+					<div>
 						<TitleSectionFact margin={false}>{$LL.bibliography.item.abstract()}</TitleSectionFact>
 					</div>
 				</div>
@@ -184,7 +184,7 @@
 <div class="py-16">
 	<Container>
 		<div class="flex items-center mb-10">
-			<div class="border-l-4 border-primary-dark pl-4">
+			<div>
 				<TitleSectionFact margin={false}
 					>{$LL.bibliography.item.otherPublications()}</TitleSectionFact
 				>

@@ -13,7 +13,7 @@
 	<Container>
 		<div class="relative">
 			<div class="flex items-center mb-8">
-				<div class="border-l-4 border-primary-dark pl-4">
+				<div>
 					<TitleSectionFact margin={false}>
 						{$LL.researchProjects.latest()}
 					</TitleSectionFact>
@@ -21,13 +21,13 @@
 				</div>
 			</div>
 
-			<p class="text-neutral-600 dark:text-neutral-300 max-w-prose text-lg leading-relaxed mb-12">
+			<p class="text-neutral-600 dark:text-neutral-300 text-lg leading-relaxed mb-12">
 				{$LL.researchProjects.description()}
 			</p>
 
 			<!-- Filtration controls section -->
 			<div class="flex items-center mb-10">
-				<div class="border-l-4 border-primary-dark pl-4">
+				<div>
 					<p class="text-sm font-medium text-primary-dark dark:text-primary-dark/80">
 						{$LL.researchProjects.filterStatus()}
 					</p>

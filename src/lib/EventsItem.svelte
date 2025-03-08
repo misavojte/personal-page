@@ -16,7 +16,7 @@
 <Container>
 	<section class="mb-16 relative">
 		<div class="flex items-center mb-8">
-			<div class="border-l-4 border-primary-dark pl-4">
+			<div>
 				<TitleSectionFact margin={false}>{$LL.events.item.propertiesTitle()}</TitleSectionFact>
 				<TitleSectionCatchphrase>{$LL.events.item.propertiesCatchphrase()}</TitleSectionCatchphrase>
 			</div>
@@ -48,7 +48,7 @@
 
 	<section class="mb-16 relative">
 		<div class="flex items-center mb-8">
-			<div class="border-l-4 border-primary-dark pl-4">
+			<div>
 				<TitleSectionFact margin={false}>{$LL.events.output.table.title()}</TitleSectionFact>
 			</div>
 		</div>

@@ -28,7 +28,7 @@
 	<!-- Project Overview Section -->
 	<section class="mt-24 mb-16 relative">
 		<div class="flex items-center mb-8">
-			<div class="border-l-4 border-primary-dark pl-4">
+			<div>
 				<TitleSectionFact margin={false}
 					>{$LL.researchProjects.item.propertiesTitle()}</TitleSectionFact
 				>
@@ -76,7 +76,7 @@
 	<!-- My Involvement Section -->
 	<section class="mb-16 relative">
 		<div class="flex items-center mb-8">
-			<div class="border-l-4 border-primary-dark pl-4">
+			<div>
 				<TitleSectionFact margin={false}
 					>{$LL.researchProjects.item.myInvolvement()}</TitleSectionFact
 				>
@@ -111,7 +111,7 @@
 	{#if relatedPublications.length > 0}
 		<section class="mb-16 relative">
 			<div class="flex items-center mb-8">
-				<div class="border-l-4 border-primary-dark pl-4">
+				<div>
 					<TitleSectionFact margin={false}
 						>{$LL.researchProjects.item.relatedPublications()}</TitleSectionFact
 					>

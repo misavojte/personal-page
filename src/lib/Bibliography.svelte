@@ -13,7 +13,7 @@
 	<Container>
 		<div class="relative">
 			<div class="flex items-center mb-8">
-				<div class="border-l-4 border-primary-dark pl-4">
+				<div>
 					<TitleSectionFact margin={false}>
 						{$LL.bibliography.latest()}
 					</TitleSectionFact>
@@ -21,7 +21,7 @@
 				</div>
 			</div>
 
-			<p class="text-neutral-600 dark:text-neutral-300 max-w-prose text-lg leading-relaxed mb-12">
+			<p class="text-neutral-600 dark:text-neutral-300 text-lg leading-relaxed mb-12">
 				My academic research spans several areas within computer science and human-computer
 				interaction. Below you'll find my publications, representing years of inquiry and
 				collaboration with talented researchers.

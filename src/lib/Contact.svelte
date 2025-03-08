@@ -40,14 +40,14 @@
 		<section class="relative">
 			<!-- Header with icon -->
 			<div class="flex items-center mb-8">
-				<div class="border-l-4 border-primary-dark pl-4">
+				<div>
 					<TitleSectionFact margin={false}>{$LL.contact.howToReach()}</TitleSectionFact>
 					<TitleSectionCatchphrase>{$LL.contact.connectWithThePerson()}</TitleSectionCatchphrase>
 				</div>
 			</div>
 
 			<!-- Introduction text with enhanced styling -->
-			<div class="mb-10 max-w-prose">
+			<div class="mb-10">
 				<p class="text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">
 					{$LL.contact.text()}
 				</p>
@@ -59,7 +59,7 @@
 			<!-- Digital Communication Section -->
 			<section class="mb-12">
 				<div class="flex items-center mb-6">
-					<div class="border-l-4 border-primary-dark pl-4">
+					<div>
 						<TitleSectionFact>{$LL.contact.digitalCommunication()}</TitleSectionFact>
 					</div>
 				</div>
@@ -80,7 +80,7 @@
 			<!-- Physical Address Section -->
 			<section class="mb-8">
 				<div class="flex items-center mb-6">
-					<div class="border-l-4 border-primary-dark pl-4">
+					<div>
 						<TitleSectionFact>{$LL.contact.physicalAddress()}</TitleSectionFact>
 					</div>
 				</div>

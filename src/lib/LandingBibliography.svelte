@@ -8,38 +8,31 @@
 	import EnhancedLinkIcon from './Layout/EnhancedLinkIcon.svelte';
 	import Icon from './Layout/Icon.svelte';
 	import { BODY_LARGE, BODY_SMALL, HEADING_THREE, BADGE } from './styles/typography';
+	import Section from './Layout/Section.svelte';
 
 	export let items: BibliographyItemParsed[] = [];
 </script>
 
 <Container>
 	<!-- Bibliography Section with an elegant introduction -->
-	<section class="mb-16 relative">
+	<Section>
 		<!-- Refined section header -->
-		<div class="mb-8 border-l-4 border-primary pl-4">
+		<div class="mb-10">
 			<TitleSectionFact margin={false}>{$LL.bibliography.title()}</TitleSectionFact>
 			<TitleSectionCatchphrase>{$LL.bibliography.latest()}</TitleSectionCatchphrase>
-		</div>
-		<div class="mb-10">
-			<p class={BODY_LARGE + ' mt-4 max-w-prose'}>
-				{$LL.bibliography.description()}
-			</p>
 		</div>
 
 		<!-- Bibliography preview with enhanced styling -->
 		<div class="relative">
 			<BibliographyPreview {items} />
 		</div>
-	</section>
+	</Section>
 
 	<!-- Academic Resources Section with refined header -->
-	<section class="mb-14 sm:mb-16">
+	<Section>
 		<!-- Refined section header -->
-		<div class="mb-8 border-l-4 border-primary pl-4">
+		<div class="mb-2">
 			<TitleSectionFact margin={false}>{$LL.landing.other.other.title()}</TitleSectionFact>
-			<p class={BODY_SMALL + ' mt-1'}>
-				{$LL.landing.other.academicResources.description()}
-			</p>
 		</div>
 
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
@@ -122,19 +115,16 @@
 				</svg>
 			</EnhancedLinkIcon>
 		</div>
-	</section>
+	</Section>
 </Container>
 
 <!-- Education Section -->
 <Container>
-	<section class="mb-16 relative">
+	<Section borderBottom={false}>
 		<!-- Refined section header -->
-		<div class="mb-8 border-l-4 border-primary pl-4">
+		<div class="mb-2">
 			<TitleSectionFact margin={false}>{$LL.landing.other.formalEducation.title()}</TitleSectionFact
 			>
-			<p class={BODY_SMALL + ' mt-1'}>
-				{$LL.education.description()}
-			</p>
 		</div>
 
 		<div class="relative">
@@ -275,5 +265,5 @@
 				</div>
 			</div>
 		</div>
-	</section>
+	</Section>
 </Container>

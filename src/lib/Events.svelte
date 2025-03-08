@@ -19,7 +19,7 @@
 				</div>
 			</div>
 
-			<p class="text-neutral-600 dark:text-neutral-300 max-w-prose text-lg leading-relaxed mb-12">
+			<p class="text-neutral-600 dark:text-neutral-300 text-lg leading-relaxed mb-12">
 				{$LL.events.description()}
 			</p>
 
