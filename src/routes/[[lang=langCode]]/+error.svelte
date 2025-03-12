@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import Button from '$lib/Button.svelte';
-	import LayoutPageHeading from '$lib/LayoutPageHeading.svelte';
 	import LL from '../../i18n/i18n-svelte';
 	import { P } from 'flowbite-svelte';
 
