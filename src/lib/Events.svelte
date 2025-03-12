@@ -13,7 +13,7 @@
 	<Container>
 		<div class="relative">
 			<div class="flex items-center mb-8">
-				<div class="border-l-4 border-primary-dark pl-4">
+				<div class="border-l-4 border-primary-dark/30 pl-4">
 					<TitleSectionFact margin={false}>{$LL.events.listTitle()}</TitleSectionFact>
 					<TitleSectionCatchphrase>{$LL.pagination.title(1, 1)}</TitleSectionCatchphrase>
 				</div>

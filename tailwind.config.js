@@ -11,12 +11,16 @@ export default {
 			},
 			colors: {
 				primary: {
-					DEFAULT: '#bc9c22',
-					dark: '#5b4529'
+					DEFAULT: '#d96b6b',
+					dark: '#684a4a'
 				},
 				background: {
-					DEFAULT: '#000000',
-					90: '#292118'
+					DEFAULT: '#1a1a22',
+					90: '#0c0c10'
+				},
+				secondary: {
+					DEFAULT: '#ffed4a',
+					dark: '#f9d71c'
 				}
 			}
 		}

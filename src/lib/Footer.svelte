@@ -16,7 +16,7 @@
 	];
 </script>
 
-<footer class="mt-20 border-t border-primary/30 text-neutral-400">
+<footer class="mt-20 border-t border-primary-dark/30 text-neutral-400">
 	<Container>
 		<div class="relative py-12">
 			<!-- Main content grid -->

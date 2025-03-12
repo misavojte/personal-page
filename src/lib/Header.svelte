@@ -9,13 +9,13 @@
 </script>
 
 <header
-	class="backdrop-blur-xl z-50 fixed top-0 h-14 flex items-center justify-center custom-grid border-b border-primary/30"
+	class="backdrop-blur-xl z-50 fixed top-0 h-14 flex items-center justify-center custom-grid border-b border-primary-dark/30"
 >
 	<div class="left-section">
 		<Branding />
 		<div class="divider-wrapper">
 			<div class="divider-container">
-				<div class="divider bg-primary/30"></div>
+				<div class="divider bg-primary-dark/30"></div>
 			</div>
 		</div>
 	</div>
@@ -24,7 +24,7 @@
 	</div>
 	<div class="right-section">
 		<div class="divider-container">
-			<div class="divider bg-primary/30"></div>
+			<div class="divider bg-primary-dark/30"></div>
 		</div>
 		<HeaderNavbar {navItems} />
 	</div>

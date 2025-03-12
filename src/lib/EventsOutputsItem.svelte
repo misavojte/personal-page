@@ -3,7 +3,7 @@
 	import { locale } from '../i18n/i18n-svelte';
 	import LL from '../i18n/i18n-svelte';
 	import { dateFormatter } from './utils/dateFormatter';
-	import UnderlyingCard from './Layout/UnderlyingCard.svelte';
+	import BadgedCard from './Layout/BadgedCard.svelte';
 
 	export let contribution: EventContribution;
 	export let showLinkToEvent: boolean = true;
@@ -27,10 +27,7 @@
 		href={showLinkToEvent ? eventUrl : $LL.LINK(`/bibliography/${contribution.linkToPublication}`)}
 		class="block no-underline group"
 	>
-		<UnderlyingCard
-			variant="light"
-			additionalClasses="event-item relative overflow-hidden hover:shadow-md hover:translate-x-[5px] transition-all duration-300 cursor-pointer"
-		>
+		<BadgedCard additionalClasses="event-item" slideOnHover={true} {interactive}>
 			<div class="relative">
 				<!-- Title -->
 				<h3 class="text-xl font-semibold text-neutral-800 dark:text-neutral-100 mb-3">
@@ -82,10 +79,10 @@
 					</span>
 				</div>
 			</div>
-		</UnderlyingCard>
+		</BadgedCard>
 	</a>
 {:else}
-	<UnderlyingCard variant="light" additionalClasses="event-item relative overflow-hidden">
+	<BadgedCard additionalClasses="event-item" {interactive}>
 		<div class="relative">
 			<h3 class="text-xl font-semibold text-neutral-800 dark:text-neutral-100 mb-3">
 				{contribution.title[$locale]}
@@ -126,7 +123,7 @@
 				</div>
 			{/if}
 		</div>
-	</UnderlyingCard>
+	</BadgedCard>
 {/if}
 
 <style>

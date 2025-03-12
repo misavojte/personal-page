@@ -23,7 +23,7 @@
 		: ''}"
 >
 	<div
-		class="border-b border-primary-dark max-w-screen-lg mx-auto {layout === 'hero'
+		class="border-b border-primary-dark/30 max-w-screen-lg mx-auto {layout === 'hero'
 			? 'h-full'
 			: 'py-16 sm:py-20'}"
 	>

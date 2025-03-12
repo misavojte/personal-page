@@ -6,11 +6,49 @@
 	import type { BibliographyItemParsed } from './service/bibliographyService';
 	import LL from '../i18n/i18n-svelte';
 	import EnhancedLinkIcon from './Layout/EnhancedLinkIcon.svelte';
-	import Icon from './Layout/Icon.svelte';
-	import { BODY_LARGE, BODY_SMALL, HEADING_THREE, BADGE } from './styles/typography';
 	import Section from './Layout/Section.svelte';
+	import EducationTimeline from './EducationTimeline.svelte';
 
 	export let items: BibliographyItemParsed[] = [];
+
+	// Education data
+	const educationItems = [
+		{
+			startYear: '2023',
+			degree: $LL.education.phd.degree(),
+			field: $LL.education.phd.field(),
+			at: $LL.education.phd.at(),
+			location: $LL.education.phd.location(),
+			description: $LL.education.phd.description()
+		},
+		{
+			startYear: '2021',
+			endYear: '2023',
+			degree: $LL.education.msc.degree(),
+			field: $LL.education.msc.field(),
+			at: $LL.education.msc.at(),
+			location: $LL.education.msc.location(),
+			description: $LL.education.msc.description()
+		},
+		{
+			startYear: '2019',
+			endYear: '2019',
+			degree: $LL.education.erasmus.degree(),
+			field: $LL.education.erasmus.field(),
+			at: $LL.education.erasmus.at(),
+			location: $LL.education.erasmus.location(),
+			description: $LL.education.erasmus.description()
+		},
+		{
+			startYear: '2017',
+			endYear: '2021',
+			degree: $LL.education.bsc.degree(),
+			field: $LL.education.bsc.field(),
+			at: $LL.education.bsc.at(),
+			location: $LL.education.bsc.location(),
+			description: $LL.education.bsc.description()
+		}
+	];
 </script>
 
 <Container>
@@ -127,143 +165,7 @@
 			>
 		</div>
 
-		<div class="relative">
-			<div class="space-y-6 mt-6 relative">
-				<!-- Timeline vertical line -->
-				<div class="absolute left-[11px] top-0 bottom-0 w-[2px] bg-primary-dark/30"></div>
-
-				<!-- PhD Education -->
-				<div class="education-item pl-10 group relative">
-					<!-- Timeline dot - perfectly aligned with title -->
-					<div
-						class="absolute left-0 top-[1.35rem] w-6 h-6 rounded-full border-2 border-primary-dark/30 bg-white dark:bg-background-90 flex items-center justify-center z-10"
-					>
-						<div
-							class="w-2 h-2 rounded-full bg-primary-dark group-hover:scale-150 transition-transform duration-300"
-						></div>
-					</div>
-
-					<div
-						class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm p-4 pt-5 rounded-lg border border-primary-dark/10 hover:shadow-md transition-all duration-300 relative overflow-hidden"
-					>
-						<!-- Year marker in top-right corner -->
-						<div class={BADGE + ' absolute top-0 right-0 rounded-bl-lg'}>
-							2023 - {$LL.education.present()}
-						</div>
-
-						<h3 class={HEADING_THREE + ' mb-2 pr-16'}>
-							{$LL.education.phd.degree() + ' ' + $LL.education.phd.field()}
-						</h3>
-
-						<p class="text-primary-dark font-medium text-sm mb-1">
-							{$LL.education.phd.at()}
-							{$LL.education.phd.location()}
-						</p>
-
-						<p class={BODY_SMALL}>
-							{$LL.education.phd.description()}
-						</p>
-					</div>
-				</div>
-
-				<!-- Master's Education -->
-				<div class="education-item pl-10 group relative">
-					<div
-						class="absolute left-0 top-[1.35rem] w-6 h-6 rounded-full border-2 border-primary-dark/30 bg-white dark:bg-background-90 flex items-center justify-center z-10"
-					>
-						<div
-							class="w-2 h-2 rounded-full bg-primary-dark group-hover:scale-150 transition-transform duration-300"
-						></div>
-					</div>
-
-					<div
-						class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm p-4 pt-5 rounded-lg border border-primary-dark/10 hover:shadow-md transition-all duration-300 relative overflow-hidden"
-					>
-						<div class={BADGE + ' absolute top-0 right-0 rounded-bl-lg'}>2021 - 2023</div>
-
-						<h3 class={HEADING_THREE + ' mb-2 pr-16'}>
-							{$LL.education.msc.degree() + ' ' + $LL.education.msc.field()}
-						</h3>
-
-						<p class="text-primary-dark font-medium text-sm mb-1">
-							{$LL.education.msc.at()}
-							{$LL.education.msc.location()}
-						</p>
-
-						<p class={BODY_SMALL}>
-							{$LL.education.msc.description()}
-						</p>
-					</div>
-				</div>
-
-				<!-- Erasmus Education -->
-				<div class="education-item pl-10 group relative">
-					<div
-						class="absolute left-0 top-[1.35rem] w-6 h-6 rounded-full border-2 border-primary-dark/30 bg-white dark:bg-background-90 flex items-center justify-center z-10"
-					>
-						<div
-							class="w-2 h-2 rounded-full bg-primary-dark group-hover:scale-150 transition-transform duration-300"
-						></div>
-					</div>
-
-					<div
-						class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm p-4 pt-5 rounded-lg border border-primary-dark/10 hover:shadow-md transition-all duration-300 relative overflow-hidden"
-					>
-						<div
-							class="absolute top-0 right-0 bg-primary-dark/10 dark:bg-primary-dark/20 px-3 py-1 text-xs font-medium text-primary-dark rounded-bl-lg"
-						>
-							2019
-						</div>
-
-						<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100 mb-2 pr-16">
-							{$LL.education.erasmus.degree() + ' ' + $LL.education.erasmus.field()}
-						</h3>
-
-						<p class="text-primary-dark font-medium text-sm mb-1">
-							{$LL.education.erasmus.at()}
-							{$LL.education.erasmus.location()}
-						</p>
-
-						<p class="text-sm dark:text-neutral-300 text-neutral-600 leading-relaxed">
-							{$LL.education.erasmus.description()}
-						</p>
-					</div>
-				</div>
-
-				<!-- Bachelor's Education -->
-				<div class="education-item pl-10 group relative">
-					<div
-						class="absolute left-0 top-[1.35rem] w-6 h-6 rounded-full border-2 border-primary-dark/30 bg-white dark:bg-background-90 flex items-center justify-center z-10"
-					>
-						<div
-							class="w-2 h-2 rounded-full bg-primary-dark group-hover:scale-150 transition-transform duration-300"
-						></div>
-					</div>
-
-					<div
-						class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm p-4 pt-5 rounded-lg border border-primary-dark/10 hover:shadow-md transition-all duration-300 relative overflow-hidden"
-					>
-						<div
-							class="absolute top-0 right-0 bg-primary-dark/10 dark:bg-primary-dark/20 px-3 py-1 text-xs font-medium text-primary-dark rounded-bl-lg"
-						>
-							2017 - 2021
-						</div>
-
-						<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100 mb-2 pr-16">
-							{$LL.education.bsc.degree() + ' ' + $LL.education.bsc.field()}
-						</h3>
-
-						<p class="text-primary-dark font-medium text-sm mb-1">
-							{$LL.education.bsc.at()}
-							{$LL.education.bsc.location()}
-						</p>
-
-						<p class="text-sm dark:text-neutral-300 text-neutral-600 leading-relaxed">
-							{$LL.education.bsc.description()}
-						</p>
-					</div>
-				</div>
-			</div>
-		</div>
+		<!-- Using the new Education Timeline component -->
+		<EducationTimeline {educationItems} />
 	</Section>
 </Container>
