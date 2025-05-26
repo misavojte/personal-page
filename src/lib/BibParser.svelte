@@ -119,27 +119,176 @@
 				return { success: false, error: 'BibTeX should start with @' };
 			}
 
+			// Convert BibTeX escape sequences to Unicode
+			const convertBibTeXChars = (text: string): string => {
+				const replacements: Record<string, string> = {
+					// Acute accents
+					"\\'{a}": 'á',
+					"\\'{A}": 'Á',
+					"\\'{e}": 'é',
+					"\\'{E}": 'É',
+					"\\'{i}": 'í',
+					"\\'{I}": 'Í',
+					"\\'{o}": 'ó',
+					"\\'{O}": 'Ó',
+					"\\'{u}": 'ú',
+					"\\'{U}": 'Ú',
+					"\\'{y}": 'ý',
+					"\\'{Y}": 'Ý',
+					"\\'{c}": 'ć',
+					"\\'{C}": 'Ć',
+					"\\'{n}": 'ń',
+					"\\'{N}": 'Ń',
+					"\\'{s}": 'ś',
+					"\\'{S}": 'Ś',
+					"\\'{z}": 'ź',
+					"\\'{Z}": 'Ź',
+					"\\'{l}": 'ĺ',
+					"\\'{L}": 'Ĺ',
+					"\\'{r}": 'ŕ',
+					"\\'{R}": 'Ŕ',
+
+					// Grave accents
+					'\\`{a}': 'à',
+					'\\`{A}': 'À',
+					'\\`{e}': 'è',
+					'\\`{E}': 'È',
+					'\\`{i}': 'ì',
+					'\\`{I}': 'Ì',
+					'\\`{o}': 'ò',
+					'\\`{O}': 'Ò',
+					'\\`{u}': 'ù',
+					'\\`{U}': 'Ù',
+
+					// Circumflex
+					'\\^{a}': 'â',
+					'\\^{A}': 'Â',
+					'\\^{e}': 'ê',
+					'\\^{E}': 'Ê',
+					'\\^{i}': 'î',
+					'\\^{I}': 'Î',
+					'\\^{o}': 'ô',
+					'\\^{O}': 'Ô',
+					'\\^{u}': 'û',
+					'\\^{U}': 'Û',
+
+					// Diaeresis/Umlaut
+					'\\"\\{a\\}': 'ä',
+					'\\"\\{A\\}': 'Ä',
+					'\\"\\{e\\}': 'ë',
+					'\\"\\{E\\}': 'Ë',
+					'\\"\\{i\\}': 'ï',
+					'\\"\\{I\\}': 'Ï',
+					'\\"\\{o\\}': 'ö',
+					'\\"\\{O\\}': 'Ö',
+					'\\"\\{u\\}': 'ü',
+					'\\"\\{U\\}': 'Ü',
+
+					// Tilde
+					'\\~{a}': 'ã',
+					'\\~{A}': 'Ã',
+					'\\~{n}': 'ñ',
+					'\\~{N}': 'Ñ',
+					'\\~{o}': 'õ',
+					'\\~{O}': 'Õ',
+
+					// Caron (Czech/Slovak)
+					'\\v{c}': 'č',
+					'\\v{C}': 'Č',
+					'\\v{d}': 'ď',
+					'\\v{D}': 'Ď',
+					'\\v{e}': 'ě',
+					'\\v{E}': 'Ě',
+					'\\v{n}': 'ň',
+					'\\v{N}': 'Ň',
+					'\\v{r}': 'ř',
+					'\\v{R}': 'Ř',
+					'\\v{s}': 'š',
+					'\\v{S}': 'Š',
+					'\\v{t}': 'ť',
+					'\\v{T}': 'Ť',
+					'\\v{z}': 'ž',
+					'\\v{Z}': 'Ž',
+
+					// Ring
+					'\\r{a}': 'å',
+					'\\r{A}': 'Å',
+					'\\r{u}': 'ů',
+					'\\r{U}': 'Ů',
+
+					// Cedilla
+					'\\c{c}': 'ç',
+					'\\c{C}': 'Ç',
+					'\\c{s}': 'ş',
+					'\\c{S}': 'Ş',
+					'\\c{t}': 'ţ',
+					'\\c{T}': 'Ţ',
+
+					// Dot above
+					'\\.{z}': 'ż',
+					'\\.{Z}': 'Ż',
+
+					// Double acute (Hungarian)
+					'\\H{o}': 'ő',
+					'\\H{O}': 'Ő',
+					'\\H{u}': 'ű',
+					'\\H{U}': 'Ű',
+
+					// Macron
+					'\\={a}': 'ā',
+					'\\={A}': 'Ā',
+					'\\={e}': 'ē',
+					'\\={E}': 'Ē',
+					'\\={i}': 'ī',
+					'\\={I}': 'Ī',
+					'\\={o}': 'ō',
+					'\\={O}': 'Ō',
+					'\\={u}': 'ū',
+					'\\={U}': 'Ū',
+
+					// Special characters
+					'\\ae': 'æ',
+					'\\AE': 'Æ',
+					'\\oe': 'œ',
+					'\\OE': 'Œ',
+					'\\ss': 'ß',
+					'\\o': 'ø',
+					'\\O': 'Ø',
+					'\\l': 'ł',
+					'\\L': 'Ł'
+				};
+
+				let result = text;
+				for (const [bibtex, unicode] of Object.entries(replacements)) {
+					result = result.replace(
+						new RegExp(bibtex.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'),
+						unicode
+					);
+				}
+				return result;
+			};
+
 			// Improved field extraction that handles braces and quotes better
 			const field = (key: string): string => {
 				// Try braces first: key = {content}
 				let regex = new RegExp(`${key}\\s*=\\s*\\{([^{}]*(?:\\{[^{}]*\\}[^{}]*)*)\\}`, 'i');
 				let match = regex.exec(input);
 				if (match) {
-					return match[1].replace(/\s+/g, ' ').trim();
+					return convertBibTeXChars(match[1].replace(/\s+/g, ' ').trim());
 				}
 
 				// Try quotes: key = "content"
 				regex = new RegExp(`${key}\\s*=\\s*"([^"]*)"`, 'i');
 				match = regex.exec(input);
 				if (match) {
-					return match[1].replace(/\s+/g, ' ').trim();
+					return convertBibTeXChars(match[1].replace(/\s+/g, ' ').trim());
 				}
 
 				// Try without quotes/braces for simple values: key = value,
 				regex = new RegExp(`${key}\\s*=\\s*([^,}\\n]+)`, 'i');
 				match = regex.exec(input);
 				if (match) {
-					return match[1].replace(/\s+/g, ' ').trim();
+					return convertBibTeXChars(match[1].replace(/\s+/g, ' ').trim());
 				}
 
 				return '';
@@ -149,7 +298,20 @@
 			const authors = authorRaw
 				? authorRaw
 						.split(/\s+and\s+/i)
-						.map((a) => a.replace(/\s+/g, ' ').trim())
+						.map((author) => {
+							const trimmed = author.replace(/\s+/g, ' ').trim();
+							// Convert "Last, First" to "First Last"
+							if (trimmed.includes(',')) {
+								const parts = trimmed.split(',').map((p) => p.trim());
+								if (parts.length >= 2) {
+									const last = parts[0];
+									const first = parts[1];
+									return `${first} ${last}`;
+								}
+							}
+							// Return as-is if no comma (already in "First Last" format)
+							return trimmed;
+						})
 						.filter((a) => a)
 				: [];
 
@@ -199,19 +361,40 @@
 		doi: string
 	): string => {
 		const formatAuthor = (name: string) => {
-			const parts = name.split(' ').filter((p) => p);
-			if (parts.length < 2) return name;
+			const trimmedName = name.trim();
+
+			// If name already contains a comma, it's likely in "Last, First" format
+			if (trimmedName.includes(',')) {
+				const parts = trimmedName.split(',').map((p) => p.trim());
+				if (parts.length >= 2) {
+					const last = parts[0];
+					const first = parts[1].split(' ')[0]; // Take first word after comma
+					return `${last}, ${first.charAt(0).toUpperCase()}.`;
+				}
+				return trimmedName; // Return as-is if comma format is unexpected
+			}
+
+			// Otherwise, assume "First Last" format
+			const parts = trimmedName.split(' ').filter((p) => p);
+			if (parts.length < 2) return trimmedName;
 			const last = parts[parts.length - 1];
 			const first = parts[0];
 			return `${last}, ${first.charAt(0).toUpperCase()}.`;
 		};
 
-		const authorStr = authors.length
-			? authors
-					.map(formatAuthor)
-					.join(', ')
-					.replace(/, ([^,]*)$/, ', & $1')
-			: 'Unknown';
+		const formattedAuthors = authors.map(formatAuthor);
+
+		let authorStr = 'Unknown';
+		if (formattedAuthors.length === 1) {
+			authorStr = formattedAuthors[0];
+		} else if (formattedAuthors.length === 2) {
+			authorStr = `${formattedAuthors[0]}, & ${formattedAuthors[1]}`;
+		} else if (formattedAuthors.length > 2) {
+			const allButLast = formattedAuthors.slice(0, -1).join(', ');
+			const last = formattedAuthors[formattedAuthors.length - 1];
+			authorStr = `${allButLast}, & ${last}`;
+		}
+
 		const yearStr = year ? ` (${year}).` : ' (n.d.).';
 		const journalStr = journal ? ` ${journal}` : '';
 		const pageStr = pages ? `, ${pages}` : '';
@@ -227,28 +410,28 @@
 
 	// Generate and copy ChatGPT prompt
 	const copyGptPrompt = () => {
-		const prompt = generateGptPrompt();
+		const prompt = generateGptPrompt(item.title.en, item.abstract.en);
 		navigator.clipboard.writeText(prompt);
 	};
 
-	const generateGptPrompt = (): string => {
-		const title = item.title.en || '[No title provided]';
-		const abstract = item.abstract.en || '[No abstract provided]';
+	const generateGptPrompt = (title: string, abstract: string): string => {
+		const titleText = title || '[No title provided]';
+		const abstractText = abstract || '[No abstract provided]';
 
 		return `Please help me complete this bibliography entry by providing:
 
-1. A very short description/summary (approximately 50 characters) in English and Czech - this should capture the main focus/contribution
+1. A very short description/summary (approximately 150 characters) in English and Czech - this should capture the main focus/contribution
 2. Czech translation of the title  
 3. Czech translation of the abstract
 
-**English Title:** ${title}
+**English Title:** ${titleText}
 
-**English Abstract:** ${abstract}
+**English Abstract:** ${abstractText}
 
 Please respond in this exact JSON format:
 {
-  "description_en": "your 50-char summary here",
-  "description_cs": "váš 50-znakový souhrn zde",
+  "description_en": "your 150-char summary here",
+  "description_cs": "váš 150-znakový souhrn zde",
   "title_cs": "český překlad názvu",
   "abstract_cs": "český překlad abstraktu"
 }`;
@@ -322,7 +505,7 @@ Please respond in this exact JSON format:
 
 	// Reactive statement for formatted JSON
 	$: formattedJson = JSON.stringify(item, null, 2);
-	$: gptPrompt = generateGptPrompt();
+	$: gptPrompt = generateGptPrompt(item.title.en, item.abstract.en);
 </script>
 
 <Container>

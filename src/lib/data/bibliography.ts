@@ -30,32 +30,24 @@ export const bibliography: BibliographyItem[] = [
 		lang: 'en',
 		title: {
 			en: 'Exploring Gaze Re-Inspection Dynamics with Running Recurrence Quantification Analysis (RRQA)',
-			cs: 'Zkoumání zpětné reinspekce pohledem pomocí průběžné kvantifikace rekurencí (RRQA)'
+			cs: 'Zkoumání dynamiky opětovného pohledu pomocí běžící rekurentní kvantifikační analýzy (RRQA)'
 		},
 		abstract: {
-			en: 'Gaze behavior provides insights into attention and decision-making, yet traditional metrics often miss patterns of re-fixation. This paper presents Running Recurrence Quantification Analysis (RRQA), a method that computes recurrence metrics at each fixation to capture temporal dynamics. We introduce three novel visualizations and an open-source tool to explore gaze strategies in detail.',
-			cs: 'Chování očí odhaluje pozornost a rozhodování, ale tradiční metriky často přehlížejí opakované fixace do stejných míst. Tento článek představuje průběžnou kvantifikaci rekurencí (RRQA), metodu, která počítá metriky rekurencí při každé fixaci pro zachycení časové dynamiky. Představujeme tři nové vizualizace a open-source nástroj pro detailní průzkum strategií pohledu.'
+			en: 'Gaze behavior provides key insights into cognitive processes such as attention, perception, and decision-making. Traditional eye-tracking metrics—such as fixation durations—capture meaningful patterns but overlook re-fixation dynamics, which signal shifts in gaze strategies. Recurrence Quantification Analysis (RQA) detects such patterns but aggregates data across entire tasks, obscuring temporal variations. Sliding Window RQA (SWRQA) tracks recurrence over time, yet fixed window sizes struggle with short fixation sequences and long-span recurrences, limiting suitability for gaze data. To address these limitations, we present Running RQA (RRQA). This proof-of-concept computes standard RQA metrics at each fixation, enabling fine-grained temporal tracking of Recurrence Rate (REC), Determinism (DET), Laminarity (LAM), and Center of Recurrence Mass (CORM). We introduce three visualization techniques to map changes in RRQA metrics for per-fixation, multi-participant comparisons. An open-source web application enables researchers to upload, analyze, and explore gaze data with RRQA visualizations interactively, facilitating detailed investigations of re-examination behavior: https://osf.io/ptfe7/.',
+			cs: 'Chování pohledu poskytuje klíčové poznatky o kognitivních procesech, jako je pozornost, vnímání a rozhodování. Tradiční metriky eye-trackingu – například délka fixací – zachycují významné vzorce, ale přehlížejí dynamiku opětovných pohledů, které signalizují změny ve strategiích pohledu. Rekurentní kvantifikační analýza (RQA) takové vzorce detekuje, ale agreguje data napříč celým úkolem, čímž skrytě potlačuje časové změny. RQA s posuvným oknem (SWRQA) sice sleduje rekurence v čase, ale pevná velikost okna si obtížně poradí s krátkými fixacemi a dlouhými návraty, což omezuje využití u zrakových dat. Pro překonání těchto omezení představujeme běžící RQA (RRQA). Tento proof-of-concept počítá standardní RQA metriky při každé fixaci, což umožňuje detailní časové sledování Recurrence Rate (REC), Determinismu (DET), Laminarity (LAM) a Centra rekurentní hmoty (CORM). Zavádíme tři vizualizační techniky pro zobrazení změn RRQA metrik při porovnání více účastníků na úrovni jednotlivých fixací. Open-source webová aplikace umožňuje výzkumníkům nahrávat, analyzovat a interaktivně zkoumat zraková data pomocí RRQA vizualizací a usnadňuje tak detailní studium opětovného pohledu: https://osf.io/ptfe7/.'
 		},
 		description: {
-			en: 'This study shows how we can track eye re-visits during a task in real time. It introduces a method called RRQA that checks every eye movement for patterns, like if someone double-checks or hesitates. The paper also offers a free online tool to explore this data interactively.',
-			cs: 'Studie ukazuje, jak lze sledovat návraty očí na obrazovce v reálném čase. Představuje metodu RRQA, která analyzuje každý pohyb očí pro detekci vzorců jako je kontrolování či váhání. Součástí je i bezplatný online nástroj pro interaktivní průzkum těchto dat.'
+			en: 'Paper introduces RRQA to track gaze re-inspection dynamics per fixation, improving temporal resolution of RQA for complex gaze behavior analysis.',
+			cs: 'Studie představuje RRQA pro sledování dynamiky opětovného pohledu při každé fixaci a zvyšuje časové rozlišení analýzy zrakového chování.'
 		},
 		year: 2025,
-		journal:
-			"ETRA '25: Proceedings of the 2025 Symposium on Eye Tracking Research and Applications",
+		journal: 'Proceedings of the 2025 Symposium on Eye Tracking Research and Applications',
 		doi: '10.1145/3715669.3725875',
 		citation: {
-			bibtex: `@inproceedings{vojtechovska2025rrqa,
-  title={Exploring Gaze Re-Inspection Dynamics with Running Recurrence Quantification Analysis (RRQA)},
-  author={Vojtechovska, Michaela and Muczková, Markéta and Popelka, Stanislav},
-  booktitle={ETRA '25: Proceedings of the 2025 Symposium on Eye Tracking Research and Applications},
-  pages={1--7},
-  year={2025},
-  organization={ACM},
-  doi={10.1145/3715669.3725875}
-}`,
+			bibtex:
+				"@inproceedings{10.1145/3715669.3725875,\nauthor = {Vojtechovska, Michaela and Muczkov\\'{a}, Mark\\'{e}ta and Popelka, Stanislav},\ntitle = {Exploring Gaze Re-Inspection Dynamics with Running Recurrence Quantification Analysis (RRQA)},\nyear = {2025},\nisbn = {9798400714870},\npublisher = {Association for Computing Machinery},\naddress = {New York, NY, USA},\nurl = {https://doi.org/10.1145/3715669.3725875},\ndoi = {10.1145/3715669.3725875},\nabstract = {Gaze behavior provides key insights into cognitive processes such as attention, perception, and decision-making. Traditional eye-tracking metrics—such as fixation durations—capture meaningful patterns but overlook re-fixation dynamics, which signal shifts in gaze strategies. Recurrence Quantification Analysis (RQA) detects such patterns but aggregates data across entire tasks, obscuring temporal variations. Sliding Window RQA (SWRQA) tracks recurrence over time, yet fixed window sizes struggle with short fixation sequences and long-span recurrences, limiting suitability for gaze data. To address these limitations, we present Running RQA (RRQA). This proof-of-concept computes standard RQA metrics at each fixation, enabling fine-grained temporal tracking of Recurrence Rate (REC), Determinism (DET), Laminarity (LAM), and Center of Recurrence Mass (CORM). We introduce three visualization techniques to map changes in RRQA metrics for per-fixation, multi-participant comparisons. An open-source web application enables researchers to upload, analyze, and explore gaze data with RRQA visualizations interactively, facilitating detailed investigations of re-examination behavior: https://osf.io/ptfe7/.},\nbooktitle = {Proceedings of the 2025 Symposium on Eye Tracking Research and Applications},\narticleno = {97},\nnumpages = {7},\nkeywords = {Recurrence Quantification Analysis, Recurrence Plot, Eye-tracking, Visualization},\nlocation = {\n},\nseries = {ETRA '25}\n}",
 			apacite:
-				"Vojtechovska, M., Muczková, M., & Popelka, S. (2025). Exploring gaze re-inspection dynamics with running recurrence quantification analysis (RRQA). In *ETRA '25: Proceedings of the 2025 Symposium on Eye Tracking Research and Applications* (pp. 1–7). ACM. https://doi.org/10.1145/3715669.3725875"
+				'Vojtechovska, M., Muczková, M., & Popelka, S. (2025). Exploring Gaze Re-Inspection Dynamics with Running Recurrence Quantification Analysis (RRQA). Proceedings of the 2025 Symposium on Eye Tracking Research and Applications, 7. https://doi.org/10.1145/3715669.3725875'
 		},
 		researchGate:
 			'https://www.researchgate.net/publication/392080584_Exploring_Gaze_Re-Inspection_Dynamics_with_Running_Recurrence_Quantification_Analysis_RRQA'
@@ -66,32 +58,24 @@ export const bibliography: BibliographyItem[] = [
 		lang: 'en',
 		title: {
 			en: 'Mapping Democracy: An Eye-Tracking Analysis of Election Maps',
-			cs: 'Mapování demokracie: Analýza volebních map pomocí sledování očí'
+			cs: 'Mapování demokracie: Eye-trackingová analýza volebních map'
 		},
 		abstract: {
 			en: 'In the digital era, election maps play a vital role in visualizing complex electoral data and shaping the public’s understanding of democratic outcomes. However, interpreting these maps can be challenging, particularly for non-experts, as comprehension is influenced by both cognitive styles and educational background. This study utilized eye-tracking technology to examine how users engage with interactive election maps. We conducted experiments with 20 high school students, categorizing them as either analytical or holistic thinkers based on post-session assessments. This classification provided insights into how different cognitive styles, along with prior education in geography and statistics, influence the perception and interpretation of election maps. Our findings highlight the value of integrating eye-tracking data into election map design to enhance usability and accessibility for a diverse audience. Moreover, the study underscores the need for stronger educational foundations in cartography and data literacy to improve users’ ability to critically assess election visualizations. By improving cartographic visualization and integrating better educational strategies, we strive to create more inclusive and empowering tools that support informed democratic participation.',
-			cs: 'V digitální době hrají volební mapy klíčovou roli při vizualizaci složitých volebních dat a ovlivňování veřejného chápání demokratických výsledků. Jejich interpretace však může být obtížná, zejména pro laiky, jelikož porozumění závisí na kognitivním stylu a vzdělání. Studie využila technologii sledování očí k analýze, jak uživatelé interagují s interaktivními volebními mapami. Experimentu se zúčastnilo 20 středoškoláků, kteří byli po testech rozděleni na analytické a holistické myslitele. Výsledky ukázaly, jak kognitivní styl a vzdělání ovlivňují interpretaci map. Studie poukazuje na potřebu posílení kartografického a datového vzdělávání a důležitost přístupného designu volebních vizualizací pro širokou veřejnost.'
+			cs: 'V digitální éře hrají volební mapy zásadní roli při vizualizaci složitých volebních dat a formování veřejného chápání demokratických výsledků. Jejich interpretace však může být obtížná, zejména pro laiky, protože porozumění ovlivňuje jak kognitivní styl, tak vzdělání. Tato studie využívá eye-trackingovou technologii ke zkoumání, jak uživatelé pracují s interaktivními volebními mapami. Experimenty byly provedeny s 20 středoškoláky, kteří byli na základě následného hodnocení klasifikováni jako analytici nebo holističtí myslitelé. Toto rozdělení odhalilo, jak různé kognitivní styly spolu s předchozím vzděláním v geografii a statistice ovlivňují vnímání a interpretaci volebních map. Výsledky poukazují na přínos integrace dat z eye-trackingu do návrhu volebních map za účelem zlepšení jejich použitelnosti a přístupnosti pro široké publikum. Studie rovněž zdůrazňuje potřebu lepšího vzdělávání v oblasti kartografie a datové gramotnosti, aby uživatelé byli schopni kriticky hodnotit volební vizualizace. Zlepšením vizualizace a zavedením vhodných vzdělávacích strategií lze vytvořit inkluzivnější nástroje podporující informovanou demokratickou participaci.'
 		},
 		description: {
-			en: 'We used eye-tracking to find out how students understand and interact with election maps. Their thinking style and previous knowledge shaped how well they understood the data. Some map designs were confusing. With better map design and teaching, people can make smarter choices in elections.',
-			cs: 'Pomocí sledování očí jsme zjišťovali, jak studenti rozumí volebním mapám a jak s nimi pracují. Jejich styl myšlení a předchozí znalosti ovlivňovaly, jak dobře chápali data. Některé mapy byly matoucí. Lepší design a výuka mohou lidem pomoci lépe se rozhodovat ve volbách.'
+			en: 'Study using eye-tracking to explore how cognitive style and education affect interpretation of interactive election maps by high school students.',
+			cs: 'Studie využívající eye-tracking ke zkoumání, jak kognitivní styl a vzdělání ovlivňují interpretaci interaktivních volebních map u středoškoláků.'
 		},
 		year: 2025,
-		journal:
-			"ETRA '25: Proceedings of the 2025 Symposium on Eye Tracking Research and Applications",
+		journal: 'Proceedings of the 2025 Symposium on Eye Tracking Research and Applications',
 		doi: '10.1145/3715669.3725865',
 		citation: {
-			bibtex: `@inproceedings{popelka2025mapping,
-  title={Mapping Democracy: An Eye-Tracking Analysis of Election Maps},
-  author={Popelka, Stanislav and Dorusakova, Julie and Vanicek, Tomas and Vojtechovska, Michaela},
-  booktitle={ETRA '25: Proceedings of the 2025 Symposium on Eye Tracking Research and Applications},
-  pages={1--6},
-  year={2025},
-  organization={ACM},
-  doi={10.1145/3715669.3725865}
-}`,
+			bibtex:
+				"@inproceedings{10.1145/3715669.3725865,\nauthor = {Popelka, Stanislav and Dorusakova, Julie and Vanicek, Tomas and Vojtechovska, Michaela},\ntitle = {Mapping Democracy: An Eye-Tracking Analysis of Election Maps},\nyear = {2025},\nisbn = {9798400714870},\npublisher = {Association for Computing Machinery},\naddress = {New York, NY, USA},\nurl = {https://doi.org/10.1145/3715669.3725865},\ndoi = {10.1145/3715669.3725865},\nabstract = {In the digital era, election maps play a vital role in visualizing complex electoral data and shaping the public’s understanding of democratic outcomes. However, interpreting these maps can be challenging, particularly for non-experts, as comprehension is influenced by both cognitive styles and educational background. This study utilized eye-tracking technology to examine how users engage with interactive election maps. We conducted experiments with 20 high school students, categorizing them as either analytical or holistic thinkers based on post-session assessments. This classification provided insights into how different cognitive styles, along with prior education in geography and statistics, influence the perception and interpretation of election maps. Our findings highlight the value of integrating eye-tracking data into election map design to enhance usability and accessibility for a diverse audience. Moreover, the study underscores the need for stronger educational foundations in cartography and data literacy to improve users’ ability to critically assess election visualizations. By improving cartographic visualization and integrating better educational strategies, we strive to create more inclusive and empowering tools that support informed democratic participation.},\nbooktitle = {Proceedings of the 2025 Symposium on Eye Tracking Research and Applications},\narticleno = {82},\nnumpages = {6},\nkeywords = {Election maps, Eye-tracking, Cartography, Cartographic Literacy},\nlocation = {\n},\nseries = {ETRA '25}\n}",
 			apacite:
-				"Popelka, S., Dorusakova, J., Vanicek, T., & Vojtechovska, M. (2025). Mapping Democracy: An Eye-Tracking Analysis of Election Maps. In *ETRA '25: Proceedings of the 2025 Symposium on Eye Tracking Research and Applications* (pp. 1–6). ACM. https://doi.org/10.1145/3715669.3725865"
+				'Popelka, S., Dorusakova, J., Vanicek, T., & Vojtechovska, M. (2025). Mapping Democracy: An Eye-Tracking Analysis of Election Maps. Proceedings of the 2025 Symposium on Eye Tracking Research and Applications, 6. https://doi.org/10.1145/3715669.3725865'
 		},
 		researchGate:
 			'https://www.researchgate.net/publication/392080681_Mapping_Democracy_An_Eye-Tracking_Analysis_of_Election_Maps'
