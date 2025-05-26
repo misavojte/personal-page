@@ -420,7 +420,7 @@
 
 		return `Please help me complete this bibliography entry by providing:
 
-1. A very short description/summary (approximately 150 characters) in English and Czech - this should capture the main focus/contribution
+1. A very short description/summary (approximately 150 characters) in English and Czech - this should capture the main focus/contribution and start with "Paper", "Study", "Research", or similar
 2. Czech translation of the title  
 3. Czech translation of the abstract
 
@@ -430,8 +430,8 @@
 
 Please respond in this exact JSON format:
 {
-  "description_en": "your 150-char summary here",
-  "description_cs": "váš 150-znakový souhrn zde",
+  "description_en": "Paper/Study/Research... your 150-char summary here",
+  "description_cs": "Článek/Studie/Výzkum... váš 150-znakový souhrn zde",
   "title_cs": "český překlad názvu",
   "abstract_cs": "český překlad abstraktu"
 }`;
@@ -701,7 +701,7 @@ Please respond in this exact JSON format:
 			<pre
 				class="p-4 rounded-md overflow-x-auto text-xs text-neutral-100 border border-primary-dark/20 bg-black/20 font-mono whitespace-pre-wrap">{gptPrompt}</pre>
 			<button
-				class="mt-4 px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-600/80 transition-all duration-200 hover:scale-105 inline-flex items-center justify-center text-sm font-semibold"
+				class="mt-4 px-6 py-3 bg-primary-dark text-white rounded-md hover:bg-primary-dark/80 transition-all duration-200 hover:scale-105 inline-flex items-center justify-center text-sm font-semibold"
 				on:click={copyGptPrompt}
 			>
 				Copy ChatGPT Prompt
