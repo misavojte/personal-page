@@ -54,6 +54,9 @@
 	let authorsInput = '';
 	let parseError = '';
 	let parseSuccess = false;
+	let gptResponse = '';
+	let gptParseError = '';
+	let gptParseSuccess = false;
 
 	// Update reactive item whenever BibTeX input changes
 	$: if (bibtexInput.trim()) {
@@ -222,6 +225,93 @@
 		navigator.clipboard.writeText(JSON.stringify(item, null, 2));
 	};
 
+	// Generate and copy ChatGPT prompt
+	const copyGptPrompt = () => {
+		const prompt = generateGptPrompt();
+		navigator.clipboard.writeText(prompt);
+	};
+
+	const generateGptPrompt = (): string => {
+		const title = item.title.en || '[No title provided]';
+		const abstract = item.abstract.en || '[No abstract provided]';
+
+		return `Please help me complete this bibliography entry by providing:
+
+1. A very short description/summary (approximately 50 characters) in English and Czech - this should capture the main focus/contribution
+2. Czech translation of the title  
+3. Czech translation of the abstract
+
+**English Title:** ${title}
+
+**English Abstract:** ${abstract}
+
+Please respond in this exact JSON format:
+{
+  "description_en": "your 50-char summary here",
+  "description_cs": "váš 50-znakový souhrn zde",
+  "title_cs": "český překlad názvu",
+  "abstract_cs": "český překlad abstraktu"
+}`;
+	};
+
+	// Parse and apply ChatGPT response
+	const applyGptResponse = () => {
+		if (!gptResponse.trim()) {
+			gptParseError = 'Please paste the ChatGPT response';
+			gptParseSuccess = false;
+			return;
+		}
+
+		try {
+			const parsed = JSON.parse(gptResponse.trim());
+
+			// Validate required fields
+			if (
+				!parsed.description_en ||
+				!parsed.description_cs ||
+				!parsed.title_cs ||
+				!parsed.abstract_cs
+			) {
+				gptParseError =
+					'Missing required fields: description_en, description_cs, title_cs, abstract_cs';
+				gptParseSuccess = false;
+				return;
+			}
+
+			// Apply the values
+			item = {
+				...item,
+				description: {
+					...item.description,
+					en: parsed.description_en,
+					cs: parsed.description_cs
+				},
+				title: {
+					...item.title,
+					cs: parsed.title_cs
+				},
+				abstract: {
+					...item.abstract,
+					cs: parsed.abstract_cs
+				}
+			};
+
+			gptParseError = '';
+			gptParseSuccess = true;
+		} catch (error) {
+			gptParseError = 'Invalid JSON format';
+			gptParseSuccess = false;
+		}
+	};
+
+	// Watch for changes in GPT response and auto-apply if valid
+	$: if (gptResponse.trim()) {
+		applyGptResponse();
+	} else {
+		gptParseError = '';
+		gptParseSuccess = false;
+	}
+
 	function handleAuthorsInput(e: Event) {
 		const input = e.target as HTMLInputElement;
 		item.authors = input.value
@@ -232,6 +322,7 @@
 
 	// Reactive statement for formatted JSON
 	$: formattedJson = JSON.stringify(item, null, 2);
+	$: gptPrompt = generateGptPrompt();
 </script>
 
 <Container>
@@ -417,9 +508,71 @@
 		</div>
 	</Section>
 
+	<Section>
+		<UnderlyingCard variant="light">
+			<TitleSectionSub>3. ChatGPT Helper</TitleSectionSub>
+			<p class="text-sm text-neutral-400 mt-4 mb-4">
+				Copy this prompt to ChatGPT to automatically generate Czech translations and a short
+				description:
+			</p>
+			<pre
+				class="p-4 rounded-md overflow-x-auto text-xs text-neutral-100 border border-primary-dark/20 bg-black/20 font-mono whitespace-pre-wrap">{gptPrompt}</pre>
+			<button
+				class="mt-4 px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-600/80 transition-all duration-200 hover:scale-105 inline-flex items-center justify-center text-sm font-semibold"
+				on:click={copyGptPrompt}
+			>
+				Copy ChatGPT Prompt
+			</button>
+
+			<div class="mt-6 pt-6 border-t border-primary-dark/20">
+				<label class="block text-sm font-medium text-neutral-400 mb-2" for="gpt-response">
+					Paste ChatGPT Response (JSON):
+				</label>
+				<textarea
+					id="gpt-response"
+					class="w-full h-32 p-3 border border-primary-dark/20 rounded-md font-mono text-sm text-neutral-100 bg-transparent placeholder-neutral-400 focus:border-primary-dark/40 focus:outline-none resize-none"
+					placeholder="&#123;
+  &quot;description_en&quot;: &quot;your summary here&quot;,
+  &quot;description_cs&quot;: &quot;váš 50-znakový souhrn zde&quot;,
+  &quot;title_cs&quot;: &quot;český název&quot;,
+  &quot;abstract_cs&quot;: &quot;český abstrakt&quot;
+&#125;"
+					bind:value={gptResponse}
+				/>
+
+				<!-- GPT Response status indicator -->
+				{#if gptResponse.trim()}
+					{#if gptParseError}
+						<div class="mt-2 text-sm text-red-400 flex items-center gap-2">
+							<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+								<path
+									fill-rule="evenodd"
+									d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+									clip-rule="evenodd"
+								/>
+							</svg>
+							{gptParseError}
+						</div>
+					{:else if gptParseSuccess}
+						<div class="mt-2 text-sm text-green-400 flex items-center gap-2">
+							<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+								<path
+									fill-rule="evenodd"
+									d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+									clip-rule="evenodd"
+								/>
+							</svg>
+							Fields updated successfully!
+						</div>
+					{/if}
+				{/if}
+			</div>
+		</UnderlyingCard>
+	</Section>
+
 	<Section borderBottom={false}>
 		<UnderlyingCard variant="light">
-			<TitleSectionSub>3. Generated JSON</TitleSectionSub>
+			<TitleSectionSub>4. Generated JSON</TitleSectionSub>
 			<pre
 				class="p-4 rounded-md overflow-x-auto text-xs text-neutral-100 border border-primary-dark/20 bg-black/20 mt-4 font-mono">{formattedJson}</pre>
 			<button

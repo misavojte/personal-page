@@ -40,9 +40,21 @@ type RootTranslation = {
 		 */
 		text: RequiredParams<'0'>
 		/**
-		 * C​h​e​c​k​ ​o​u​t​ ​m​y​ ​g​r​e​a​t​ ​c​o​l​l​e​a​g​u​e​s​:
+		 * N​a​v​i​g​a​t​i​o​n
+		 */
+		navigation: string
+		/**
+		 * R​e​s​e​a​r​c​h​ ​N​e​t​w​o​r​k
 		 */
 		colleagues: string
+		/**
+		 * I​n​t​e​r​e​s​t​e​d​ ​i​n​ ​E​E​G​ ​a​n​d​ ​d​e​c​i​s​i​o​n​-​m​a​k​i​n​g​ ​r​e​s​e​a​r​c​h​?​ ​C​o​n​n​e​c​t​ ​w​i​t​h​ ​m​y​ ​c​o​l​l​e​a​g​u​e​ ​M​a​r​k​é​t​a​ ​M​u​c​z​k​o​v​á​.
+		 */
+		colleagueEEG: string
+		/**
+		 * V​i​s​i​t​ ​w​e​b​s​i​t​e
+		 */
+		visitSite: string
 		links: {
 			/**
 			 * M​a​r​k​é​t​a​ ​M​u​c​z​k​o​v​á​ ​(​d​e​c​i​s​i​o​n​-​m​a​k​i​n​g​,​ ​c​o​g​n​i​t​i​v​e​ ​b​i​a​s​,​ ​E​E​G​)
@@ -101,6 +113,16 @@ type RootTranslation = {
 		 * A​c​a​d​e​m​i​c​ ​p​u​b​l​i​c​a​t​i​o​n​s​,​ ​f​r​o​m​ ​c​o​n​f​e​r​e​n​c​e​ ​p​a​p​e​r​s​ ​t​o​ ​j​o​u​r​n​a​l​ ​a​r​t​i​c​l​e​s​,​ ​w​h​e​r​e​ ​I​ ​a​m​ ​a​n​ ​a​u​t​h​o​r​ ​o​r​ ​c​o​-​a​u​t​h​o​r​.​ ​I​ ​w​r​i​t​e​ ​m​o​s​t​l​y​ ​o​n​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​o​r​ ​t​e​c​h​n​o​l​o​g​i​c​a​l​ ​a​s​p​e​c​t​s​ ​o​f​ ​c​o​g​n​i​t​i​v​e​ ​s​c​i​e​n​c​e​s​.
 		 */
 		description: string
+		parser: {
+			/**
+			 * B​i​b​l​i​o​g​r​a​p​h​y​ ​P​a​r​s​e​r
+			 */
+			title: string
+			/**
+			 * A​ ​t​o​o​l​ ​t​o​ ​p​a​r​s​e​ ​a​n​d​ ​f​o​r​m​a​t​ ​b​i​b​l​i​o​g​r​a​p​h​y​ ​e​n​t​r​i​e​s​ ​i​n​ ​v​a​r​i​o​u​s​ ​c​i​t​a​t​i​o​n​ ​s​t​y​l​e​s​.
+			 */
+			description: string
+		}
 		item: {
 			/**
 			 * P​u​b​l​i​c​a​t​i​o​n​ ​d​e​t​a​i​l
@@ -190,31 +212,31 @@ type RootTranslation = {
 			country: string
 		}
 		/**
-		 * E​m​a​i​l​ ​m​e​ ​n​o​w
+		 * S​e​n​d​ ​E​m​a​i​l
 		 */
 		emailNow: string
 		/**
-		 * H​o​w​ ​t​o​ ​r​e​a​c​h​ ​m​e
+		 * C​o​n​t​a​c​t​ ​I​n​f​o​r​m​a​t​i​o​n
 		 */
 		howToReach: string
 		/**
-		 * I​ ​p​r​e​f​e​r​ ​e​m​a​i​l​ ​c​o​m​m​u​n​i​c​a​t​i​o​n​,​ ​b​u​t​ ​y​o​u​ ​c​a​n​ ​a​l​s​o​ ​r​e​a​c​h​ ​m​e​ ​v​i​a​ ​v​a​r​i​o​u​s​ ​s​o​c​i​a​l​ ​m​e​d​i​a​ ​p​l​a​t​f​o​r​m​s​ ​f​o​r​ ​a​ ​q​u​i​c​k​ ​r​e​s​p​o​n​s​e​.​ ​I​ ​a​m​ ​l​o​o​k​i​n​g​ ​f​o​r​w​a​r​d​ ​t​o​ ​y​o​u​r​ ​m​e​s​s​a​g​e​!
+		 * I​ ​w​e​l​c​o​m​e​ ​p​r​o​f​e​s​s​i​o​n​a​l​ ​i​n​q​u​i​r​i​e​s​ ​a​n​d​ ​c​o​l​l​a​b​o​r​a​t​i​o​n​ ​o​p​p​o​r​t​u​n​i​t​i​e​s​.​ ​E​m​a​i​l​ ​i​s​ ​m​y​ ​p​r​e​f​e​r​r​e​d​ ​m​e​t​h​o​d​ ​o​f​ ​c​o​m​m​u​n​i​c​a​t​i​o​n​,​ ​t​h​o​u​g​h​ ​I​ ​a​m​ ​a​l​s​o​ ​a​c​c​e​s​s​i​b​l​e​ ​t​h​r​o​u​g​h​ ​v​a​r​i​o​u​s​ ​p​r​o​f​e​s​s​i​o​n​a​l​ ​n​e​t​w​o​r​k​s​.
 		 */
 		text: string
 		/**
-		 * D​i​g​i​t​a​l​ ​c​o​m​m​u​n​i​c​a​t​i​o​n
+		 * P​r​o​f​e​s​s​i​o​n​a​l​ ​N​e​t​w​o​r​k​s
 		 */
 		digitalCommunication: string
 		/**
-		 * P​h​y​s​i​c​a​l​ ​a​d​d​r​e​s​s
+		 * O​f​f​i​c​e​ ​L​o​c​a​t​i​o​n
 		 */
 		physicalAddress: string
 		/**
-		 * W​r​i​t​e​ ​t​o​ ​M​i​c​h​a​e​l​a​ ​V​o​j​t​e​c​h​o​v​s​k​a
+		 * G​e​t​ ​i​n​ ​T​o​u​c​h
 		 */
 		connectWithThePerson: string
 		/**
-		 * C​o​n​t​a​c​t​ ​m​e​ ​f​o​r​ ​m​o​r​e​ ​i​n​f​o​r​m​a​t​i​o​n​ ​a​b​o​u​t​ ​m​y​ ​w​o​r​k​,​ ​c​o​l​l​a​b​o​r​a​t​i​o​n​ ​o​r​ ​o​t​h​e​r​ ​i​n​t​e​r​e​s​t​s​.​ ​I​ ​a​m​ ​h​a​p​p​y​ ​t​o​ ​o​f​f​e​r​ ​m​o​r​e​ ​i​n​f​o​r​m​a​t​i​o​n​ ​a​b​o​u​t​ ​p​o​t​e​n​t​i​a​l​ ​c​o​l​l​a​b​o​r​a​t​i​o​n​,​ ​e​s​p​e​c​i​a​l​l​y​ ​i​n​ ​t​h​e​ ​f​i​e​l​d​ ​o​f​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​r​e​s​e​a​r​c​h​.
+		 * W​h​e​t​h​e​r​ ​y​o​u​ ​a​r​e​ ​i​n​t​e​r​e​s​t​e​d​ ​i​n​ ​r​e​s​e​a​r​c​h​ ​c​o​l​l​a​b​o​r​a​t​i​o​n​,​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​c​o​n​s​u​l​t​a​n​c​y​,​ ​o​r​ ​a​c​a​d​e​m​i​c​ ​d​i​s​c​u​s​s​i​o​n​s​,​ ​I​ ​l​o​o​k​ ​f​o​r​w​a​r​d​ ​t​o​ ​c​o​n​n​e​c​t​i​n​g​ ​w​i​t​h​ ​y​o​u​.​ ​I​ ​a​m​ ​p​a​r​t​i​c​u​l​a​r​l​y​ ​k​e​e​n​ ​t​o​ ​e​x​p​l​o​r​e​ ​o​p​p​o​r​t​u​n​i​t​i​e​s​ ​i​n​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​r​e​s​e​a​r​c​h​ ​a​n​d​ ​w​e​b​ ​a​p​p​l​i​c​a​t​i​o​n​ ​d​e​v​e​l​o​p​m​e​n​t​.
 		 */
 		description: string
 	}
@@ -632,15 +654,15 @@ type RootTranslation = {
 	}
 	researchProjects: {
 		/**
-		 * F​u​n​d​e​d​ ​R​e​s​e​a​r​c​h​ ​P​r​o​j​e​c​t​s
+		 * R​e​s​e​a​r​c​h​ ​G​r​a​n​t​s
 		 */
 		title: string
 		/**
-		 * L​a​t​e​s​t​ ​f​u​n​d​e​d​ ​p​r​o​j​e​c​t​s
+		 * L​a​t​e​s​t​ ​g​r​a​n​t​s
 		 */
 		latest: string
 		/**
-		 * M​o​r​e​ ​p​r​o​j​e​c​t​s
+		 * M​o​r​e​ ​g​r​a​n​t​s
 		 */
 		more: string
 		/**
@@ -648,15 +670,15 @@ type RootTranslation = {
 		 */
 		seeMore: string
 		/**
-		 * L​i​s​t​ ​o​f​ ​f​u​n​d​e​d​ ​r​e​s​e​a​r​c​h​ ​p​r​o​j​e​c​t​s
+		 * L​i​s​t​ ​o​f​ ​r​e​s​e​a​r​c​h​ ​g​r​a​n​t​s
 		 */
 		subtitle: string
 		/**
-		 * G​r​a​n​t​-​f​u​n​d​e​d​ ​r​e​s​e​a​r​c​h​ ​p​r​o​j​e​c​t​s​ ​I​ ​a​m​ ​o​r​ ​h​a​v​e​ ​b​e​e​n​ ​i​n​v​o​l​v​e​d​ ​i​n​,​ ​f​r​o​m​ ​n​a​t​i​o​n​a​l​ ​a​g​e​n​c​i​e​s​ ​l​i​k​e​ ​G​A​ ​Č​R​ ​a​n​d​ ​T​A​ ​Č​R​ ​t​o​ ​i​n​t​e​r​n​a​t​i​o​n​a​l​ ​c​o​l​l​a​b​o​r​a​t​i​o​n​s​.​ ​T​h​e​s​e​ ​p​r​o​j​e​c​t​s​ ​r​e​p​r​e​s​e​n​t​ ​f​o​r​m​a​l​ ​r​e​s​e​a​r​c​h​ ​i​n​i​t​i​a​t​i​v​e​s​ ​t​h​a​t​ ​h​a​v​e​ ​s​e​c​u​r​e​d​ ​d​e​d​i​c​a​t​e​d​ ​f​u​n​d​i​n​g​ ​t​o​ ​a​d​v​a​n​c​e​ ​k​n​o​w​l​e​d​g​e​ ​i​n​ ​e​y​e​-​t​r​a​c​k​i​n​g​,​ ​w​e​b​ ​a​p​p​l​i​c​a​t​i​o​n​s​,​ ​a​n​d​ ​c​a​r​t​o​g​r​a​p​h​y​.
+		 * R​e​s​e​a​r​c​h​ ​g​r​a​n​t​s​ ​I​ ​a​m​ ​o​r​ ​h​a​v​e​ ​b​e​e​n​ ​i​n​v​o​l​v​e​d​ ​i​n​,​ ​f​r​o​m​ ​n​a​t​i​o​n​a​l​ ​a​g​e​n​c​i​e​s​ ​l​i​k​e​ ​G​A​ ​Č​R​ ​a​n​d​ ​T​A​ ​Č​R​ ​t​o​ ​i​n​t​e​r​n​a​t​i​o​n​a​l​ ​c​o​l​l​a​b​o​r​a​t​i​o​n​s​.​ ​T​h​e​s​e​ ​f​o​c​u​s​ ​o​n​ ​a​d​v​a​n​c​i​n​g​ ​k​n​o​w​l​e​d​g​e​ ​i​n​ ​e​y​e​-​t​r​a​c​k​i​n​g​,​ ​w​e​b​ ​a​p​p​l​i​c​a​t​i​o​n​s​,​ ​a​n​d​ ​c​a​r​t​o​g​r​a​p​h​y​.
 		 */
 		description: string
 		/**
-		 * D​i​s​p​l​a​y​i​n​g​ ​a​l​l​ ​f​u​n​d​e​d​ ​r​e​s​e​a​r​c​h​ ​p​r​o​j​e​c​t​s​ ​i​n​ ​c​h​r​o​n​o​l​o​g​i​c​a​l​ ​o​r​d​e​r
+		 * D​i​s​p​l​a​y​i​n​g​ ​a​l​l​ ​r​e​s​e​a​r​c​h​ ​g​r​a​n​t​s​ ​i​n​ ​c​h​r​o​n​o​l​o​g​i​c​a​l​ ​o​r​d​e​r
 		 */
 		filterStatus: string
 		item: {
@@ -781,9 +803,21 @@ export type TranslationFunctions = {
 		 */
 		text: (arg0: unknown) => LocalizedString
 		/**
-		 * Check out my great colleagues:
+		 * Navigation
+		 */
+		navigation: () => LocalizedString
+		/**
+		 * Research Network
 		 */
 		colleagues: () => LocalizedString
+		/**
+		 * Interested in EEG and decision-making research? Connect with my colleague Markéta Muczková.
+		 */
+		colleagueEEG: () => LocalizedString
+		/**
+		 * Visit website
+		 */
+		visitSite: () => LocalizedString
 		links: {
 			/**
 			 * Markéta Muczková (decision-making, cognitive bias, EEG)
@@ -840,6 +874,16 @@ export type TranslationFunctions = {
 		 * Academic publications, from conference papers to journal articles, where I am an author or co-author. I write mostly on eye-tracking or technological aspects of cognitive sciences.
 		 */
 		description: () => LocalizedString
+		parser: {
+			/**
+			 * Bibliography Parser
+			 */
+			title: () => LocalizedString
+			/**
+			 * A tool to parse and format bibliography entries in various citation styles.
+			 */
+			description: () => LocalizedString
+		}
 		item: {
 			/**
 			 * Publication detail
@@ -929,31 +973,31 @@ export type TranslationFunctions = {
 			country: () => LocalizedString
 		}
 		/**
-		 * Email me now
+		 * Send Email
 		 */
 		emailNow: () => LocalizedString
 		/**
-		 * How to reach me
+		 * Contact Information
 		 */
 		howToReach: () => LocalizedString
 		/**
-		 * I prefer email communication, but you can also reach me via various social media platforms for a quick response. I am looking forward to your message!
+		 * I welcome professional inquiries and collaboration opportunities. Email is my preferred method of communication, though I am also accessible through various professional networks.
 		 */
 		text: () => LocalizedString
 		/**
-		 * Digital communication
+		 * Professional Networks
 		 */
 		digitalCommunication: () => LocalizedString
 		/**
-		 * Physical address
+		 * Office Location
 		 */
 		physicalAddress: () => LocalizedString
 		/**
-		 * Write to Michaela Vojtechovska
+		 * Get in Touch
 		 */
 		connectWithThePerson: () => LocalizedString
 		/**
-		 * Contact me for more information about my work, collaboration or other interests. I am happy to offer more information about potential collaboration, especially in the field of eye-tracking research.
+		 * Whether you are interested in research collaboration, eye-tracking consultancy, or academic discussions, I look forward to connecting with you. I am particularly keen to explore opportunities in eye-tracking research and web application development.
 		 */
 		description: () => LocalizedString
 	}
@@ -1371,15 +1415,15 @@ export type TranslationFunctions = {
 	}
 	researchProjects: {
 		/**
-		 * Funded Research Projects
+		 * Research Grants
 		 */
 		title: () => LocalizedString
 		/**
-		 * Latest funded projects
+		 * Latest grants
 		 */
 		latest: () => LocalizedString
 		/**
-		 * More projects
+		 * More grants
 		 */
 		more: () => LocalizedString
 		/**
@@ -1387,15 +1431,15 @@ export type TranslationFunctions = {
 		 */
 		seeMore: () => LocalizedString
 		/**
-		 * List of funded research projects
+		 * List of research grants
 		 */
 		subtitle: () => LocalizedString
 		/**
-		 * Grant-funded research projects I am or have been involved in, from national agencies like GA ČR and TA ČR to international collaborations. These projects represent formal research initiatives that have secured dedicated funding to advance knowledge in eye-tracking, web applications, and cartography.
+		 * Research grants I am or have been involved in, from national agencies like GA ČR and TA ČR to international collaborations. These focus on advancing knowledge in eye-tracking, web applications, and cartography.
 		 */
 		description: () => LocalizedString
 		/**
-		 * Displaying all funded research projects in chronological order
+		 * Displaying all research grants in chronological order
 		 */
 		filterStatus: () => LocalizedString
 		item: {

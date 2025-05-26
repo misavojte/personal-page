@@ -40,6 +40,11 @@ const cs = {
 		subtitle: 'Seznam akademických publikací',
 		description:
 			'Akademické publikace, od konferenčních příspěvků po články ve vědeckých časopisech, kde jsem autorkou nebo spoluautorkou. Zaměřuji se především na eye-tracking a technologické aspekty kognitivních věd.',
+		parser: {
+			title: 'Parser bibliografie',
+			description:
+				'Nástroj pro parsování a formátování bibliografických záznamů v různých citačních stylech.'
+		},
 		item: {
 			detail: 'Detail publikace',
 			abstract: 'Abstrakt',

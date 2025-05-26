@@ -35,6 +35,10 @@ const en = {
 		subtitle: 'List of academic publications',
 		description:
 			'Academic publications, from conference papers to journal articles, where I am an author or co-author. I write mostly on eye-tracking or technological aspects of cognitive sciences.',
+		parser: {
+			title: 'Bibliography Parser',
+			description: 'A tool to parse and format bibliography entries in various citation styles.'
+		},
 		item: {
 			detail: 'Publication detail',
 			abstract: 'Abstract',
