@@ -4,7 +4,7 @@ export type LangEntry = {
 };
 
 type BibliographyItemFirst = {
-	authors: string[];
+	authors: string[]; // ["First Name Family Name", "First Name Family Name", ...]
 	lang: 'en' | 'cs';
 	title: LangEntry;
 	abstract: LangEntry;
@@ -24,6 +24,78 @@ export type BibliographyItem = BibliographyItemFirst & {
 };
 
 export const bibliography: BibliographyItem[] = [
+	{
+		id: 5,
+		authors: ['Michaela Vojtechovska', 'Markéta Muczková', 'Stanislav Popelka'],
+		lang: 'en',
+		title: {
+			en: 'Exploring Gaze Re-Inspection Dynamics with Running Recurrence Quantification Analysis (RRQA)',
+			cs: 'Zkoumání zpětné reinspekce pohledem pomocí průběžné kvantifikace rekurencí (RRQA)'
+		},
+		abstract: {
+			en: 'Gaze behavior provides insights into attention and decision-making, yet traditional metrics often miss patterns of re-fixation. This paper presents Running Recurrence Quantification Analysis (RRQA), a method that computes recurrence metrics at each fixation to capture temporal dynamics. We introduce three novel visualizations and an open-source tool to explore gaze strategies in detail.',
+			cs: 'Chování očí odhaluje pozornost a rozhodování, ale tradiční metriky často přehlížejí opakované fixace do stejných míst. Tento článek představuje průběžnou kvantifikaci rekurencí (RRQA), metodu, která počítá metriky rekurencí při každé fixaci pro zachycení časové dynamiky. Představujeme tři nové vizualizace a open-source nástroj pro detailní průzkum strategií pohledu.'
+		},
+		description: {
+			en: 'This study shows how we can track eye re-visits during a task in real time. It introduces a method called RRQA that checks every eye movement for patterns, like if someone double-checks or hesitates. The paper also offers a free online tool to explore this data interactively.',
+			cs: 'Studie ukazuje, jak lze sledovat návraty očí na obrazovce v reálném čase. Představuje metodu RRQA, která analyzuje každý pohyb očí pro detekci vzorců jako je kontrolování či váhání. Součástí je i bezplatný online nástroj pro interaktivní průzkum těchto dat.'
+		},
+		year: 2025,
+		journal:
+			"ETRA '25: Proceedings of the 2025 Symposium on Eye Tracking Research and Applications",
+		doi: '10.1145/3715669.3725875',
+		citation: {
+			bibtex: `@inproceedings{vojtechovska2025rrqa,
+  title={Exploring Gaze Re-Inspection Dynamics with Running Recurrence Quantification Analysis (RRQA)},
+  author={Vojtechovska, Michaela and Muczková, Markéta and Popelka, Stanislav},
+  booktitle={ETRA '25: Proceedings of the 2025 Symposium on Eye Tracking Research and Applications},
+  pages={1--7},
+  year={2025},
+  organization={ACM},
+  doi={10.1145/3715669.3725875}
+}`,
+			apacite:
+				"Vojtechovska, M., Muczková, M., & Popelka, S. (2025). Exploring gaze re-inspection dynamics with running recurrence quantification analysis (RRQA). In *ETRA '25: Proceedings of the 2025 Symposium on Eye Tracking Research and Applications* (pp. 1–7). ACM. https://doi.org/10.1145/3715669.3725875"
+		},
+		researchGate:
+			'https://www.researchgate.net/publication/392080584_Exploring_Gaze_Re-Inspection_Dynamics_with_Running_Recurrence_Quantification_Analysis_RRQA'
+	},
+	{
+		id: 4,
+		authors: ['Stanislav Popelka', 'Julie Dorusakova', 'Tomas Vanicek', 'Michaela Vojtechovska'],
+		lang: 'en',
+		title: {
+			en: 'Mapping Democracy: An Eye-Tracking Analysis of Election Maps',
+			cs: 'Mapování demokracie: Analýza volebních map pomocí sledování očí'
+		},
+		abstract: {
+			en: 'In the digital era, election maps play a vital role in visualizing complex electoral data and shaping the public’s understanding of democratic outcomes. However, interpreting these maps can be challenging, particularly for non-experts, as comprehension is influenced by both cognitive styles and educational background. This study utilized eye-tracking technology to examine how users engage with interactive election maps. We conducted experiments with 20 high school students, categorizing them as either analytical or holistic thinkers based on post-session assessments. This classification provided insights into how different cognitive styles, along with prior education in geography and statistics, influence the perception and interpretation of election maps. Our findings highlight the value of integrating eye-tracking data into election map design to enhance usability and accessibility for a diverse audience. Moreover, the study underscores the need for stronger educational foundations in cartography and data literacy to improve users’ ability to critically assess election visualizations. By improving cartographic visualization and integrating better educational strategies, we strive to create more inclusive and empowering tools that support informed democratic participation.',
+			cs: 'V digitální době hrají volební mapy klíčovou roli při vizualizaci složitých volebních dat a ovlivňování veřejného chápání demokratických výsledků. Jejich interpretace však může být obtížná, zejména pro laiky, jelikož porozumění závisí na kognitivním stylu a vzdělání. Studie využila technologii sledování očí k analýze, jak uživatelé interagují s interaktivními volebními mapami. Experimentu se zúčastnilo 20 středoškoláků, kteří byli po testech rozděleni na analytické a holistické myslitele. Výsledky ukázaly, jak kognitivní styl a vzdělání ovlivňují interpretaci map. Studie poukazuje na potřebu posílení kartografického a datového vzdělávání a důležitost přístupného designu volebních vizualizací pro širokou veřejnost.'
+		},
+		description: {
+			en: 'We used eye-tracking to find out how students understand and interact with election maps. Their thinking style and previous knowledge shaped how well they understood the data. Some map designs were confusing. With better map design and teaching, people can make smarter choices in elections.',
+			cs: 'Pomocí sledování očí jsme zjišťovali, jak studenti rozumí volebním mapám a jak s nimi pracují. Jejich styl myšlení a předchozí znalosti ovlivňovaly, jak dobře chápali data. Některé mapy byly matoucí. Lepší design a výuka mohou lidem pomoci lépe se rozhodovat ve volbách.'
+		},
+		year: 2025,
+		journal:
+			"ETRA '25: Proceedings of the 2025 Symposium on Eye Tracking Research and Applications",
+		doi: '10.1145/3715669.3725865',
+		citation: {
+			bibtex: `@inproceedings{popelka2025mapping,
+  title={Mapping Democracy: An Eye-Tracking Analysis of Election Maps},
+  author={Popelka, Stanislav and Dorusakova, Julie and Vanicek, Tomas and Vojtechovska, Michaela},
+  booktitle={ETRA '25: Proceedings of the 2025 Symposium on Eye Tracking Research and Applications},
+  pages={1--6},
+  year={2025},
+  organization={ACM},
+  doi={10.1145/3715669.3725865}
+}`,
+			apacite:
+				"Popelka, S., Dorusakova, J., Vanicek, T., & Vojtechovska, M. (2025). Mapping Democracy: An Eye-Tracking Analysis of Election Maps. In *ETRA '25: Proceedings of the 2025 Symposium on Eye Tracking Research and Applications* (pp. 1–6). ACM. https://doi.org/10.1145/3715669.3725865"
+		},
+		researchGate:
+			'https://www.researchgate.net/publication/392080681_Mapping_Democracy_An_Eye-Tracking_Analysis_of_Election_Maps'
+	},
 	{
 		id: 1,
 		lang: 'en',
