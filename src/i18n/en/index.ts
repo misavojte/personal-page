@@ -136,6 +136,11 @@ const en = {
 		listTitle: 'List of conferences',
 		description:
 			'List of conferences where my collegues and I presented our research. I am either a speaker or a co-author of the presented work.',
+		parser: {
+			title: 'Conference Parser',
+			description:
+				'A tool to parse BibTeX entries and organize them into conference events with contributions.'
+		},
 		item: {
 			detail: 'Conference detail',
 			propertiesTitle: 'Conference details',

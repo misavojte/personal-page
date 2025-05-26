@@ -142,6 +142,11 @@ const cs = {
 		listTitle: 'Seznam konferencí',
 		description:
 			'Seznam konferencí, kde jsem já a moji kolegové prezentovali náš výzkum. V uvedených konferencích jsem buď řečnice, nebo spoluatorka prezentované práce.',
+		parser: {
+			title: 'Parser konferencí',
+			description:
+				'Nástroj pro parsování BibTeX záznamů a organizaci do konferenčních událostí s příspěvky.'
+		},
 		item: {
 			detail: 'Detail konference',
 			propertiesTitle: 'Detail konference',
