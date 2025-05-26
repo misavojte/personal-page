@@ -51,71 +51,139 @@
 
 	let bibtexInput = '';
 	let item: BibliographyItem = emptyItem();
-	let authorsInput = item.authors.join(', ');
-
-	$: {
-		authorsInput = item.authors.join(', ');
-	}
+	let authorsInput = '';
+	let parseError = '';
+	let parseSuccess = false;
 
 	// Update reactive item whenever BibTeX input changes
-	$: bibtexInput && updateFromBibTeX(bibtexInput.trim());
+	$: if (bibtexInput.trim()) {
+		updateFromBibTeX(bibtexInput.trim());
+	} else {
+		parseError = '';
+		parseSuccess = false;
+	}
+
+	// Keep authorsInput in sync with item.authors
+	$: authorsInput = item.authors.join(', ');
 
 	// ────────────────────────────────────────────────────────────────────────────────
 
 	const updateFromBibTeX = (input: string): void => {
 		const parsed = parseBibTeX(input);
-		if (!parsed) return;
-		// Preserve manual edits by merging only empty fields
+		if (!parsed.success) {
+			parseError = parsed.error || 'Invalid BibTeX format';
+			parseSuccess = false;
+			return;
+		}
+
+		parseError = '';
+		parseSuccess = true;
+
+		const data = parsed.data!;
+		// Update item with parsed data, keeping existing values for fields not in BibTeX
 		item = {
 			...item,
-			...parsed,
+			authors: data.authors || item.authors,
+			year: data.year || item.year,
 			title: {
-				en: parsed.title?.en ?? item.title.en,
-				cs: item.title.cs // leave CZ blank; user fills manually
+				en: data.title?.en || item.title.en,
+				cs: item.title.cs // preserve manual CS input
 			},
 			abstract: {
-				en: parsed.abstract?.en ?? item.abstract.en,
-				cs: item.abstract.cs
+				en: data.abstract?.en || item.abstract.en,
+				cs: item.abstract.cs // preserve manual CS input
 			},
+			description: {
+				en: data.description?.en || item.description.en,
+				cs: item.description.cs // preserve manual CS input
+			},
+			journal: data.journal || item.journal,
+			doi: data.doi || item.doi,
 			citation: {
 				bibtex: input,
-				apacite: parsed.citation?.apacite ?? item.citation.apacite
+				apacite: data.citation?.apacite || item.citation.apacite
 			}
 		};
 	};
 
-	// Very lightweight BibTeX → BibliographyItem parser (handles flat, one-line fields)
-	const parseBibTeX = (input: string): Partial<BibliographyItem> | null => {
-		const field = (key: string) => {
-			const r = new RegExp(`${key}\s*=\s*[{"']([^"'}]+)["'}]`, 'i').exec(input);
-			return r?.[1]?.replace(/\s+/g, ' ').trim() ?? '';
-		};
-
-		const authorRaw = field('author');
-		const authors = authorRaw
-			? authorRaw.split(/\s+and\s+/i).map((a) => a.replace(/\s+/g, ' ').trim())
-			: [];
-
-		const year = Number(field('year')) || undefined;
-		const title = field('title');
-		const journal = field('journal') || field('booktitle');
-		const doi = field('doi');
-		const pages = field('pages');
-
-		if (!title && !authors.length) return null; // basic sanity check
-
-		return {
-			authors,
-			year,
-			title: { en: title, cs: '' },
-			abstract: { en: field('abstract'), cs: '' },
-			journal,
-			doi,
-			citation: {
-				apacite: buildAPA(authors, year, title, journal, pages, doi),
-				bibtex: input
+	// Improved BibTeX parser with better error handling
+	const parseBibTeX = (
+		input: string
+	): { success: boolean; data?: Partial<BibliographyItem>; error?: string } => {
+		try {
+			// Check if input looks like BibTeX (starts with @)
+			if (!input.trim().startsWith('@')) {
+				return { success: false, error: 'BibTeX should start with @' };
 			}
-		};
+
+			// Improved field extraction that handles braces and quotes better
+			const field = (key: string): string => {
+				// Try braces first: key = {content}
+				let regex = new RegExp(`${key}\\s*=\\s*\\{([^{}]*(?:\\{[^{}]*\\}[^{}]*)*)\\}`, 'i');
+				let match = regex.exec(input);
+				if (match) {
+					return match[1].replace(/\s+/g, ' ').trim();
+				}
+
+				// Try quotes: key = "content"
+				regex = new RegExp(`${key}\\s*=\\s*"([^"]*)"`, 'i');
+				match = regex.exec(input);
+				if (match) {
+					return match[1].replace(/\s+/g, ' ').trim();
+				}
+
+				// Try without quotes/braces for simple values: key = value,
+				regex = new RegExp(`${key}\\s*=\\s*([^,}\\n]+)`, 'i');
+				match = regex.exec(input);
+				if (match) {
+					return match[1].replace(/\s+/g, ' ').trim();
+				}
+
+				return '';
+			};
+
+			const authorRaw = field('author');
+			const authors = authorRaw
+				? authorRaw
+						.split(/\s+and\s+/i)
+						.map((a) => a.replace(/\s+/g, ' ').trim())
+						.filter((a) => a)
+				: [];
+
+			const yearStr = field('year');
+			const year = yearStr ? Number(yearStr) : undefined;
+			const title = field('title');
+			const journal = field('journal') || field('booktitle');
+			const doi = field('doi');
+			const pages = field('pages');
+			const abstractText = field('abstract');
+
+			// Basic validation - need at least title or author
+			if (!title && !authors.length) {
+				return { success: false, error: 'BibTeX must contain at least a title or author' };
+			}
+
+			const result: Partial<BibliographyItem> = {
+				authors,
+				title: { en: title, cs: '' },
+				abstract: { en: abstractText, cs: '' },
+				description: { en: '', cs: '' },
+				journal,
+				doi,
+				citation: {
+					apacite: buildAPA(authors, year, title, journal, pages, doi),
+					bibtex: input
+				}
+			};
+
+			if (year && !isNaN(year)) {
+				result.year = year;
+			}
+
+			return { success: true, data: result };
+		} catch (error) {
+			return { success: false, error: 'Failed to parse BibTeX' };
+		}
 	};
 
 	// Minimal APA builder – NOT 100% compliant
@@ -128,19 +196,25 @@
 		doi: string
 	): string => {
 		const formatAuthor = (name: string) => {
-			const [first, ...rest] = name.split(' ');
-			return `${rest.join(' ')} ${first?.charAt(0).toUpperCase()}.`;
+			const parts = name.split(' ').filter((p) => p);
+			if (parts.length < 2) return name;
+			const last = parts[parts.length - 1];
+			const first = parts[0];
+			return `${last}, ${first.charAt(0).toUpperCase()}.`;
 		};
+
 		const authorStr = authors.length
 			? authors
 					.map(formatAuthor)
 					.join(', ')
-					.replace(/, ([^,]*)$/, ' & $1')
+					.replace(/, ([^,]*)$/, ', & $1')
 			: 'Unknown';
-		const yearStr = year ? `(${year}).` : '(n.d.).';
-		const pageStr = pages ? ` (pp. ${pages}).` : '';
-		const doiStr = doi ? ` https://doi.org/${doi}` : '';
-		return `${authorStr} ${yearStr} ${title}. ${journal}${pageStr}${doiStr}`;
+		const yearStr = year ? ` (${year}).` : ' (n.d.).';
+		const journalStr = journal ? ` ${journal}` : '';
+		const pageStr = pages ? `, ${pages}` : '';
+		const doiStr = doi ? `. https://doi.org/${doi}` : '';
+
+		return `${authorStr}${yearStr} ${title}.${journalStr}${pageStr}${doiStr}`;
 	};
 
 	// Copy output JSON to clipboard
@@ -150,7 +224,10 @@
 
 	function handleAuthorsInput(e: Event) {
 		const input = e.target as HTMLInputElement;
-		item.authors = input.value.split(',').map((s) => s.trim());
+		item.authors = input.value
+			.split(',')
+			.map((s) => s.trim())
+			.filter((s) => s);
 	}
 
 	// Reactive statement for formatted JSON
@@ -163,9 +240,42 @@
 			<TitleSectionSub>1. Paste BibTeX</TitleSectionSub>
 			<textarea
 				class="w-full h-56 p-3 border border-primary-dark/20 rounded-md font-mono text-sm text-neutral-100 bg-transparent placeholder-neutral-400 focus:border-primary-dark/40 focus:outline-none resize-none mt-4"
-				placeholder="@inproceedings..."
+				placeholder="@inproceedings&#123;key,
+  title=&#123;Your Paper Title&#125;,
+  author=&#123;Author One and Author Two&#125;,
+  year=&#123;2024&#125;,
+  journal=&#123;Journal Name&#125;,
+  doi=&#123;10.1000/123456&#125;
+&#125;"
 				bind:value={bibtexInput}
 			/>
+
+			<!-- Parse status indicator -->
+			{#if bibtexInput.trim()}
+				{#if parseError}
+					<div class="mt-2 text-sm text-red-400 flex items-center gap-2">
+						<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+							<path
+								fill-rule="evenodd"
+								d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+						{parseError}
+					</div>
+				{:else if parseSuccess}
+					<div class="mt-2 text-sm text-green-400 flex items-center gap-2">
+						<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+							<path
+								fill-rule="evenodd"
+								d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+						BibTeX parsed successfully
+					</div>
+				{/if}
+			{/if}
 		</UnderlyingCard>
 	</Section>
 
