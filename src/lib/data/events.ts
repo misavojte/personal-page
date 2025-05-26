@@ -174,6 +174,64 @@ export class EventDetail {
 }
 
 export const events: Record<string, EventContributionData> = {
+	c20251: {
+		title: {
+			en: 'The 2025 ACM Symposium on Eye Tracking Research & Applications ',
+			cs: 'Sympozium ACM o výzkumu a aplikacích sledování očí 2025'
+		},
+		shortTitle: {
+			en: "ETRA'25",
+			cs: "ETRA'25"
+		},
+		description: {
+			en: 'The ACM Symposium on Eye Tracking Research & Applications (ETRA) is a leading conference focused on the science and technology of eye tracking. It brings together researchers from diverse fields—including computer science, psychology, human-computer interaction, and neuroscience—to share advances in eye movement analysis, gaze-based interaction, and applied methodologies. ETRA plays a central role in shaping the direction of eye tracking research, supporting both foundational studies and real-world applications across academic and industrial domains.',
+			cs: 'Sympozium ACM o výzkumu a aplikacích sledování očí (ETRA) je přední konference zaměřená na vědu a technologii v oblasti sledování pohybu očí. Sdružuje výzkumníky z různých oborů – včetně informatiky, psychologie, interakce člověka s počítačem a neurověd – za účelem sdílení pokroků v analýze očních pohybů, interakcích řízených pohledem a aplikovaných metodologiích. ETRA hraje klíčovou roli v utváření směřování výzkumu sledování očí a podporuje jak základní studie, tak praktické aplikace ve vědě i průmyslu.'
+		},
+		dateFrom: '2025-05-26',
+		dateTo: '2025-05-29',
+		location: {
+			en: 'Tokyo, Japan',
+			cs: 'Tokio, Japonsko'
+		},
+		organizer: {
+			en: 'Association for Computing Machinery (ACM)',
+			cs: 'Asociace pro výpočetní techniku (ACM)'
+		},
+		lang: 'en',
+		type: 'conference',
+		contributions: [
+			{
+				title: {
+					en: 'Exploring Gaze Re-Inspection Dynamics with Running Recurrence Quantification Analysis (RRQA)',
+					cs: 'Zkoumání dynamiky opětovného pohledu pomocí běžící rekurentní kvantifikační analýzy (RRQA)'
+				},
+				authors: ['Michaela Vojtechovska', 'Markéta Muczková', 'Stanislav Popelka'],
+				contributionType: 'presentation',
+				role: 'presenter',
+				date: '2025-05-26',
+				linkToPublication:
+					'exploring-gaze-re-inspection-dynamics-with-running-recurrence-quantification-analysis--rrqa--2025',
+				doi: '10.1145/3715669.3725875'
+			},
+			{
+				title: {
+					en: 'Mapping Democracy: An Eye-Tracking Analysis of Election Maps',
+					cs: 'Mapování demokracie: Eye-trackingová analýza volebních map'
+				},
+				authors: [
+					'Stanislav Popelka',
+					'Julie Dorusakova',
+					'Tomas Vanicek',
+					'Michaela Vojtechovska'
+				],
+				contributionType: 'presentation',
+				role: 'coauthor',
+				date: '2025-05-26',
+				linkToPublication: 'mapping-democracy--an-eye-tracking-analysis-of-election-maps-2025',
+				doi: '10.1145/3715669.3725865'
+			}
+		]
+	},
 	c1: {
 		title: {
 			en: 'The 22nd European Conference on Eye Movements',
