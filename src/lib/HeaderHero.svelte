@@ -18,29 +18,29 @@
 </script>
 
 <div
-	class="mb-10 sm:mb-12 w-full overflow-x-hidden mt-14 {layout === 'hero'
-		? 'h-[575px] sm:h-[450px]'
+	class="mb-10 md:mb-12 w-full overflow-x-hidden mt-14 {layout === 'hero'
+		? 'h-[575px] md:h-[450px]'
 		: ''}"
 >
 	<div
 		class="border-b border-primary-dark/30 max-w-screen-lg mx-auto {layout === 'hero'
 			? 'h-full'
-			: 'py-16 sm:py-20'}"
+			: 'py-16 md:py-20'}"
 	>
 		<div class="max-w-md w-full mx-auto px-6 sm:max-w-4xl h-full">
 			{#key pageTitle}
 				{#if layout === 'hero'}
 					<!-- Hero layout with better spacing for small screens -->
-					<div class="flex flex-col sm:flex-row overflow-visible relative h-full w-full">
-						<div class="w-full sm:w-3/5 z-10 text-left pt-10 sm:pt-0 sm:flex sm:items-center">
-							<div class="flex flex-col py-4 sm:py-5 gap-1">
+					<div class="flex flex-col md:flex-row overflow-visible relative h-full w-full">
+						<div class="w-full md:w-3/5 z-10 text-left pt-10 md:pt-0 md:flex md:items-center">
+							<div class="flex flex-col py-4 md:py-5 gap-1">
 								<div class="title-animation">
 									<Title>{$LL.hero.title()}</Title>
 								</div>
 								<div class="subtitle-animation">
 									<TitleSub>{$LL.hero.subtitle()}</TitleSub>
 								</div>
-								<div class="py-4 sm:py-5 flex flex-col gap-1 items-start">
+								<div class="py-4 md:py-5 flex flex-col gap-1 items-start">
 									<div class="contact-animation">
 										<Button href={socials[0].href} size="lg">
 											{socials[0].shortHref}
@@ -55,12 +55,12 @@
 							</div>
 						</div>
 						<div
-							class="flex justify-end absolute bottom-0 mt-8 sm:mt-0 right-0 left-0 sm:left-auto pointer-events-none h-[350px] sm:h-[420px]"
+							class="flex justify-end absolute bottom-0 mt-18 md:mt-0 right-2 md:right-0 md:left-auto pointer-events-none h-[300px] sm:h-[350px] md:h-[420px] aspect-square"
 						>
 							<img
 								src={`${base}/mvtransparent.png`}
-								alt="Michaela Vojtechovska with a cat on her shoulder, transparent background"
-								class="h-[350px] sm:h-[420px] w-auto -z-1 select-none image-animation opacity-90 sm:opacity-100 -mr-10 sm:mr-0"
+								alt="Michaela Vojtechovska"
+								class="h-[300px] sm:h-[350px] md:h-[420px] aspect-square w-auto -z-1 select-none image-animation opacity-90 md:opacity-100 -mr-10 md:mr-0"
 							/>
 						</div>
 					</div>
