@@ -25,6 +25,34 @@ export type BibliographyItem = BibliographyItemFirst & {
 
 export const bibliography: BibliographyItem[] = [
 	{
+		id: 6,
+		authors: ['Michaela Vojtechovska', 'Stanislav Popelka', 'Petr Kubíček'],
+		lang: 'en',
+		title: {
+			en: 'Gaze controlled maps: scoping review of gaze-based interactions in geovisualisations',
+			cs: 'Mapy ovládané pohledem: scoping review očních interakcí v geovizualizacích'
+		},
+		abstract: {
+			en: 'Gaze-based interactions (GBIs) allow hands-free control and richer user experiences across domains. Yet, despite eye-tracking’s diagnostic use in geospatial visualisations, its potential for interactive spatial data exploration is underexplored. By providing a scoping review of the integration of GBIs into geospatial visualisations, we aim to lay the foundation for further research, as no comprehensive review has yet been carried out. Using the PRISMA-ScR framework, we assessed 26 studies employing 54 GBIs. We developed an open-source web dashboard to simplify the interpretation of multiple data items across GBIs. Most GBIs (74.1\\%) relied solely on gaze, with 68.5\\% using remote eye-trackers. Active interactions dominated (64.2\\%), primarily for discrete commands concerning zooming, panning, or selecting map elements. Meanwhile, passive interactions focused on gaze-informed adaptations, such as automatically updating legend content based on in-map attention. Although there were accuracy and unintended activation issues, GBIs often improved the hedonic and pragmatic quality of geovisualisations. Studies would benefit from robust user evaluations that use standardised questionnaires. Broader GBI research solutions, such as combining gaze with other modalities in extended reality, could transform how we interact with geospatial data.',
+			cs: 'Oční interakce (GBI) umožňují bezdotykové ovládání a obohacují uživatelskou zkušenost napříč doménami. Přestože se sledování očí běžně využívá k diagnostice v geovizualizacích, jeho interaktivní potenciál pro průzkum prostorových dat zůstává málo prozkoumán. Tento scoping review poskytuje přehled o integraci GBI do geovizualizací a zakládá půdu pro další výzkum, neboť dosud chyběl ucelený přehled. Na základě rámce PRISMA-ScR bylo hodnoceno 26 studií využívajících 54 typů GBI. Vytvořili jsme open-source webový dashboard pro zjednodušení interpretace vícero datových položek napříč GBI. Většina interakcí (74,1 %) byla čistě očních, 68,5 % využívalo stolní eye-trackery. Aktivní interakce převažovaly (64,2 %), zejména pro diskrétní příkazy jako přiblížení, posun nebo výběr prvků mapy. Pasivní interakce se zaměřovaly na adaptace řízené pozorností, například automatickou aktualizaci legendy podle sledovaných oblastí. Ačkoliv se objevily problémy s přesností a nechtěnou aktivací, GBI často zvyšovaly hedonickou i pragmatickou kvalitu vizualizací. Studie by měly více využívat robustní uživatelská hodnocení a standardizované dotazníky. Kombinace pohledu s dalšími modalitami v prostředích rozšířené reality může zásadně proměnit způsob interakce s prostorovými daty.'
+		},
+		description: {
+			en: 'Study reviews 26 works on gaze-based interactions in geovisualisations, classifying 54 GBIs and proposing future research directions.',
+			cs: 'Studie shrnuje 26 prací o očních interakcích v geovizualizacích, třídí 54 GBI a navrhuje směry dalšího výzkumu.'
+		},
+		year: 2025,
+		journal: 'International Journal of Digital Earth',
+		doi: '10.1080/17538947.2025.2510563',
+		citation: {
+			bibtex:
+				'@article{Vojtechovska31122025,\nauthor = {Michaela Vojtechovska and Stanislav Popelka and Petr Kubíček},\ntitle = {Gaze controlled maps: scoping review of gaze-based interactions in geovisualisations},\njournal = {International Journal of Digital Earth},\nvolume = {18},\nnumber = {1},\npages = {2510563},\nyear = {2025},\npublisher = {Taylor \\& Francis},\ndoi = {10.1080/17538947.2025.2510563},\n\n\nURL = { \n    \n        https://doi.org/10.1080/17538947.2025.2510563\n    \n    \n\n},\neprint = { \n    \n        https://doi.org/10.1080/17538947.2025.2510563\n    \n    \n\n}\n,\n    abstract = { Gaze-based interactions (GBIs) allow hands-free control and richer user experiences across domains. Yet, despite eye-tracking’s diagnostic use in geospatial visualisations, its potential for interactive spatial data exploration is underexplored. By providing a scoping review of the integration of GBIs into geospatial visualisations, we aim to lay the foundation for further research, as no comprehensive review has yet been carried out. Using the PRISMA-ScR framework, we assessed 26 studies employing 54 GBIs. We developed an open-source web dashboard to simplify the interpretation of multiple data items across GBIs. Most GBIs (74.1\\%) relied solely on gaze, with 68.5\\% using remote eye-trackers. Active interactions dominated (64.2\\%), primarily for discrete commands concerning zooming, panning, or selecting map elements. Meanwhile, passive interactions focused on gaze-informed adaptations, such as automatically updating legend content based on in-map attention. Although there were accuracy and unintended activation issues, GBIs often improved the hedonic and pragmatic quality of geovisualisations. Studies would benefit from robust user evaluations that use standardised questionnaires. Broader GBI research solutions, such as combining gaze with other modalities in extended reality, could transform how we interact with geospatial data. }\n}',
+			apacite:
+				'Vojtechovska, M., Popelka, S., & Kubíček, P. (2025). Gaze controlled maps: scoping review of gaze-based interactions in geovisualisations. International Journal of Digital Earth, 2510563. https://doi.org/10.1080/17538947.2025.2510563'
+		},
+		researchGate:
+			'https://www.researchgate.net/publication/392165410_Gaze_controlled_maps_scoping_review_of_gaze-based_interactions_in_geovisualisations'
+	},
+	{
 		id: 5,
 		authors: ['Michaela Vojtechovska', 'Markéta Muczková', 'Stanislav Popelka'],
 		lang: 'en',
