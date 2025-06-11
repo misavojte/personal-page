@@ -73,11 +73,11 @@ export const getPersonalSchema = () => {
 			postalCode: personal.address.zip,
 			addressCountry: personal.address.country.en
 		},
-		// Enhanced description for better SEO and personal branding
+		// Factual description
 		description:
-			'Leading researcher in eye-tracking technology and cognitive cartography. Ph.D. student specializing in real-time gaze interactions in web applications. Expert in geoinformatics, data visualization, and human-computer interaction.',
+			'Ph.D. student and researcher in eye-tracking technology and cognitive cartography. Specializing in real-time gaze interactions in web applications. Background in geoinformatics, data visualization, and human-computer interaction.',
 		disambiguatingDescription:
-			'Czech researcher and software engineer specializing in eye-tracking technology, cognitive sciences, and interactive cartography at Palacký University Olomouc.',
+			'Czech Ph.D. student and researcher specializing in eye-tracking technology and interactive cartography at Palacký University Olomouc.',
 		image: {
 			'@type': 'ImageObject',
 			url: 'https://vojtechovska.com/michaela_vojtechovska.jpg',
