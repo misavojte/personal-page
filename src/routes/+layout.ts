@@ -5,31 +5,52 @@ import { loadLocale } from '../i18n/i18n-util.sync';
 import { domain } from '$lib/data/domain';
 import type { PageMetadata } from '$lib/types';
 import { dev } from '$app/environment';
+import { isLandingPagePath, extractLocaleFromPath } from '$lib/utils/layoutUtils';
+
+/**
+ * Create appropriate metadata based on page type
+ */
+function createPageMetadata(
+	isLandingPage: boolean,
+	routeId: string,
+	dev: boolean
+): PageMetadata | null {
+	if (isLandingPage) {
+		return {
+			title: 'Home',
+			breadcrumbName: 'Home'
+		};
+	}
+
+	// For non-landing pages, return metadata based on environment
+	if (dev) {
+		// In development, show a warning that metadata is missing
+		return {
+			title: `⚠️ Missing Metadata: ${routeId}`,
+			breadcrumbName: '⚠️ Missing Metadata'
+		};
+	}
+
+	// In production, return null - pages must provide their own metadata
+	return null;
+}
 
 /** @type {import('./$types').PageLoad} */
 export const load = (({ url, route }: { url: URL; route: { id: string } }) => {
-	// Extract the first segment of the pathname as the locale
 	const pathname = url.pathname;
-	const segments = pathname.split('/').filter(Boolean); // Split and filter out empty segments
-	const segment = segments.length > 0 ? segments[0] : 'en'; // Default to 'en' if no locale is found
-	const locale = detectLocale(() => [segment]);
-	console.log('Detected locale:', locale);
-	console.log('Detected pathname:', pathname);
 
-	// TODO: Load and set locale
+	// Extract and set locale
+	const segment = extractLocaleFromPath(pathname);
+	const locale = detectLocale(() => [segment]);
+
+	// Load and set locale
 	loadLocale(locale);
-	// Set it
 	setLocale(locale);
 
-	// Temporary exceptions for landing page
-	const isLandingPage =
-		pathname === '/' ||
-		pathname === '/en' ||
-		pathname === '/cs' ||
-		pathname === '/en/' ||
-		pathname === '/cs/';
+	// Determine page type and create appropriate metadata
+	const isLandingPage = isLandingPagePath(pathname);
+	const metadata = createPageMetadata(isLandingPage, route.id, dev);
 
-	// Add some default data that can be used by pages
 	return {
 		url: {
 			pathname,
@@ -37,21 +58,8 @@ export const load = (({ url, route }: { url: URL; route: { id: string } }) => {
 		},
 		canonical: `${domain}${pathname}`,
 		locale,
-		// Default metadata that will be overridden by child pages
-		// This ensures every page has at least basic metadata
-		metadata: isLandingPage
-			? // Landing page metadata
-				({
-					title: 'Home',
-					breadcrumbName: 'Home'
-				} as PageMetadata)
-			: // Force child routes to provide their metadata unless explicitly excepted
-				dev
-				? ({
-						title: `⚠️ Missing Metadata: ${route.id}`,
-						breadcrumbName: '⚠️ Missing Metadata'
-					} as PageMetadata)
-				: null
+		isLandingPage, // Expose this to child components
+		metadata
 	};
 }) satisfies LayoutData;
 

@@ -7,9 +7,20 @@
 	import { page } from '$app/stores';
 	import type { BreadcrumbItem } from '$lib/types';
 	import { dev } from '$app/environment';
+	import {
+		extractPathWithoutLocale,
+		createNavItemMap,
+		getBreadcrumbLabel
+	} from '$lib/utils/layoutUtils';
+	import {
+		generateBreadcrumbJsonLd,
+		wrapInJsonLd,
+		generateWebsiteSchema
+	} from '$lib/service/jsonSchemaService';
 
 	import '../app.css';
 
+	// Navigation items
 	$: navItems = [
 		{ href: $LL.LINK('/'), name: $LL.home() },
 		{ href: $LL.LINK('/contact'), name: $LL.contact.title() },
@@ -18,110 +29,98 @@
 		{ href: $LL.LINK('/conferences'), name: $LL.events.title() }
 	];
 
-	// Determine if we're on the landing page
-	$: isLandingPage =
-		$page.url.pathname === '/' ||
-		$page.url.pathname === '/cs/' ||
-		$page.url.pathname === '/en/' ||
-		$page.url.pathname === '/cs' ||
-		$page.url.pathname === '/en';
-
-	// Get the page metadata exclusively from server-side (+page.ts files)
+	// Page state (simplified using server data)
+	$: isLandingPage = $page.data.isLandingPage;
 	$: metadata = $page.data.metadata;
-
-	// Check if page has an error
 	$: hasError = !!$page.error;
 
-	// Check if metadata is missing - will show warning in dev mode
+	// Page information
+	$: pageTitle = getPageTitle(hasError, $page.error, metadata);
+	$: canonical = metadata?.canonical || `${domain}${$page.url.pathname}`;
+	$: description = metadata?.description || '';
+	$: breadcrumbItems = generateBreadcrumbs($page.url.pathname, metadata, $page.error, navItems);
+
+	// SEO structured data for breadcrumbs
+	$: breadcrumbJsonLd = shouldGenerateBreadcrumbSchema(breadcrumbItems, isLandingPage, hasError)
+		? wrapInJsonLd(generateBreadcrumbJsonLd(breadcrumbItems, domain))
+		: '';
+
+	// Website schema for all pages
+	$: websiteSchema = wrapInJsonLd(generateWebsiteSchema());
+
+	// Development warnings
 	$: isMissingMetadata = !metadata && !isLandingPage && !hasError;
 
-	// Generate breadcrumb items based on the current path and data
-	$: breadcrumbItems = generateBreadcrumbs($page.url.pathname, $page.data, $page.error);
-
-	// Get the page title from metadata, error, or default
-	$: pageTitle = hasError ? $page.error?.message || 'Error' : metadata?.title || '';
-
-	// Get canonical URL from metadata or generate it
-	$: canonical = metadata?.canonical || `${domain}${$page.url.pathname}`;
-
-	// Description from metadata or default
-	$: description = metadata?.description || '';
+	/**
+	 * Get page title based on current state
+	 */
+	function getPageTitle(hasError: boolean, error: any, metadata: any): string {
+		if (hasError) {
+			// Use "Error CODE" / "Chyba CODE" format for page title
+			const errorCode = $page.status || 500;
+			return `${$LL.error.label()} ${errorCode}`;
+		}
+		return metadata?.title || '';
+	}
 
 	/**
-	 * Generate breadcrumb items based on the URL path, ensuring all segments are included
-	 * Uses i18n labels from metadata when available
+	 * Determine if we should generate breadcrumb schema
+	 * Skip for landing pages, errors, and when there are not enough breadcrumbs
 	 */
-	function generateBreadcrumbs(path: string, pageData: any = {}, error?: any): BreadcrumbItem[] {
+	function shouldGenerateBreadcrumbSchema(
+		breadcrumbItems: BreadcrumbItem[],
+		isLandingPage: boolean,
+		hasError: boolean
+	): boolean {
+		return !isLandingPage && !hasError && breadcrumbItems.length > 1;
+	}
+
+	/**
+	 * Generate breadcrumb items - simplified version
+	 */
+	function generateBreadcrumbs(
+		path: string,
+		metadata: any,
+		error: any,
+		navItems: any[]
+	): BreadcrumbItem[] {
 		// Always start with home
 		const items: BreadcrumbItem[] = [
 			{ label: $LL.branding.title().toString(), href: $LL.LINK('/') }
 		];
 
-		// Skip processing if we're on the landing page
+		// Skip processing for landing page
 		if (isLandingPage) return items;
 
-		// If we have an error, add error breadcrumb
+		// Handle errors explicitly
 		if (error) {
+			// Use "Error CODE" / "Chyba CODE" format for breadcrumb
+			const errorCode = $page.status || 500;
 			items.push({
-				label: error.message || 'Error'
+				label: `${$LL.error.label()} ${errorCode}`
 			});
 			return items;
 		}
 
-		// Extract language code if present, but only for path processing
-		// We don't add it back for $LL.LINK() since it handles localization
-		let langPrefix = '';
-		let processedPath = path;
-		if (path.startsWith('/en') || path.startsWith('/cs')) {
-			langPrefix = path.substring(0, 3);
-			processedPath = path.substring(3);
-		}
-		if (processedPath === '') return items;
+		// Extract path without locale
+		const processedPath = extractPathWithoutLocale(path);
+		if (!processedPath) return items;
 
-		// Split the path into segments
-		const segments = processedPath.split('/').filter((segment) => segment !== '');
+		// Build breadcrumb trail
+		const segments = processedPath.split('/').filter(Boolean);
+		const navItemMap = createNavItemMap(navItems);
 
-		// Create a lookup map for nav items to get their labels
-		// Normalize navItem paths for comparison
-		const navItemMap = new Map();
-		navItems.forEach((item) => {
-			// Strip any language prefix from nav item href
-			let itemPath = item.href;
-			const pathStr = String(itemPath);
-			if (pathStr.startsWith('/en/') || pathStr.startsWith('/cs/')) {
-				navItemMap.set(pathStr.substring(3), item.name);
-			} else {
-				navItemMap.set(itemPath, item.name);
-			}
-		});
-
-		// Build the breadcrumb trail segment by segment
 		let currentPath = '';
 		for (let i = 0; i < segments.length; i++) {
 			const segment = segments[i];
 			currentPath += `/${segment}`;
 
-			// Determine the label for this segment
-			let label: string;
+			const label = getBreadcrumbLabel(i, segments, currentPath, metadata, navItemMap, segment);
+			const isLastSegment = i === segments.length - 1;
 
-			// Use the current page metadata breadcrumbName for the last segment
-			if (i === segments.length - 1 && pageData.metadata?.breadcrumbName) {
-				label = pageData.metadata.breadcrumbName;
-			}
-			// Check if it's a main nav item
-			else if (navItemMap.has(currentPath)) {
-				const navLabel = navItemMap.get(currentPath);
-				label = navLabel ? navLabel.toString() : segment.charAt(0).toUpperCase() + segment.slice(1);
-			}
-			// Fallback: capitalize the segment
-			else {
-				label = segment.charAt(0).toUpperCase() + segment.slice(1);
-			}
-
-			// Add the breadcrumb item - only the last one lacks an href
-			// Don't include langPrefix here - $LL.LINK will handle it
-			const item: BreadcrumbItem =
-				i === segments.length - 1 ? { label } : { label, href: $LL.LINK(currentPath) };
+			const item: BreadcrumbItem = isLastSegment
+				? { label }
+				: { label, href: $LL.LINK(currentPath) };
 
 			items.push(item);
 		}
@@ -143,6 +142,10 @@
 	{#if description}
 		<meta name="description" content={description} />
 	{/if}
+	{#if breadcrumbJsonLd}
+		{@html breadcrumbJsonLd}
+	{/if}
+	{@html websiteSchema}
 </svelte:head>
 
 <div class="flex h-full flex-col min-h-screen">

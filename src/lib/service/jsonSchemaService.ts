@@ -1,4 +1,4 @@
-import { email, github, googleScholar, linkedin, researchGate } from '$lib/data/socials';
+import { email, github, googleScholar, linkedin, researchGate, orcid } from '$lib/data/socials';
 import { personal } from '$lib/data/personal';
 
 export const wrapInJsonLd = (json: string): string => {
@@ -22,7 +22,7 @@ export const generateJsonSchemaArticle = (
 		name: title,
 		author: authors.map((author) => {
 			// Check if the author's name is Michaela Vojtechovska
-			if (author === 'Michaela Vojtechovska') {
+			if (author === 'Michaela Vojtechovska' || author === 'Michaela Vojtěchovská') {
 				// Return the detailed schema for Michaela Vojtechovska
 				return JSON.parse(getPersonalSchema());
 			}
@@ -47,50 +47,150 @@ export const generateJsonSchemaArticle = (
 export const getPersonalSchema = () => {
 	const schema = {
 		'@context': 'https://schema.org/',
-		'@type': 'Person',
+		'@type': ['Person', 'Researcher'],
 		name: personal.name.en,
 		additionalName: personal.name.cs,
+		givenName: 'Michaela',
+		familyName: 'Vojtěchovská',
 		url: 'https://vojtechovska.com',
-		sameAs: [github, researchGate, linkedin, googleScholar],
+		mainEntityOfPage: 'https://vojtechovska.com',
+		// Enhanced social media and professional profiles
+		sameAs: [
+			github,
+			researchGate,
+			linkedin,
+			googleScholar,
+			orcid,
+			'https://bsky.app/profile/vojtechovska.com'
+		],
 		email,
 		birthDate: '1998-05',
 		nationality: 'Czech',
 		address: {
 			'@type': 'PostalAddress',
-			addressLocality: 'Olomouc',
-			addressCountry: 'Czech Republic'
+			streetAddress: personal.address.street.en,
+			addressLocality: personal.address.city.en,
+			postalCode: personal.address.zip,
+			addressCountry: personal.address.country.en
 		},
+		// Enhanced description for better SEO and personal branding
 		description:
-			'Researcher and software engineer in cognitive sciences with focus on eye-tracking and gaze-based interactions',
-		image: 'https://vojtechovska.com/michaela_vojtechovska.jpg',
-		knowsAbout: 'Eye-tracking, cognitive sciences, cartography, geoinformatics, web development',
-		identifier: 'https://orcid.org/0000-0003-6881-1758',
-		worksFor: personal.affiliations.map((affiliation) => ({
+			'Leading researcher in eye-tracking technology and cognitive cartography. Ph.D. student specializing in real-time gaze interactions in web applications. Expert in geoinformatics, data visualization, and human-computer interaction.',
+		disambiguatingDescription:
+			'Czech researcher and software engineer specializing in eye-tracking technology, cognitive sciences, and interactive cartography at Palacký University Olomouc.',
+		image: {
+			'@type': 'ImageObject',
+			url: 'https://vojtechovska.com/michaela_vojtechovska.jpg',
+			caption: 'Michaela Vojtěchovská - Eye-tracking researcher and software engineer',
+			width: 400,
+			height: 400
+		},
+		// Enhanced skills and expertise
+		knowsAbout: [
+			'Eye-tracking technology',
+			'Cognitive cartography',
+			'Geoinformatics',
+			'Human-computer interaction',
+			'Web development',
+			'Data visualization',
+			'Gaze-based interactions',
+			'Real-time applications',
+			'JavaScript',
+			'TypeScript',
+			'Svelte',
+			'Research methodology',
+			'Statistical analysis'
+		],
+		// Professional identifiers
+		identifier: [
+			{
+				'@type': 'PropertyValue',
+				name: 'ORCID',
+				value: '0009-0003-6881-1758',
+				url: orcid
+			},
+			{
+				'@type': 'PropertyValue',
+				name: 'Google Scholar',
+				value: '9-3pXmMAAAAJ',
+				url: googleScholar
+			}
+		],
+		// Current professional affiliations with enhanced details
+		affiliation: personal.affiliations.map((affiliation) => ({
 			'@type': 'Organization',
 			name: affiliation.title.en,
 			url: affiliation.url,
-			jobTitle: affiliation.role.en
+			alternateName: affiliation.title.cs
 		})),
+		// Primary job title
+		jobTitle: personal.title.en,
+		// Enhanced educational background
 		alumniOf: personal.education
 			.filter((edu) => edu.isCredential)
 			.map((edu) => ({
 				'@type': 'CollegeOrUniversity',
 				name: edu.at.en,
-				url: edu.at.url
+				url: edu.at.url,
+				alternateName: edu.at.cs
 			})),
+		// Enhanced credentials with more detail
 		hasCredential: personal.education
 			.filter((edu) => edu.isCredential)
 			.map((edu) => ({
 				'@type': 'EducationalOccupationalCredential',
 				credentialCategory: edu.credentialCategory,
 				educationalLevel: edu.educationalLevel.en,
-				name: `${edu.degree.en} in ${edu.field.en}`
-			}))
+				name: `${edu.degree.en} in ${edu.field.en}`,
+				description: edu.description.en,
+				dateEarned: edu.period.to,
+				recognizedBy: {
+					'@type': 'Organization',
+					name: edu.at.en,
+					url: edu.at.url
+				}
+			})),
+		// Research interests and areas of expertise
+		researchInterests: [
+			'Eye-tracking in web applications',
+			'Real-time gaze interactions',
+			'Cognitive cartography',
+			'Human-computer interaction',
+			'Data visualization',
+			'Geospatial technologies'
+		],
+		// Languages spoken
+		knowsLanguage: [
+			{
+				'@type': 'Language',
+				name: 'Czech',
+				alternateName: 'cs'
+			},
+			{
+				'@type': 'Language',
+				name: 'English',
+				alternateName: 'en'
+			}
+		],
+		// Current work affiliations (simplified)
+		worksFor: personal.affiliations.map((affiliation) => ({
+			'@type': 'Organization',
+			name: affiliation.title.en,
+			url: affiliation.url
+		}))
 	};
 
 	return JSON.stringify(schema, null, 2);
 };
 
+/**
+ * Generate enhanced JSON-LD structured data for breadcrumb navigation
+ * This helps search engines understand the page hierarchy and display rich breadcrumbs in search results
+ *
+ * @param breadcrumbs Array of breadcrumb items with label and optional href
+ * @param domain The domain URL (e.g., 'https://vojtechovska.com')
+ * @returns JSON-LD string for breadcrumb structured data
+ */
 export const generateBreadcrumbJsonLd = (
 	breadcrumbs: { label: string; href?: string }[],
 	domain: string
@@ -99,6 +199,7 @@ export const generateBreadcrumbJsonLd = (
 		'@context': 'https://schema.org',
 		'@type': 'BreadcrumbList',
 		itemListElement: breadcrumbs.map((breadcrumb, index) => {
+			// For items without href (usually the current page), we only include name and position
 			if (!breadcrumb.href) {
 				return {
 					'@type': 'ListItem',
@@ -106,13 +207,129 @@ export const generateBreadcrumbJsonLd = (
 					name: breadcrumb.label
 				};
 			}
+
+			// For items with href, include the full URL
+			// Ensure proper URL formatting (remove double slashes if domain already has trailing slash)
+			const url = breadcrumb.href.startsWith('/')
+				? `${domain.replace(/\/$/, '')}${breadcrumb.href}`
+				: `${domain}/${breadcrumb.href}`;
+
 			return {
 				'@type': 'ListItem',
 				position: index + 1,
 				name: breadcrumb.label,
-				item: domain + breadcrumb.href
+				item: url
 			};
 		})
+	};
+
+	return JSON.stringify(schema, null, 2);
+};
+
+/**
+ * Generate JSON-LD for a website/organization schema
+ * This helps establish the website as an official representation of the person
+ *
+ * @returns JSON-LD string for website structured data
+ */
+export const generateWebsiteSchema = (): string => {
+	const schema = {
+		'@context': 'https://schema.org',
+		'@type': 'WebSite',
+		name: 'Michaela Vojtěchovská',
+		alternateName: 'Vojtěchovská - Eye-tracking & Cartography',
+		url: 'https://vojtechovska.com',
+		description:
+			'Personal website of Michaela Vojtěchovská, eye-tracking researcher and software engineer specializing in cognitive cartography and gaze-based interactions.',
+		author: {
+			'@type': 'Person',
+			name: personal.name.en,
+			url: 'https://vojtechovska.com'
+		},
+		publisher: {
+			'@type': 'Person',
+			name: personal.name.en,
+			url: 'https://vojtechovska.com'
+		}
+	};
+
+	return JSON.stringify(schema, null, 2);
+};
+
+/**
+ * Generate JSON-LD for professional profile schema
+ * This creates a comprehensive professional profile that search engines can understand
+ *
+ * @returns JSON-LD string for professional profile structured data
+ */
+export const generateProfessionalProfileSchema = (): string => {
+	// Parse the comprehensive personal schema to use as the main entity
+	const personalData = JSON.parse(getPersonalSchema());
+
+	const schema = {
+		'@context': 'https://schema.org',
+		'@type': 'ProfilePage',
+		mainEntity: personalData,
+		about: personalData,
+		url: 'https://vojtechovska.com',
+		name: 'Michaela Vojtěchovská - Professional Profile',
+		description:
+			'Comprehensive professional profile of Michaela Vojtěchovská, eye-tracking researcher and software engineer specializing in cognitive cartography and gaze-based interactions.',
+		keywords: [
+			'eye-tracking',
+			'cognitive cartography',
+			'geoinformatics',
+			'research',
+			'software engineering',
+			'data visualization',
+			'human-computer interaction'
+		]
+	};
+
+	return JSON.stringify(schema, null, 2);
+};
+
+/**
+ * Generate simple contact-focused JSON-LD schema
+ * This creates a clean contact schema focused on contact information
+ *
+ * @returns JSON-LD string for contact page structured data
+ */
+export const generateContactSchema = (): string => {
+	const schema = {
+		'@context': 'https://schema.org',
+		'@type': 'ContactPage',
+		mainEntity: {
+			'@type': ['Person', 'Researcher'],
+			name: personal.name.en,
+			jobTitle: personal.title.en,
+			email,
+			url: 'https://vojtechovska.com',
+			address: {
+				'@type': 'PostalAddress',
+				streetAddress: personal.address.street.en,
+				addressLocality: personal.address.city.en,
+				postalCode: personal.address.zip,
+				addressCountry: personal.address.country.en
+			},
+			sameAs: [
+				github,
+				researchGate,
+				linkedin,
+				googleScholar,
+				orcid,
+				'https://bsky.app/profile/vojtechovska.com'
+			],
+			worksFor: personal.affiliations.map((affiliation) => ({
+				'@type': 'Organization',
+				name: affiliation.title.en,
+				url: affiliation.url
+			}))
+		},
+		url: 'https://vojtechovska.com/contact',
+		name: 'Contact Michaela Vojtěchovská',
+		description:
+			'Get in touch with Michaela Vojtěchovská, eye-tracking researcher and software engineer'
 	};
 
 	return JSON.stringify(schema, null, 2);

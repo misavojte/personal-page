@@ -4,26 +4,46 @@
 	import Container from '$lib/Layout/Container.svelte';
 	import LL from '../i18n/i18n-svelte';
 
-	// if locale is not set, load and set the default one
-
-	let title: string = $page.status === 404 ? $LL.error.notFound.title() : $LL.error.other.title();
-
-	let type: 'notFound' | 'other' = $page.status === 404 ? 'notFound' : 'other';
+	// Explicit error type detection
+	$: errorType = $page.status === 404 ? 'notFound' : 'other';
+	$: errorTitle = errorType === 'notFound' ? $LL.error.notFound.title() : $LL.error.other.title();
+	$: errorText = errorType === 'notFound' ? $LL.error.notFound.text() : $LL.error.other.text();
+	$: errorButtonText =
+		errorType === 'notFound' ? $LL.error.notFound.goBack() : $LL.error.other.goBack();
 </script>
 
+<!-- Explicit error display -->
 <Container>
-	<p class="text-2xl mt-24 mb-8 max-w-96 text-neutral-400">
-		{$LL.error[type].text()}
-	</p>
+	<div class="error-content">
+		<h1 class="text-6xl font-bold mb-8 mt-24 text-white uppercase tracking-wider">
+			{errorTitle}
+		</h1>
 
-	<Button href={$LL.LINK('/')}>
-		{$LL.error[type].goBack()}
-	</Button>
-	<br />
-	<br />
-	<br />
-	<br />
-	<br />
-	<br />
-	<br />
+		<p class="text-2xl mb-8 max-w-96 text-neutral-400">
+			{errorText}
+		</p>
+
+		<Button href={$LL.LINK('/')}>
+			{errorButtonText}
+		</Button>
+
+		<!-- Spacing for consistent layout -->
+		<div class="error-spacing">
+			{#each Array(7) as _}
+				<br />
+			{/each}
+		</div>
+	</div>
 </Container>
+
+<style>
+	.error-content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.error-spacing {
+		margin-top: 2rem;
+	}
+</style>

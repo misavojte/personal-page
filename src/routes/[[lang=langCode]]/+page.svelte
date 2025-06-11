@@ -2,7 +2,11 @@
 	import LandingAbout from '$lib/LandingAbout.svelte';
 	import LandingBibliography from '$lib/LandingBibliography.svelte';
 	import { getLatestPublications } from '$lib/service/bibliographyService';
-	import { getPersonalSchema, wrapInJsonLd } from '$lib/service/jsonSchemaService';
+	import {
+		getPersonalSchema,
+		wrapInJsonLd,
+		generateProfessionalProfileSchema
+	} from '$lib/service/jsonSchemaService';
 	import LL from '../../i18n/i18n-svelte';
 
 	// Data from +page.ts
@@ -16,6 +20,7 @@
 	const bibliography = getLatestPublications(3);
 
 	const jsonScheme = wrapInJsonLd(getPersonalSchema());
+	const profileSchema = wrapInJsonLd(generateProfessionalProfileSchema());
 </script>
 
 <svelte:head>
@@ -27,6 +32,7 @@
 	<meta property="og:url" content="https://vojtechovska.com" />
 	<meta property="og:type" content="website" />
 	{@html jsonScheme}
+	{@html profileSchema}
 </svelte:head>
 
 <div class="mb-24 mt-24">

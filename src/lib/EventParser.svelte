@@ -153,29 +153,35 @@
 		navigator.clipboard.writeText(JSON.stringify(output, null, 2));
 	};
 
-	// ChatGPT Helper functions - now includes organizer
+	// ChatGPT Helper functions - now includes organizer and bidirectional translation
 	const generateGptPrompt = (): string => {
-		const eventTitle = currentEvent.title.en || '[No event title provided]';
-		const eventShortTitle = currentEvent.shortTitle.en || '[No short title provided]';
-		const eventDescription = currentEvent.description.en || '[No description provided]';
-		const eventLocation = currentEvent.location.en || '[No location provided]';
-		const eventOrganizer = currentEvent.organizer?.en || '[No organizer provided]';
+		const isEnglishPrimary = currentEvent.lang === 'en';
+		const fromLang = isEnglishPrimary ? 'English' : 'Czech';
+		const toLang = isEnglishPrimary ? 'Czech' : 'English';
+		const fromSuffix = isEnglishPrimary ? 'en' : 'cs';
+		const toSuffix = isEnglishPrimary ? 'cs' : 'en';
 
-		return `Please help me translate this event information from English to Czech:
+		const eventTitle = currentEvent.title[fromSuffix] || '[No event title provided]';
+		const eventShortTitle = currentEvent.shortTitle[fromSuffix] || '[No short title provided]';
+		const eventDescription = currentEvent.description[fromSuffix] || '[No description provided]';
+		const eventLocation = currentEvent.location[fromSuffix] || '[No location provided]';
+		const eventOrganizer = currentEvent.organizer?.[fromSuffix] || '[No organizer provided]';
 
-**Event Title (EN):** ${eventTitle}
-**Short Title (EN):** ${eventShortTitle}
-**Description (EN):** ${eventDescription}
-**Location (EN):** ${eventLocation}
-**Organizer (EN):** ${eventOrganizer}
+		return `Please help me translate this event information from ${fromLang} to ${toLang}:
+
+**Event Title (${fromSuffix.toUpperCase()}):** ${eventTitle}
+**Short Title (${fromSuffix.toUpperCase()}):** ${eventShortTitle}
+**Description (${fromSuffix.toUpperCase()}):** ${eventDescription}
+**Location (${fromSuffix.toUpperCase()}):** ${eventLocation}
+**Organizer (${fromSuffix.toUpperCase()}):** ${eventOrganizer}
 
 Please respond in this exact JSON format:
 {
-  "title_cs": "český překlad názvu události",
-  "shortTitle_cs": "český překlad zkráceného názvu",
-  "description_cs": "český překlad popisu",
-  "location_cs": "český překlad lokace",
-  "organizer_cs": "český překlad organizátora"
+  "title_${toSuffix}": "${isEnglishPrimary ? 'český překlad názvu události' : 'English translation of event title'}",
+  "shortTitle_${toSuffix}": "${isEnglishPrimary ? 'český překlad zkráceného názvu' : 'English translation of short title'}",
+  "description_${toSuffix}": "${isEnglishPrimary ? 'český překlad popisu' : 'English translation of description'}",
+  "location_${toSuffix}": "${isEnglishPrimary ? 'český překlad lokace' : 'English translation of location'}",
+  "organizer_${toSuffix}": "${isEnglishPrimary ? 'český překlad organizátora' : 'English translation of organizer'}"
 }`;
 	};
 
@@ -185,7 +191,7 @@ Please respond in this exact JSON format:
 		navigator.clipboard.writeText(prompt);
 	};
 
-	// Parse and apply ChatGPT response - now includes organizer
+	// Parse and apply ChatGPT response - now includes organizer and bidirectional support
 	const applyGptResponse = () => {
 		if (!gptResponse.trim()) {
 			gptParseError = 'Please paste the ChatGPT response';
@@ -195,17 +201,21 @@ Please respond in this exact JSON format:
 
 		try {
 			const parsed = JSON.parse(gptResponse.trim());
+			const isEnglishPrimary = currentEvent.lang === 'en';
+			const toSuffix = isEnglishPrimary ? 'cs' : 'en';
 
 			// Validate required fields
-			if (
-				!parsed.title_cs ||
-				!parsed.shortTitle_cs ||
-				!parsed.description_cs ||
-				!parsed.location_cs ||
-				!parsed.organizer_cs
-			) {
-				gptParseError =
-					'Missing required fields: title_cs, shortTitle_cs, description_cs, location_cs, organizer_cs';
+			const requiredFields = [
+				`title_${toSuffix}`,
+				`shortTitle_${toSuffix}`,
+				`description_${toSuffix}`,
+				`location_${toSuffix}`,
+				`organizer_${toSuffix}`
+			];
+
+			const missingFields = requiredFields.filter((field) => !parsed[field]);
+			if (missingFields.length > 0) {
+				gptParseError = `Missing required fields: ${missingFields.join(', ')}`;
 				gptParseSuccess = false;
 				return;
 			}
@@ -215,24 +225,24 @@ Please respond in this exact JSON format:
 				...currentEvent,
 				title: {
 					...currentEvent.title,
-					cs: parsed.title_cs
+					[toSuffix]: parsed[`title_${toSuffix}`]
 				},
 				shortTitle: {
 					...currentEvent.shortTitle,
-					cs: parsed.shortTitle_cs
+					[toSuffix]: parsed[`shortTitle_${toSuffix}`]
 				},
 				description: {
 					...currentEvent.description,
-					cs: parsed.description_cs
+					[toSuffix]: parsed[`description_${toSuffix}`]
 				},
 				location: {
 					...currentEvent.location,
-					cs: parsed.location_cs
+					[toSuffix]: parsed[`location_${toSuffix}`]
 				},
 				organizer: {
-					...currentEvent.organizer,
-					en: currentEvent.organizer?.en || '',
-					cs: parsed.organizer_cs
+					en:
+						toSuffix === 'en' ? parsed[`organizer_${toSuffix}`] : currentEvent.organizer?.en || '',
+					cs: toSuffix === 'cs' ? parsed[`organizer_${toSuffix}`] : currentEvent.organizer?.cs || ''
 				}
 			};
 
@@ -417,6 +427,14 @@ Please respond in this exact JSON format:
 		}
 	}
 
+	// Helper functions for language-aware field ordering
+	const getPrimaryLang = () => currentEvent.lang;
+	const getSecondaryLang = () => (currentEvent.lang === 'en' ? 'cs' : 'en');
+	const getPrimaryLangLabel = () => (currentEvent.lang === 'en' ? 'English' : 'Czech');
+	const getSecondaryLangLabel = () => (currentEvent.lang === 'en' ? 'Czech' : 'English');
+	const getPrimaryLangCode = () => (currentEvent.lang === 'en' ? 'EN' : 'CS');
+	const getSecondaryLangCode = () => (currentEvent.lang === 'en' ? 'CS' : 'EN');
+
 	// Auto-match contributions with bibliography entries
 	const autoMatchWithBibliography = () => {
 		const bibliographyWithSlugs = getLatestPublications();
@@ -520,6 +538,23 @@ Please respond in this exact JSON format:
 				<TitleSectionSub>2. Event Details</TitleSectionSub>
 
 				<div class="space-y-4 mt-4">
+					<!-- Language Selector -->
+					<div>
+						<label class="block text-sm font-medium text-neutral-400 mb-2">Primary Language</label>
+						<select
+							class="w-full p-3 border border-primary-dark/20 rounded-md text-neutral-100 bg-transparent focus:border-primary-dark/40 focus:outline-none"
+							bind:value={currentEvent.lang}
+						>
+							<option value="en">English (International Event)</option>
+							<option value="cs">Czech (Event in Czechia)</option>
+						</select>
+						<p class="text-xs text-neutral-500 mt-1">
+							Choose the primary language based on where the event takes place. This affects the
+							ChatGPT translation direction.
+						</p>
+					</div>
+
+					<!-- Event Title - Always EN first, CS second -->
 					<div>
 						<label class="block text-sm font-medium text-neutral-400 mb-2">Event Title (EN)</label>
 						<input
@@ -536,6 +571,7 @@ Please respond in this exact JSON format:
 						/>
 					</div>
 
+					<!-- Short Title - Always EN first, CS second -->
 					<div>
 						<label class="block text-sm font-medium text-neutral-400 mb-2">Short Title (EN)</label>
 						<input
@@ -571,6 +607,7 @@ Please respond in this exact JSON format:
 						</div>
 					</div>
 
+					<!-- Location - Always EN first, CS second -->
 					<div>
 						<label class="block text-sm font-medium text-neutral-400 mb-2">Location (EN)</label>
 						<input
@@ -589,6 +626,7 @@ Please respond in this exact JSON format:
 						/>
 					</div>
 
+					<!-- Description - Always EN first, CS second -->
 					<div>
 						<label class="block text-sm font-medium text-neutral-400 mb-2">Description (EN)</label>
 						<textarea
@@ -605,11 +643,17 @@ Please respond in this exact JSON format:
 						/>
 					</div>
 
+					<!-- Organizer - Always EN first, CS second -->
 					<div>
 						<label class="block text-sm font-medium text-neutral-400 mb-2">Organizer (EN)</label>
 						<input
 							class="w-full p-3 border border-primary-dark/20 rounded-md text-neutral-100 bg-transparent placeholder-neutral-400 focus:border-primary-dark/40 focus:outline-none"
-							bind:value={currentEvent.organizer.en}
+							value={currentEvent.organizer?.en || ''}
+							on:input={(e) => {
+								if (!currentEvent.organizer) currentEvent.organizer = { en: '', cs: '' };
+								currentEvent.organizer.en = getInputValue(e);
+								currentEvent = currentEvent; // Force reactivity
+							}}
 							placeholder="Organization Name"
 						/>
 					</div>
@@ -618,7 +662,12 @@ Please respond in this exact JSON format:
 						<label class="block text-sm font-medium text-neutral-400 mb-2">Organizer (CS)</label>
 						<input
 							class="w-full p-3 border border-primary-dark/20 rounded-md text-neutral-100 bg-transparent placeholder-neutral-400 focus:border-primary-dark/40 focus:outline-none"
-							bind:value={currentEvent.organizer.cs}
+							value={currentEvent.organizer?.cs || ''}
+							on:input={(e) => {
+								if (!currentEvent.organizer) currentEvent.organizer = { en: '', cs: '' };
+								currentEvent.organizer.cs = getInputValue(e);
+								currentEvent = currentEvent; // Force reactivity
+							}}
 							placeholder="Název organizace"
 						/>
 					</div>
@@ -828,8 +877,8 @@ Please respond in this exact JSON format:
 		<UnderlyingCard variant="light">
 			<TitleSectionSub>4. ChatGPT Translation Helper</TitleSectionSub>
 			<p class="text-sm text-neutral-400 mt-4 mb-4">
-				Copy this prompt to ChatGPT to automatically generate Czech translations for your event
-				details:
+				Copy this prompt to ChatGPT to automatically generate {getSecondaryLangLabel()} translations
+				for your event details:
 			</p>
 			<pre
 				class="p-4 rounded-md overflow-x-auto text-xs text-neutral-100 border border-primary-dark/20 bg-black/20 font-mono whitespace-pre-wrap">{gptPrompt}</pre>
@@ -847,13 +896,21 @@ Please respond in this exact JSON format:
 				<textarea
 					id="gpt-response"
 					class="w-full h-32 p-3 border border-primary-dark/20 rounded-md font-mono text-sm text-neutral-100 bg-transparent placeholder-neutral-400 focus:border-primary-dark/40 focus:outline-none resize-none"
-					placeholder="&#123;
-  &quot;title_cs&quot;: &quot;český název události&quot;,
-  &quot;shortTitle_cs&quot;: &quot;zkrácený název&quot;,
-  &quot;description_cs&quot;: &quot;český popis&quot;,
-  &quot;location_cs&quot;: &quot;česká lokace&quot;,
-  &quot;organizer_cs&quot;: &quot;český překlad organizátora&quot;
-&#125;"
+					placeholder={currentEvent.lang === 'en'
+						? `{
+  "title_cs": "český název události",
+  "shortTitle_cs": "zkrácený název",
+  "description_cs": "český popis",
+  "location_cs": "česká lokace",
+  "organizer_cs": "český překlad organizátora"
+}`
+						: `{
+  "title_en": "English event title",
+  "shortTitle_en": "Short title",
+  "description_en": "English description",
+  "location_en": "English location",
+  "organizer_en": "English organizer name"
+}`}
 					bind:value={gptResponse}
 				/>
 
