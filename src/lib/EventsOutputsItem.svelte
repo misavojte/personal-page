@@ -49,7 +49,7 @@
 
 				<!-- Citation -->
 				<div class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
-					{contribution.apa}
+					{contribution.apa($locale)}
 				</div>
 
 				<!-- Action button -->
@@ -89,7 +89,7 @@
 			</h3>
 
 			<div class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
-				{contribution.apa}
+				{contribution.apa($locale)}
 			</div>
 
 			<div class="flex flex-wrap gap-2 mb-4">

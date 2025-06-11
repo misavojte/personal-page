@@ -86,17 +86,17 @@ export class EventContribution {
 			.join(', ');
 	}
 
-	get apa(): string {
+	apa(currentLang: 'en' | 'cs' = 'en'): string {
 		// Start with author formatting
-		let citation = `${this.formatAuthors()} (${this.formatDate(this.date)}). `;
+		let citation = `${this.formatAuthors()} (${this.formatDate(this.date, currentLang)}). `;
 
-		// Use the original title based on the selected language
-		const originalTitle = this.title[this.lang];
+		// Use the title based on the current page language
+		const originalTitle = this.title[currentLang];
 		const title = originalTitle.endsWith('.') ? originalTitle : `${originalTitle}.`;
 		citation += `${title} `;
 
-		// Add event details using current language
-		const eventDetails = `${this.eventTitle[this.lang]}, ${this.eventlocation[this.lang]}, ${this.formatDateRange(this.eventdateFrom, this.eventdateTo)}. `;
+		// Add event details using current page language
+		const eventDetails = `${this.eventTitle[currentLang]}, ${this.eventlocation[currentLang]}, ${this.formatDateRange(this.eventdateFrom, this.eventdateTo, currentLang)}. `;
 		citation += eventDetails;
 
 		// Add DOI if available, otherwise ISSN if available
@@ -110,17 +110,17 @@ export class EventContribution {
 	}
 
 	// Helper function to format a single date in APA format (e.g., "April 5, 2023")
-	private formatDate(dateString: string): string {
+	private formatDate(dateString: string, lang: 'en' | 'cs' = 'en'): string {
 		const date = new Date(dateString);
 		const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
-		return date.toLocaleDateString(this.lang === 'en' ? 'en-US' : 'cs-CZ', options);
+		return date.toLocaleDateString(lang === 'en' ? 'en-US' : 'cs-CZ', options);
 	}
 
 	// Helper function to format a date range in APA format (e.g., "August 25-29, 2024")
-	private formatDateRange(dateFrom: string, dateTo: string): string {
+	private formatDateRange(dateFrom: string, dateTo: string, lang: 'en' | 'cs' = 'en'): string {
 		const startDate = new Date(dateFrom);
 		const endDate = new Date(dateTo);
-		const lang = this.lang === 'en' ? 'en-US' : 'cs-CZ';
+		const locale = lang === 'en' ? 'en-US' : 'cs-CZ';
 
 		const optionsMonthDay: Intl.DateTimeFormatOptions = { month: 'long', day: 'numeric' };
 		const optionsFull: Intl.DateTimeFormatOptions = {
@@ -131,13 +131,13 @@ export class EventContribution {
 
 		if (startDate.getFullYear() === endDate.getFullYear()) {
 			// If the year is the same, only show it once
-			const start = startDate.toLocaleDateString(lang, optionsMonthDay);
-			const end = endDate.toLocaleDateString(lang, optionsMonthDay);
+			const start = startDate.toLocaleDateString(locale, optionsMonthDay);
+			const end = endDate.toLocaleDateString(locale, optionsMonthDay);
 			return `${start}-${end}, ${startDate.getFullYear()}`;
 		} else {
 			// If the years are different, show both full dates
-			const start = startDate.toLocaleDateString(lang, optionsFull);
-			const end = endDate.toLocaleDateString(lang, optionsFull);
+			const start = startDate.toLocaleDateString(locale, optionsFull);
+			const end = endDate.toLocaleDateString(locale, optionsFull);
 			return `${start} - ${end}`;
 		}
 	}
