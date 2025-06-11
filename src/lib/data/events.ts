@@ -95,8 +95,8 @@ export class EventContribution {
 		const title = originalTitle.endsWith('.') ? originalTitle : `${originalTitle}.`;
 		citation += `${title} `;
 
-		// Add event details
-		const eventDetails = `${this.eventTitle.en}, ${this.eventlocation.en}, ${this.formatDateRange(this.eventdateFrom, this.eventdateTo)}. `;
+		// Add event details using current language
+		const eventDetails = `${this.eventTitle[this.lang]}, ${this.eventlocation[this.lang]}, ${this.formatDateRange(this.eventdateFrom, this.eventdateTo)}. `;
 		citation += eventDetails;
 
 		// Add DOI if available, otherwise ISSN if available
@@ -120,8 +120,7 @@ export class EventContribution {
 	private formatDateRange(dateFrom: string, dateTo: string): string {
 		const startDate = new Date(dateFrom);
 		const endDate = new Date(dateTo);
-		//const lang = this.lang === 'en' ? 'en-US' : 'cs-CZ';
-		const lang = 'en-US';
+		const lang = this.lang === 'en' ? 'en-US' : 'cs-CZ';
 
 		const optionsMonthDay: Intl.DateTimeFormatOptions = { month: 'long', day: 'numeric' };
 		const optionsFull: Intl.DateTimeFormatOptions = {
@@ -138,7 +137,7 @@ export class EventContribution {
 		} else {
 			// If the years are different, show both full dates
 			const start = startDate.toLocaleDateString(lang, optionsFull);
-			const end = endDate.toLocaleDateString('en-US', optionsFull);
+			const end = endDate.toLocaleDateString(lang, optionsFull);
 			return `${start} - ${end}`;
 		}
 	}
@@ -174,7 +173,7 @@ export class EventDetail {
 }
 
 export const events: Record<string, EventContributionData> = {
-	c20251: {
+	c20252: {
 		title: {
 			en: 'The 2025 ACM Symposium on Eye Tracking Research & Applications ',
 			cs: 'Sympozium ACM o výzkumu a aplikacích sledování očí 2025'
@@ -229,6 +228,133 @@ export const events: Record<string, EventContributionData> = {
 				date: '2025-05-26',
 				linkToPublication: 'mapping-democracy--an-eye-tracking-analysis-of-election-maps-2025',
 				doi: '10.1145/3715669.3725865'
+			}
+		]
+	},
+	c20251: {
+		title: {
+			en: 'Cognitive School 2025',
+			cs: 'Kognitivní škola 2025'
+		},
+		shortTitle: {
+			en: 'Cognitive School 2025',
+			cs: 'Kognitivní škola 2025'
+		},
+		description: {
+			en: 'The fifteenth edition of the Cognitive School was a four-day seminar organized by the Department of Cognitive Psychology of the Institute of Psychology of the Czech Academy of Sciences. It provided space for meetings and discussions between experts in cognitive science and students from related fields. The Cognitive School is held annually at the turn of January and February. It offers expert lectures, student presentations, and opportunities for informal discussions. Over the years, it has become an established educational and discussion platform for young people interested in the study of mind, brain, and behavior.',
+			cs: 'Patnáctý ročník kognitivní školy byl čtyřdenním seminářem pořádaným Oddělením kognitivní psychologie Psychologického ústavu Akademie věd České republiky. Nabídla prostor pro setkávání a diskuze mezi odborníky na kognitivní vědy a studenty příbuzných oborů. Kognitivní škola se každoročně koná na přelomu ledna a února. Nabízí přednášky odborníků, studentské příspěvky i prostor pro neformální diskuze. Za dobu svého trvání se stala zavedenou vzdělávací a diskusní platformou pro mladé zájemce o výzkum mysli, mozku a chování.'
+		},
+		dateFrom: '2025-01-23',
+		dateTo: '2025-01-26',
+		location: {
+			en: 'Malá Skála, Czechia',
+			cs: 'Malá Skála, Česko'
+		},
+		organizer: {
+			en: 'Department of Cognitive Psychology, Institute of Psychology, Czech Academy of Sciences',
+			cs: 'Oddělení kognitivní psychologie Psychologického ústavu AV ČR'
+		},
+		lang: 'cs',
+		type: 'conference',
+		contributions: [
+			{
+				title: {
+					en: 'Presentation and Analysis of Complex Eye-Tracking Experiments in the Develex Application',
+					cs: 'Prezentace a analýza komplexních eye-trackingových experimentů v aplikaci Develex'
+				},
+				authors: ['Jiří Čeněk', 'Michaela Vojtechovska', 'Čeněk Šašinka'],
+				contributionType: 'presentation',
+				role: 'coauthor',
+				date: '2025-01-25',
+				linkToPublication: '',
+				doi: ''
+			}
+		]
+	},
+	c20242: {
+		title: {
+			en: 'European Cartographic Conference – EuroCarto 2024',
+			cs: 'Evropská kartografická konference – EuroCarto 2024'
+		},
+		shortTitle: {
+			en: 'EuroCarto 2024',
+			cs: 'EuroCarto 2024'
+		},
+		description: {
+			en: 'The European Cartographic Conference – EuroCarto 2024 was held in Vienna, Austria from 9 to 11 September 2024 (3 days) at TU Wien. It convened 322 participants from 48 countries for 187 oral and 34 poster presentations across topics including atlas cartography, geovisualization, inclusive and AI‐driven mapping. As the ICA‑endorsed regional conference, it continues a tradition since 2015 of shaping GIScience and cartographic innovation.',
+			cs: 'Evropská kartografická konference – EuroCarto 2024 se konala ve Vídni v Rakousku ve dnech 9.–11. září 2024 (3 dny) na TU Wien. Zúčastnilo se jí 322 účastníků ze 48 zemí, kteří prezentovali 187 ústních a 34 posterových příspěvků na témata jako atlasová kartografie, geovizualizace, inkluzivní mapování a mapování podporované umělou inteligencí. Jako regionální konference pod záštitou ICA navazuje na tradici započatou v roce 2015 a spoluvytváří směřování geoinformatiky a kartografických inovací.'
+		},
+		dateFrom: '2024-09-09',
+		dateTo: '2024-09-11',
+		location: {
+			en: 'Vienna, Austria',
+			cs: 'Vídeň, Rakousko'
+		},
+		organizer: {
+			en: 'International Cartographic Association (ICA) and regional cartographic societies',
+			cs: 'Mezinárodní kartografická asociace (ICA) a regionální kartografické společnosti'
+		},
+		lang: 'en',
+		type: 'conference',
+		contributions: [
+			{
+				title: {
+					en: 'Exploring Methods for Revealing the Cognitive Structures of Map Information Extraction',
+					cs: 'Zkoumání metod pro odhalení kognitivních struktur při získávání informací z map'
+				},
+				authors: [
+					'Marketa Beitlova',
+					'Georg Gartner',
+					'Tomas Vanicek',
+					'Michaela Vojtechovska',
+					'Zdenek Joukl',
+					'Stanislav Popelka'
+				],
+				contributionType: 'presentation',
+				role: 'coauthor',
+				date: '2024-09-09',
+				linkToPublication: '',
+				doi: ''
+			}
+		]
+	},
+	c2024: {
+		title: {
+			en: 'Annual Conference of the Czech Geographical Society 2024',
+			cs: 'Výroční konference České geografické společnosti 2024'
+		},
+		shortTitle: {
+			en: 'CGS Conference 2024',
+			cs: 'Konference ČGS 2024'
+		},
+		description: {
+			en: 'The Annual Conference of the Czech Geographical Society was the most important gathering of geography experts in the Czech Republic in 2024. It took place in Ústí nad Labem and carried the subtitle Geography for Just Transitions. The conference also marked the 130th anniversary of the founding of the society’s predecessor and demonstrated that geography is not only a science about landscapes, but also about fair solutions for people and places. The event was not limited to academics, as teachers and professionals from practice also took part, shaping the development of our cities and regions.',
+			cs: 'Výroční konference České geografické společnosti byla nejvýznamnějším setkáním odborníků v oblasti geografie v České republice v roce 2024. Uskutečnila se v Ústí nad Labem a nesla podtitul Geografie pro spravedlivé transformace. Konference zároveň připomněla 130 let od vzniku předchůdce dnešní společnosti a ukázala, že geografie není jen vědou o krajině, ale i o spravedlivých řešeních pro lidi a místa. Akce nebyla určena jen akademikům, zapojili se i učitelé a odborníci z praxe, kteří ovlivňují podobu našich měst a regionů.'
+		},
+		dateFrom: '2024-09-02',
+		dateTo: '2024-09-05',
+		location: {
+			en: 'Ústí nad Labem, Czechia',
+			cs: 'Ústí nad Labem, Česko'
+		},
+		organizer: {
+			en: 'Czech Geographical Society',
+			cs: 'Česká geografická společnost'
+		},
+		lang: 'cs',
+		type: 'conference',
+		contributions: [
+			{
+				title: {
+					en: 'Optimization of Geographical Education through Eye-Tracking Interactions',
+					cs: 'Optimalizace geografického vzdělávání eye-tracking interakcemi'
+				},
+				authors: ['Michaela Vojtechovska', 'Stanislav Popelka'],
+				contributionType: 'presentation',
+				role: 'presenter',
+				date: '2024-09-05',
+				linkToPublication: '',
+				doi: ''
 			}
 		]
 	},

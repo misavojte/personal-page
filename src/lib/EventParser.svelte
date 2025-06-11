@@ -84,6 +84,12 @@
 	let gptParseSuccess = false;
 	let gptPrompt = '';
 
+	// ChatGPT Description Generator variables
+	let gptDescriptionResponse = '';
+	let gptDescriptionParseError = '';
+	let gptDescriptionParseSuccess = false;
+	let gptDescriptionPrompt = '';
+
 	function createEmptyEvent(): EventContributionData {
 		return {
 			title: { en: '', cs: '' },
@@ -191,6 +197,103 @@ Please respond in this exact JSON format:
 		navigator.clipboard.writeText(prompt);
 	};
 
+	// Generate GPT description prompt
+	const generateGptDescriptionPrompt = (): string => {
+		const eventTitle =
+			currentEvent.title.en || currentEvent.title.cs || '[Event title not provided]';
+		const eventLocation =
+			currentEvent.location.en || currentEvent.location.cs || '[Location not provided]';
+		const dateFrom = currentEvent.dateFrom || '[Start date not provided]';
+		const dateTo = currentEvent.dateTo || '[End date not provided]';
+
+		// Calculate duration in days
+		let durationText = '[Duration not calculated]';
+		if (currentEvent.dateFrom && currentEvent.dateTo) {
+			const startDate = new Date(currentEvent.dateFrom);
+			const endDate = new Date(currentEvent.dateTo);
+			const diffTime = Math.abs(endDate.getTime() - startDate.getTime());
+			const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; // +1 to include both start and end days
+			durationText = `${diffDays} days`;
+		}
+
+		return `Write a narrative description (max. 500 characters) of a scientific conference. 
+
+RESEARCH FIRST: Please search for the current website of this event and ideally previous years' websites to get accurate information about the conference's focus, significance, and context.
+
+Create a flowing narrative that includes:
+– full event name: "${eventTitle}"
+– location: ${eventLocation}
+– exact dates: ${dateFrom} to ${dateTo}
+– duration: ${durationText}
+– core scientific focus (research the actual conference topics/themes)
+– why it is significant in its field (based on conference history, reputation, attendees)
+
+Style: Write as a cohesive narrative paragraph, not bullet points. Tone: formal, informative, academic.
+
+Please respond in this exact JSON format:
+{
+  "description_en": "English narrative description (max 500 characters)",
+  "description_cs": "Czech narrative description (max 500 characters)"
+}`;
+	};
+
+	// Copy ChatGPT description prompt
+	const copyGptDescriptionPrompt = () => {
+		const prompt = generateGptDescriptionPrompt();
+		navigator.clipboard.writeText(prompt);
+	};
+
+	// Parse and apply ChatGPT description response
+	const applyGptDescriptionResponse = () => {
+		if (!gptDescriptionResponse.trim()) {
+			gptDescriptionParseError = 'Please paste the ChatGPT response';
+			gptDescriptionParseSuccess = false;
+			return;
+		}
+
+		try {
+			const parsed = JSON.parse(gptDescriptionResponse.trim());
+
+			// Validate required fields
+			const requiredFields = ['description_en', 'description_cs'];
+			const missingFields = requiredFields.filter((field) => !parsed[field]);
+
+			if (missingFields.length > 0) {
+				gptDescriptionParseError = `Missing required fields: ${missingFields.join(', ')}`;
+				gptDescriptionParseSuccess = false;
+				return;
+			}
+
+			// Validate character limits
+			if (parsed.description_en.length > 500) {
+				gptDescriptionParseError = 'English description exceeds 500 characters';
+				gptDescriptionParseSuccess = false;
+				return;
+			}
+
+			if (parsed.description_cs.length > 500) {
+				gptDescriptionParseError = 'Czech description exceeds 500 characters';
+				gptDescriptionParseSuccess = false;
+				return;
+			}
+
+			// Apply the descriptions
+			currentEvent = {
+				...currentEvent,
+				description: {
+					en: parsed.description_en,
+					cs: parsed.description_cs
+				}
+			};
+
+			gptDescriptionParseError = '';
+			gptDescriptionParseSuccess = true;
+		} catch (error) {
+			gptDescriptionParseError = 'Invalid JSON format';
+			gptDescriptionParseSuccess = false;
+		}
+	};
+
 	// Parse and apply ChatGPT response - now includes organizer and bidirectional support
 	const applyGptResponse = () => {
 		if (!gptResponse.trim()) {
@@ -260,6 +363,14 @@ Please respond in this exact JSON format:
 	} else {
 		gptParseError = '';
 		gptParseSuccess = false;
+	}
+
+	// Watch for changes in GPT description response and auto-apply if valid
+	$: if (gptDescriptionResponse.trim()) {
+		applyGptDescriptionResponse();
+	} else {
+		gptDescriptionParseError = '';
+		gptDescriptionParseSuccess = false;
 	}
 
 	// Add manual contribution
@@ -418,6 +529,13 @@ Please respond in this exact JSON format:
 		// Explicitly reference currentEvent to trigger reactivity
 		currentEvent;
 		gptPrompt = generateGptPrompt();
+	}
+
+	// Reactive ChatGPT description prompt that updates when event details change
+	$: {
+		// Explicitly reference currentEvent to trigger reactivity
+		currentEvent;
+		gptDescriptionPrompt = generateGptDescriptionPrompt();
 	}
 
 	// Ensure organizer is always initialized
@@ -875,7 +993,71 @@ Please respond in this exact JSON format:
 
 	<Section>
 		<UnderlyingCard variant="light">
-			<TitleSectionSub>4. ChatGPT Translation Helper</TitleSectionSub>
+			<TitleSectionSub>4. ChatGPT Description Generator</TitleSectionSub>
+			<p class="text-sm text-neutral-400 mt-4 mb-4">
+				Use ChatGPT to generate concise, professional descriptions for your event in both English
+				and Czech:
+			</p>
+			<pre
+				class="p-4 rounded-md overflow-x-auto text-xs text-neutral-100 border border-primary-dark/20 bg-black/20 font-mono whitespace-pre-wrap">{gptDescriptionPrompt}</pre>
+			<button
+				class="mt-4 px-6 py-3 bg-primary-dark text-white rounded-md hover:bg-primary-dark/80 transition-all duration-200 hover:scale-105 inline-flex items-center justify-center text-sm font-semibold"
+				on:click={copyGptDescriptionPrompt}
+			>
+				Copy Description Generation Prompt
+			</button>
+
+			<div class="mt-6 pt-6 border-t border-primary-dark/20">
+				<label
+					class="block text-sm font-medium text-neutral-400 mb-2"
+					for="gpt-description-response"
+				>
+					Paste ChatGPT Response (JSON):
+				</label>
+				<textarea
+					id="gpt-description-response"
+					class="w-full h-32 p-3 border border-primary-dark/20 rounded-md font-mono text-sm text-neutral-100 bg-transparent placeholder-neutral-400 focus:border-primary-dark/40 focus:outline-none resize-none"
+					placeholder={`{
+  "description_en": "International conference on... (max 500 chars)",
+  "description_cs": "Mezinárodní konference o... (max 500 znaků)"
+}`}
+					bind:value={gptDescriptionResponse}
+				/>
+
+				<!-- GPT Description Response status indicator -->
+				{#if gptDescriptionResponse.trim()}
+					{#if gptDescriptionParseError}
+						<div class="mt-2 text-sm text-red-400 flex items-center gap-2">
+							<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+								<path
+									fill-rule="evenodd"
+									d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+									clip-rule="evenodd"
+								/>
+							</svg>
+							{gptDescriptionParseError}
+						</div>
+					{:else if gptDescriptionParseSuccess}
+						<div class="mt-2 text-sm text-green-400 flex items-center gap-2">
+							<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+								<path
+									fill-rule="evenodd"
+									d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+									clip-rule="evenodd"
+								/>
+							</svg>
+							Descriptions applied successfully! ({currentEvent.description.en.length}/500 EN, {currentEvent
+								.description.cs.length}/500 CS chars)
+						</div>
+					{/if}
+				{/if}
+			</div>
+		</UnderlyingCard>
+	</Section>
+
+	<Section>
+		<UnderlyingCard variant="light">
+			<TitleSectionSub>5. ChatGPT Translation Helper</TitleSectionSub>
 			<p class="text-sm text-neutral-400 mt-4 mb-4">
 				Copy this prompt to ChatGPT to automatically generate {getSecondaryLangLabel()} translations
 				for your event details:
@@ -946,7 +1128,7 @@ Please respond in this exact JSON format:
 
 	<Section borderBottom={false}>
 		<UnderlyingCard variant="light">
-			<TitleSectionSub>5. Generated Event JSON</TitleSectionSub>
+			<TitleSectionSub>6. Generated Event JSON</TitleSectionSub>
 			<pre
 				class="p-4 rounded-md overflow-x-auto text-xs text-neutral-100 border border-primary-dark/20 bg-black/20 mt-4 font-mono">{formattedJson}</pre>
 
