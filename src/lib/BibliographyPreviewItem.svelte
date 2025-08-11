@@ -8,10 +8,10 @@
 	export let item: BibliographyItemParsed;
 
 	// Get publication year for display
-	$: year = item.year || new Date().getFullYear().toString();
+	$: year = (item.year ?? new Date().getFullYear()).toString();
 
 	// Item URL for navigation
-	$: itemUrl = $LL.LINK(`/bibliography/${item.slug}`);
+	$: itemUrl = $LL.LINK(`/bibliography/${item.slug}/`);
 </script>
 
 <a href={itemUrl} class="block no-underline group">

@@ -1,22 +1,17 @@
 <script lang="ts">
 	import Events from '$lib/Events.svelte';
 	import LL from '../../../i18n/i18n-svelte';
+	import { generateCollectionPageSchema, wrapInJsonLd } from '$lib/service/jsonSchemaService';
 
-	// Data from +page.ts
-	export let data: {
-		metadata: {
-			title: string;
-			description: string;
-		};
-	};
+	const collectionSchema = wrapInJsonLd(
+		generateCollectionPageSchema({
+			name: $LL.events.title(),
+			description: $LL.events.description(),
+			url: 'https://vojtechovska.com/conferences/'
+		})
+	);
 </script>
 
-<svelte:head>
-	<title>{data.metadata.title + ' | ' + $LL.hero.title()}</title>
-	<meta name="description" content={data.metadata.description} />
-	<meta property="og:image" content="/michaela_vojtechovska.jpg" />
-	<meta property="og:url" content="https://vojtechovska.com/conferences" />
-	<meta property="og:type" content="website" />
-</svelte:head>
+{@html collectionSchema}
 
 <Events />

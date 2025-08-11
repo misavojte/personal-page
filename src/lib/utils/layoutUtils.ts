@@ -35,8 +35,11 @@ export function createNavItemMap(navItems: { href: string; name: string }[]): Ma
 	navItems.forEach((item) => {
 		const pathStr = String(item.href);
 		const cleanPath = extractPathWithoutLocale(pathStr);
-		if (cleanPath) {
-			map.set(cleanPath, item.name);
+		// Normalize: strip trailing slash so it matches breadcrumb builder's currentPath
+		const normalizedPath =
+			cleanPath.endsWith('/') && cleanPath !== '/' ? cleanPath.slice(0, -1) : cleanPath;
+		if (normalizedPath) {
+			map.set(normalizedPath, item.name);
 		}
 	});
 	return map;

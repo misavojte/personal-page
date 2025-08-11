@@ -14,7 +14,8 @@
 	import {
 		generateBreadcrumbJsonLd,
 		wrapInJsonLd,
-		generateWebsiteSchema
+		generateWebsiteSchema,
+		generateProfessionalProfileSchema
 	} from '$lib/service/jsonSchemaService';
 
 	import '../app.css';
@@ -22,10 +23,10 @@
 	// Navigation items
 	$: navItems = [
 		{ href: $LL.LINK('/'), name: $LL.home() },
-		{ href: $LL.LINK('/contact'), name: $LL.contact.title() },
-		{ href: $LL.LINK('/bibliography'), name: $LL.bibliography.title() },
-		{ href: $LL.LINK('/research-grants'), name: $LL.researchProjects.title() },
-		{ href: $LL.LINK('/conferences'), name: $LL.events.title() }
+		{ href: $LL.LINK('/contact/'), name: $LL.contact.title() },
+		{ href: $LL.LINK('/bibliography/'), name: $LL.bibliography.title() },
+		{ href: $LL.LINK('/research-grants/'), name: $LL.researchProjects.title() },
+		{ href: $LL.LINK('/conferences/'), name: $LL.events.title() }
 	];
 
 	// Page state (simplified using server data)
@@ -38,6 +39,29 @@
 	$: canonical = metadata?.canonical || `${domain}${$page.url.pathname}`;
 	$: description = metadata?.description || '';
 	$: breadcrumbItems = generateBreadcrumbs($page.url.pathname, metadata, $page.error, navItems);
+	// Hreflang alternates
+	$: processedPath = extractPathWithoutLocale($page.url.pathname);
+	$: segments = processedPath.split('/').filter(Boolean);
+	$: isEventDetail = segments[0] === 'conferences' && segments.length >= 2;
+	$: isBibliographyDetail = segments[0] === 'bibliography' && segments.length >= 2;
+	$: ogType = isEventDetail ? 'event' : isBibliographyDetail ? 'article' : 'website';
+	$: enPath = processedPath || '/';
+	$: enHref = `${domain.replace(/\/$/, '')}${enPath.endsWith('/') ? enPath : enPath + '/'}`;
+	$: csPath = `/cs${processedPath || '/'}`;
+	$: csHref = `${domain.replace(/\/$/, '')}${csPath.endsWith('/') ? csPath : csPath + '/'}`;
+	// Open Graph locale
+	$: currentLocale = $page.data.locale;
+	$: ogLocale = currentLocale === 'cs' ? 'cs_CZ' : 'en_US';
+
+	// Effective description fallback for detail pages when missing
+	$: detailFallbackDescription = isEventDetail
+		? $page.data?.event?.description?.[currentLocale] || ''
+		: isBibliographyDetail
+			? $page.data?.publication?.abstract?.[currentLocale] ||
+				$page.data?.publication?.description?.[currentLocale] ||
+				''
+			: '';
+	$: effectiveDescription = description || detailFallbackDescription;
 
 	// SEO structured data for breadcrumbs
 	$: breadcrumbJsonLd = shouldGenerateBreadcrumbSchema(breadcrumbItems, isLandingPage, hasError)
@@ -46,6 +70,10 @@
 
 	// Website schema for all pages
 	$: websiteSchema = wrapInJsonLd(generateWebsiteSchema());
+	// Professional profile schema only on landing page
+	$: professionalProfileSchema = isLandingPage
+		? wrapInJsonLd(generateProfessionalProfileSchema())
+		: '';
 
 	// Development warnings removed to keep dev and prod consistent
 
@@ -113,7 +141,7 @@
 
 			const item: BreadcrumbItem = isLastSegment
 				? { label }
-				: { label, href: $LL.LINK(currentPath) };
+				: { label, href: $LL.LINK(`${currentPath}/`) };
 
 			items.push(item);
 		}
@@ -125,16 +153,49 @@
 <svelte:head>
 	<title>{pageTitle ? `${pageTitle} | ${$LL.branding.title()}` : $LL.branding.title()}</title>
 	<link rel="canonical" href={canonical} />
-	{#if description}
-		<meta name="description" content={description} />
+	{#if effectiveDescription}
+		<meta name="description" content={effectiveDescription} />
 	{/if}
+	<!-- Basic Open Graph tags centralized -->
+	<meta
+		property="og:title"
+		content={pageTitle ? `${pageTitle} | ${$LL.branding.title()}` : $LL.branding.title()}
+	/>
+	{#if effectiveDescription}
+		<meta property="og:description" content={effectiveDescription} />
+	{/if}
+	<meta property="og:type" content={ogType} />
+	<meta property="og:image" content="/michaela_vojtechovska.jpg" />
+	<meta property="og:url" content={canonical} />
+	<meta property="og:site_name" content={$LL.branding.title()} />
+	<meta property="og:locale" content={ogLocale} />
+	<meta property="og:locale:alternate" content="en_US" />
+	<meta property="og:locale:alternate" content="cs_CZ" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta
+		name="twitter:title"
+		content={pageTitle ? `${pageTitle} | ${$LL.branding.title()}` : $LL.branding.title()}
+	/>
+	{#if effectiveDescription}
+		<meta name="twitter:description" content={effectiveDescription} />
+	{/if}
+	<meta name="twitter:image" content="/michaela_vojtechovska.jpg" />
 	{#if hasError}
 		<meta name="robots" content="noindex,nofollow" />
+	{/if}
+	{#if !hasError}
+		<meta name="robots" content="index,follow" />
 	{/if}
 	{#if breadcrumbJsonLd}
 		{@html breadcrumbJsonLd}
 	{/if}
 	{@html websiteSchema}
+	{#if professionalProfileSchema}
+		{@html professionalProfileSchema}
+	{/if}
+	<link rel="alternate" hreflang="en" href={enHref} />
+	<link rel="alternate" hreflang="cs" href={csHref} />
+	<link rel="alternate" hreflang="x-default" href={enHref} />
 </svelte:head>
 
 <div class="flex h-full flex-col min-h-screen">

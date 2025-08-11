@@ -2,6 +2,7 @@
 	import type { EventDetail } from '$lib/data/events';
 	import EventsItem from '$lib/EventsItem.svelte';
 	import LL from '../../../../i18n/i18n-svelte';
+	import { generateEventSchema, wrapInJsonLd } from '$lib/service/jsonSchemaService';
 
 	export let data: {
 		event: EventDetail;
@@ -11,25 +12,19 @@
 		};
 	};
 
-	/* 	$: jsonScheme = wrapInJsonLd(
-		generateJsonSchemaArticle(
-			data.publication.title.en,
-			data.publication.description.en,
-			data.publication.doi,
-			data.publication.lang,
-			data.publication.year,
-			data.publication.journal,
-			data.publication.authors,
-			data.publication.abstract.en,
-			data.publication.researchGate
-		)
-	); */
+	$: eventSchema = wrapInJsonLd(
+		generateEventSchema({
+			title: data.event.title,
+			description: data.event.description,
+			dateFrom: data.event.dateFrom,
+			dateTo: data.event.dateTo,
+			location: data.event.location,
+			lang: data.event.lang,
+			slug: data.event.slug
+		})
+	);
 </script>
 
-<svelte:head>
-	<title>{data.metadata.title + ' | ' + $LL.hero.title()}</title>
-	<meta name="description" content={data.metadata.description} />
-	<!-- {@html jsonScheme} -->
-</svelte:head>
+{@html eventSchema}
 
 <EventsItem eventItem={data.event} />

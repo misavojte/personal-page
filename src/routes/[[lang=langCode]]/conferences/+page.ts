@@ -4,7 +4,7 @@ import type { PageMetadata } from '$lib/types';
 import { i18nObject } from '../../../i18n/i18n-util';
 import type { Locales } from '../../../i18n/i18n-types';
 
-export const load: PageLoad = async ({ parent, route }) => {
+export const load: PageLoad = async ({ parent }) => {
 	const parentData = await parent();
 	const { locale } = parentData;
 
@@ -12,14 +12,11 @@ export const load: PageLoad = async ({ parent, route }) => {
 	const LL = i18nObject(locale as Locales);
 
 	// Define page metadata with strict validation
-	const metadata: PageMetadata = validatePageMetadata(
-		{
-			title: LL.events.title(),
-			breadcrumbName: LL.events.title(),
-			description: LL.events.description()
-		},
-		route.id
-	);
+	const metadata: PageMetadata = validatePageMetadata({
+		title: LL.events.title(),
+		breadcrumbName: LL.events.title(),
+		description: LL.events.description()
+	});
 
 	return {
 		...parentData,
@@ -27,4 +24,4 @@ export const load: PageLoad = async ({ parent, route }) => {
 	};
 };
 
-export const prerender = true;
+// prerender is set at layout level

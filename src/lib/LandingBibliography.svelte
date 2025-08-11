@@ -93,7 +93,7 @@
 			</EnhancedLinkIcon>
 
 			<EnhancedLinkIcon
-				href={$LL.LINK('/conferences/outputs')}
+				href={$LL.LINK('/conferences/outputs/')}
 				content={$LL.events.output.title()}
 				description={$LL.events.output.description()}
 			>
@@ -114,7 +114,7 @@
 			</EnhancedLinkIcon>
 
 			<EnhancedLinkIcon
-				href={$LL.LINK('/bibliography')}
+				href={$LL.LINK('/bibliography/')}
 				content={$LL.bibliography.title()}
 				description={$LL.bibliography.description()}
 			>
@@ -135,7 +135,7 @@
 			</EnhancedLinkIcon>
 
 			<EnhancedLinkIcon
-				href={$LL.LINK('/research-grants')}
+				href={$LL.LINK('/research-grants/')}
 				content={$LL.researchProjects.title() || 'Research Projects'}
 				description={$LL.researchProjects.description() ||
 					'Overview of current and past research projects'}

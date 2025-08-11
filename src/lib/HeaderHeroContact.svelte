@@ -8,7 +8,7 @@
 	<Button href={socials[0].href} size="lg">
 		{socials[0].shortHref}
 	</Button>
-	<Button href={$LL.LINK('/contact')} size="lg">
+	<Button href={$LL.LINK('/contact/')} size="lg">
 		{$LL.hero.contact()}
 	</Button>
 </div>

@@ -3,7 +3,6 @@
 	import type { LangEntry } from '$lib/data/bibliography';
 	import { generateJsonSchemaArticle, wrapInJsonLd } from '$lib/service/jsonSchemaService';
 	import LL from '../../../../i18n/i18n-svelte';
-	import { locale } from '../../../../i18n/i18n-svelte';
 	export let data: {
 		publication: {
 			title: LangEntry;
@@ -45,11 +44,7 @@
 	);
 </script>
 
-<svelte:head>
-	<title>{data.publication.title[$locale] + ' | ' + $LL.hero.title()}</title>
-	<meta name="description" content={data.publication.description[$locale]} />
-	{@html jsonScheme}
-</svelte:head>
+{@html jsonScheme}
 
 <BibliographyItem
 	title={data.publication.title}

@@ -17,14 +17,14 @@
 
 	$: eventUrl = contribution.eventSlug
 		? showLinkToEvent
-			? $LL.LINK(`/conferences/${contribution.eventSlug}`)
+			? $LL.LINK(`/conferences/${contribution.eventSlug}/`)
 			: undefined
 		: undefined;
 </script>
 
 {#if interactive && (eventUrl || contribution.linkToPublication)}
 	<a
-		href={showLinkToEvent ? eventUrl : $LL.LINK(`/bibliography/${contribution.linkToPublication}`)}
+		href={showLinkToEvent ? eventUrl : $LL.LINK(`/bibliography/${contribution.linkToPublication}/`)}
 		class="block no-underline group"
 	>
 		<BadgedCard additionalClasses="event-item" slideOnHover={true} {interactive}>

@@ -13,7 +13,7 @@
 	<Container>
 		<div class="relative">
 			<div class="flex items-center mb-8">
-				<div class="border-l-4 border-primary-dark/30 pl-4">
+				<div>
 					<TitleSectionFact margin={false}>{$LL.events.listTitle()}</TitleSectionFact>
 					<TitleSectionCatchphrase>{$LL.pagination.title(1, 1)}</TitleSectionCatchphrase>
 				</div>
@@ -25,7 +25,7 @@
 
 			<div class="flex items-center mb-20 max-w-80">
 				<EnhancedLinkIcon
-					href={$LL.LINK('/conferences/outputs')}
+					href={$LL.LINK('/conferences/outputs/')}
 					content={$LL.events.output.title()}
 					description={$LL.events.output.description()}
 				>

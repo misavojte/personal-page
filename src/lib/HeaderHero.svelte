@@ -1,5 +1,4 @@
 <script lang="ts">
-	import HeaderHeroContact from './HeaderHeroContact.svelte';
 	import Title from './Layout/Title.svelte';
 	import TitleSub from './Layout/TitleSub.svelte';
 	import LL from '../i18n/i18n-svelte';
@@ -47,7 +46,7 @@
 										</Button>
 									</div>
 									<div class="contact-animation-2">
-										<Button href={$LL.LINK('/contact')} size="lg">
+										<Button href={$LL.LINK('/contact/')} size="lg">
 											{$LL.hero.contact()}
 										</Button>
 									</div>
@@ -55,12 +54,12 @@
 							</div>
 						</div>
 						<div
-							class="flex justify-end absolute bottom-0 mt-18 md:mt-0 right-2 md:right-0 md:left-auto pointer-events-none h-[300px] sm:h-[350px] md:h-[420px] aspect-square"
+							class="flex justify-end absolute bottom-0 mt-16 md:mt-0 right-2 md:right-0 md:left-auto pointer-events-none h-[300px] sm:h-[350px] md:h-[420px] aspect-square"
 						>
 							<img
 								src={`${base}/mvtransparent.png`}
 								alt="Michaela Vojtechovska"
-								class="h-[300px] sm:h-[350px] md:h-[420px] aspect-square w-auto -z-1 select-none image-animation opacity-90 md:opacity-100 -mr-10 md:mr-0"
+								class="h-[300px] sm:h-[350px] md:h-[420px] aspect-square w-auto select-none image-animation opacity-90 md:opacity-100 -mr-10 md:mr-0"
 							/>
 						</div>
 					</div>

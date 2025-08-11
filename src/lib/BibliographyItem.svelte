@@ -10,7 +10,6 @@
 	import { convertHttpToHtmlLink, makeAuthorBold, markdownToHtml } from './utils/markdownToHtml';
 	import Button from './Button.svelte';
 	import Icon from './Layout/Icon.svelte';
-	export let title: LangEntry;
 
 	export let year: string;
 
@@ -204,16 +203,5 @@
 	.metadata-item:last-child {
 		padding-bottom: 0;
 		border-bottom: none;
-	}
-
-	.publication-year {
-		line-height: 1;
-		z-index: -1;
-	}
-
-	@media (max-width: 768px) {
-		.publication-year {
-			opacity: 0.5;
-		}
 	}
 </style>

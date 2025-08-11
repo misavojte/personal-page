@@ -12,12 +12,10 @@ interface ParentData {
 
 export const load = async ({
 	parent,
-	params,
-	route
+	params
 }: {
 	parent: () => Promise<ParentData>;
 	params: { slug: string };
-	route: { id: string };
 }) => {
 	const parentData = await parent();
 	const { locale } = parentData;
@@ -38,14 +36,11 @@ export const load = async ({
 		locale === 'en' ? project.shortDescription.en : project.shortDescription.cs;
 
 	// Define page metadata with strict validation
-	const metadata: PageMetadata = validatePageMetadata(
-		{
-			title: projTitle,
-			breadcrumbName: breadcrumbName,
-			description: projDescription
-		},
-		route.id
-	);
+	const metadata: PageMetadata = validatePageMetadata({
+		title: projTitle,
+		breadcrumbName: breadcrumbName,
+		description: projDescription
+	});
 
 	return {
 		...parentData,
@@ -54,4 +49,4 @@ export const load = async ({
 	};
 };
 
-export const prerender = true;
+// prerender is set at layout level

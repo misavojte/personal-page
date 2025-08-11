@@ -9,10 +9,10 @@
 	// Import navigation items from layout
 	$: navItems = [
 		{ href: $LL.LINK('/'), name: $LL.home() },
-		{ href: $LL.LINK('/contact'), name: $LL.contact.title() },
-		{ href: $LL.LINK('/bibliography'), name: $LL.bibliography.title() },
-		{ href: $LL.LINK('/research-grants'), name: $LL.researchProjects.title() },
-		{ href: $LL.LINK('/conferences'), name: $LL.events.title() }
+		{ href: $LL.LINK('/contact/'), name: $LL.contact.title() },
+		{ href: $LL.LINK('/bibliography/'), name: $LL.bibliography.title() },
+		{ href: $LL.LINK('/research-grants/'), name: $LL.researchProjects.title() },
+		{ href: $LL.LINK('/conferences/'), name: $LL.events.title() }
 	];
 </script>
 

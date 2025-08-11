@@ -12,7 +12,7 @@
 		dateFormatter(conference.dateFrom, $locale) + ' - ' + dateFormatter(conference.dateTo, $locale);
 
 	// Get event URL for navigation
-	$: eventUrl = $LL.LINK(`/conferences/${conference.slug}`);
+	$: eventUrl = $LL.LINK(`/conferences/${conference.slug}/`);
 
 	// Determine if the event is upcoming
 	$: isUpcoming = new Date(conference.dateTo) >= new Date();

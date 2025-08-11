@@ -9,7 +9,7 @@
 </script>
 
 <header
-	class="z-50 fixed top-0 h-14 flex items-center justify-center custom-grid border-b border-primary-dark/30 bg-white/70 dark:bg-background/70"
+	class="z-50 fixed top-0 h-14 flex items-center justify-center custom-grid border-b border-primary-dark/30 backdrop-blur-xl"
 >
 	<div class="left-section">
 		<Branding />

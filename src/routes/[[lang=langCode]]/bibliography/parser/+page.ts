@@ -8,13 +8,7 @@ interface ParentData {
 	[key: string]: unknown;
 }
 
-export const load = async ({
-	parent,
-	route
-}: {
-	parent: () => Promise<ParentData>;
-	route: { id: string };
-}) => {
+export const load = async ({ parent }: { parent: () => Promise<ParentData> }) => {
 	const parentData = await parent();
 	const { locale } = parentData;
 
@@ -22,14 +16,11 @@ export const load = async ({
 	const LL = i18nObject(locale as Locales);
 
 	// Define page metadata with strict validation
-	const metadata: PageMetadata = validatePageMetadata(
-		{
-			title: LL.bibliography.parser.title(),
-			breadcrumbName: LL.bibliography.parser.title(),
-			description: LL.bibliography.parser.description()
-		},
-		route.id
-	);
+	const metadata: PageMetadata = validatePageMetadata({
+		title: LL.bibliography.parser.title(),
+		breadcrumbName: LL.bibliography.parser.title(),
+		description: LL.bibliography.parser.description()
+	});
 
 	return {
 		...parentData,
@@ -37,4 +28,4 @@ export const load = async ({
 	};
 };
 
-export const prerender = true;
+// prerender is set at layout level

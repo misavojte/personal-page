@@ -5,6 +5,53 @@ export const wrapInJsonLd = (json: string): string => {
 	return `<script type="application/ld+json">${json}</script>`;
 };
 
+export const generateEventSchema = (event: {
+	title: { en: string; cs: string };
+	description: { en: string; cs: string };
+	dateFrom: string;
+	dateTo: string;
+	location: { en: string; cs: string };
+	lang: 'en' | 'cs';
+	slug: string;
+}): string => {
+	const lang = event.lang;
+	const name = event.title[lang];
+	const description = event.description[lang];
+	const location = event.location[lang];
+	const schema = {
+		'@context': 'https://schema.org',
+		'@type': 'Event',
+		name,
+		description,
+		startDate: event.dateFrom,
+		endDate: event.dateTo,
+		eventStatus: 'https://schema.org/EventScheduled',
+		eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+		location: {
+			'@type': 'Place',
+			name: location
+		},
+		inLanguage: lang,
+		url: `https://vojtechovska.com/${lang === 'cs' ? 'cs/' : ''}conferences/${event.slug}/`
+	};
+	return JSON.stringify(schema, null, 2);
+};
+
+export const generateCollectionPageSchema = (args: {
+	name: string;
+	description: string;
+	url: string;
+}): string => {
+	const schema = {
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		name: args.name,
+		description: args.description,
+		url: args.url
+	};
+	return JSON.stringify(schema, null, 2);
+};
+
 export const generateJsonSchemaArticle = (
 	title: string,
 	description: string,
@@ -274,7 +321,7 @@ export const generateProfessionalProfileSchema = (): string => {
 		url: 'https://vojtechovska.com',
 		name: 'Michaela Vojtěchovská - Professional Profile',
 		description:
-			'Comprehensive professional profile of Michaela Vojtěchovská, eye-tracking researcher and software engineer specializing in cognitive cartography and gaze-based interactions.',
+			'Professional profile of Michaela Vojtěchovská, eye-tracking researcher and software engineer specializing in cognitive cartography and gaze-based interactions.',
 		keywords: [
 			'eye-tracking',
 			'cognitive cartography',
@@ -326,7 +373,7 @@ export const generateContactSchema = (): string => {
 				url: affiliation.url
 			}))
 		},
-		url: 'https://vojtechovska.com/contact',
+		url: 'https://vojtechovska.com/contact/',
 		name: 'Contact Michaela Vojtěchovská',
 		description:
 			'Get in touch with Michaela Vojtěchovská, eye-tracking researcher and software engineer'
