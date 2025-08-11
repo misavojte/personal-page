@@ -58,7 +58,7 @@
 
 			<!-- Citation card -->
 			<div
-				class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm p-5 rounded-lg border border-primary-dark/10 shadow-sm mt-8"
+				class="bg-white/70 dark:bg-background-90/40 p-5 rounded-lg border border-primary-dark/10 shadow-sm mt-8"
 			>
 				<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100 mb-3">
 					{$LL.bibliography.item.reference()}
@@ -80,7 +80,7 @@
 				</div>
 
 				<div
-					class="flex-1 bg-white/60 dark:bg-background-90/30 backdrop-blur-sm p-5 rounded-lg border border-primary-dark/10 shadow-sm"
+					class="flex-1 bg-white/70 dark:bg-background-90/40 p-5 rounded-lg border border-primary-dark/10 shadow-sm"
 				>
 					<div class="space-y-6">
 						<div class="metadata-item border-b border-primary-dark/10 pb-4">
@@ -131,7 +131,7 @@
 				</div>
 
 				<div
-					class="flex-1 bg-white/60 dark:bg-background-90/30 backdrop-blur-sm p-6 rounded-lg border border-primary-dark/10 shadow-sm"
+					class="flex-1 bg-white/70 dark:bg-background-90/40 p-6 rounded-lg border border-primary-dark/10 shadow-sm"
 				>
 					<div class="prose prose-lg dark:prose-invert prose-neutral max-w-none">
 						<div class="text-neutral-600 dark:text-neutral-300 leading-relaxed">

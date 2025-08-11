@@ -64,7 +64,7 @@
 					</div>
 				</div>
 				<div
-					class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm rounded-lg border border-primary-dark/10 p-6"
+					class="bg-white/70 dark:bg-background-90/40 rounded-lg border border-primary-dark/10 p-6"
 				>
 					<PropertyListLink
 						label={$LL.contact.title()}
@@ -85,7 +85,7 @@
 					</div>
 				</div>
 				<div
-					class="bg-white/60 dark:bg-background-90/30 backdrop-blur-sm rounded-lg border border-primary-dark/10 p-6"
+					class="bg-white/70 dark:bg-background-90/40 rounded-lg border border-primary-dark/10 p-6"
 				>
 					<PropertyList label={$LL.contact.physicalAddress()} items={addressEntries} />
 				</div>
