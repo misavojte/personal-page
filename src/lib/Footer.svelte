@@ -79,26 +79,45 @@
 							/>
 						</div>
 						<div class="flex-grow flex flex-col items-center md:items-start md:pt-1">
-							<p class={BODY_SMALL + ' mb-3 text-center md:text-left max-w-xs md:max-w-none'}>
+							<h4
+								class={ACTION_LINK +
+									' !text-primary-dark !text-sm !font-medium group-hover:!text-primary transition-colors duration-200'}
+							>
+								Markéta Muczková
+							</h4>
+							<p class={BODY_SMALL + ' text-center md:text-left max-w-xs md:max-w-none mt-1'}>
 								{$LL.footer.colleagueEEG()}
 							</p>
-							<span class={ACTION_LINK + ' transition-all duration-200 group'}>
-								{$LL.footer.visitSite()}
-								<svg
-									class="w-4 h-4 ml-1 transform transition-transform duration-200 group-hover:translate-x-1"
-									fill="none"
-									stroke="currentColor"
-									viewBox="0 0 24 24"
-									xmlns="http://www.w3.org/2000/svg"
-								>
-									<path
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										stroke-width="2"
-										d="M14 5l7 7m0 0l-7 7m7-7H3"
-									/>
-								</svg>
-							</span>
+						</div>
+					</a>
+
+					<!-- Martin Kubeš -->
+					<a
+						class="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-4 group"
+						href="https://kubesmartin.cz/"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<div class="flex-shrink-0 relative group md:mt-3">
+							<img
+								src="/Martin_Kubes.jpg"
+								alt="Martin Kubeš"
+								class="w-20 h-20 md:w-14 md:h-14 rounded-full object-cover border-2 border-primary/20 transition-transform duration-300 group-hover:scale-105"
+							/>
+							<div
+								class="absolute inset-0 rounded-full ring-2 ring-primary/20 ring-offset-2 ring-offset-background group-hover:ring-primary transition-all duration-300"
+							/>
+						</div>
+						<div class="flex-grow flex flex-col items-center md:items-start md:pt-1">
+							<h4
+								class={ACTION_LINK +
+									' !text-primary-dark !text-sm !font-medium group-hover:!text-primary transition-colors duration-200'}
+							>
+								Martin Kubeš
+							</h4>
+							<p class={BODY_SMALL + ' text-center md:text-left max-w-xs md:max-w-none mt-1'}>
+								{$LL.footer.colleagueMK()}
+							</p>
 						</div>
 					</a>
 				</div>

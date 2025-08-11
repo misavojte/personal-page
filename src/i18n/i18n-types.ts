@@ -49,6 +49,7 @@ type RootTranslation = {
 		 * R​e​s​e​a​r​c​h​ ​N​e​t​w​o​r​k
 		 */
 		colleagues: string;
+		colleagueMK: string;
 		/**
 		 * I​n​t​e​r​e​s​t​e​d​ ​i​n​ ​E​E​G​ ​a​n​d​ ​d​e​c​i​s​i​o​n​-​m​a​k​i​n​g​ ​r​e​s​e​a​r​c​h​?​ ​C​o​n​n​e​c​t​ ​w​i​t​h​ ​m​y​ ​c​o​l​l​e​a​g​u​e​ ​M​a​r​k​é​t​a​ ​M​u​c​z​k​o​v​á​.
 		 */
@@ -822,6 +823,7 @@ export type TranslationFunctions = {
 		 * Research Network
 		 */
 		colleagues: () => LocalizedString;
+		colleagueMK: () => LocalizedString;
 		/**
 		 * Interested in EEG and decision-making research? Connect with my colleague Markéta Muczková.
 		 */
@@ -1189,7 +1191,7 @@ export type TranslationFunctions = {
 		 */
 		listTitle: () => LocalizedString;
 		/**
-		 * List of conferences where my collegues and I presented our research. I am either a speaker or a co-author of the presented work.
+         * List of conferences where my colleagues and I presented our research. I am either a speaker or a co-author of the presented work.
 		 */
 		description: () => LocalizedString;
 		parser: {

@@ -15,10 +15,12 @@ const cs = {
 	footer: {
 		text: '©{0} Vojtěchovská. Všechna práva vyhrazena.',
 		navigation: 'Navigace',
-		colleagues: 'Výzkumná síť',
+		colleagues: 'Profesní síť',
 		colleagueEEG:
 			'Zajímá vás výzkum EEG a rozhodování? Spojte se s mojí kolegyní Markétou Muczkovou.',
 		visitSite: 'Navštívit web',
+		colleagueMK:
+			'Ideamaker a stratég se specializací na politický a sociální marketing a komunikaci.',
 		links: {
 			1: 'Markéta Muczková (rozhodování, kognitivní zkreslení, EEG)',
 			2: 'Stanislav Popelka (eye-tracking, kognitivní kartografie)'
@@ -189,7 +191,7 @@ const cs = {
 			title: 'O mně',
 			subtitle: 'Ovládání aplikací očima',
 			content:
-				'Specializuji se na výzkum eye-trackingu se zaměřením na vývoj webových aplikací vylepšených interakcemi na bázi pohledu. Tyto aplikace mohou být buď ovládány pohledem uživatele, nebo se mu přizpůsobovat. V psychologických experimentech mohou být využity ke studiu lidského chování a kognitivních procesů. V kartografii mohou zlepšit použitelnost map a dalších geoprostorových aplikací.',
+				'Michaela Vojtěchovská se specializuje na výzkum eye‑trackingu se zaměřením na vývoj webových aplikací vylepšených interakcemi na bázi pohledu. Tyto aplikace mohou být buď ovládány pohledem uživatele, nebo se mu přizpůsobovat. V psychologických experimentech se používají ke studiu lidského chování a kognitivních procesů. V kartografii zlepšují použitelnost map a dalších geoprostorových aplikací.',
 			affiliation: {
 				title: 'Afilace',
 				description: 'Současné akademické a profesní vztahy',

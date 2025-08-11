@@ -30,17 +30,25 @@ const colors = {
 const routesDir = path.join(__dirname, '../src/routes');
 
 // Function to check if a file contains metadata
-function checkFileForMetadata(filePath) {
+function checkFileForMetadata(filePath, routesDir) {
 	const content = fs.readFileSync(filePath, 'utf8');
 
 	// Look for metadata patterns
-	const hasMetadataObject = /metadata:.*?{.*?title:/s.test(content);
-	const hasMetadataImport = /import.*?metadata.*?from/s.test(content);
+	const hasMetadataObject = /metadata:\s*{[\s\S]*?title\s*:/s.test(content);
+	const hasMetadataImport = /import[\s\S]*?\{?\s*metadata\s*\}?[\s\S]*?from/s.test(content);
 	const hasValidateMetadata = /validatePageMetadata\(/s.test(content);
+	// Allow Svelte-only reactive metadata via store helper
+	const hasSetPageMetadata = /setPageMetadata\(/s.test(content);
+
+	const relativePath = path.relative(routesDir, filePath);
+	const routeDir = path.dirname(relativePath);
 
 	return {
-		hasMetadata: hasMetadataObject || hasMetadataImport || hasValidateMetadata,
-		filePath: filePath.replace(path.join(__dirname, '..'), '')
+		hasMetadata:
+			hasMetadataObject || hasMetadataImport || hasValidateMetadata || hasSetPageMetadata,
+		absolutePath: filePath,
+		relativePath,
+		routeDir
 	};
 }
 
@@ -55,42 +63,72 @@ async function getAllPageFiles() {
 
 // Main function
 async function main() {
-	console.log(`${colors.cyan}Checking page files for metadata definitions...${colors.reset}\n`);
+	console.log(`${colors.cyan}Checking page routes for metadata definitions...${colors.reset}\n`);
 
 	const pageFiles = await getAllPageFiles();
-	const results = pageFiles.map(checkFileForMetadata);
+	const results = pageFiles.map((fp) => checkFileForMetadata(fp, routesDir));
 
-	const pagesWithMetadata = results.filter((r) => r.hasMetadata);
-	const pagesWithoutMetadata = results.filter((r) => !r.hasMetadata);
+	// Group by route directory; a route is OK if any of its files declare metadata
+	const groups = new Map();
+	for (const r of results) {
+		if (!groups.has(r.routeDir)) {
+			groups.set(r.routeDir, {
+				routeDir: r.routeDir,
+				files: [],
+				hasMetadata: false,
+				metadataFiles: []
+			});
+		}
+		const group = groups.get(r.routeDir);
+		group.files.push(r);
+		if (r.hasMetadata) {
+			group.hasMetadata = true;
+			group.metadataFiles.push(r);
+		}
+	}
 
-	// Print results
-	console.log(`${colors.green}Pages with metadata (${pagesWithMetadata.length}):${colors.reset}`);
-	pagesWithMetadata.forEach((r) => console.log(`  ✅ ${r.filePath}`));
+	const groupArray = Array.from(groups.values());
+	const routesWithMetadata = groupArray.filter((g) => g.hasMetadata);
+	const routesWithoutMetadata = groupArray.filter((g) => !g.hasMetadata);
+
+	// Print results (one line per route)
+	console.log(`${colors.green}Routes with metadata (${routesWithMetadata.length}):${colors.reset}`);
+	routesWithMetadata.forEach((g) => {
+		// Prefer to show the TS/JS file that declared metadata; otherwise show the first file
+		const representative =
+			g.metadataFiles.find((f) => /\+page\.(ts|js)$/.test(f.relativePath)) || g.metadataFiles[0];
+		const show = representative ? representative.relativePath : g.files[0].relativePath;
+		console.log(`  ✅ ${show}`);
+	});
 
 	console.log(
-		`\n${colors.red}Pages without metadata (${pagesWithoutMetadata.length}):${colors.reset}`
+		`\n${colors.red}Routes without metadata (${routesWithoutMetadata.length}):${colors.reset}`
 	);
-	pagesWithoutMetadata.forEach((r) => console.log(`  ❌ ${r.filePath}`));
+	routesWithoutMetadata.forEach((g) => {
+		// Show the route directory for clarity
+		console.log(`  ❌ ${g.routeDir}`);
+	});
 
-	// Print summary
-	const total = pageFiles.length;
-	const percentComplete = Math.round((pagesWithMetadata.length / total) * 100);
+	// Summary by routes (not files)
+	const totalRoutes = groupArray.length;
+	const percentComplete =
+		totalRoutes === 0 ? 100 : Math.round((routesWithMetadata.length / totalRoutes) * 100);
 
 	console.log(`\n${colors.cyan}Summary:${colors.reset}`);
-	console.log(`  Total page files: ${total}`);
-	console.log(`  Pages with metadata: ${pagesWithMetadata.length} (${percentComplete}%)`);
+	console.log(`  Total routes: ${totalRoutes}`);
+	console.log(`  Routes with metadata: ${routesWithMetadata.length} (${percentComplete}%)`);
 	console.log(
-		`  Pages without metadata: ${pagesWithoutMetadata.length} (${100 - percentComplete}%)`
+		`  Routes without metadata: ${routesWithoutMetadata.length} (${100 - percentComplete}%)`
 	);
 
-	if (pagesWithoutMetadata.length > 0) {
+	if (routesWithoutMetadata.length > 0) {
 		console.log(
-			`\n${colors.yellow}Action needed:${colors.reset} Add metadata to the pages listed above.`
+			`\n${colors.yellow}Action needed:${colors.reset} Add metadata to the routes listed above.`
 		);
-		process.exit(1); // Exit with error code
+		process.exit(1);
 	} else {
-		console.log(`\n${colors.green}All pages have metadata defined! 🎉${colors.reset}`);
-		process.exit(0); // Exit successfully
+		console.log(`\n${colors.green}All routes have metadata defined! 🎉${colors.reset}`);
+		process.exit(0);
 	}
 }
 

@@ -1,6 +1,6 @@
 export const personal = {
 	name: {
-		en: 'Michaela Vojtěchovská',
+		en: 'Michaela Vojtechovska',
 		cs: 'Michaela Vojtěchovská'
 	},
 	title: {
@@ -8,7 +8,7 @@ export const personal = {
 		cs: 'Eye-tracking výzkumnice'
 	},
 	address: {
-		name: 'Michaela Vojtěchovská',
+		name: 'Michaela Vojtechovska',
 		street: {
 			en: 'Department of Geoinformatics, Faculty of Science, Palacký University, 17. listopadu 50',
 			cs: 'Katedra geoinformatiky, PřF UP, 17. listopadu 50'

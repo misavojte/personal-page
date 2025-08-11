@@ -10,10 +10,10 @@ const en = {
 	footer: {
 		text: '©{0} Vojtechovska. All rights reserved.',
 		navigation: 'Navigation',
-		colleagues: 'Research Network',
-		colleagueEEG:
-			'Interested in EEG and decision-making research? Connect with my colleague Markéta Muczková.',
+		colleagues: 'Professional Network',
+		colleagueEEG: 'EEG and decision-making researcher.',
 		visitSite: 'Visit website',
+		colleagueMK: 'Ideamaker and strategist in political & social marketing.',
 		links: {
 			1: 'Markéta Muczková (decision-making, cognitive bias, EEG)',
 			2: 'Stanislav Popelka (eye-tracking, cognitive cartography)'
@@ -135,7 +135,7 @@ const en = {
 		title: 'Conferences',
 		listTitle: 'List of conferences',
 		description:
-			'List of conferences where my collegues and I presented our research. I am either a speaker or a co-author of the presented work.',
+				'List of conferences where my colleagues and I presented our research. I am either a speaker or a co-author of the presented work.',
 		parser: {
 			title: 'Conference Parser',
 			description:
@@ -183,7 +183,7 @@ const en = {
 			title: 'About me',
 			subtitle: 'Controlling Apps with Eyes',
 			content:
-				"I specialize in eye-tracking research, focusing on the development of web applications enhanced with gaze-based interactions. Such applications can be either controlled by the user's gaze or adapt to it. In psychology experiments, they can be used to study human behavior and cognitive processes. In cartography, they can be used to improve the usability of maps and other geospatial applications.",
+				"Michaela Vojtechovska specializes in eye-tracking research, focusing on the development of web applications enhanced with gaze-based interactions. Such applications can be either controlled by the user's gaze or adapt to it. In psychology experiments, they are used to study human behavior and cognitive processes. In cartography, they improve the usability of maps and other geospatial applications.",
 			affiliation: {
 				title: 'Affiliation',
 				description: 'Current academic and professional relationships',

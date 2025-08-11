@@ -22,7 +22,9 @@ export function extractLocaleFromPath(pathname: string): string {
 export function extractPathWithoutLocale(path: string): string {
 	if (path.startsWith('/en') || path.startsWith('/cs')) {
 		const withoutLocale = path.substring(3);
-		return withoutLocale || '';
+		// Treat root path "/" as empty string to correctly detect landing page
+		if (withoutLocale === '/' || withoutLocale === '') return '';
+		return withoutLocale;
 	}
 	return path === '/' ? '' : path;
 }
