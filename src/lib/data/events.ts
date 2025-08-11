@@ -623,7 +623,7 @@ export const events: Record<string, EventContributionData> = {
 				date: '2024-06-06',
 				doi: '10.1145/3649902.3655102',
 				linkToPublication:
-					'beyond-evaluation--utilizing-gaze-based-interactions-for-digital-cartography-2024/'
+					'beyond-evaluation--utilizing-gaze-based-interactions-for-digital-cartography-2024'
 			},
 			{
 				title: {
@@ -642,7 +642,7 @@ export const events: Record<string, EventContributionData> = {
 				date: '2024-06-04',
 				doi: '10.1145/3649902.3656490',
 				linkToPublication:
-					'towards-the-intervention-of-dyslexia--a-complex-concept-of-dyslexia-intervention-system-using-eye-tracking-2024/'
+					'towards-the-intervention-of-dyslexia--a-complex-concept-of-dyslexia-intervention-system-using-eye-tracking-2024'
 			},
 			{
 				title: {
@@ -655,7 +655,7 @@ export const events: Record<string, EventContributionData> = {
 				date: '2024-06-06',
 				doi: '10.1145/364.9902.3653520',
 				linkToPublication:
-					'exploring-geological-map-usability-through-sequence-chart-visualization-2024/'
+					'exploring-geological-map-usability-through-sequence-chart-visualization-2024'
 			}
 		]
 	},
