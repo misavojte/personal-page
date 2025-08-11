@@ -2,8 +2,7 @@
  * Check if a path is a landing page (home page)
  */
 export function isLandingPagePath(pathname: string): boolean {
-	const landingPaths = ['/', '/en', '/cs', '/en/', '/cs/'];
-	return landingPaths.includes(pathname);
+	return extractPathWithoutLocale(pathname) === '';
 }
 
 /**

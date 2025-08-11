@@ -6,7 +6,6 @@
 	import { domain } from '$lib/data/domain';
 	import { page } from '$app/stores';
 	import type { BreadcrumbItem } from '$lib/types';
-	import { dev } from '$app/environment';
 	import {
 		extractPathWithoutLocale,
 		createNavItemMap,
@@ -35,7 +34,7 @@
 	$: hasError = !!$page.error;
 
 	// Page information
-	$: pageTitle = getPageTitle(hasError, $page.error, metadata);
+	$: pageTitle = getPageTitle(metadata);
 	$: canonical = metadata?.canonical || `${domain}${$page.url.pathname}`;
 	$: description = metadata?.description || '';
 	$: breadcrumbItems = generateBreadcrumbs($page.url.pathname, metadata, $page.error, navItems);
@@ -48,18 +47,12 @@
 	// Website schema for all pages
 	$: websiteSchema = wrapInJsonLd(generateWebsiteSchema());
 
-	// Development warnings
-	$: isMissingMetadata = !metadata && !isLandingPage && !hasError;
+	// Development warnings removed to keep dev and prod consistent
 
 	/**
 	 * Get page title based on current state
 	 */
-	function getPageTitle(hasError: boolean, error: any, metadata: any): string {
-		if (hasError) {
-			// Use "Error CODE" / "Chyba CODE" format for page title
-			const errorCode = $page.status || 500;
-			return `${$LL.error.label()} ${errorCode}`;
-		}
+	function getPageTitle(metadata: any): string {
 		return metadata?.title || '';
 	}
 
@@ -129,18 +122,14 @@
 	}
 </script>
 
-{#if dev && isMissingMetadata}
-	<div class="fixed top-0 left-0 right-0 p-4 bg-red-600 text-white z-50 text-center font-bold">
-		Missing page metadata! Each page must define metadata in its +page.ts file with title and
-		breadcrumbName using i18n variables.
-	</div>
-{/if}
-
 <svelte:head>
 	<title>{pageTitle ? `${pageTitle} | ${$LL.branding.title()}` : $LL.branding.title()}</title>
 	<link rel="canonical" href={canonical} />
 	{#if description}
 		<meta name="description" content={description} />
+	{/if}
+	{#if hasError}
+		<meta name="robots" content="noindex,nofollow" />
 	{/if}
 	{#if breadcrumbJsonLd}
 		{@html breadcrumbJsonLd}

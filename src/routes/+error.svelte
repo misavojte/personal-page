@@ -12,6 +12,17 @@
 		errorType === 'notFound' ? $LL.error.notFound.goBack() : $LL.error.other.goBack();
 </script>
 
+<svelte:head>
+	<title>{$LL.error.other.title()} | {$LL.branding.title()}</title>
+	<meta name="robots" content="noindex,nofollow" />
+	<meta name="description" content={$LL.error.other.text()} />
+	<meta property="og:title" content={$LL.error.other.title()} />
+	<meta property="og:description" content={$LL.error.other.text()} />
+	<meta property="og:type" content="website" />
+	<meta name="robots" content="noindex" />
+	<!-- We intentionally avoid canonicalization of error pages -->
+</svelte:head>
+
 <!-- Explicit error display -->
 <Container>
 	<div class="error-content">

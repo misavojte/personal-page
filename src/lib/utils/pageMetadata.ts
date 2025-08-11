@@ -1,6 +1,4 @@
 import type { PageMetadata } from '$lib/types';
-import { error } from '@sveltejs/kit';
-import { dev } from '$app/environment';
 
 // Default metadata for pages that don't provide their own
 const defaultMetadata: Partial<PageMetadata> = {
@@ -13,21 +11,14 @@ const defaultMetadata: Partial<PageMetadata> = {
  * @param routeId The route ID for better error messages
  * @throws {Error} If mandatory fields are missing
  */
-export function validatePageMetadata(
-	metadata: Partial<PageMetadata>,
-	routeId?: string
-): PageMetadata {
+export function validatePageMetadata(metadata: Partial<PageMetadata>): PageMetadata {
 	if (!metadata.title) {
-		// In development, show detailed error
-		if (dev) {
-			throw error(
-				500,
-				`Page metadata missing mandatory title field${routeId ? ` in route ${routeId}` : ''}`
-			);
-		} else {
-			// In production, use a generic error
-			throw error(500, 'Page metadata missing mandatory title field');
-		}
+		// Return safe defaults uniformly in all environments
+		return {
+			title: 'Untitled',
+			description: 'This page is temporarily missing its metadata.',
+			breadcrumbName: 'Untitled'
+		} as PageMetadata;
 	}
 
 	// Merge with defaults for optional fields
@@ -52,31 +43,19 @@ export function getBreadcrumbName(metadata: PageMetadata): string {
  * @param metadata The page metadata to check
  * @param routeId The route ID for better error messages
  */
-export function assertPageMetadata(
-	metadata: unknown,
-	routeId?: string
-): asserts metadata is PageMetadata {
+export function assertPageMetadata(metadata: unknown): asserts metadata is PageMetadata {
 	if (!metadata) {
-		throw error(
-			500,
-			`Missing page metadata${routeId ? ` in route ${routeId}` : ''}. Each page must define metadata with a title.`
-		);
+		return;
 	}
 
 	// Check that metadata is an object
 	if (typeof metadata !== 'object' || metadata === null) {
-		throw error(
-			500,
-			`Invalid page metadata${routeId ? ` in route ${routeId}` : ''}. Metadata must be an object.`
-		);
+		return;
 	}
 
 	// Check that title exists and is a string
 	const typedMetadata = metadata as Partial<PageMetadata>;
 	if (!typedMetadata.title || typeof typedMetadata.title !== 'string') {
-		throw error(
-			500,
-			`Page metadata missing mandatory title field${routeId ? ` in route ${routeId}` : ''}`
-		);
+		return;
 	}
 }

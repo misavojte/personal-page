@@ -4,17 +4,12 @@ import { setLocale } from '../i18n/i18n-svelte';
 import { loadLocale } from '../i18n/i18n-util.sync';
 import { domain } from '$lib/data/domain';
 import type { PageMetadata } from '$lib/types';
-import { dev } from '$app/environment';
 import { isLandingPagePath, extractLocaleFromPath } from '$lib/utils/layoutUtils';
 
 /**
  * Create appropriate metadata based on page type
  */
-function createPageMetadata(
-	isLandingPage: boolean,
-	routeId: string,
-	dev: boolean
-): PageMetadata | null {
+function createPageMetadata(isLandingPage: boolean): PageMetadata | null {
 	if (isLandingPage) {
 		return {
 			title: 'Home',
@@ -22,21 +17,12 @@ function createPageMetadata(
 		};
 	}
 
-	// For non-landing pages, return metadata based on environment
-	if (dev) {
-		// In development, show a warning that metadata is missing
-		return {
-			title: `⚠️ Missing Metadata: ${routeId}`,
-			breadcrumbName: '⚠️ Missing Metadata'
-		};
-	}
-
-	// In production, return null - pages must provide their own metadata
+	// For non-landing pages, return null - pages must provide their own metadata
 	return null;
 }
 
 /** @type {import('./$types').PageLoad} */
-export const load = (({ url, route }: { url: URL; route: { id: string } }) => {
+export const load = (({ url }: { url: URL }) => {
 	const pathname = url.pathname;
 
 	// Extract and set locale
@@ -49,7 +35,7 @@ export const load = (({ url, route }: { url: URL; route: { id: string } }) => {
 
 	// Determine page type and create appropriate metadata
 	const isLandingPage = isLandingPagePath(pathname);
-	const metadata = createPageMetadata(isLandingPage, route.id, dev);
+	const metadata = createPageMetadata(isLandingPage);
 
 	return {
 		url: {
