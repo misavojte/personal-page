@@ -41,13 +41,23 @@ export const GET: RequestHandler = async () => {
 	const conferenceSlugs = eventsArray.map((e) => e.slug);
 	const researchProjects = getLatestResearchProjects();
 
-	type UrlEntry = { loc: string; lastmod?: string; changefreq?: string; priority?: string };
+	type UrlEntry = {
+		path: string;
+		locale: Locale;
+		lastmod?: string;
+		changefreq?: string;
+		priority?: string;
+	};
 	const urlEntries: UrlEntry[] = [];
 
-	for (const locale of locales) {
+	const localeOrder: Locale[] = [
+		baseLocale as Locale,
+		...locales.filter((l) => l !== baseLocale)
+	] as Locale[];
+
+	for (const locale of localeOrder) {
 		// Static pages with priorities
 		for (const p of staticPages) {
-			const path = withLocalePrefix(p, locale as Locale);
 			const priority =
 				p === '' || p === 'bibliography' || p === 'contact'
 					? '1.0'
@@ -55,7 +65,8 @@ export const GET: RequestHandler = async () => {
 						? '0.3'
 						: '0.6';
 			urlEntries.push({
-				loc: path,
+				path: p,
+				locale: locale as Locale,
 				lastmod: todayIso,
 				changefreq: 'weekly',
 				priority
@@ -64,9 +75,10 @@ export const GET: RequestHandler = async () => {
 
 		// Publications — all; last three higher priority
 		for (const pub of allPublications) {
-			const path = withLocalePrefix(`bibliography/${pub.slug}`, locale as Locale);
+			const path = `bibliography/${pub.slug}`;
 			urlEntries.push({
-				loc: path,
+				path,
+				locale: locale as Locale,
 				lastmod: isoDate(new Date(`${pub.year}-01-01`)),
 				changefreq: 'yearly',
 				priority: top3Slugs.has(pub.slug) ? '0.9' : '0.6'
@@ -75,38 +87,51 @@ export const GET: RequestHandler = async () => {
 
 		// Conferences — items
 		for (const slug of conferenceSlugs) {
-			const path = withLocalePrefix(`conferences/${slug}`, locale as Locale);
-			urlEntries.push({ loc: path, changefreq: 'yearly', priority: '0.5' });
+			const path = `conferences/${slug}`;
+			urlEntries.push({ path, locale: locale as Locale, changefreq: 'yearly', priority: '0.5' });
 		}
 
 		// Research grants — lowest
 		for (const proj of researchProjects) {
-			const path = withLocalePrefix(`research-grants/${proj.slug}`, locale as Locale);
+			const path = `research-grants/${proj.slug}`;
 			const last = proj.endDate === 'present' ? todayIso : isoDate(new Date(proj.endDate));
-			urlEntries.push({ loc: path, lastmod: last, changefreq: 'monthly', priority: '0.3' });
+			urlEntries.push({
+				path,
+				locale: locale as Locale,
+				lastmod: last,
+				changefreq: 'monthly',
+				priority: '0.3'
+			});
 		}
 	}
+
+	const safeUrl = (u: string) => encodeURI(u).replace(/'/g, '%27');
 
 	const urlset =
 		`<?xml version="1.0" encoding="UTF-8"?>\n` +
 		`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
 		urlEntries
 			.map((u) => {
-				const url = absoluteUrl(u.loc.startsWith('/') ? u.loc : `/${u.loc}`);
-				const loc = encodeURI(url);
+				const primaryPath = withLocalePrefix(u.path, u.locale);
+				const url = absoluteUrl(primaryPath);
+				const loc = safeUrl(url);
 				const lastmod = u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : '';
 				const changefreq = u.changefreq ? `<changefreq>${u.changefreq}</changefreq>` : '';
 				const priority = u.priority ? `<priority>${u.priority}</priority>` : '';
 				// hreflang alternates for all locales + x-default
-				const alternates = locales
+				const alternateOrder: Locale[] = [
+					baseLocale as Locale,
+					...locales.filter((l) => l !== baseLocale)
+				] as Locale[];
+				const alternates = alternateOrder
 					.map((alt) => {
-						const href = absoluteUrl(withLocalePrefix(u.loc, alt as Locale));
-						return `<xhtml:link rel="alternate" hreflang="${alt}" href="${encodeURI(href)}" />`;
+						const href = absoluteUrl(withLocalePrefix(u.path, alt as Locale));
+						return `<xhtml:link rel="alternate" hreflang="${alt}" href="${safeUrl(href)}" />`;
 					})
 					.concat(
 						(() => {
-							const hrefDefault = absoluteUrl(withLocalePrefix(u.loc, baseLocale));
-							return `<xhtml:link rel="alternate" hreflang="x-default" href="${encodeURI(hrefDefault)}" />`;
+							const hrefDefault = absoluteUrl(withLocalePrefix(u.path, baseLocale));
+							return `<xhtml:link rel="alternate" hreflang="x-default" href="${safeUrl(hrefDefault)}" />`;
 						})()
 					)
 					.join('');
