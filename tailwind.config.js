@@ -11,16 +11,20 @@ export default {
 			},
 			colors: {
 				primary: {
-					DEFAULT: '#d96b6b',
-					dark: '#684a4a'
+					// softened rose
+					DEFAULT: '#e26d6d',
+					// slightly warmer dark tone for borders/text
+					dark: '#6b4545'
 				},
 				background: {
-					DEFAULT: '#1a1a22',
-					90: '#0c0c10'
+					// very gentle lightening to improve contrast
+					DEFAULT: '#14141b',
+					90: '#0e0e14'
 				},
 				secondary: {
-					DEFAULT: '#ffed4a',
-					dark: '#f9d71c'
+					// softer amber for highlights
+					DEFAULT: '#ffd35a',
+					dark: '#f2be4b'
 				}
 			}
 		}

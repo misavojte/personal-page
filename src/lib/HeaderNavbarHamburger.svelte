@@ -14,6 +14,12 @@
 	$: lineTransition = open
 		? `top 300ms 50ms ${EASING}, transform 300ms 350ms ${EASING}`
 		: `top 300ms 350ms ${EASING}, transform 300ms 50ms ${EASING}`;
+
+	/** ARIA for accessibility */
+	export let ariaExpanded = false;
+	export let ariaControls = '';
+	export let ariaLabel = '';
+	$: computedAriaLabel = ariaLabel || (open ? 'Close menu' : 'Open menu');
 </script>
 
 <button
@@ -25,7 +31,11 @@
 	on:keyup
 	tabindex="0"
 	style="height: {height}; width: {width}"
-	aria-label="Menu toggle"
+	type="button"
+	aria-haspopup="menu"
+	aria-label={computedAriaLabel}
+	aria-expanded={ariaExpanded}
+	aria-controls={ariaControls}
 >
 	<span
 		class="line line--first"
@@ -47,7 +57,6 @@
 	.hamburger {
 		position: relative;
 		cursor: pointer;
-		outline: none !important;
 	}
 
 	.line {

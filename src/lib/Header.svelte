@@ -9,7 +9,7 @@
 </script>
 
 <header
-	class="z-50 fixed top-0 h-14 flex items-center justify-center custom-grid border-b border-primary-dark/30 backdrop-blur-xl"
+	class="z-50 fixed top-0 h-14 flex items-center justify-center custom-grid border-b border-primary-dark/30 bg-[#111118] sm:bg-gradient-to-r sm:from-[#111118] sm:via-[#131319] sm:to-[#111118]"
 >
 	<div class="left-section">
 		<Branding />
@@ -84,7 +84,7 @@
 	}
 
 	.announcement {
-		font-size: 0.875rem; /* text-sm */
+		font-size: 0.875rem;
 		flex-grow: 1;
 	}
 

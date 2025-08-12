@@ -16,7 +16,9 @@
 	];
 </script>
 
-<footer class="mt-20 border-t border-primary-dark/30 text-neutral-400">
+<footer
+	class="mt-20 border-t border-primary-dark/30 text-neutral-400 bg-[#111118] sm:bg-gradient-to-r sm:from-[#111118] sm:via-[#131319] sm:to-[#111118]"
+>
 	<Container>
 		<div class="relative py-12">
 			<!-- Main content grid -->
@@ -73,6 +75,10 @@
 								src="/Marketa_Muczkova.png"
 								alt="Markéta Muczková"
 								class="w-20 h-20 md:w-14 md:h-14 rounded-full object-cover border-2 border-primary/20 transition-transform duration-300 group-hover:scale-105"
+								loading="lazy"
+								decoding="async"
+								width="80"
+								height="80"
 							/>
 							<div
 								class="absolute inset-0 rounded-full ring-2 ring-primary/20 ring-offset-2 ring-offset-background group-hover:ring-primary transition-all duration-300"
@@ -103,6 +109,10 @@
 								src="/Martin_Kubes.jpg"
 								alt="Martin Kubeš"
 								class="w-20 h-20 md:w-14 md:h-14 rounded-full object-cover border-2 border-primary/20 transition-transform duration-300 group-hover:scale-105"
+								loading="lazy"
+								decoding="async"
+								width="80"
+								height="80"
 							/>
 							<div
 								class="absolute inset-0 rounded-full ring-2 ring-primary/20 ring-offset-2 ring-offset-background group-hover:ring-primary transition-all duration-300"

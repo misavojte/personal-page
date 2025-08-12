@@ -84,8 +84,17 @@ export const generateJsonSchemaArticle = (
 		abstract: abstract,
 		description: description,
 		url: `https://doi.org/${doi}`,
+		identifier: {
+			'@type': 'PropertyValue',
+			propertyID: 'DOI',
+			value: doi
+		},
+		isPartOf: {
+			'@type': 'Periodical',
+			name: journal
+		},
 		inLanguage: lang,
-		sameAs: researchGate
+		sameAs: [researchGate]
 	};
 
 	return JSON.stringify(schema, null, 2);

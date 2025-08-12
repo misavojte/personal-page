@@ -1,55 +1,32 @@
-import { validatePageMetadata } from '$lib/utils/pageMetadata';
-import type { PageMetadata } from '$lib/types';
 import { error } from '@sveltejs/kit';
 import { getLatestPublications } from '$lib/service/bibliographyService';
-import { LL } from '../../../../i18n/i18n-svelte';
-import { get } from 'svelte/store';
-
-interface ParentData {
-	locale: string;
-	[key: string]: unknown;
-}
+import { i18nObject } from '../../../../i18n/i18n-util';
+import type { Locales } from '../../../../i18n/i18n-types';
+import { buildMetadata, findBySlug, getParentLocale } from '$lib/utils/routeHelpers';
+import { pickLocale } from '$lib/utils/i18n';
 
 export const load = async ({
 	parent,
 	params
 }: {
-	parent: () => Promise<ParentData>;
+	parent: () => Promise<{ locale: string }>;
 	params: { slug: string };
 }) => {
-	const parentData = await parent();
-	const { locale } = parentData;
+	const { parentData, locale } = await getParentLocale(parent);
 
-	// Load the publication from the slug
-	const bb = getLatestPublications();
-	const publication = bb.find((pub) => pub.slug === params.slug);
+	const publication = findBySlug(getLatestPublications(), params.slug);
+	if (!publication) error(404, 'Publication not found');
 
-	// If the publication doesn't exist, throw a 404
-	if (!publication) {
-		error(404, 'Publication not found');
-	}
-
-	// Get localized title and description
-	const pubTitle = locale === 'en' ? publication.title.en : publication.title.cs;
-	const breadcrumbName = get(LL).bibliography.item.detail();
-	const pubDescription = publication.abstract
-		? locale === 'en'
-			? publication.abstract.en
-			: publication.abstract.cs
+	const LL = i18nObject(locale as Locales);
+	const title = pickLocale(publication.title, locale);
+	const breadcrumbName = LL.bibliography.item.detail();
+	const description = publication.abstract
+		? pickLocale(publication.abstract, locale)
 		: breadcrumbName;
 
-	// Define page metadata with strict validation
-	const metadata: PageMetadata = validatePageMetadata({
-		title: pubTitle,
-		breadcrumbName: breadcrumbName,
-		description: pubDescription
-	});
+	const metadata = buildMetadata({ title, breadcrumbName, description });
 
-	return {
-		...parentData,
-		publication,
-		metadata
-	};
+	return { ...parentData, publication, metadata };
 };
 
 // prerender is set at layout level

@@ -24,6 +24,17 @@
     line-height: 1.65;
     letter-spacing: 0.015em;
   }
+
+  /* Improve keyboard focus visibility site-wide */
+  :focus-visible {
+    outline: 2px solid theme('colors.primary.DEFAULT');
+    outline-offset: 2px;
+  }
+
+  /* Smooth hover transitions globally for links and buttons */
+  a, button {
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
 }
 
 @tailwind components;

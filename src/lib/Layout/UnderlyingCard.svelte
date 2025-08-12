@@ -12,7 +12,7 @@
 	// Different styles based on the variant
 	const styles = {
 		default:
-			'bg-gradient-to-br from-white/70 to-white/90 dark:from-background-90/50 dark:to-background/70 p-5 rounded-lg shadow-sm border border-primary-dark/5',
+			'bg-[#12121a] sm:bg-gradient-to-r sm:from-[#101018] sm:via-[#151522] sm:to-[#101018] p-5 rounded-lg shadow-sm border border-primary-dark/10',
 		light:
 			'bg-white/60 dark:bg-background-90/30 p-5 rounded-lg border border-primary-dark/10 shadow-sm'
 	};

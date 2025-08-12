@@ -1,53 +1,28 @@
-import { validatePageMetadata } from '$lib/utils/pageMetadata';
-import type { PageMetadata } from '$lib/types';
 import { error } from '@sveltejs/kit';
 import { eventsArray } from '$lib/data/events';
-
-interface ParentData {
-	locale: string;
-	[key: string]: unknown;
-}
+import { buildMetadata, findBySlug, getParentLocale } from '$lib/utils/routeHelpers';
+import { pickLocale } from '$lib/utils/i18n';
 
 export const load = async ({
 	parent,
 	params
 }: {
-	parent: () => Promise<ParentData>;
+	parent: () => Promise<{ locale: string }>;
 	params: { slug: string };
 }) => {
-	const parentData = await parent();
-	const { locale } = parentData;
+	const { parentData, locale } = await getParentLocale(parent);
 
-	// Load the event from the slug
-	const event = eventsArray.find((evt) => evt.slug === params.slug);
+	const event = findBySlug(eventsArray, params.slug);
+	if (!event) error(404, 'Event not found');
 
-	// If the event doesn't exist, throw a 404
-	if (!event) {
-		error(404, 'Event not found');
-	}
+	const title = pickLocale(event.title, locale);
+	const description = event.description
+		? pickLocale(event.description, locale)
+		: pickLocale({ en: 'Conference details', cs: 'Detaily konference' }, locale);
 
-	// Get localized title and description
-	const eventTitle = locale === 'en' ? event.title.en : event.title.cs;
-	const eventDescription = event.description
-		? locale === 'en'
-			? event.description.en
-			: event.description.cs
-		: locale === 'en'
-			? 'Conference details'
-			: 'Detaily konference';
+	const metadata = buildMetadata({ title, breadcrumbName: title, description });
 
-	// Define page metadata with strict validation
-	const metadata: PageMetadata = validatePageMetadata({
-		title: eventTitle,
-		breadcrumbName: eventTitle,
-		description: eventDescription
-	});
-
-	return {
-		...parentData,
-		event,
-		metadata
-	};
+	return { ...parentData, event, metadata };
 };
 
 // prerender is set at layout level

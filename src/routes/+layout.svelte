@@ -36,7 +36,10 @@
 
 	// Page information
 	$: pageTitle = getPageTitle(metadata);
-	$: canonical = metadata?.canonical || `${domain}${$page.url.pathname}`;
+	$: canonical = (() => {
+		const raw = metadata?.canonical || `${domain}${$page.url.pathname}`;
+		return raw.endsWith('/') ? raw : raw + '/';
+	})();
 	$: description = metadata?.description || '';
 	$: breadcrumbItems = generateBreadcrumbs($page.url.pathname, metadata, $page.error, navItems);
 	// Hreflang alternates
@@ -52,6 +55,11 @@
 	// Open Graph locale
 	$: currentLocale = $page.data.locale;
 	$: ogLocale = currentLocale === 'cs' ? 'cs_CZ' : 'en_US';
+	// Social preview image (absolute URL) and accessible alt
+	$: ogImage = `${domain}/michaela_vojtechovska.jpg`;
+	$: ogImageAlt = isBibliographyDetail
+		? `${$page.data?.publication?.title?.[currentLocale] || 'Publication'} — ${$LL.branding.title()}`
+		: 'Michaela Vojtěchovská';
 
 	// Effective description fallback for detail pages when missing
 	$: detailFallbackDescription = isEventDetail
@@ -152,7 +160,9 @@
 
 <svelte:head>
 	<title>{pageTitle ? `${pageTitle} | ${$LL.branding.title()}` : $LL.branding.title()}</title>
-	<link rel="canonical" href={canonical} />
+	{#if !hasError}
+		<link rel="canonical" href={canonical} />
+	{/if}
 	{#if effectiveDescription}
 		<meta name="description" content={effectiveDescription} />
 	{/if}
@@ -165,12 +175,16 @@
 		<meta property="og:description" content={effectiveDescription} />
 	{/if}
 	<meta property="og:type" content={ogType} />
-	<meta property="og:image" content="/michaela_vojtechovska.jpg" />
+	<meta property="og:image" content={ogImage} />
+	<meta property="og:image:alt" content={ogImageAlt} />
 	<meta property="og:url" content={canonical} />
 	<meta property="og:site_name" content={$LL.branding.title()} />
 	<meta property="og:locale" content={ogLocale} />
-	<meta property="og:locale:alternate" content="en_US" />
-	<meta property="og:locale:alternate" content="cs_CZ" />
+	{#if ogLocale === 'en_US'}
+		<meta property="og:locale:alternate" content="cs_CZ" />
+	{:else}
+		<meta property="og:locale:alternate" content="en_US" />
+	{/if}
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta
 		name="twitter:title"
@@ -179,7 +193,8 @@
 	{#if effectiveDescription}
 		<meta name="twitter:description" content={effectiveDescription} />
 	{/if}
-	<meta name="twitter:image" content="/michaela_vojtechovska.jpg" />
+	<meta name="twitter:image" content={ogImage} />
+	<meta name="twitter:image:alt" content={ogImageAlt} />
 	{#if hasError}
 		<meta name="robots" content="noindex,nofollow" />
 	{/if}
@@ -200,7 +215,7 @@
 
 <div class="flex h-full flex-col min-h-screen">
 	<Header {navItems} />
-	<main class="flex-grow">
+	<main id="main" class="flex-grow">
 		<HeaderHero layout={isLandingPage ? 'hero' : 'page'} {pageTitle} {breadcrumbItems} />
 		{#key pageTitle}
 			<div class="mb-24 mt-24 animateen">
@@ -223,4 +238,13 @@
 	.animateen {
 		animation: fade-in ease-in 0.8s;
 	}
+
+	/* Respect reduced motion preferences */
+	@media (prefers-reduced-motion: reduce) {
+		.animateen {
+			animation: none;
+		}
+	}
+
+	/* (removed skip link styles) */
 </style>

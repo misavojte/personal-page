@@ -2,99 +2,69 @@
 	import HeaderNavbarLanguageVector from './HeaderNavbarLanguageVector.svelte';
 	import { locale } from '../i18n/i18n-svelte';
 	import { page } from '$app/stores';
-	import { onDestroy } from 'svelte';
-	import { browser } from '$app/environment';
+	import { extractPathWithoutLocale } from '$lib/utils/layoutUtils';
 
 	$: currentLocale = $locale ?? 'en';
-	$: isHidden = true;
-
-	const handleDropdown = () => {
-		isHidden = !isHidden;
-		// if now open, add event listener to close on click outside
-		if (!isHidden) {
-			document.addEventListener('click', handleClickOutside);
-		} else {
-			document.removeEventListener('click', handleClickOutside);
-		}
-	};
-
-	const handleClickOutside = (event: MouseEvent) => {
-		if (
-			event.target instanceof Element &&
-			!event.target.closest('[data-dropdown-toggle="language-dropdown-menu"]')
-		) {
-			isHidden = true;
-			if (browser) document.removeEventListener('click', handleClickOutside);
-		}
-	};
 
 	// Locales
 	const localeDictionary = {
 		cs: 'Čeština',
 		en: 'English'
-	};
+	} as const;
 
 	// Extract current path without language prefix
-	$: currentPath = $page.url.pathname.replace(/^\/(cs|en)/, '') || '/';
+	$: currentPath = extractPathWithoutLocale($page.url.pathname) || '/';
 
-	$: pageLink = (locale: string) => {
-		return locale === 'en' ? currentPath : `/${locale}${currentPath}`;
-	};
-
-	const domain = 'https://vojtechovska.com';
-
-	onDestroy(() => {
-		if (browser) document.removeEventListener('click', handleClickOutside);
-	});
+	$: pageLink = (loc: 'en' | 'cs') => (loc === 'en' ? currentPath : `/${loc}${currentPath}`);
 </script>
 
-<svelte:head>
-	<link rel="alternate" hreflang="en" href={domain + pageLink('en')} />
-	<link rel="alternate" hreflang="x-default" href={domain + pageLink('en')} />
-	<link rel="alternate" hreflang="cs" href={domain + pageLink('cs')} />
-</svelte:head>
+<!-- hreflang alternates are already set globally in +layout.svelte; avoid duplicates here -->
 
-<div class="flex p-4 items-center md:order-2 space-x-1 md:space-x-0 rtl:space-x-reverse relative">
-	<button
-		type="button"
-		on:click={handleDropdown}
-		data-dropdown-toggle="language-dropdown-menu"
-		class="inline-flex items-center font-medium justify-center text-md cursor-pointer text-neutral-700 dark:text-neutral-300 hover:text-primary dark:hover:text-primary"
-	>
-		<HeaderNavbarLanguageVector locale={currentLocale} size="5" />
-		{localeDictionary[currentLocale]}
-	</button>
-	<!-- Dropdown -->
+<div class="flex p-4 items-center md:order-2 relative">
 	<div
-		class="z-50 my-4 text-base absolute top-full list-none bg-white divide-y divide-neutral-100 rounded-lg dark:bg-neutral-700"
-		class:hidden={isHidden}
-		id="language-dropdown-menu"
+		role="group"
+		aria-label="Language switcher"
+		class="inline-flex rounded-full border border-primary-dark/30 bg-[#111118] overflow-hidden"
 	>
-		<ul class="py-2 font-medium" role="none" data-sveltekit-preload-data="false">
-			<li>
-				<a
-					href={pageLink('en')}
-					class="block px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-600 dark:hover:text-white"
-					role="menuitem"
-				>
-					<div class="inline-flex items-center">
-						<HeaderNavbarLanguageVector locale="en" />
-						{localeDictionary.en}
-					</div>
-				</a>
-			</li>
-			<li>
-				<a
-					href={pageLink('cs')}
-					class="block px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-600 dark:hover:text-white"
-					role="menuitem"
-				>
-					<div class="inline-flex items-center">
-						<HeaderNavbarLanguageVector locale="cs" />
-						{localeDictionary.cs}
-					</div>
-				</a>
-			</li>
-		</ul>
+		<a
+			href={pageLink('en')}
+			class="inline-flex items-center gap-1 px-3 py-1 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 transition-colors {currentLocale ===
+			'en'
+				? 'bg-primary-dark/15 text-neutral-200'
+				: 'text-neutral-400 hover:text-neutral-200'}"
+			aria-current={currentLocale === 'en' ? 'true' : 'false'}
+			aria-label="Switch to English"
+			title="English"
+			data-sveltekit-preload-data="false"
+		>
+			<HeaderNavbarLanguageVector locale="en" /> EN
+		</a>
+		<a
+			href={pageLink('cs')}
+			class="inline-flex items-center gap-1 px-3 py-1 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 transition-colors {currentLocale ===
+			'cs'
+				? 'bg-primary-dark/15 text-neutral-200'
+				: 'text-neutral-400 hover:text-neutral-200'}"
+			aria-current={currentLocale === 'cs' ? 'true' : 'false'}
+			aria-label="Přepnout do češtiny"
+			title="Čeština"
+			data-sveltekit-preload-data="false"
+		>
+			<HeaderNavbarLanguageVector locale="cs" /> CS
+		</a>
 	</div>
+	<span class="sr-only">Current language: {localeDictionary[currentLocale]}</span>
+	<style>
+		.sr-only {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			border-width: 0;
+		}
+	</style>
 </div>
