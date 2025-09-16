@@ -68,20 +68,3 @@
 		</div>
 	</BadgedCard>
 </a>
-
-<style>
-	.research-project-item {
-		border: 1px solid rgba(91, 69, 41, 0.1);
-	}
-
-	/* Enhanced gradient on hover */
-	.research-project-item:hover {
-		background: linear-gradient(
-			to right,
-			rgba(var(--color-primary-rgb, 168, 127, 60), 0.05),
-			rgba(var(--color-primary-rgb, 168, 127, 60), 0.02) 30%,
-			transparent 70%
-		);
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-	}
-</style>

@@ -5,7 +5,6 @@
 	import Container from './Layout/Container.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
-	import Icon from './Layout/Icon.svelte';
 	const projects = getLatestResearchProjects();
 </script>
 

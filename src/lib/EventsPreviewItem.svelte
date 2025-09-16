@@ -82,11 +82,3 @@
 		</div>
 	</BadgedCard>
 </a>
-
-<style>
-	.event-preview-item {
-		border: 1px solid rgba(91, 69, 41, 0.1);
-	}
-
-	/* Remove the custom hover styles since they're now handled by BadgedCard */
-</style>

@@ -9,10 +9,7 @@
 </script>
 
 <a {href} class="group block hover:translate-y-[-4px] transition-all duration-300 ease-out">
-	<UnderlyingCard
-		variant="light"
-		additionalClasses="flex items-start w-full justify-between h-full"
-	>
+	<UnderlyingCard additionalClasses="flex items-start w-full justify-between h-full">
 		<div class="flex gap-x-4 items-start">
 			<div
 				class="w-8 h-8 inline-flex items-center justify-center text-primary-dark group-hover:text-primary transition-all group-hover:scale-110 duration-200"

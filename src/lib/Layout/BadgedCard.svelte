@@ -39,11 +39,6 @@
 	export let additionalClasses: string = '';
 
 	/**
-	 * Card variant - either 'default' or 'light'
-	 */
-	export let variant: 'default' | 'light' = 'light';
-
-	/**
 	 * Add horizontal slide effect on hover
 	 */
 	export let slideOnHover: boolean = false;
@@ -63,7 +58,7 @@
 	$: secondaryBadgeFullClasses = `${secondaryBadgeClasses} ${pulseBadge ? 'pulse-animation' : ''}`;
 </script>
 
-<UnderlyingCard {variant} additionalClasses={fullClasses}>
+<UnderlyingCard additionalClasses={fullClasses}>
 	<!-- Primary badge in top-right corner if provided -->
 	{#if badge}
 		<div class={`absolute top-0 right-0 ${badgeClasses}`}>
