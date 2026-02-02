@@ -9,14 +9,12 @@
 </script>
 
 <header
-	class="z-50 fixed top-0 h-14 flex items-center justify-center custom-grid border-b border-divider bg-[#111118] sm:bg-gradient-to-r sm:from-[#111118] sm:via-[#131319] sm:to-[#111118]"
+	class="z-50 fixed top-0 h-14 flex items-center justify-center custom-grid border-b border-divider bg-white shadow-sm"
 >
 	<div class="left-section">
 		<Branding />
-		<div class="divider-wrapper">
-			<div class="divider-container">
-				<div class="divider bg-divider"></div>
-			</div>
+		<div class="divider-container">
+			<div class="divider bg-slate-200"></div>
 		</div>
 	</div>
 	<div class="center-section text-neutral-400">
@@ -24,7 +22,7 @@
 	</div>
 	<div class="right-section">
 		<div class="divider-container">
-			<div class="divider bg-divider"></div>
+			<div class="divider bg-slate-200"></div>
 		</div>
 		<HeaderNavbar {navItems} />
 	</div>
@@ -43,12 +41,6 @@
 		align-items: center;
 		height: 100%;
 		margin-left: auto;
-	}
-
-	.divider-wrapper {
-		display: flex;
-		align-items: stretch;
-		height: 100%;
 	}
 
 	.divider-container {
@@ -70,7 +62,9 @@
 
 	.divider {
 		width: 1px;
-		flex-grow: 1;
+		min-width: 1px;
+		max-width: 1px;
+		height: 100%;
 	}
 
 	.center-section {
@@ -81,11 +75,6 @@
 		display: flex;
 		align-items: center;
 		padding-inline: 1.5rem;
-	}
-
-	.announcement {
-		font-size: 0.875rem;
-		flex-grow: 1;
 	}
 
 	.right-section {

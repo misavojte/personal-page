@@ -99,7 +99,7 @@
 	aria-label="Main navigation"
 >
 	<ul
-		class="flex flex-col items-center gap-x-4 w-full mx-auto rounded-lg border justify-end border-primary-dark/30 bg-[#111118] sm:bg-gradient-to-r sm:from-[#111118] sm:via-[#131319] sm:to-[#111118]"
+		class="flex flex-col items-center gap-x-4 w-full mx-auto rounded-lg border justify-end border-slate-200 bg-white sm:bg-gradient-to-r sm:from-white sm:via-slate-50 sm:to-white shadow-lg"
 		role="menu"
 		aria-label="Primary navigation"
 	>
@@ -107,7 +107,7 @@
 			<li class="w-full">
 				<a
 					{href}
-					class="p-4 block text-center border-b border-primary-dark/20 text-neutral-700 dark:text-neutral-300 hover:text-primary dark:hover:text-primary font-semibold menu-link transition-colors"
+					class="p-4 block text-center border-b border-slate-100 text-neutral-700 dark:text-neutral-300 hover:text-primary dark:hover:text-primary font-semibold menu-link transition-colors"
 					aria-current={$page.url.pathname === href ? 'page' : undefined}
 					role="menuitem"
 					tabindex={open ? 0 : -1}

@@ -23,7 +23,7 @@
 </script>
 
 <button
-	class="hamburger {$$props.class || ''} text-primary"
+	class="hamburger {$$props.class || ''} text-blue-600"
 	class:open
 	on:click
 	on:keydown

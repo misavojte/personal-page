@@ -61,7 +61,7 @@
 				<!-- Icon on top if provided -->
 				{#if $$slots.icon}
 					<div
-						class="mb-3 text-primary-dark group-hover:text-primary transition-all duration-200 w-fit"
+						class="mb-3 text-blue-700 group-hover:text-blue-600 transition-all duration-200 w-fit"
 					>
 						<slot name="icon" />
 					</div>
@@ -70,7 +70,7 @@
 				<!-- Title -->
 				{#if title}
 					<h3 class={CARD_HEADING}>
-						<span class="transition-colors duration-200 group-hover:text-primary">
+						<span class="transition-colors duration-200 group-hover:text-blue-600">
 							{title}
 						</span>
 					</h3>
@@ -80,7 +80,7 @@
 				{#if metadataArray.length > 0}
 					<div class="flex flex-col gap-0.5 mt-2 mb-3">
 						{#each metadataArray as item}
-							<div class="text-sm font-medium text-primary-dark">
+							<div class="text-sm font-medium text-blue-700">
 								{item}
 							</div>
 						{/each}
@@ -101,7 +101,7 @@
 			{#if showAction}
 				<div
 					class={ACTION_LINK +
-						' mt-4 transition-all duration-200 flex items-center group-hover:text-primary'}
+						' mt-4 transition-all duration-200 flex items-center group-hover:text-blue-600'}
 				>
 					<span class="mr-1">{actionLabel || $LL.common.actions.explore()}</span>
 					<svg
@@ -127,7 +127,7 @@
 		<div class="flex-1">
 			<!-- Icon on top if provided -->
 			{#if $$slots.icon}
-				<div class="mb-3 text-primary-dark w-fit">
+				<div class="mb-3 text-blue-700 w-fit">
 					<slot name="icon" />
 				</div>
 			{/if}
@@ -143,7 +143,7 @@
 			{#if metadataArray.length > 0}
 				<div class="flex flex-col gap-1 mb-2">
 					{#each metadataArray as item}
-						<div class="text-sm font-medium text-primary-dark">
+						<div class="text-sm font-medium text-blue-700">
 							{item}
 						</div>
 					{/each}

@@ -11,6 +11,7 @@
 	import BibliographyPreviewItem from './BibliographyPreviewItem.svelte';
 	import Icon from './Layout/Icon.svelte';
 	import CardGroup from './Layout/CardGroup.svelte';
+	import Card from './Layout/Card.svelte';
 
 	export let project: ResearchProjectParsed;
 
@@ -43,34 +44,58 @@
 			{project.description[$locale]}
 		</p>
 
-		<!-- Project Basic Information Grid -->
-		<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-			<SectionSubSection
-				title={$LL.researchProjects.item.projectId()}
-				paragraphs={[project.identificationNumber]}
-			/>
-			<SectionSubSection
-				title={$LL.researchProjects.item.fundingAgency()}
-				paragraphs={[project.fundingAgency[$locale]]}
-			/>
-			<SectionSubSection
-				title={$LL.researchProjects.item.dateRange()}
-				paragraphs={[`${project.formattedStartDate} - ${project.formattedEndDate}`]}
-			/>
-			<SectionSubSection
-				title={$LL.researchProjects.item.organization()}
-				paragraphs={[
-					project.organizationName[$locale] +
-						(project.organizationUrl
-							? ` <a href="${project.organizationUrl}" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">
-								<svg class="inline-block w-4 h-4 ml-1" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
-									<path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z"/>
-									<path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z"/>
+		<!-- Project Basic Information -->
+		<!-- Project Basic Information -->
+		<div class="mt-8">
+			<CardGroup>
+				<Card
+					grouped={true}
+					title={$LL.researchProjects.item.projectId()}
+					description={project.identificationNumber}
+				/>
+
+				<Card
+					grouped={true}
+					title={$LL.researchProjects.item.fundingAgency()}
+					description={project.fundingAgency[$locale]}
+				/>
+
+				<Card grouped={true} title={$LL.researchProjects.item.dateRange()}>
+					<p>
+						{project.formattedStartDate} - {project.formattedEndDate}
+					</p>
+				</Card>
+
+				<Card grouped={true} title={$LL.researchProjects.item.organization()}>
+					<p>
+						{project.organizationName[$locale]}
+						{#if project.organizationUrl}
+							<a
+								href={project.organizationUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="text-primary hover:underline"
+							>
+								<svg
+									class="inline-block w-4 h-4 ml-1"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="currentColor"
+									viewBox="0 0 16 16"
+								>
+									<path
+										fill-rule="evenodd"
+										d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z"
+									/>
+									<path
+										fill-rule="evenodd"
+										d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z"
+									/>
 								</svg>
-							</a>`
-							: '')
-				]}
-			/>
+							</a>
+						{/if}
+					</p>
+				</Card>
+			</CardGroup>
 		</div>
 	</section>
 
@@ -89,22 +114,28 @@
 			{project.myRole.description[$locale]}
 		</p>
 
-		<!-- My Involvement Grid -->
-		<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-			<SectionSubSection
-				title={$LL.researchProjects.item.role()}
-				paragraphs={[project.myRole.title[$locale]]}
-			/>
-			<SectionSubSection
-				title={$LL.researchProjects.item.involvementType()}
-				paragraphs={[project.myRoleFormatted.typeLabel]}
-			/>
-			<SectionSubSection
-				title={$LL.researchProjects.item.involvementPeriod()}
-				paragraphs={[
-					`${project.myRoleFormatted.formattedStartDate} - ${project.myRoleFormatted.formattedEndDate}`
-				]}
-			/>
+		<!-- My Involvement Metadata -->
+		<div class="mt-8">
+			<CardGroup>
+				<Card
+					grouped={true}
+					title={$LL.researchProjects.item.role()}
+					description={project.myRole.title[$locale]}
+				/>
+
+				<Card
+					grouped={true}
+					title={$LL.researchProjects.item.involvementType()}
+					description={project.myRoleFormatted.typeLabel}
+				/>
+
+				<Card grouped={true} title={$LL.researchProjects.item.involvementPeriod()}>
+					<p>
+						{project.myRoleFormatted.formattedStartDate} - {project.myRoleFormatted
+							.formattedEndDate}
+					</p>
+				</Card>
+			</CardGroup>
 		</div>
 	</section>
 

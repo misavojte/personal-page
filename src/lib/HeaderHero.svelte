@@ -17,29 +17,33 @@
 </script>
 
 <div
-	class="mb-10 md:mb-12 w-full overflow-x-hidden mt-14 {layout === 'hero'
-		? 'h-[575px] md:h-[450px]'
-		: ''}"
+	class="w-full overflow-x-hidden mt-14 {layout === 'hero'
+		? 'py-8 md:py-0 md:mb-12 md:h-[450px]'
+		: 'mb-10 md:mb-12'}"
 >
 	<div
-		class="border-b border-primary-dark/30 max-w-screen-lg mx-auto {layout === 'hero'
-			? 'h-full'
+		class="border-b border-slate-200 max-w-screen-lg mx-auto {layout === 'hero'
+			? 'h-full flex flex-col justify-center'
 			: 'py-16 md:py-20'}"
 	>
 		<div class="max-w-md w-full mx-auto px-6 sm:max-w-4xl h-full">
 			{#key pageTitle}
 				{#if layout === 'hero'}
 					<!-- Hero layout with better spacing for small screens -->
-					<div class="flex flex-col md:flex-row overflow-visible relative h-full w-full">
-						<div class="w-full md:w-3/5 z-10 text-left pt-10 md:pt-0 md:flex md:items-center">
-							<div class="flex flex-col py-4 md:py-5 gap-1">
+					<div
+						class="flex flex-col-reverse md:flex-row items-center justify-center md:justify-between h-full w-full gap-8 md:gap-12"
+					>
+						<div class="w-full md:w-1/2 z-10 text-center md:text-left flex flex-col justify-center">
+							<div class="flex flex-col py-4 md:py-5 gap-3">
 								<div class="title-animation">
 									<Title>{$LL.hero.title()}</Title>
 								</div>
 								<div class="subtitle-animation">
 									<TitleSub>{$LL.hero.subtitle()}</TitleSub>
 								</div>
-								<div class="py-4 md:py-5 flex flex-col gap-1 items-start">
+								<div
+									class="py-4 md:py-5 flex flex-col sm:flex-row justify-center md:justify-start gap-4 items-center md:items-start"
+								>
 									<div class="contact-animation">
 										<Button href={socials[0].href} size="lg">
 											{socials[0].shortHref}
@@ -53,13 +57,11 @@
 								</div>
 							</div>
 						</div>
-						<div
-							class="flex justify-end absolute bottom-0 mt-16 md:mt-0 right-2 md:right-0 md:left-auto pointer-events-none h-[300px] sm:h-[350px] md:h-[420px] aspect-square"
-						>
+						<div class="flex justify-center md:justify-end items-center w-full md:w-1/2">
 							<img
-								src={`${base}/mvtransparent.png`}
+								src={`${base}/vojtechovska_cat.png`}
 								alt="Michaela Vojtechovska"
-								class="h-[300px] sm:h-[350px] md:h-[420px] aspect-square w-auto select-none image-animation opacity-90 md:opacity-100 -mr-10 md:mr-0"
+								class="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-full object-cover shadow-xl image-animation border-4 border-white"
 							/>
 						</div>
 					</div>

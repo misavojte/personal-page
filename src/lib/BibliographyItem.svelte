@@ -9,7 +9,8 @@
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import { convertHttpToHtmlLink, makeAuthorBold, markdownToHtml } from './utils/markdownToHtml';
 	import Button from './Button.svelte';
-	import Icon from './Layout/Icon.svelte';
+	import Card from './Layout/Card.svelte';
+	import CardGroup from './Layout/CardGroup.svelte';
 
 	export let title: LangEntry;
 	export let year: string;
@@ -57,89 +58,40 @@
 			</div>
 
 			<!-- Citation card -->
-			<div
-				class="bg-white/70 dark:bg-background-90/40 p-5 rounded-lg border border-primary-dark/10 shadow-sm mt-8"
-			>
-				<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100 mb-3">
-					{$LL.bibliography.item.reference()}
-				</h3>
-				<p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-					{@html makeAuthorBold(convertHttpToHtmlLink(markdownToHtml(apacite)))}
-				</p>
+			<div class="mt-8">
+				<Card>
+					<h3 class="font-semibold text-lg text-neutral-800 dark:text-neutral-100 mb-3">
+						{$LL.bibliography.item.reference()}
+					</h3>
+					<p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+						{@html makeAuthorBold(convertHttpToHtmlLink(markdownToHtml(apacite)))}
+					</p>
+				</Card>
 			</div>
 		</div>
 
-		<!-- Publication content -->
-		<div class="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-10">
-			<!-- Left sidebar with publication metadata -->
-			<div class="lg:col-span-1 flex flex-col">
-				<div class="flex items-center mb-6">
-					<div>
-						<TitleSectionFact margin={false}>Metadata</TitleSectionFact>
-					</div>
-				</div>
-
-				<div
-					class="flex-1 bg-white/70 dark:bg-background-90/40 p-5 rounded-lg border border-primary-dark/10 shadow-sm"
-				>
-					<div class="space-y-6">
-						<div class="metadata-item border-b border-primary-dark/10 pb-4">
-							<h3
-								class="text-sm font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-1"
-							>
-								{$LL.bibliography.item.authors()}
-							</h3>
-							<p class="text-neutral-800 dark:text-neutral-100">{shortAuthors}</p>
-						</div>
-
-						<div class="metadata-item border-b border-primary-dark/10 pb-4">
-							<h3
-								class="text-sm font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-1"
-							>
-								{$LL.bibliography.item.year()}
-							</h3>
-							<p class="text-neutral-800 dark:text-neutral-100">{year}</p>
-						</div>
-
-						<div class="metadata-item border-b border-primary-dark/10 pb-4">
-							<h3
-								class="text-sm font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-1"
-							>
-								{$LL.bibliography.item.journal()}
-							</h3>
-							<p class="text-neutral-800 dark:text-neutral-100">{journal}</p>
-						</div>
-
-						<div class="metadata-item">
-							<h3
-								class="text-sm font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-1"
-							>
-								Language
-							</h3>
-							<p class="text-neutral-800 dark:text-neutral-100">{lang.toUpperCase()}</p>
-						</div>
-					</div>
-				</div>
+		<!-- Metadata & Abstract Group -->
+		<!-- Metainformation Section -->
+		<div class="mt-12 mb-8">
+			<div class="flex items-center mb-6">
+				<TitleSectionFact margin={false}>Metainformation</TitleSectionFact>
 			</div>
 
-			<!-- Abstract section -->
-			<div class="lg:col-span-2 flex flex-col">
-				<div class="flex items-center mb-6">
-					<div>
-						<TitleSectionFact margin={false}>{$LL.bibliography.item.abstract()}</TitleSectionFact>
-					</div>
-				</div>
+			<CardGroup>
+				<Card grouped={true} title={$LL.bibliography.item.authors()} description={shortAuthors} />
+				<Card grouped={true} title={$LL.bibliography.item.year()} description={year} />
+				<Card grouped={true} title={$LL.bibliography.item.journal()} description={journal} />
+				<Card grouped={true} title="Language" description={lang.toUpperCase()} />
+			</CardGroup>
+		</div>
 
-				<div
-					class="flex-1 bg-white/70 dark:bg-background-90/40 p-6 rounded-lg border border-primary-dark/10 shadow-sm"
-				>
-					<div class="prose prose-lg dark:prose-invert prose-neutral max-w-none">
-						<div class="text-neutral-600 dark:text-neutral-300 leading-relaxed">
-							{@html abstract[$locale]}
-						</div>
-					</div>
+		<!-- Abstract Section -->
+		<div class="mb-10">
+			<Card title={$LL.bibliography.item.abstract()}>
+				<div class="prose prose-lg dark:prose-invert prose-neutral max-w-none">
+					{@html abstract[$locale]}
 				</div>
-			</div>
+			</Card>
 		</div>
 		<div class="mt-8 flex flex-col sm:flex-row gap-3 w-full justify-start">
 			<Button href={originalSource} size="lg">
@@ -199,10 +151,3 @@
 </div>
 
 <div class="mb-24"></div>
-
-<style>
-	.metadata-item:last-child {
-		padding-bottom: 0;
-		border-bottom: none;
-	}
-</style>

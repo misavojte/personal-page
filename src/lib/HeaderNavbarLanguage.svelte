@@ -24,14 +24,14 @@
 	<div
 		role="group"
 		aria-label="Language switcher"
-		class="inline-flex rounded-full border border-primary-dark/30 bg-[#111118] overflow-hidden"
+		class="inline-flex rounded-full border border-slate-200 bg-white overflow-hidden shadow-sm"
 	>
 		<a
 			href={pageLink('en')}
-			class="inline-flex items-center gap-1 px-3 py-1 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 transition-colors {currentLocale ===
+			class="inline-flex items-center gap-1 px-3 py-1 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/60 transition-colors {currentLocale ===
 			'en'
-				? 'bg-primary-dark/15 text-neutral-200'
-				: 'text-neutral-400 hover:text-neutral-200'}"
+				? 'bg-blue-50 text-blue-700 font-semibold'
+				: 'text-neutral-600 hover:text-blue-700 hover:bg-neutral-50'}"
 			aria-current={currentLocale === 'en' ? 'true' : 'false'}
 			aria-label="Switch to English"
 			title="English"
@@ -41,10 +41,10 @@
 		</a>
 		<a
 			href={pageLink('cs')}
-			class="inline-flex items-center gap-1 px-3 py-1 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 transition-colors {currentLocale ===
+			class="inline-flex items-center gap-1 px-3 py-1 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/60 transition-colors {currentLocale ===
 			'cs'
-				? 'bg-primary-dark/15 text-neutral-200'
-				: 'text-neutral-400 hover:text-neutral-200'}"
+				? 'bg-blue-50 text-blue-700 font-semibold'
+				: 'text-neutral-600 hover:text-blue-700 hover:bg-neutral-50'}"
 			aria-current={currentLocale === 'cs' ? 'true' : 'false'}
 			aria-label="Přepnout do češtiny"
 			title="Čeština"

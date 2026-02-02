@@ -9,6 +9,8 @@
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
 	import SectionSubSection from './Layout/SectionSubSection.svelte';
 	import Icon from './Layout/Icon.svelte';
+	import Card from './Layout/Card.svelte';
+	import CardGroup from './Layout/CardGroup.svelte';
 
 	export let eventItem: EventDetail;
 </script>
@@ -26,23 +28,30 @@
 			{eventItem.description[$locale]}
 		</p>
 
-		<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-			<SectionSubSection
-				title={$LL.events.item.from()}
-				paragraphs={[dateFormatter(eventItem.dateFrom, $locale)]}
-			/>
-			<SectionSubSection
-				title={$LL.events.item.to()}
-				paragraphs={[dateFormatter(eventItem.dateTo, $locale)]}
-			/>
-			<SectionSubSection
-				title={$LL.events.item.originalLanguage()}
-				paragraphs={[$LL.locale[eventItem.lang]()]}
-			/>
-			<SectionSubSection
-				title={$LL.events.item.location()}
-				paragraphs={[eventItem.location[$locale]]}
-			/>
+		<!-- Events Basic Information -->
+		<div class="mt-8">
+			<CardGroup>
+				<Card
+					grouped={true}
+					title={$LL.events.item.from()}
+					description={dateFormatter(eventItem.dateFrom, $locale)}
+				/>
+				<Card
+					grouped={true}
+					title={$LL.events.item.to()}
+					description={dateFormatter(eventItem.dateTo, $locale)}
+				/>
+				<Card
+					grouped={true}
+					title={$LL.events.item.originalLanguage()}
+					description={$LL.locale[eventItem.lang]()}
+				/>
+				<Card
+					grouped={true}
+					title={$LL.events.item.location()}
+					description={eventItem.location[$locale]}
+				/>
+			</CardGroup>
 		</div>
 	</section>
 

@@ -11,21 +11,21 @@ export default {
 			},
 			colors: {
 				primary: {
-					// softened rose
-					DEFAULT: '#e26d6d',
-					// slightly warmer dark tone for borders/text
-					dark: '#6b4545'
+					// Dusted Moravian Blue (calm, darker, folklore-inspired)
+					DEFAULT: '#4a6fa5',
+					// Deeper tone for text/borders
+					dark: '#2e4a75'
 				},
-				divider: 'rgba(107, 69, 69, 0.5)', // 50% opacity of primary-dark
+				divider: 'rgba(74, 111, 165, 0.2)', // Dusted blue divider
 				background: {
-					// very gentle lightening to improve contrast
-					DEFAULT: '#14141b',
-					90: '#0e0e14'
+					// Clean light background
+					DEFAULT: '#ffffff',
+					90: '#f8fafc'
 				},
 				secondary: {
-					// softer amber for highlights
-					DEFAULT: '#ffd35a',
-					dark: '#f2be4b'
+					// Soft warm linen/gold for contrast (folklore inspiration)
+					DEFAULT: '#e6c288',
+					dark: '#cba366'
 				}
 			}
 		}
