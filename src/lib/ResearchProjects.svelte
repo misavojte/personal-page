@@ -20,19 +20,6 @@
 				</div>
 			</div>
 
-			<p class="text-neutral-600 dark:text-neutral-300 text-lg leading-relaxed mb-12">
-				{$LL.researchProjects.description()}
-			</p>
-
-			<!-- Filtration controls section -->
-			<div class="flex items-center mb-10">
-				<div>
-					<p class="text-sm font-medium text-primary-dark dark:text-primary-dark/80">
-						{$LL.researchProjects.filterStatus()}
-					</p>
-				</div>
-			</div>
-
 			<div class="research-projects-container">
 				<ResearchProjectsPreview items={projects} />
 			</div>

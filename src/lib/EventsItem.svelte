@@ -33,21 +33,25 @@
 			<CardGroup>
 				<Card
 					grouped={true}
+					fullWidth={false}
 					title={$LL.events.item.from()}
 					description={dateFormatter(eventItem.dateFrom, $locale)}
 				/>
 				<Card
 					grouped={true}
+					fullWidth={false}
 					title={$LL.events.item.to()}
 					description={dateFormatter(eventItem.dateTo, $locale)}
 				/>
 				<Card
 					grouped={true}
+					fullWidth={false}
 					title={$LL.events.item.originalLanguage()}
 					description={$LL.locale[eventItem.lang]()}
 				/>
 				<Card
 					grouped={true}
+					fullWidth={false}
 					title={$LL.events.item.location()}
 					description={eventItem.location[$locale]}
 				/>

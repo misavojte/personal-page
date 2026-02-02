@@ -9,7 +9,7 @@
 </script>
 
 <div
-	class="shrink-0 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 shadow-md {sizeMap[
+	class="shrink-0 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white mr-4 {sizeMap[
 		size
 	]}"
 >

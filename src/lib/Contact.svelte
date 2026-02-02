@@ -1,21 +1,15 @@
 <script lang="ts">
 	import LL from '../i18n/i18n-svelte';
-	import PropertyListLink from './Layout/PropertyListLink.svelte';
+	import Card from './Layout/Card.svelte';
+	import CardGroup from './Layout/CardGroup.svelte';
 	import { socials } from './data/socials';
+	import { personal } from './data/personal';
+	import { locale } from '../i18n/i18n-svelte';
 	import Container from './Layout/Container.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
-	import { personal } from './data/personal';
-	import PropertyList from './Layout/PropertyList.svelte';
-	import { locale } from '../i18n/i18n-svelte';
-	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
-	import Icon from './Layout/Icon.svelte';
 
 	const { address } = personal;
 	$: addressEntries = [
-		{
-			title: $LL.contact.address.name(),
-			content: address.name
-		},
 		{
 			title: $LL.contact.address.street(),
 			content: address.street[$locale]
@@ -33,28 +27,32 @@
 			content: address.country[$locale]
 		}
 	];
+	const emailEntry = socials.find((item) => item.label === 'Email');
+	const otherSocials = socials.filter((item) => item.label !== 'Email');
 </script>
 
 <div class="mb-24 mt-24">
 	<Container>
 		<section class="relative">
-			<!-- Header with icon -->
-			<div class="flex items-center mb-8">
-				<div>
-					<TitleSectionFact margin={false}>{$LL.contact.howToReach()}</TitleSectionFact>
-					<TitleSectionCatchphrase>{$LL.contact.connectWithThePerson()}</TitleSectionCatchphrase>
-				</div>
-			</div>
-
-			<!-- Introduction text with enhanced styling -->
-			<div class="mb-10">
-				<p class="text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4">
-					{$LL.contact.text()}
-				</p>
-				<p class="text-neutral-600 dark:text-neutral-300 leading-relaxed">
-					{$LL.contact.description()}
-				</p>
-			</div>
+			<!-- Primary Contact Section -->
+			{#if emailEntry}
+				<section class="mb-12">
+					<div class="flex items-center mb-6">
+						<div>
+							<TitleSectionFact>{$LL.contact.primaryContact()}</TitleSectionFact>
+						</div>
+					</div>
+					<CardGroup>
+						<Card
+							title={emailEntry.label}
+							href={emailEntry.href}
+							description={emailEntry.shortHref}
+							grouped={true}
+							actionLabel={$LL.contact.writeMessage()}
+						/>
+					</CardGroup>
+				</section>
+			{/if}
 
 			<!-- Digital Communication Section -->
 			<section class="mb-12">
@@ -63,18 +61,11 @@
 						<TitleSectionFact>{$LL.contact.digitalCommunication()}</TitleSectionFact>
 					</div>
 				</div>
-				<div
-					class="bg-white/70 dark:bg-background-90/40 rounded-lg border border-primary-dark/10 p-6"
-				>
-					<PropertyListLink
-						label={$LL.contact.title()}
-						items={socials.map(({ label, href, shortHref }) => ({
-							title: label,
-							href,
-							label: shortHref
-						}))}
-					/>
-				</div>
+				<CardGroup>
+					{#each otherSocials as item}
+						<Card title={item.label} href={item.href} description={item.shortHref} grouped={true} />
+					{/each}
+				</CardGroup>
 			</section>
 
 			<!-- Physical Address Section -->
@@ -84,11 +75,20 @@
 						<TitleSectionFact>{$LL.contact.physicalAddress()}</TitleSectionFact>
 					</div>
 				</div>
-				<div
-					class="bg-white/70 dark:bg-background-90/40 rounded-lg border border-primary-dark/10 p-6"
-				>
-					<PropertyList label={$LL.contact.physicalAddress()} items={addressEntries} />
-				</div>
+				<CardGroup>
+					{#each addressEntries as item}
+						{#if item.title === $LL.contact.address.zip() || item.title === $LL.contact.address.city()}
+							<Card
+								title={item.title}
+								description={item.content}
+								grouped={true}
+								fullWidth={false}
+							/>
+						{:else}
+							<Card title={item.title} description={item.content} grouped={true} />
+						{/if}
+					{/each}
+				</CardGroup>
 			</section>
 		</section>
 	</Container>

@@ -18,6 +18,7 @@
 		generateProfessionalProfileSchema
 	} from '$lib/service/jsonSchemaService';
 
+	import '@fontsource-variable/plus-jakarta-sans';
 	import '../app.css';
 
 	// Navigation items

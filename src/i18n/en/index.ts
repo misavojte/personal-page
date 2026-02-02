@@ -13,7 +13,13 @@ const en = {
 	hero: {
 		title: 'Michaela Vojtechovska',
 		subtitle: 'Eye-tracking researcher',
-		contact: 'Connect with me'
+		contact: 'Connect with me',
+		areas: {
+			apps: 'Gaze controlled apps',
+			tools: 'Analytical and visualisation tools',
+			integration: 'Integration of eye-tracking'
+		},
+		affiliation: 'Affiliated at Palacky University Olomouc, Czechia, EU'
 	},
 	pagination: {
 		title: 'Page {0} of {1}'
@@ -39,9 +45,7 @@ const en = {
 			links: 'Links to the full text',
 			originalSource: 'Original source',
 			propertiesTitle: 'Publication properties',
-			propertiesCatchphrase: 'About the article',
 			otherPublications: 'See other publications',
-			otherPublicationsCatchphrase: 'Explore my other articles',
 			originalLanguage: 'Original language',
 			reference: 'Citation'
 		},
@@ -59,13 +63,12 @@ const en = {
 			country: 'Country'
 		},
 		emailNow: 'Send Email',
-		howToReach: 'Contact Information',
-		text: 'I welcome professional inquiries and collaboration opportunities. Email is my preferred method of communication, though I am also accessible through various professional networks.',
+		howToReach: 'Contact Michaela Vojtechovska',
+		primaryContact: 'Primary Contact',
+		writeMessage: 'Write message',
 		digitalCommunication: 'Professional Networks',
 		physicalAddress: 'Office Location',
-		connectWithThePerson: 'Get in Touch',
-		description:
-			'Whether you are interested in research collaboration, eye-tracking consultancy, or academic discussions, I look forward to connecting with you. I am particularly keen to explore opportunities in eye-tracking research and web application development.'
+		connectWithThePerson: 'Get in Touch'
 	},
 	error: {
 		label: 'Error',

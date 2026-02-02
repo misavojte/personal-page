@@ -53,6 +53,24 @@ type RootTranslation = {
 		 * C​o​n​n​e​c​t​ ​w​i​t​h​ ​m​e
 		 */
 		contact: string
+		areas: {
+			/**
+			 * G​a​z​e​ ​c​o​n​t​r​o​l​l​e​d​ ​a​p​p​s
+			 */
+			apps: string
+			/**
+			 * A​n​a​l​y​t​i​c​a​l​ ​a​n​d​ ​v​i​s​u​a​l​i​s​a​t​i​o​n​ ​t​o​o​l​s
+			 */
+			tools: string
+			/**
+			 * I​n​t​e​g​r​a​t​i​o​n​ ​o​f​ ​e​y​e​-​t​r​a​c​k​i​n​g
+			 */
+			integration: string
+		}
+		/**
+		 * A​f​f​i​l​i​a​t​e​d​ ​a​t​ ​P​a​l​a​c​k​y​ ​U​n​i​v​e​r​s​i​t​y​ ​O​l​o​m​o​u​c​,​ ​C​z​e​c​h​i​a​,​ ​E​U
+		 */
+		affiliation: string
 	}
 	pagination: {
 		/**
@@ -131,17 +149,9 @@ type RootTranslation = {
 			 */
 			propertiesTitle: string
 			/**
-			 * A​b​o​u​t​ ​t​h​e​ ​a​r​t​i​c​l​e
-			 */
-			propertiesCatchphrase: string
-			/**
 			 * S​e​e​ ​o​t​h​e​r​ ​p​u​b​l​i​c​a​t​i​o​n​s
 			 */
 			otherPublications: string
-			/**
-			 * E​x​p​l​o​r​e​ ​m​y​ ​o​t​h​e​r​ ​a​r​t​i​c​l​e​s
-			 */
-			otherPublicationsCatchphrase: string
 			/**
 			 * O​r​i​g​i​n​a​l​ ​l​a​n​g​u​a​g​e
 			 */
@@ -190,13 +200,17 @@ type RootTranslation = {
 		 */
 		emailNow: string
 		/**
-		 * C​o​n​t​a​c​t​ ​I​n​f​o​r​m​a​t​i​o​n
+		 * C​o​n​t​a​c​t​ ​M​i​c​h​a​e​l​a​ ​V​o​j​t​e​c​h​o​v​s​k​a
 		 */
 		howToReach: string
 		/**
-		 * I​ ​w​e​l​c​o​m​e​ ​p​r​o​f​e​s​s​i​o​n​a​l​ ​i​n​q​u​i​r​i​e​s​ ​a​n​d​ ​c​o​l​l​a​b​o​r​a​t​i​o​n​ ​o​p​p​o​r​t​u​n​i​t​i​e​s​.​ ​E​m​a​i​l​ ​i​s​ ​m​y​ ​p​r​e​f​e​r​r​e​d​ ​m​e​t​h​o​d​ ​o​f​ ​c​o​m​m​u​n​i​c​a​t​i​o​n​,​ ​t​h​o​u​g​h​ ​I​ ​a​m​ ​a​l​s​o​ ​a​c​c​e​s​s​i​b​l​e​ ​t​h​r​o​u​g​h​ ​v​a​r​i​o​u​s​ ​p​r​o​f​e​s​s​i​o​n​a​l​ ​n​e​t​w​o​r​k​s​.
+		 * P​r​i​m​a​r​y​ ​C​o​n​t​a​c​t
 		 */
-		text: string
+		primaryContact: string
+		/**
+		 * W​r​i​t​e​ ​m​e​s​s​a​g​e
+		 */
+		writeMessage: string
 		/**
 		 * P​r​o​f​e​s​s​i​o​n​a​l​ ​N​e​t​w​o​r​k​s
 		 */
@@ -209,10 +223,6 @@ type RootTranslation = {
 		 * G​e​t​ ​i​n​ ​T​o​u​c​h
 		 */
 		connectWithThePerson: string
-		/**
-		 * W​h​e​t​h​e​r​ ​y​o​u​ ​a​r​e​ ​i​n​t​e​r​e​s​t​e​d​ ​i​n​ ​r​e​s​e​a​r​c​h​ ​c​o​l​l​a​b​o​r​a​t​i​o​n​,​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​c​o​n​s​u​l​t​a​n​c​y​,​ ​o​r​ ​a​c​a​d​e​m​i​c​ ​d​i​s​c​u​s​s​i​o​n​s​,​ ​I​ ​l​o​o​k​ ​f​o​r​w​a​r​d​ ​t​o​ ​c​o​n​n​e​c​t​i​n​g​ ​w​i​t​h​ ​y​o​u​.​ ​I​ ​a​m​ ​p​a​r​t​i​c​u​l​a​r​l​y​ ​k​e​e​n​ ​t​o​ ​e​x​p​l​o​r​e​ ​o​p​p​o​r​t​u​n​i​t​i​e​s​ ​i​n​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​r​e​s​e​a​r​c​h​ ​a​n​d​ ​w​e​b​ ​a​p​p​l​i​c​a​t​i​o​n​ ​d​e​v​e​l​o​p​m​e​n​t​.
-		 */
-		description: string
 	}
 	error: {
 		/**
@@ -800,6 +810,24 @@ export type TranslationFunctions = {
 		 * Connect with me
 		 */
 		contact: () => LocalizedString
+		areas: {
+			/**
+			 * Gaze controlled apps
+			 */
+			apps: () => LocalizedString
+			/**
+			 * Analytical and visualisation tools
+			 */
+			tools: () => LocalizedString
+			/**
+			 * Integration of eye-tracking
+			 */
+			integration: () => LocalizedString
+		}
+		/**
+		 * Affiliated at Palacky University Olomouc, Czechia, EU
+		 */
+		affiliation: () => LocalizedString
 	}
 	pagination: {
 		/**
@@ -876,17 +904,9 @@ export type TranslationFunctions = {
 			 */
 			propertiesTitle: () => LocalizedString
 			/**
-			 * About the article
-			 */
-			propertiesCatchphrase: () => LocalizedString
-			/**
 			 * See other publications
 			 */
 			otherPublications: () => LocalizedString
-			/**
-			 * Explore my other articles
-			 */
-			otherPublicationsCatchphrase: () => LocalizedString
 			/**
 			 * Original language
 			 */
@@ -935,13 +955,17 @@ export type TranslationFunctions = {
 		 */
 		emailNow: () => LocalizedString
 		/**
-		 * Contact Information
+		 * Contact Michaela Vojtechovska
 		 */
 		howToReach: () => LocalizedString
 		/**
-		 * I welcome professional inquiries and collaboration opportunities. Email is my preferred method of communication, though I am also accessible through various professional networks.
+		 * Primary Contact
 		 */
-		text: () => LocalizedString
+		primaryContact: () => LocalizedString
+		/**
+		 * Write message
+		 */
+		writeMessage: () => LocalizedString
 		/**
 		 * Professional Networks
 		 */
@@ -954,10 +978,6 @@ export type TranslationFunctions = {
 		 * Get in Touch
 		 */
 		connectWithThePerson: () => LocalizedString
-		/**
-		 * Whether you are interested in research collaboration, eye-tracking consultancy, or academic discussions, I look forward to connecting with you. I am particularly keen to explore opportunities in eye-tracking research and web application development.
-		 */
-		description: () => LocalizedString
 	}
 	error: {
 		/**

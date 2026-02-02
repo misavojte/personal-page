@@ -19,56 +19,6 @@
 				</div>
 			</div>
 
-			<p class="text-neutral-600 dark:text-neutral-300 text-lg leading-relaxed mb-12">
-				{$LL.events.description()}
-			</p>
-
-			<div class="flex items-center mb-20">
-				<Card
-					href={$LL.LINK('/conferences/outputs/')}
-					title={$LL.events.output.title()}
-					description={$LL.events.output.description()}
-					additionalClasses="max-w-md"
-				>
-					<div slot="icon">
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							width="28"
-							height="28"
-							fill="currentColor"
-							viewBox="0 0 16 16"
-						>
-							<path
-								d="M14 9.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0m-6 5.7c0 .8.8.8.8.8h6.4s.8 0 .8-.8-.8-3.2-4-3.2-4 2.4-4 3.2"
-							/>
-							<path
-								d="M2 2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h5.243c.122-.326.295-.668.526-1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v7.81c.353.23.656.496.91.783Q16 12.312 16 12V4a2 2 0 0 0-2-2z"
-							/>
-						</svg>
-					</div>
-				</Card>
-			</div>
-
-			<!-- Filtration controls section -->
-			<div class="flex items-center mb-10">
-				<Icon size="md">
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						width="18"
-						height="18"
-						fill="currentColor"
-						viewBox="0 0 16 16"
-					>
-						<path
-							d="M6 10.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5zm-2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5z"
-						/>
-					</svg>
-				</Icon>
-				<p class="text-sm font-medium text-primary-dark dark:text-primary-dark/80">
-					All events ordered by date (from newest to oldest)
-				</p>
-			</div>
-
 			<div class="events-container">
 				<EventsPreview conferences={eventsArray} />
 			</div>

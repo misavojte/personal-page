@@ -38,6 +38,11 @@
 	export let additionalClasses: string = '';
 
 	/**
+	 * Should the card take full width in a grid (e.g. CardGroup)
+	 */
+	export let fullWidth: boolean = true;
+
+	/**
 	 * Show "Read more" or "Explore" action text if href is provided
 	 */
 	export let showAction: boolean = !!href;
@@ -50,18 +55,23 @@
 	$: metadataArray = Array.isArray(metadata) ? metadata : metadata ? [metadata] : [];
 
 	$: baseStyle = `p-5 transition-all duration-300 w-full text-left flex flex-col h-full
-		${!grouped ? 'border border-divider rounded-xl' : ''}
-		${interactive ? 'hover:bg-neutral-50 dark:hover:bg-neutral-800/30 cursor-pointer' : ''}`;
+		${!grouped ? 'bg-divider rounded-xl' : 'bg-divider'}
+		${interactive ? 'hover:bg-transparent cursor-pointer' : ''}`;
 </script>
 
 {#if href}
-	<a {href} class="group block no-underline h-full {additionalClasses}">
+	<a
+		{href}
+		class="group block no-underline h-full {fullWidth
+			? 'col-span-full'
+			: 'col-span-1'} {additionalClasses}"
+	>
 		<div class={baseStyle}>
 			<div class="flex-1">
 				<!-- Icon on top if provided -->
 				{#if $$slots.icon}
 					<div
-						class="mb-3 text-blue-700 group-hover:text-blue-600 transition-all duration-200 w-fit"
+						class="mb-3 text-primary-dark group-hover:text-primary transition-all duration-200 w-fit"
 					>
 						<slot name="icon" />
 					</div>
@@ -70,7 +80,7 @@
 				<!-- Title -->
 				{#if title}
 					<h3 class={CARD_HEADING}>
-						<span class="transition-colors duration-200 group-hover:text-blue-600">
+						<span class="transition-colors duration-200 group-hover:text-primary">
 							{title}
 						</span>
 					</h3>
@@ -80,7 +90,7 @@
 				{#if metadataArray.length > 0}
 					<div class="flex flex-col gap-0.5 mt-2 mb-3">
 						{#each metadataArray as item}
-							<div class="text-sm font-medium text-blue-700">
+							<div class="text-sm font-medium text-primary-dark">
 								{item}
 							</div>
 						{/each}
@@ -101,7 +111,7 @@
 			{#if showAction}
 				<div
 					class={ACTION_LINK +
-						' mt-4 transition-all duration-200 flex items-center group-hover:text-blue-600'}
+						' mt-4 transition-all duration-200 flex items-center group-hover:text-primary'}
 				>
 					<span class="mr-1">{actionLabel || $LL.common.actions.explore()}</span>
 					<svg
@@ -123,11 +133,11 @@
 		</div>
 	</a>
 {:else}
-	<div class="{baseStyle} {additionalClasses}">
+	<div class="{baseStyle} {fullWidth ? 'col-span-full' : 'col-span-1'} {additionalClasses}">
 		<div class="flex-1">
 			<!-- Icon on top if provided -->
 			{#if $$slots.icon}
-				<div class="mb-3 text-blue-700 w-fit">
+				<div class="mb-3 text-primary-dark w-fit">
 					<slot name="icon" />
 				</div>
 			{/if}
@@ -143,7 +153,7 @@
 			{#if metadataArray.length > 0}
 				<div class="flex flex-col gap-1 mb-2">
 					{#each metadataArray as item}
-						<div class="text-sm font-medium text-blue-700">
+						<div class="text-sm font-medium text-primary-dark">
 							{item}
 						</div>
 					{/each}

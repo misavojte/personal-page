@@ -3,6 +3,7 @@
 	import { locale } from '../i18n/i18n-svelte';
 	import type { BibliographyItemParsed } from './service/bibliographyService';
 	import { convertHttpToHtmlLink, makeAuthorBold, markdownToHtml } from './utils/markdownToHtml';
+	import { BODY_SMALL } from './styles/typography';
 	import Card from './Layout/Card.svelte';
 
 	export let item: BibliographyItemParsed;
@@ -23,7 +24,7 @@
 	actionLabel={$LL.common.readMore()}
 >
 	<!-- Citation -->
-	<div class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-1">
+	<div class={BODY_SMALL + ' mb-1'}>
 		{@html makeAuthorBold(convertHttpToHtmlLink(markdownToHtml(item.citation.apacite)))}
 	</div>
 </Card>

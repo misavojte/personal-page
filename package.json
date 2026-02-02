@@ -41,6 +41,7 @@
 	},
 	"type": "module",
 	"dependencies": {
+		"@fontsource-variable/plus-jakarta-sans": "^5.2.8",
 		"typesafe-i18n": "^5.26.2"
 	}
 }

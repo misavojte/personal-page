@@ -29,7 +29,7 @@
 
 <div class="relative">
 	<div class="mt-6">
-		<CardGroup>
+		<CardGroup cols={1}>
 			{#each educationItems as item}
 				<div class="education-item">
 					<Card

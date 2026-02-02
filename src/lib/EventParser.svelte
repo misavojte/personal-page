@@ -802,7 +802,7 @@ Please respond in this exact JSON format:
 							: 'No contributions yet'}
 					</p>
 					<button
-						class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-600/80 transition-all duration-200 text-sm font-medium"
+						class="px-4 py-2 bg-primary text-white rounded-md hover:bg-primary/80 transition-all duration-200 text-sm font-medium"
 						on:click={addManualContribution}
 					>
 						+ Add Contribution
@@ -864,7 +864,7 @@ Please respond in this exact JSON format:
 												</div>
 											{/each}
 											<button
-												class="text-blue-400 hover:text-blue-300 text-sm"
+												class="text-primary hover:text-primary/80 text-sm"
 												on:click={() => addAuthor(contrib.id)}
 											>
 												+ Add Author

@@ -7,7 +7,8 @@ export default {
 	theme: {
 		extend: {
 			fontFamily: {
-				sans: ['system-ui', 'sans'] // Set Labrada as the default font for `sans`
+				sans: ['"Plus Jakarta Sans Variable"', 'sans-serif'],
+				serif: ['"Plus Jakarta Sans Variable"', 'serif']
 			},
 			colors: {
 				primary: {

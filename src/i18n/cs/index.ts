@@ -18,7 +18,13 @@ const cs = {
 	hero: {
 		title: 'Michaela Vojtěchovská',
 		subtitle: 'Eye-tracking výzkumnice',
-		contact: 'Kontaktujte mě'
+		contact: 'Kontaktujte mě',
+		areas: {
+			apps: 'Aplikace ovládané očima',
+			tools: 'Analytické a vizualizační nástroje',
+			integration: 'Integrace eye-trackingu'
+		},
+		affiliation: 'Působí na Univerzitě Palackého v Olomouci'
 	},
 	pagination: {
 		title: 'Stránka {0} z {1}'
@@ -47,8 +53,6 @@ const cs = {
 			propertiesTitle: 'Vlastnosti publikace',
 			otherPublications: 'Prohlédnout ostatní',
 			originalLanguage: 'Původní jazyk',
-			propertiesCatchphrase: 'O článku',
-			otherPublicationsCatchphrase: 'Prozkoumejte další mé články',
 			reference: 'Citace'
 		},
 		list: {
@@ -65,13 +69,12 @@ const cs = {
 			country: 'Stát'
 		},
 		emailNow: 'Poslat email',
-		howToReach: 'Kontaktní informace',
-		text: 'Vítám profesní dotazy a možnosti spolupráce. Preferuji komunikaci prostřednictvím emailu, jsem však dostupná i přes různé profesní sítě.',
+		howToReach: 'Kontakt na Michaelu Vojtěchovskou',
+		primaryContact: 'Primární kontakt',
+		writeMessage: 'Napsat zprávu',
 		digitalCommunication: 'Profesní sítě',
 		physicalAddress: 'Pracoviště',
-		connectWithThePerson: 'Spojte se se mnou',
-		description:
-			'Ať už máte zájem o výzkumnou spolupráci, konzultace v oblasti eye-trackingu nebo akademickou diskuzi, těším se na spojení s Vámi. Zvláště vítám příležitosti v oblasti výzkumu eye-trackingu a vývoje webových aplikací.'
+		connectWithThePerson: 'Spojte se se mnou'
 	},
 	education: {
 		title: 'Vzdělání',

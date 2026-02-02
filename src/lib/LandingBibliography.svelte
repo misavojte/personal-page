@@ -77,9 +77,9 @@
 		<CardGroup additionalClasses="mt-6">
 			<Card
 				grouped={true}
+				fullWidth={false}
 				href={$LL.LINK('/conferences/')}
 				title={$LL.events.title()}
-				description={$LL.events.description()}
 			>
 				<div slot="icon">
 					<svg
@@ -98,9 +98,9 @@
 
 			<Card
 				grouped={true}
+				fullWidth={false}
 				href={$LL.LINK('/conferences/outputs/')}
 				title={$LL.events.output.title()}
-				description={$LL.events.output.description()}
 			>
 				<div slot="icon">
 					<svg
@@ -122,9 +122,9 @@
 
 			<Card
 				grouped={true}
+				fullWidth={false}
 				href={$LL.LINK('/bibliography/')}
 				title={$LL.bibliography.title()}
-				description={$LL.bibliography.description()}
 			>
 				<div slot="icon">
 					<svg
@@ -146,10 +146,9 @@
 
 			<Card
 				grouped={true}
+				fullWidth={false}
 				href={$LL.LINK('/research-grants/')}
 				title={$LL.researchProjects.title() || 'Research Projects'}
-				description={$LL.researchProjects.description() ||
-					'Overview of current and past research projects'}
 			>
 				<div slot="icon">
 					<svg

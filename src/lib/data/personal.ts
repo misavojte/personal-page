@@ -44,18 +44,18 @@ export const personal = {
 				en: 'Researcher and Ph.D. student',
 				cs: 'Výzkumnice a doktorandka'
 			}
-		},
-		{
-			title: {
-				en: 'Masaryk University Brno',
-				cs: 'Masarykova univerzita v Brně'
-			},
-			url: 'https://www.muni.cz/',
-			role: {
-				en: 'Researcher and software developer',
-				cs: 'Výzkumnice a vývojářka softwaru'
-			}
 		}
+		// {
+		// 	title: {
+		// 		en: 'Masaryk University Brno',
+		// 		cs: 'Masarykova univerzita v Brně'
+		// 	},
+		// 	url: 'https://www.muni.cz/',
+		// 	role: {
+		// 		en: 'Researcher and software developer',
+		// 		cs: 'Výzkumnice a vývojářka softwaru'
+		// 	}
+		// }
 	],
 	education: [
 		{

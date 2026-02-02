@@ -20,18 +20,18 @@
 
 <!-- hreflang alternates are already set globally in +layout.svelte; avoid duplicates here -->
 
-<div class="flex p-4 items-center md:order-2 relative">
+<div class="flex items-center md:order-2 relative">
 	<div
 		role="group"
 		aria-label="Language switcher"
-		class="inline-flex rounded-full border border-slate-200 bg-white overflow-hidden shadow-sm"
+		class="inline-flex rounded-full border border-slate-200 bg-white overflow-hidden"
 	>
 		<a
 			href={pageLink('en')}
-			class="inline-flex items-center gap-1 px-3 py-1 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/60 transition-colors {currentLocale ===
+			class="inline-flex items-center gap-1 px-3 py-1 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 transition-colors {currentLocale ===
 			'en'
-				? 'bg-blue-50 text-blue-700 font-semibold'
-				: 'text-neutral-600 hover:text-blue-700 hover:bg-neutral-50'}"
+				? 'bg-primary/10 text-primary-dark font-semibold'
+				: 'text-neutral-600 hover:text-primary-dark hover:bg-neutral-50'}"
 			aria-current={currentLocale === 'en' ? 'true' : 'false'}
 			aria-label="Switch to English"
 			title="English"
@@ -41,10 +41,10 @@
 		</a>
 		<a
 			href={pageLink('cs')}
-			class="inline-flex items-center gap-1 px-3 py-1 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/60 transition-colors {currentLocale ===
+			class="inline-flex items-center gap-1 px-3 py-1 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 transition-colors {currentLocale ===
 			'cs'
-				? 'bg-blue-50 text-blue-700 font-semibold'
-				: 'text-neutral-600 hover:text-blue-700 hover:bg-neutral-50'}"
+				? 'bg-primary/10 text-primary-dark font-semibold'
+				: 'text-neutral-600 hover:text-primary-dark hover:bg-neutral-50'}"
 			aria-current={currentLocale === 'cs' ? 'true' : 'false'}
 			aria-label="Přepnout do češtiny"
 			title="Čeština"

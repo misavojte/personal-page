@@ -3,8 +3,6 @@
 	import TitleSub from './Layout/TitleSub.svelte';
 	import LL from '../i18n/i18n-svelte';
 	import { base } from '$app/paths';
-	import Button from './Button.svelte';
-	import { socials } from './data/socials';
 
 	type BreadcrumbItem = { label: string; href?: string };
 
@@ -18,11 +16,11 @@
 
 <div
 	class="w-full overflow-x-hidden mt-14 {layout === 'hero'
-		? 'py-8 md:py-0 md:mb-12 md:h-[450px]'
-		: 'mb-10 md:mb-12'}"
+		? 'py-6 md:py-0 md:mb-8 md:h-[450px]'
+		: 'mb-8 md:mb-10'}"
 >
 	<div
-		class="border-b border-slate-200 max-w-screen-lg mx-auto {layout === 'hero'
+		class="border-b-2 border-divider max-w-screen-lg mx-auto {layout === 'hero'
 			? 'h-full flex flex-col justify-center'
 			: 'py-16 md:py-20'}"
 	>
@@ -35,24 +33,38 @@
 					>
 						<div class="w-full md:w-1/2 z-10 text-center md:text-left flex flex-col justify-center">
 							<div class="flex flex-col py-4 md:py-5 gap-3">
-								<div class="title-animation">
-									<Title>{$LL.hero.title()}</Title>
-								</div>
-								<div class="subtitle-animation">
+								<div class="flex flex-col gap-1">
 									<TitleSub>{$LL.hero.subtitle()}</TitleSub>
+									<Title class="!leading-[1.15]">{$LL.hero.title()}</Title>
 								</div>
 								<div
-									class="py-4 md:py-5 flex flex-col sm:flex-row justify-center md:justify-start gap-4 items-center md:items-start"
+									class="py-2 md:py-3 flex flex-col justify-center md:justify-start gap-6 items-center md:items-start"
 								>
-									<div class="contact-animation">
-										<Button href={socials[0].href} size="lg">
-											{socials[0].shortHref}
-										</Button>
+									<div class="w-fit">
+										<div
+											class="flex flex-col w-fit rounded-xl overflow-hidden bg-divider shadow-sm"
+										>
+											<div class="px-5 py-2 border-b border-white/60 dark:border-white/5">
+												<span class="text-sm font-medium text-neutral-700 dark:text-neutral-200"
+													>{$LL.hero.areas.apps()}</span
+												>
+											</div>
+											<div class="px-5 py-2 border-b border-white/60 dark:border-white/5">
+												<span class="text-sm font-medium text-neutral-700 dark:text-neutral-200"
+													>{$LL.hero.areas.tools()}</span
+												>
+											</div>
+											<div class="px-5 py-2">
+												<span class="text-sm font-medium text-neutral-700 dark:text-neutral-200"
+													>{$LL.hero.areas.integration()}</span
+												>
+											</div>
+										</div>
 									</div>
-									<div class="contact-animation-2">
-										<Button href={$LL.LINK('/contact/')} size="lg">
-											{$LL.hero.contact()}
-										</Button>
+									<div>
+										<p class="text-sm font-light text-neutral-500 dark:text-neutral-400">
+											{$LL.hero.affiliation()}
+										</p>
 									</div>
 								</div>
 							</div>
@@ -61,7 +73,7 @@
 							<img
 								src={`${base}/vojtechovska_cat.png`}
 								alt="Michaela Vojtechovska"
-								class="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-full object-cover shadow-xl image-animation border-4 border-white"
+								class="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-full object-cover image-animation"
 							/>
 						</div>
 					</div>
@@ -69,46 +81,29 @@
 					<!-- Page layout with vertical breadcrumbs and dynamic height -->
 					<div class="flex flex-col justify-center w-full">
 						<div class="title-animation">
-							<Title>{pageTitle}</Title>
+							<Title class="leading-normal">{pageTitle}</Title>
 						</div>
 
-						<div class="flex flex-col mt-4">
+						<div class="flex flex-wrap items-center mt-4 gap-2 text-sm sm:text-base">
 							{#each breadcrumbItems as item, index (index)}
-								<div class={`py-1 flex items-center breadcrumb-animation-${index}`}>
-									{#if index === 0}
-										<svg
-											xmlns="http://www.w3.org/2000/svg"
-											width="23"
-											height="23"
-											fill="currentColor"
-											class="mr-2 text-primary"
-											viewBox="0 0 16 16"
+								{#if index > 0}
+									<span class="text-neutral-400 dark:text-neutral-600 font-medium select-none"
+										>/</span
+									>
+								{/if}
+
+								<div class={`flex items-center breadcrumb-animation-${Math.min(index, 4)}`}>
+									{#if item.href && index < breadcrumbItems.length - 1}
+										<a
+											href={item.href}
+											class="text-neutral-500 dark:text-neutral-400 font-medium hover:text-primary dark:hover:text-primary transition-colors duration-200"
 										>
-											<path
-												d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"
-											/>
-										</svg>
-									{:else}
-										<svg
-											xmlns="http://www.w3.org/2000/svg"
-											width="23"
-											height="18"
-											fill="currentColor"
-											class="mr-2 text-primary"
-											viewBox="0 0 16 16"
-										>
-											<path
-												fill-rule="evenodd"
-												d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"
-											/>
-										</svg>
-									{/if}
-									{#if item.href}
-										<a href={item.href} class="text-primary font-medium hover:opacity-75">
 											{item.label}
 										</a>
 									{:else}
-										<span class="text-primary font-medium">{item.label}</span>
+										<span class="text-neutral-900 dark:text-neutral-100 font-medium">
+											{item.label}
+										</span>
 									{/if}
 								</div>
 							{/each}
@@ -196,25 +191,6 @@
 		100% {
 			transform: scale(1);
 		}
-	}
-
-	.title-animation {
-		animation: slideInLeft 0.7s ease-out forwards;
-	}
-
-	.subtitle-animation {
-		animation: slideInLeft 0.7s ease-out 0.2s forwards;
-		opacity: 0;
-	}
-
-	.contact-animation {
-		animation: fadeInUp 0.7s ease-out 0.4s forwards;
-		opacity: 0;
-	}
-
-	.contact-animation-2 {
-		animation: fadeInUp 0.7s ease-out 0.6s forwards;
-		opacity: 0;
 	}
 
 	.image-animation {

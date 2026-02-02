@@ -8,6 +8,7 @@
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import { convertHttpToHtmlLink, makeAuthorBold, markdownToHtml } from './utils/markdownToHtml';
+	import { BODY_SMALL } from './styles/typography';
 	import Button from './Button.svelte';
 	import Card from './Layout/Card.svelte';
 	import CardGroup from './Layout/CardGroup.svelte';
@@ -47,9 +48,6 @@
 					<TitleSectionFact margin={false}>
 						{$LL.bibliography.item.propertiesTitle()}
 					</TitleSectionFact>
-					<TitleSectionCatchphrase>
-						{$LL.bibliography.item.propertiesCatchphrase()}
-					</TitleSectionCatchphrase>
 				</div>
 			</div>
 
@@ -78,17 +76,32 @@
 			</div>
 
 			<CardGroup>
-				<Card grouped={true} title={$LL.bibliography.item.authors()} description={shortAuthors} />
-				<Card grouped={true} title={$LL.bibliography.item.year()} description={year} />
-				<Card grouped={true} title={$LL.bibliography.item.journal()} description={journal} />
-				<Card grouped={true} title="Language" description={lang.toUpperCase()} />
+				<Card
+					grouped={true}
+					fullWidth={false}
+					title={$LL.bibliography.item.authors()}
+					description={shortAuthors}
+				/>
+				<Card
+					grouped={true}
+					fullWidth={false}
+					title={$LL.bibliography.item.year()}
+					description={year}
+				/>
+				<Card
+					grouped={true}
+					fullWidth={false}
+					title={$LL.bibliography.item.journal()}
+					description={journal}
+				/>
+				<Card grouped={true} fullWidth={false} title="Language" description={lang.toUpperCase()} />
 			</CardGroup>
 		</div>
 
 		<!-- Abstract Section -->
 		<div class="mb-10">
 			<Card title={$LL.bibliography.item.abstract()}>
-				<div class="prose prose-lg dark:prose-invert prose-neutral max-w-none">
+				<div class={BODY_SMALL}>
 					{@html abstract[$locale]}
 				</div>
 			</Card>
@@ -139,9 +152,6 @@
 			<div>
 				<TitleSectionFact margin={false}
 					>{$LL.bibliography.item.otherPublications()}</TitleSectionFact
-				>
-				<TitleSectionCatchphrase
-					>{$LL.bibliography.item.otherPublicationsCatchphrase()}</TitleSectionCatchphrase
 				>
 			</div>
 		</div>

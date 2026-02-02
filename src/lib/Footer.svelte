@@ -1,45 +1,44 @@
 <script lang="ts">
 	import { locale, LL } from '../i18n/i18n-svelte';
-	import Container from './Layout/Container.svelte';
 	import { personal } from './data/personal';
-	import { github, orcid, email, researchGate } from './data/socials';
+	import { orcid, email } from './data/socials';
 
 	const lastRevisedDate = '02.02.2026';
 
 	$: l = $locale as 'en' | 'cs';
 	$: name = personal.name[l] || personal.name.en;
-	$: role = personal.title[l] || personal.title.en;
-	$: affiliation = personal.affiliations[0]?.title[l] || personal.affiliations[0]?.title.en;
 </script>
 
-<footer class="group relative mt-24 border-t border-divider py-12">
-	<div
-		class="absolute left-1/2 top-0 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border border-divider bg-white"
-		aria-hidden="true"
-	></div>
-	<Container>
-		<div class="flex flex-col items-center gap-10">
-			<!-- Identity & Meta -->
-			<div class="flex flex-col items-center gap-2 text-center">
-				<span class="text-base text-neutral-800 font-semibold">
-					{name}
+<footer class="mt-12 md:mt-16">
+	<div class="max-w-screen-lg mx-auto border-t-2 border-divider">
+		<div
+			class="max-w-md w-full mx-auto px-6 sm:max-w-4xl py-6 md:py-8 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0"
+		>
+			<div
+				class="flex flex-col items-center md:items-start gap-1 text-xs font-light text-neutral-500 dark:text-neutral-400"
+			>
+				<span class="leading-none">
+					{name}, CC BY 4.0
 				</span>
-				<div class="flex flex-col items-center gap-1 text-sm text-neutral-600">
-					<span>{role}</span>
-					<span class="opacity-90">{affiliation}</span>
-				</div>
+				<span class="leading-none">
+					{$LL.footer.lastRevised(lastRevisedDate)}
+				</span>
 			</div>
 
-			<!-- Contact Info (Text Only) -->
-			<div class="flex flex-col items-center gap-1 text-sm text-neutral-600">
-				<span>ORCID: {orcid.replace('https://orcid.org/', '')}</span>
-				<span>{email}</span>
+			<div
+				class="flex flex-col items-center md:items-end gap-1 text-xs font-light text-neutral-500 dark:text-neutral-400"
+			>
+				<span
+					class="leading-none hover:text-neutral-900 dark:hover:text-neutral-200 transition-colors"
+				>
+					ORCID: {orcid.replace('https://orcid.org/', '')}
+				</span>
+				<span
+					class="leading-none hover:text-neutral-900 dark:hover:text-neutral-200 transition-colors"
+				>
+					{email}
+				</span>
 			</div>
-
-			<!-- Provenance -->
-			<span class="text-xs text-neutral-500">
-				{$LL.footer.lastRevised(lastRevisedDate)}
-			</span>
 		</div>
-	</Container>
+	</div>
 </footer>

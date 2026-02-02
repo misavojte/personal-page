@@ -17,9 +17,9 @@ export const load = async ({ parent }: { parent: () => Promise<ParentData> }) =>
 
 	// Define page metadata with strict validation
 	const metadata: PageMetadata = validatePageMetadata({
-		title: LL.contact.title(),
+		title: LL.contact.howToReach(),
 		breadcrumbName: LL.contact.title(),
-		description: LL.contact.description()
+		description: LL.contact.howToReach()
 	});
 
 	return {
