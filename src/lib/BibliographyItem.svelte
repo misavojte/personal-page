@@ -11,6 +11,7 @@
 	import Button from './Button.svelte';
 	import Icon from './Layout/Icon.svelte';
 
+	export let title: LangEntry;
 	export let year: string;
 
 	export let journal: string;

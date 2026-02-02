@@ -13,18 +13,7 @@ const cs = {
 	},
 	home: 'Domů',
 	footer: {
-		text: '©{0} Vojtěchovská. Všechna práva vyhrazena.',
-		navigation: 'Navigace',
-		colleagues: 'Profesní síť',
-		colleagueEEG:
-			'Zajímá vás výzkum EEG a rozhodování? Spojte se s mojí kolegyní Markétou Muczkovou.',
-		visitSite: 'Navštívit web',
-		colleagueMK:
-			'Ideamaker a stratég se specializací na politický a sociální marketing a komunikaci.',
-		links: {
-			1: 'Markéta Muczková (rozhodování, kognitivní zkreslení, EEG)',
-			2: 'Stanislav Popelka (eye-tracking, kognitivní kartografie)'
-		}
+		lastRevised: 'Poslední aktualizace {0}'
 	},
 	hero: {
 		title: 'Michaela Vojtěchovská',

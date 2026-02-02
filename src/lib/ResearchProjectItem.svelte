@@ -10,6 +10,7 @@
 	import { getLatestPublications } from './service/bibliographyService';
 	import BibliographyPreviewItem from './BibliographyPreviewItem.svelte';
 	import Icon from './Layout/Icon.svelte';
+	import CardGroup from './Layout/CardGroup.svelte';
 
 	export let project: ResearchProjectParsed;
 
@@ -118,11 +119,11 @@
 				</div>
 			</div>
 
-			<div class="space-y-6">
+			<CardGroup>
 				{#each relatedPublications as publication}
 					<BibliographyPreviewItem item={publication} />
 				{/each}
-			</div>
+			</CardGroup>
 		</section>
 	{/if}
 </Container>

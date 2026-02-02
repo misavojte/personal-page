@@ -1,10 +1,8 @@
 <script lang="ts">
+	import { HEADING_THREE } from '../styles/typography';
 	export let id: string | undefined = undefined;
 </script>
 
-<h4
-	{id}
-	class="text-lg font-semibold leading-snug sm:leading-snug dark:text-neutral-100 text-neutral-800 sm:text-lg"
->
+<h4 {id} class={HEADING_THREE}>
 	<slot />
 </h4>

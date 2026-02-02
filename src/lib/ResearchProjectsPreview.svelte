@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { ResearchProjectParsed } from './service/researchProjectsService';
 	import ResearchProjectPreviewItem from './ResearchProjectPreviewItem.svelte';
+	import CardGroup from './Layout/CardGroup.svelte';
 
 	export let items: ResearchProjectParsed[] = [];
 </script>
@@ -10,9 +11,9 @@
 		<p>No research projects found.</p>
 	</div>
 {:else}
-	<div class="grid gap-6 md:gap-8">
+	<CardGroup>
 		{#each items as item (item.id)}
 			<ResearchProjectPreviewItem {item} />
 		{/each}
-	</div>
+	</CardGroup>
 {/if}

@@ -9,9 +9,11 @@
 export const HEADING_ONE = 'text-5xl font-bold text-neutral-800 dark:text-neutral-100';
 export const HEADING_TWO = 'text-4xl font-bold text-neutral-800 dark:text-neutral-100';
 export const HEADING_THREE = 'text-xl font-semibold text-neutral-800 dark:text-neutral-100';
-export const SECTION_FACT = 'text-md font-semibold text-primary sm:text-lg';
+export const CARD_HEADING =
+	'text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-1 transition-colors duration-200';
+export const SECTION_FACT = 'text-xl font-semibold text-primary sm:text-2xl';
 export const SECTION_CATCHPHRASE =
-	'text-2xl font-bold dark:text-neutral-100 text-neutral-800 sm:text-3xl uppercase';
+	'text-2xl font-bold dark:text-neutral-100 text-neutral-800 sm:text-3xl mb-2 uppercase';
 
 // Body Text
 export const BODY_LARGE = 'text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed';

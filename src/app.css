@@ -1,40 +1,58 @@
 @tailwind base;
 
 @layer base {
-  html {
-    letter-spacing: 0.01em;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 
-                 "Helvetica Neue", Arial, "Noto Sans", sans-serif, 
-                 "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    font-feature-settings: "liga" 1, "kern" 1;
-  }
+	html {
+		letter-spacing: 0.01em;
+		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+			'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+		font-feature-settings:
+			'liga' 1,
+			'kern' 1;
+	}
 
-  h1, h2, h3, h4, h5, h6, .logo {
-    font-feature-settings: "liga" 1, "kern" 1, "calt" 1;
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: 0.055em;
-  }
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6,
+	.logo {
+		font-feature-settings:
+			'liga' 1,
+			'kern' 1,
+			'calt' 1;
+		font-weight: 600;
+		line-height: 1.25;
+		letter-spacing: 0.055em;
+	}
 
-  p {
-    font-feature-settings: "liga" 1, "kern" 1, "onum" 1;
-    line-height: 1.65;
-    letter-spacing: 0.015em;
-  }
+	p {
+		font-feature-settings:
+			'liga' 1,
+			'kern' 1,
+			'onum' 1;
+		line-height: 1.65;
+		letter-spacing: 0.015em;
+	}
 
-  /* Improve keyboard focus visibility site-wide */
-  :focus-visible {
-    outline: 2px solid theme('colors.primary.DEFAULT');
-    outline-offset: 2px;
-  }
+	/* Improve keyboard focus visibility site-wide */
+	:focus-visible {
+		outline: 2px solid theme('colors.primary.DEFAULT');
+		outline-offset: 2px;
+	}
 
-  /* Smooth hover transitions globally for links and buttons */
-  a, button {
-    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
-  }
+	/* Smooth hover transitions globally for links and buttons */
+	a,
+	button {
+		transition:
+			color 150ms ease,
+			background-color 150ms ease,
+			border-color 150ms ease,
+			transform 150ms ease;
+	}
 }
 
 @tailwind components;

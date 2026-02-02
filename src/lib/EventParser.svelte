@@ -2,7 +2,7 @@
 	import Container from '$lib/Layout/Container.svelte';
 	import Section from '$lib/Layout/Section.svelte';
 	import TitleSectionSub from '$lib/Layout/TitleSectionSub.svelte';
-	import UnderlyingCard from '$lib/Layout/UnderlyingCard.svelte';
+	import Card from '$lib/Layout/Card.svelte';
 	import { bibliography } from '$lib/data/bibliography';
 	import { getLatestPublications } from '$lib/service/bibliographyService';
 
@@ -592,7 +592,7 @@ Please respond in this exact JSON format:
 
 <Container>
 	<Section>
-		<UnderlyingCard variant="light">
+		<Card interactive={false}>
 			<TitleSectionSub>1. Add from Bibliography</TitleSectionSub>
 			<p class="text-sm text-neutral-400 mt-4 mb-4">
 				Select publications from your existing bibliography to add as contributions:
@@ -647,12 +647,12 @@ Please respond in this exact JSON format:
 					</p>
 				</div>
 			{/if}
-		</UnderlyingCard>
+		</Card>
 	</Section>
 
 	<Section>
 		<div class="grid md:grid-cols-2 gap-6">
-			<UnderlyingCard variant="light">
+			<Card interactive={false}>
 				<TitleSectionSub>2. Event Details</TitleSectionSub>
 
 				<div class="space-y-4 mt-4">
@@ -790,9 +790,9 @@ Please respond in this exact JSON format:
 						/>
 					</div>
 				</div>
-			</UnderlyingCard>
+			</Card>
 
-			<UnderlyingCard variant="light">
+			<Card interactive={false}>
 				<TitleSectionSub>3. Select Contributions</TitleSectionSub>
 
 				<div class="mt-4 flex justify-between items-center">
@@ -987,12 +987,12 @@ Please respond in this exact JSON format:
 						</p>
 					</div>
 				{/if}
-			</UnderlyingCard>
+			</Card>
 		</div>
 	</Section>
 
 	<Section>
-		<UnderlyingCard variant="light">
+		<Card interactive={false}>
 			<TitleSectionSub>4. ChatGPT Description Generator</TitleSectionSub>
 			<p class="text-sm text-neutral-400 mt-4 mb-4">
 				Use ChatGPT to generate concise, professional descriptions for your event in both English
@@ -1052,11 +1052,11 @@ Please respond in this exact JSON format:
 					{/if}
 				{/if}
 			</div>
-		</UnderlyingCard>
+		</Card>
 	</Section>
 
 	<Section>
-		<UnderlyingCard variant="light">
+		<Card interactive={false}>
 			<TitleSectionSub>5. ChatGPT Translation Helper</TitleSectionSub>
 			<p class="text-sm text-neutral-400 mt-4 mb-4">
 				Copy this prompt to ChatGPT to automatically generate {getSecondaryLangLabel()} translations
@@ -1123,11 +1123,11 @@ Please respond in this exact JSON format:
 					{/if}
 				{/if}
 			</div>
-		</UnderlyingCard>
+		</Card>
 	</Section>
 
-	<Section borderBottom={false}>
-		<UnderlyingCard variant="light">
+	<Section>
+		<Card interactive={false}>
 			<TitleSectionSub>6. Generated Event JSON</TitleSectionSub>
 			<pre
 				class="p-4 rounded-md overflow-x-auto text-xs text-neutral-100 border border-primary-dark/20 bg-black/20 mt-4 font-mono">{formattedJson}</pre>
@@ -1140,7 +1140,7 @@ Please respond in this exact JSON format:
 					Copy to Clipboard
 				</button>
 			</div>
-		</UnderlyingCard>
+		</Card>
 	</Section>
 </Container>
 

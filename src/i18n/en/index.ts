@@ -8,16 +8,7 @@ const en = {
 		subtitle: 'Eye-tracking & cartography'
 	},
 	footer: {
-		text: '©{0} Vojtechovska. All rights reserved.',
-		navigation: 'Navigation',
-		colleagues: 'Professional Network',
-		colleagueEEG: 'EEG and decision-making researcher.',
-		visitSite: 'Visit website',
-		colleagueMK: 'Ideamaker and strategist in political & social marketing.',
-		links: {
-			1: 'Markéta Muczková (decision-making, cognitive bias, EEG)',
-			2: 'Stanislav Popelka (eye-tracking, cognitive cartography)'
-		}
+		lastRevised: 'Last revised {0}'
 	},
 	hero: {
 		title: 'Michaela Vojtechovska',
@@ -135,7 +126,7 @@ const en = {
 		title: 'Conferences',
 		listTitle: 'List of conferences',
 		description:
-				'List of conferences where my colleagues and I presented our research. I am either a speaker or a co-author of the presented work.',
+			'List of conferences where my colleagues and I presented our research. I am either a speaker or a co-author of the presented work.',
 		parser: {
 			title: 'Conference Parser',
 			description:

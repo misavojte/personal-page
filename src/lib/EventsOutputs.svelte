@@ -6,7 +6,7 @@
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
 	import type { PageMetadata } from './types';
-	import EnhancedLinkIcon from './Layout/EnhancedLinkIcon.svelte';
+	import Card from './Layout/Card.svelte';
 	import Icon from './Layout/Icon.svelte';
 	// Define the page metadata
 	export const metadata: PageMetadata = {
@@ -78,26 +78,27 @@
 				{$LL.events.output.description()}
 			</p>
 
-			<div
-				class="flex items-center mb-16 max-w-80 transform hover:translate-y-[-2px] transition-transform duration-300"
-			>
-				<EnhancedLinkIcon
+			<div class="flex items-center mb-16 transition-transform duration-300">
+				<Card
 					href={$LL.LINK('/conferences/')}
-					content={$LL.events.title()}
+					title={$LL.events.title()}
 					description={$LL.events.description()}
+					additionalClasses="max-w-md"
 				>
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						width="28"
-						height="28"
-						fill="currentColor"
-						viewBox="0 0 16 16"
-					>
-						<path
-							d="M16 8c0 3.866-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.584.296-1.925.864-4.181 1.234-.2.032-.352-.176-.273-.362.354-.836.674-1.95.77-2.966C.744 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7M5 8a1 1 0 1 0-2 0 1 1 0 0 0 2 0m4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"
-						/>
-					</svg>
-				</EnhancedLinkIcon>
+					<div slot="icon">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="28"
+							height="28"
+							fill="currentColor"
+							viewBox="0 0 16 16"
+						>
+							<path
+								d="M16 8c0 3.866-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.584.296-1.925.864-4.181 1.234-.2.032-.352-.176-.273-.362.354-.836.674-1.95.77-2.966C.744 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7M5 8a1 1 0 1 0-2 0 1 1 0 0 0 2 0m4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"
+							/>
+						</svg>
+					</div>
+				</Card>
 			</div>
 
 			<!-- Filtration controls section -->

@@ -9,22 +9,22 @@
 </script>
 
 <header
-	class="z-50 fixed top-0 h-14 flex items-center justify-center custom-grid border-b border-primary-dark/30 bg-[#111118] sm:bg-gradient-to-r sm:from-[#111118] sm:via-[#131319] sm:to-[#111118]"
+	class="z-50 fixed top-0 h-14 flex items-center justify-center custom-grid border-b border-divider bg-[#111118] sm:bg-gradient-to-r sm:from-[#111118] sm:via-[#131319] sm:to-[#111118]"
 >
 	<div class="left-section">
 		<Branding />
 		<div class="divider-wrapper">
 			<div class="divider-container">
-				<div class="divider bg-primary-dark/30"></div>
+				<div class="divider bg-divider"></div>
 			</div>
 		</div>
 	</div>
 	<div class="center-section text-neutral-400">
-		<div class="announcement">{$LL.branding.subtitle()}</div>
+		<!-- <div class="announcement">{$LL.branding.subtitle()}</div> -->
 	</div>
 	<div class="right-section">
 		<div class="divider-container">
-			<div class="divider bg-primary-dark/30"></div>
+			<div class="divider bg-divider"></div>
 		</div>
 		<HeaderNavbar {navItems} />
 	</div>

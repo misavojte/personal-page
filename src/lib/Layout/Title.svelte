@@ -1,3 +1,7 @@
-<h1 class="text-3xl font-bold text-neutral-800 dark:text-neutral-100 sm:text-5xl uppercase">
+<script lang="ts">
+	import { HEADING_ONE } from '../styles/typography';
+</script>
+
+<h1 class={HEADING_ONE + ' uppercase'}>
 	<slot></slot>
 </h1>

@@ -16,6 +16,7 @@ export default {
 					// slightly warmer dark tone for borders/text
 					dark: '#6b4545'
 				},
+				divider: 'rgba(107, 69, 69, 0.5)', // 50% opacity of primary-dark
 				background: {
 					// very gentle lightening to improve contrast
 					DEFAULT: '#14141b',
