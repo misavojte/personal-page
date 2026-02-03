@@ -9,13 +9,13 @@
 
 <div class="bibliography-preview">
 	{#if items.length > 0}
-		<CardGroup additionalClasses="mb-3">
+		<CardGroup additionalClasses="mb-2 sm:mb-3">
 			{#each items as item}
 				<BibliographyPreviewItem {item} />
 			{/each}
 		</CardGroup>
 	{:else}
-		<div class="text-center py-8 text-neutral-500 dark:text-neutral-400">
+		<div class="text-center py-6 sm:py-8 text-neutral-500 dark:text-neutral-400">
 			<p>No publications available.</p>
 		</div>
 	{/if}

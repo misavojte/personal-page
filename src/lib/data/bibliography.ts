@@ -32,7 +32,7 @@ export const bibliography: BibliographyItem[] = [
 		lang: 'en',
 		title: {
 			en: 'Gaze controlled maps: scoping review of gaze-based interactions in geovisualisations',
-			cs: 'Mapy ovládané pohledem: scoping review očních interakcí v geovizualizacích'
+			cs: 'Mapy ovládané pohledem: scoping review interakcí založených na pohledu v geovizualizacích'
 		},
 		abstract: {
 			en: 'Gaze-based interactions (GBIs) allow hands-free control and richer user experiences across domains. Yet, despite eye-tracking’s diagnostic use in geospatial visualisations, its potential for interactive spatial data exploration is underexplored. By providing a scoping review of the integration of GBIs into geospatial visualisations, we aim to lay the foundation for further research, as no comprehensive review has yet been carried out. Using the PRISMA-ScR framework, we assessed 26 studies employing 54 GBIs. We developed an open-source web dashboard to simplify the interpretation of multiple data items across GBIs. Most GBIs (74.1\\%) relied solely on gaze, with 68.5\\% using remote eye-trackers. Active interactions dominated (64.2\\%), primarily for discrete commands concerning zooming, panning, or selecting map elements. Meanwhile, passive interactions focused on gaze-informed adaptations, such as automatically updating legend content based on in-map attention. Although there were accuracy and unintended activation issues, GBIs often improved the hedonic and pragmatic quality of geovisualisations. Studies would benefit from robust user evaluations that use standardised questionnaires. Broader GBI research solutions, such as combining gaze with other modalities in extended reality, could transform how we interact with geospatial data.',
@@ -56,15 +56,15 @@ export const bibliography: BibliographyItem[] = [
 		contribution: [
 			{
 				en: 'First scoping review of gaze-based interactions in geovisualisation',
-				cs: 'První scoping review očních interakcí v geovizualizaci'
+				cs: 'První scoping review interakcí založených na pohledu v geovizualizaci'
 			},
 			{
 				en: 'Synthesis of 54 gaze-based interactions across 26 empirical studies',
-				cs: 'Syntéza 54 očních interakcí v rámci 26 empirických studií'
+				cs: 'Syntéza 54 interakcí založených na pohledu v rámci 26 empirických studií'
 			},
 			{
 				en: 'Conceptual distinction between active and passive gaze-based interactions',
-				cs: 'Konceptuální rozlišení mezi aktivními a pasivními očními interakcemi'
+				cs: 'Konceptuální rozlišení mezi aktivními a pasivními interakcemi založenými na pohledu'
 			},
 			{
 				en: 'Quantitative overview of tasks, hardware, and interaction modalities',
@@ -319,7 +319,7 @@ export const bibliography: BibliographyItem[] = [
 		},
 		abstract: {
 			en: 'The paper presents a detailed analysis of how geological maps are read and interpreted differently by experts in geology and those new to the field. It primarily focuses on three eye-tracking experiments. The first experiment employs a remote eye-tracker to evaluate user reading of scans of geological maps presented on the screen. In the second experiment, the usability of the Czech Geological Survey’s (CGS) online map application was also evaluated using a remote eye-tracker. In the last experiment, paper geological maps were used as stimuli, and eye movement data were recorded using eye-tracking glasses. Participants in the study were categorized into three groups: geologists, geographers, and geoinformatics professionals. Recorded data were visualized using a newly developed open-source online tool called GazePlotter to visualize sequence charts. A variety of experiments helped us to showcase the possibilities of GazePlotter. Findings indicate that geologists tend to concentrate more on the map content than the other groups and generally spend less time completing tasks. The study also uncovers several usability issues within the CGS online map application.',
-			cs: 'Článek představuje podrobnou analýzu toho, jak jsou geologické mapy čteny a interpretovány odlišně geology a osobami novými v tomto oboru. Hlavním zaměřením jsou tři experimenty s eye-trackingem. První experiment využívá stacionární eye-tracker k hodnocení čtení skenů geologických map na obrazovce. Druhý experiment zkoumá použitelnost online mapové aplikace České geologické služby (ČGS) také pomocí vzdáleného eye-trackingu. Třetí experiment využívá jako podnět papírové geologické mapy, přičemž pohyb očí je zaznamenán pomocí eye-tracking brýlí. Účastníci studie byli rozděleni do tří skupin: geologové, geografové a geoinformatici. Zaznamenaná data byla vizualizována pomocí nově vyvinutého open-source online nástroje GazePlotter k zobrazení sekvenčních diagramů. Různé experimenty nám pomohly ukázat možnosti GazePlotteru. Zjištění ukazují, že geologové více zaměřují pohled na samotný obsah map než ostatní skupiny a obecně jim tvá méně času dokončit úkoly. Studie také odhaluje několik problémů s použitelností online mapové aplikace ČGS.'
+			cs: 'Článek představuje podrobnou analýzu toho, jak jsou geologické mapy čteny a interpretovány odlišně geology a osobami bez předchozí zkušenosti v oboru. Hlavním zaměřením jsou tři experimenty s eye-trackingem. První experiment využívá stacionární eye-tracker k hodnocení čtení skenů geologických map na obrazovce. Druhý experiment zkoumá použitelnost online mapové aplikace České geologické služby (ČGS) také pomocí vzdáleného eye-trackingu. Třetí experiment využívá jako podnět papírové geologické mapy, přičemž pohyb očí je zaznamenán pomocí eye-tracking brýlí. Účastníci studie byli rozděleni do tří skupin: geologové, geografové a geoinformatici. Zaznamenaná data byla vizualizována pomocí nově vyvinutého open-source online nástroje GazePlotter k zobrazení sekvenčních diagramů. Různé experimenty nám pomohly ukázat možnosti GazePlotteru. Zjištění ukazují, že geologové více zaměřují pohled na samotný obsah map než ostatní skupiny a obecně jim trvá méně času dokončit úkoly. Studie také odhaluje několik problémů s použitelností online mapové aplikace ČGS.'
 		},
 		description: {
 			en: 'The paper analyzes geological map usability through eye-tracking experiments with geologists, geographers, and geoinformaticians, using the GazePlotter tool for sequence chart visualization.',
@@ -345,7 +345,69 @@ series = {ETRA '24}
 }`,
 			apacite:
 				'Popelka, S., Kominek, J., & Vojtechovska, M. (2024). Exploring Geological Map Usability Through Sequence Chart Visualization. In *Proceedings of the 2024 Symposium on Eye Tracking Research and Applications* (pp. 7). ACM. https://doi.org/10.1145/3649902.3653520'
-		}
+		},
+		questions: [
+			{
+				q: {
+					en: 'Why are geological maps cognitively demanding compared to many other thematic maps?',
+					cs: 'Proč jsou geologické mapy kognitivně náročnější ve srovnání s mnoha jinými tematickými mapami?'
+				},
+				a: {
+					en: 'Geological maps integrate dense symbol systems, stratigraphic conventions, and multiple auxiliary elements such as legends, cross-sections, and schemas. Interpreting relationships between surface patterns and geological processes typically requires prior domain knowledge and familiarity with geological notation.',
+					cs: 'Geologické mapy integrují husté systémy symbolů, stratigrafické konvence a řadu doplňkových prvků, jako jsou legendy, řezy a schémata. Interpretace vztahů mezi povrchovými jevy a geologickými procesy obvykle vyžaduje předchozí odborné znalosti a znalost geologické notace.'
+				}
+			},
+			{
+				q: {
+					en: 'How does geological training influence visual attention during geological map reading?',
+					cs: 'Jak ovlivňuje geologické vzdělání vizuální pozornost při čtení geologických map?'
+				},
+				a: {
+					en: 'Participants with geological education tend to allocate a larger share of visual attention to map content and task-relevant geological features, while spending relatively less time on legends and explanatory elements. Participants without such training rely more on supportive components to interpret symbols and structures.',
+					cs: 'Účastníci s geologickým vzděláním mají tendenci věnovat větší část vizuální pozornosti obsahu mapy a úkolově relevantním geologickým prvkům, zatímco tráví relativně méně času nad legendami a vysvětlujícími prvky. Účastníci bez tohoto vzdělání se při interpretaci symbolů a struktur více spoléhají na podpůrné komponenty.'
+				}
+			},
+			{
+				q: {
+					en: 'What function do geological cross-sections serve in geological map interpretation?',
+					cs: 'Jakou funkci plní geologické řezy při interpretaci geologických map?'
+				},
+				a: {
+					en: 'Geological cross-sections provide vertical information about subsurface structure that complements the plan-view map representation. Effective use of cross-sections depends on understanding geological conventions, which affects how quickly users identify and interpret these elements.',
+					cs: 'Geologické řezy poskytují vertikální informace o podpovrchové struktuře, které doplňují půdorysné zobrazení mapy. Efektivní využití řezů závisí na pochopení geologických konvencí, což ovlivňuje rychlost, s jakou uživatelé tyto prvky identifikují a interpretují.'
+				}
+			},
+			{
+				q: {
+					en: 'Which usability issues commonly affect web-based geological map applications?',
+					cs: 'Které problémy s použitelností běžně ovlivňoují webové aplikace geologických map?'
+				},
+				a: {
+					en: 'Difficulties include non-obvious placement of core functions, ambiguous icons for base-map switching, and complex layer management interfaces. Such design choices increase visual search time and interaction effort across user groups.',
+					cs: 'Mezi obtíže patří neintuitivní umístění základních funkcí, nejednoznačné ikony pro přepínání podkladových map a složitá rozhraní pro správu vrstev. Taková designová rozhodnutí zvyšují čas vizuálního vyhledávání a úsilí při interakci napříč skupinami uživatelů.'
+				}
+			},
+			{
+				q: {
+					en: 'How does professional background shape interaction patterns with paper geological maps?',
+					cs: 'Jak profesní zázemí ovlivňuje vzorce interakce s papírovými geologickými mapami?'
+				},
+				a: {
+					en: 'Participants with geology or geography backgrounds spend a greater proportion of viewing time on geological units and spatial structures, whereas geoinformatics-trained participants attend more to legends and schematic elements. These differences align with variations in disciplinary training and map-use experience.',
+					cs: 'Účastníci s geologickým nebo geografickým vzděláním tráví větší část času prohlížením geologických jednotek a prostorových struktur, zatímco účastníci s geoinformatickým vzděláním se více věnují legendám a schématickým prvkům. Tyto rozdíly odpovídají odlišnostem v oborovém vzdělání a zkušenostech s používáním map.'
+				}
+			},
+			{
+				q: {
+					en: 'What methodological constraints arise when analyzing eye movements on paper geological maps?',
+					cs: 'Jaká metodologická omezení vyvstávají při analýze očních pohybů na papírových geologických mapách?'
+				},
+				a: {
+					en: 'Large physical map formats limit automated area-of-interest detection and often require manual or semi-manual gaze assignment. Such procedures increase processing effort and introduce potential observer-dependent variability into the analysis.',
+					cs: 'Velké fyzické formáty map omezují automatickou detekci oblastí zájmu a často vyžadují manuální nebo poloautomatické přiřazování pohledů. Takové postupy zvyšují úsilí při zpracování a vnášejí do analýzy potenciální variabilitu závislou na pozorovateli.'
+				}
+			}
+		]
 	},
 	{
 		id: 2,
@@ -403,7 +465,7 @@ series = {ETRA '24}
 		lang: 'en',
 		title: {
 			en: 'Towards the Intervention of Dyslexia: a Complex Concept of Dyslexia Intervention System using Eye-Tracking',
-			cs: 'Intervence dyslexie: Komplexní koncept systému intervence dyslexie pomocí eye-trackingu'
+			cs: 'Směrem k intervenci dyslexie: Komplexní koncept systému intervence dyslexie pomocí eye-trackingu'
 		},
 		abstract: {
 			en: `Dyslexia is a specific learning disability characterized by difficulties in decoding words and reading, which harms the reading process. A large amount of information is delivered in a text-based form, and therefore stable reading development is crucial. For these reasons, it is necessary to focus on intensive dyslexia intervention based regularly and concerning the individual needs and deficiencies of the dyslexic reader. This paper presents a concept of a comprehensive system for dyslexia intervention based on gaze interactions with a detailed introduction of a paired reading approach. The paper includes a description of this approach, its background, and a proposal for the gaze-based implementation of the paired reading approach. The development of an intervention system based on innovative cognitive models of reading approach would lead to the targeted dyslexia intervention and subsequent development of reading skills for dyslexics whose reading literacy does not meet the standards.`,
@@ -411,7 +473,7 @@ series = {ETRA '24}
 		},
 		description: {
 			en: 'This paper introduces a gaze-based dyslexia intervention system, focusing on paired reading. It discusses the cognitive models behind the approach and how this system could improve reading literacy for dyslexic readers.',
-			cs: 'Tento článek představuje systém intervence dyslexie založený na očních pohledech a úloze dublovaného čtení. Diskutuje o využití kognitivních modelů a jak by v tomto systému mohly zlepšit čtenářskou gramotnost dyslektických čtenářů.'
+			cs: 'Tento článek představuje systém intervence dyslexie založený na očních pohledech a úloze párového čtení. Diskutuje o využití kognitivních modelů a jak by v tomto systému mohly zlepšit čtenářskou gramotnost dyslektických čtenářů.'
 		},
 		year: 2024,
 		journal: 'Proceedings of the 2024 Symposium on Eye Tracking Research and Applications',

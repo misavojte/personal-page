@@ -12,6 +12,7 @@
 	import Button from './Button.svelte';
 	import Card from './Layout/Card.svelte';
 	import CardGroup from './Layout/CardGroup.svelte';
+	import Section from './Layout/Section.svelte';
 
 	export let year: string;
 
@@ -40,7 +41,7 @@
 	);
 </script>
 
-<section class="mt-24 mb-24">
+<Section>
 	<Container>
 		{#if contribution && contribution.length > 0}
 			<div class="contribution-section mb-16">
@@ -164,14 +165,14 @@
 			</ul>
 		</div>
 	</Container>
-</section>
+</Section>
 
-<div class="max-w-screen-lg mx-auto px-6">
+<div class="max-w-screen-lg mx-auto px-6 mb-16 md:mb-24">
 	<div class="border-t-2 border-divider" />
 </div>
 
 <!-- Related publications -->
-<div class="py-16">
+<Section>
 	<Container>
 		<div class="flex items-center mb-10">
 			<div>
@@ -183,6 +184,4 @@
 
 		<BibliographyPreview items={newestThreePublicationsThatAreNotThis} />
 	</Container>
-</div>
-
-<div class="mb-24"></div>
+</Section>

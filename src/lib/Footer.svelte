@@ -12,10 +12,10 @@
 <footer>
 	<div class="max-w-screen-lg mx-auto border-t-2 border-divider">
 		<div
-			class="max-w-md w-full mx-auto px-6 sm:max-w-4xl py-6 md:py-8 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0"
+			class="max-w-md w-full mx-auto px-6 sm:max-w-4xl py-8 md:py-10 flex flex-col md:flex-row justify-between items-center gap-3 md:gap-0"
 		>
 			<div
-				class="flex flex-col items-center md:items-start gap-1 text-xs font-light text-neutral-500 dark:text-neutral-400"
+				class="flex flex-col items-center md:items-start gap-1.5 text-xs font-light text-neutral-500 dark:text-neutral-400"
 			>
 				<span class="leading-none">
 					{name}, CC BY 4.0
@@ -26,7 +26,7 @@
 			</div>
 
 			<div
-				class="flex flex-col items-center md:items-end gap-1 text-xs font-light text-neutral-500 dark:text-neutral-400"
+				class="flex flex-col items-center md:items-end gap-1.5 text-xs font-light text-neutral-500 dark:text-neutral-400"
 			>
 				<span
 					class="leading-none hover:text-neutral-900 dark:hover:text-neutral-200 transition-colors"

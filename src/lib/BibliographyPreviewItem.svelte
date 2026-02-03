@@ -23,9 +23,9 @@
 	metadata={year}
 	actionLabel={$LL.common.readMore()}
 >
-	<!-- Citation -->
-	<div class={BODY_SMALL + ' mb-1'}>
-		{@html makeAuthorBold(convertHttpToHtmlLink(markdownToHtml(item.citation.apacite)))}
+	<div class={BODY_SMALL + ' flex flex-col gap-0.5 mt-1'}>
+		<div>{item.journal}</div>
+		<div>{item.shortAuthors}</div>
 	</div>
 </Card>
 

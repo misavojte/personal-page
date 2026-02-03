@@ -16,11 +16,12 @@ const en = {
 		contact: 'Connect with me',
 		selectedPublication: 'Selected publication',
 		areas: {
-			apps: 'Gaze controlled apps',
-			tools: 'Analytical and visualisation tools',
-			integration: 'Integration of eye-tracking'
+			apps: 'Gaze-based interaction',
+			tools: 'Analysis and visualisation methods',
+			integration: 'Eye-tracking integration'
 		},
-		affiliation: 'Affiliated at Palacky University Olomouc, Czechia, EU'
+		affiliation: 'Affiliated at Palacky University Olomouc, Czechia, EU',
+		explore: 'See publications & research tools'
 	},
 	pagination: {
 		title: 'Page {0} of {1}'
@@ -221,6 +222,12 @@ const en = {
 			academicResources: {
 				description: 'Additional resources and academic activities'
 			}
+		},
+		gazeplotter: {
+			title: 'GazePlotter: web-based eye-tracking analysis',
+			description:
+				'GazePlotter is a free, open-source web application for analyzing eye-tracking data directly in the browser. It allows inspection of fixation sequences, AOI-based measures, and temporal patterns without relying on proprietary desktop software.',
+			visit: 'Visit GazePlotter'
 		}
 	},
 	common: {

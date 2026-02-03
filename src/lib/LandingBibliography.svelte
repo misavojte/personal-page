@@ -52,29 +52,30 @@
 	];
 </script>
 
-<Container>
-	<!-- Bibliography Section with an elegant introduction -->
-	<Section>
+<!-- Bibliography Section -->
+<Section>
+	<Container>
 		<!-- Refined section header -->
-		<div class="mb-6">
-			<TitleSectionFact margin={false}>{$LL.bibliography.title()}</TitleSectionFact>
-			<TitleSectionCatchphrase>{$LL.bibliography.latest()}</TitleSectionCatchphrase>
+		<div class="mb-4 sm:mb-8">
+			<TitleSectionFact margin={false}>{$LL.bibliography.latest()}</TitleSectionFact>
 		</div>
 
 		<!-- Bibliography preview with enhanced styling -->
 		<div class="relative">
 			<BibliographyPreview {items} />
 		</div>
-	</Section>
+	</Container>
+</Section>
 
-	<!-- Academic Resources Section with refined header -->
-	<Section>
+<!-- Academic Resources Section -->
+<Section>
+	<Container>
 		<!-- Refined section header -->
-		<div class="mb-2">
+		<div class="mb-4 sm:mb-6">
 			<TitleSectionFact margin={false}>{$LL.landing.other.other.title()}</TitleSectionFact>
 		</div>
 
-		<CardGroup additionalClasses="mt-6">
+		<CardGroup additionalClasses="mt-4 sm:mt-6">
 			<Card
 				grouped={true}
 				fullWidth={false}
@@ -165,19 +166,19 @@
 				</div>
 			</Card>
 		</CardGroup>
-	</Section>
-</Container>
+	</Container>
+</Section>
 
 <!-- Education Section -->
-<Container>
-	<Section>
+<Section>
+	<Container>
 		<!-- Refined section header -->
-		<div class="mb-2">
+		<div class="mb-4 sm:mb-6">
 			<TitleSectionFact margin={false}>{$LL.landing.other.formalEducation.title()}</TitleSectionFact
 			>
 		</div>
 
 		<!-- Using the new Education Timeline component -->
 		<EducationTimeline {educationItems} />
-	</Section>
-</Container>
+	</Container>
+</Section>

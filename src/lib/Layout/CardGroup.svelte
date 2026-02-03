@@ -13,7 +13,7 @@
 </script>
 
 <div
-	class="bg-transparent rounded-xl overflow-hidden grid grid-cols-1 {gridColsClass} gap-[2px] {additionalClasses}"
+	class="bg-transparent rounded-xl overflow-hidden grid grid-cols-1 {gridColsClass} gap-[2px] sm:gap-1 {additionalClasses}"
 >
 	<slot />
 </div>

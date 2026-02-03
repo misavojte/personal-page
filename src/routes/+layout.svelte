@@ -218,7 +218,7 @@
 	<Header {navItems} />
 	<main id="main" class="flex-grow">
 		<HeaderHero layout={isLandingPage ? 'hero' : 'page'} {pageTitle} {breadcrumbItems} />
-		<div class="mb-24 mt-24">
+		<div class="mt-16 md:mt-24 mb-16 md:mb-24">
 			<slot />
 		</div>
 	</main>

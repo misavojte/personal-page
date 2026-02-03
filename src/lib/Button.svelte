@@ -2,6 +2,7 @@
 	import { BUTTON_LG, BUTTON_SM } from './styles/typography';
 
 	export let href: string | undefined = undefined;
+	export let target: string | undefined = undefined;
 	export let size: 'sm' | 'lg' = 'lg';
 	export let isIcon = false;
 	export let name: string | undefined = undefined;
@@ -16,7 +17,7 @@
 </script>
 
 {#if href}
-	<a {href} class={classes + ' ' + additionalClasses}>
+	<a {href} {target} class={classes + ' ' + additionalClasses}>
 		<slot />
 	</a>
 {:else}

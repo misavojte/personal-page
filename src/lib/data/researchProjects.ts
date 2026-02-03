@@ -144,7 +144,7 @@ export const researchProjects: ResearchProject[] = [
 			},
 			description: {
 				en: 'Specialized in eye-tracking analysis, developing innovative methods for collecting and visualizing eye movement data in relation to other interaction modalities, such as user clicks. Creating new approaches to understand how users perceive and interact with spatial socio-demographic visualizations, helping to identify communication barriers in cartographic information processing.',
-				cs: 'Specializace na analýzu eye-trackingu, vývoj inovativních metod pro sběr a vizualizaci dat o očních pohybech ve vztahu k dalším modalitám interakce, jako jsou uživatelské kliky. Vytváření nových přístupů k pochopení toho, jak uživatelé vnímají a interagují s prostorovými socio-demografickými vizualizacemi, což pomáhá identifikovat komunikační bariéry v kartografickém zpracování informací.'
+				cs: 'Specializace na analýzu eye-trackingu, vývoj inovativních metod pro sběr a vizualizaci dat o očních pohybech ve vztahu k dalším modalitám interakce, jako jsou kliknutí uživatele. Vytváření nových přístupů k pochopení toho, jak uživatelé vnímají a interagují s prostorovými socio-demografickými vizualizacemi, což pomáhá identifikovat komunikační bariéry v kartografickém zpracování informací.'
 			},
 			type: 'external',
 			startDate: '2023-01-01', // Approximate

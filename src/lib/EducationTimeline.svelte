@@ -28,7 +28,7 @@
 </script>
 
 <div class="relative">
-	<div class="mt-6">
+	<div class="mt-4 sm:mt-6">
 		<CardGroup cols={1}>
 			{#each educationItems as item}
 				<div class="education-item">

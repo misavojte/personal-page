@@ -25,7 +25,8 @@ const cs = {
 			tools: 'Analytické a vizualizační nástroje',
 			integration: 'Integrace eye-trackingu'
 		},
-		affiliation: 'Působí na Univerzitě Palackého v Olomouci'
+		affiliation: 'Působí na Univerzitě Palackého v Olomouci',
+		explore: 'Zobrazit publikace & výzkumné nástroje'
 	},
 	pagination: {
 		title: 'Stránka {0} z {1}'
@@ -86,7 +87,7 @@ const cs = {
 		more: 'Vzdělávání podrobněji',
 		phd: {
 			title: 'Real-time eye-tracking analýza v mapových aplikacích',
-			description: 'Využití eye-trackingu v webových aplikacích pro jejich ovládání zrakem',
+			description: 'Využití eye-trackingu ve webových aplikacích pro jejich ovládání zrakem',
 			degree: 'Ph.D.',
 			field: 'Geoinformatika a kartografie',
 			at: 'Univerzita Palackého v Olomouci',
@@ -227,6 +228,12 @@ const cs = {
 			academicResources: {
 				description: 'Další zdroje a akademické aktivity'
 			}
+		},
+		gazeplotter: {
+			title: 'GazePlotter: webová eye-tracking analýza',
+			description:
+				'GazePlotter je bezplatná, open-source webová aplikace pro analýzu eye-trackingových dat přímo v prohlížeči. Umožňuje inspekci sekvencí fixací, AOI statistik a časových vzorců bez nutnosti spoléhat na proprietární desktopový software.',
+			visit: 'Navštívit GazePlotter'
 		}
 	},
 	researchProjects: {

@@ -59,15 +59,15 @@ type RootTranslation = {
 		selectedPublication: string
 		areas: {
 			/**
-			 * G​a​z​e​ ​c​o​n​t​r​o​l​l​e​d​ ​a​p​p​s
+			 * G​a​z​e​-​b​a​s​e​d​ ​i​n​t​e​r​a​c​t​i​o​n
 			 */
 			apps: string
 			/**
-			 * A​n​a​l​y​t​i​c​a​l​ ​a​n​d​ ​v​i​s​u​a​l​i​s​a​t​i​o​n​ ​t​o​o​l​s
+			 * A​n​a​l​y​s​i​s​ ​a​n​d​ ​v​i​s​u​a​l​i​s​a​t​i​o​n​ ​m​e​t​h​o​d​s
 			 */
 			tools: string
 			/**
-			 * I​n​t​e​g​r​a​t​i​o​n​ ​o​f​ ​e​y​e​-​t​r​a​c​k​i​n​g
+			 * E​y​e​-​t​r​a​c​k​i​n​g​ ​i​n​t​e​g​r​a​t​i​o​n
 			 */
 			integration: string
 		}
@@ -75,6 +75,10 @@ type RootTranslation = {
 		 * A​f​f​i​l​i​a​t​e​d​ ​a​t​ ​P​a​l​a​c​k​y​ ​U​n​i​v​e​r​s​i​t​y​ ​O​l​o​m​o​u​c​,​ ​C​z​e​c​h​i​a​,​ ​E​U
 		 */
 		affiliation: string
+		/**
+		 * S​e​e​ ​p​u​b​l​i​c​a​t​i​o​n​s​ ​&​ ​r​e​s​e​a​r​c​h​ ​t​o​o​l​s
+		 */
+		explore: string
 	}
 	pagination: {
 		/**
@@ -645,6 +649,20 @@ type RootTranslation = {
 				description: string
 			}
 		}
+		gazeplotter: {
+			/**
+			 * G​a​z​e​P​l​o​t​t​e​r​:​ ​w​e​b​-​b​a​s​e​d​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​a​n​a​l​y​s​i​s
+			 */
+			title: string
+			/**
+			 * G​a​z​e​P​l​o​t​t​e​r​ ​i​s​ ​a​ ​f​r​e​e​,​ ​o​p​e​n​-​s​o​u​r​c​e​ ​w​e​b​ ​a​p​p​l​i​c​a​t​i​o​n​ ​f​o​r​ ​a​n​a​l​y​z​i​n​g​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​d​a​t​a​ ​d​i​r​e​c​t​l​y​ ​i​n​ ​t​h​e​ ​b​r​o​w​s​e​r​.​ ​I​t​ ​a​l​l​o​w​s​ ​i​n​s​p​e​c​t​i​o​n​ ​o​f​ ​f​i​x​a​t​i​o​n​ ​s​e​q​u​e​n​c​e​s​,​ ​A​O​I​-​b​a​s​e​d​ ​m​e​a​s​u​r​e​s​,​ ​a​n​d​ ​t​e​m​p​o​r​a​l​ ​p​a​t​t​e​r​n​s​ ​w​i​t​h​o​u​t​ ​r​e​l​y​i​n​g​ ​o​n​ ​p​r​o​p​r​i​e​t​a​r​y​ ​d​e​s​k​t​o​p​ ​s​o​f​t​w​a​r​e​.
+			 */
+			description: string
+			/**
+			 * V​i​s​i​t​ ​G​a​z​e​P​l​o​t​t​e​r
+			 */
+			visit: string
+		}
 	}
 	common: {
 		actions: {
@@ -828,15 +846,15 @@ export type TranslationFunctions = {
 		selectedPublication: () => LocalizedString
 		areas: {
 			/**
-			 * Gaze controlled apps
+			 * Gaze-based interaction
 			 */
 			apps: () => LocalizedString
 			/**
-			 * Analytical and visualisation tools
+			 * Analysis and visualisation methods
 			 */
 			tools: () => LocalizedString
 			/**
-			 * Integration of eye-tracking
+			 * Eye-tracking integration
 			 */
 			integration: () => LocalizedString
 		}
@@ -844,6 +862,10 @@ export type TranslationFunctions = {
 		 * Affiliated at Palacky University Olomouc, Czechia, EU
 		 */
 		affiliation: () => LocalizedString
+		/**
+		 * See publications & research tools
+		 */
+		explore: () => LocalizedString
 	}
 	pagination: {
 		/**
@@ -1411,6 +1433,20 @@ export type TranslationFunctions = {
 				 */
 				description: () => LocalizedString
 			}
+		}
+		gazeplotter: {
+			/**
+			 * GazePlotter: web-based eye-tracking analysis
+			 */
+			title: () => LocalizedString
+			/**
+			 * GazePlotter is a free, open-source web application for analyzing eye-tracking data directly in the browser. It allows inspection of fixation sequences, AOI-based measures, and temporal patterns without relying on proprietary desktop software.
+			 */
+			description: () => LocalizedString
+			/**
+			 * Visit GazePlotter
+			 */
+			visit: () => LocalizedString
 		}
 	}
 	common: {

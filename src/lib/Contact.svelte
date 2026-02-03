@@ -43,13 +43,11 @@
 						</div>
 					</div>
 					<CardGroup>
-						<Card
-							title={emailEntry.label}
-							href={emailEntry.href}
-							description={emailEntry.shortHref}
-							grouped={true}
-							actionLabel={$LL.contact.writeMessage()}
-						/>
+						<Card title={emailEntry.label} grouped={true}>
+							<a href={emailEntry.href} class="contact-link w-fit">
+								{emailEntry.shortHref}
+							</a>
+						</Card>
 					</CardGroup>
 				</section>
 			{/if}
@@ -63,7 +61,16 @@
 				</div>
 				<CardGroup>
 					{#each otherSocials as item}
-						<Card title={item.label} href={item.href} description={item.shortHref} grouped={true} />
+						<Card title={item.label} grouped={true}>
+							<a
+								href={item.href}
+								class="contact-link w-fit"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{item.shortHref}
+							</a>
+						</Card>
 					{/each}
 				</CardGroup>
 			</section>
@@ -93,3 +100,13 @@
 		</section>
 	</Container>
 </div>
+
+<style lang="postcss">
+	.contact-link {
+		@apply text-sm text-neutral-600 dark:text-neutral-400 font-medium transition-all duration-200 underline decoration-neutral-600/30 underline-offset-4;
+	}
+
+	.contact-link:hover {
+		@apply text-neutral-900 dark:text-neutral-100 decoration-neutral-900 dark:decoration-neutral-100;
+	}
+</style>

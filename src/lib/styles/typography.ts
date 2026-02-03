@@ -12,15 +12,15 @@ export const HEADING_TWO =
 	'text-2xl sm:text-3xl md:text-4xl font-bold text-neutral-800 dark:text-neutral-100';
 export const HEADING_THREE = 'text-xl font-semibold text-neutral-800 dark:text-neutral-100';
 export const CARD_HEADING =
-	'text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-1 transition-colors duration-200';
+	'text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-1.5 transition-colors duration-200';
 export const SECTION_FACT = 'text-xl font-semibold text-primary sm:text-2xl';
 export const SECTION_CATCHPHRASE =
-	'text-2xl font-bold dark:text-neutral-100 text-neutral-800 sm:text-3xl mb-2 uppercase';
+	'text-2xl font-bold dark:text-neutral-100 text-neutral-800 sm:text-3xl mb-3 uppercase';
 
 // Body Text
 export const BODY_LARGE = 'text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed';
-export const BODY_REGULAR = 'text-neutral-600 dark:text-neutral-300 leading-relaxed';
-export const BODY_SMALL = 'text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed';
+export const BODY_REGULAR = 'text-neutral-600 dark:text-neutral-300 leading-[1.7]';
+export const BODY_SMALL = 'text-sm text-neutral-600 dark:text-neutral-400 leading-[1.65]';
 
 // Labels and Metadata
 export const META_LABEL =

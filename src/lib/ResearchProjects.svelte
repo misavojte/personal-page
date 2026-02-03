@@ -5,10 +5,11 @@
 	import Container from './Layout/Container.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
+	import Section from './Layout/Section.svelte';
 	const projects = getLatestResearchProjects();
 </script>
 
-<section class="mt-24 mb-24 relative">
+<Section>
 	<Container>
 		<div class="relative">
 			<div class="flex items-center mb-8">
@@ -25,4 +26,4 @@
 			</div>
 		</div>
 	</Container>
-</section>
+</Section>
