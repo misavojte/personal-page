@@ -1,6 +1,4 @@
 <script lang="ts">
-	import Container from '$lib/Layout/Container.svelte';
-	import Section from '$lib/Layout/Section.svelte';
 	import TitleSectionSub from '$lib/Layout/TitleSectionSub.svelte';
 	import Card from '$lib/Layout/Card.svelte';
 	import { bibliography } from '$lib/data/bibliography';
@@ -590,8 +588,8 @@ Please respond in this exact JSON format:
 	};
 </script>
 
-<Container>
-	<Section>
+<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
+	<section class="mb-16 md:mb-24 last:mb-0">
 		<Card interactive={false}>
 			<TitleSectionSub>1. Add from Bibliography</TitleSectionSub>
 			<p class="text-sm text-neutral-400 mt-4 mb-4">
@@ -648,9 +646,9 @@ Please respond in this exact JSON format:
 				</div>
 			{/if}
 		</Card>
-	</Section>
+	</section>
 
-	<Section>
+	<section class="mb-16 md:mb-24 last:mb-0">
 		<div class="grid md:grid-cols-2 gap-6">
 			<Card interactive={false}>
 				<TitleSectionSub>2. Event Details</TitleSectionSub>
@@ -989,9 +987,9 @@ Please respond in this exact JSON format:
 				{/if}
 			</Card>
 		</div>
-	</Section>
+	</section>
 
-	<Section>
+	<section class="mb-16 md:mb-24 last:mb-0">
 		<Card interactive={false}>
 			<TitleSectionSub>4. ChatGPT Description Generator</TitleSectionSub>
 			<p class="text-sm text-neutral-400 mt-4 mb-4">
@@ -1053,9 +1051,9 @@ Please respond in this exact JSON format:
 				{/if}
 			</div>
 		</Card>
-	</Section>
+	</section>
 
-	<Section>
+	<section class="mb-16 md:mb-24 last:mb-0">
 		<Card interactive={false}>
 			<TitleSectionSub>5. ChatGPT Translation Helper</TitleSectionSub>
 			<p class="text-sm text-neutral-400 mt-4 mb-4">
@@ -1124,9 +1122,9 @@ Please respond in this exact JSON format:
 				{/if}
 			</div>
 		</Card>
-	</Section>
+	</section>
 
-	<Section>
+	<section class="mb-16 md:mb-24 last:mb-0">
 		<Card interactive={false}>
 			<TitleSectionSub>6. Generated Event JSON</TitleSectionSub>
 			<pre
@@ -1141,8 +1139,8 @@ Please respond in this exact JSON format:
 				</button>
 			</div>
 		</Card>
-	</Section>
-</Container>
+	</section>
+</div>
 
 <style>
 	/* Tailwind is assumed to be globally available */

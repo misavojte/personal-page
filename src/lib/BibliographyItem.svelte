@@ -4,15 +4,11 @@
 	import { getLatestPublications } from './service/bibliographyService';
 	import { locale } from '../i18n/i18n-svelte';
 	import type { LangEntry } from './data/bibliography';
-	import Container from './Layout/Container.svelte';
-	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import { convertHttpToHtmlLink, makeAuthorBold, markdownToHtml } from './utils/markdownToHtml';
-	import { BODY_SMALL } from './styles/typography';
 	import Button from './Button.svelte';
 	import Card from './Layout/Card.svelte';
 	import CardGroup from './Layout/CardGroup.svelte';
-	import Section from './Layout/Section.svelte';
 
 	export let year: string;
 
@@ -41,8 +37,8 @@
 	);
 </script>
 
-<Section>
-	<Container>
+<section class="mb-16 md:mb-24 last:mb-0">
+	<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
 		{#if contribution && contribution.length > 0}
 			<div class="contribution-section mb-16">
 				<div class="flex items-center mb-8">
@@ -104,7 +100,7 @@
 
 				<!-- Abstract -->
 				<Card grouped={true} title={$LL.bibliography.item.abstract()}>
-					<div class={BODY_SMALL}>
+					<div class="text-sm text-neutral-600 dark:text-neutral-400 leading-[1.65]">
 						{@html abstract[$locale]}
 					</div>
 				</Card>
@@ -164,16 +160,16 @@
 				</li>
 			</ul>
 		</div>
-	</Container>
-</Section>
+	</div>
+</section>
 
 <div class="max-w-screen-lg mx-auto px-6 mb-16 md:mb-24">
 	<div class="border-t-2 border-divider" />
 </div>
 
 <!-- Related publications -->
-<Section>
-	<Container>
+<section class="mb-16 md:mb-24 last:mb-0">
+	<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
 		<div class="flex items-center mb-10">
 			<div>
 				<TitleSectionFact margin={false}
@@ -183,5 +179,5 @@
 		</div>
 
 		<BibliographyPreview items={newestThreePublicationsThatAreNotThis} />
-	</Container>
-</Section>
+	</div>
+</section>

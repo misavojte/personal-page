@@ -5,7 +5,6 @@
 	import { socials } from './data/socials';
 	import { personal } from './data/personal';
 	import { locale } from '../i18n/i18n-svelte';
-	import Container from './Layout/Container.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 
 	const { address } = personal;
@@ -32,7 +31,7 @@
 </script>
 
 <div class="mb-24 mt-24">
-	<Container>
+	<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
 		<section class="relative">
 			<!-- Primary Contact Section -->
 			{#if emailEntry}
@@ -98,7 +97,7 @@
 				</CardGroup>
 			</section>
 		</section>
-	</Container>
+	</div>
 </div>
 
 <style lang="postcss">

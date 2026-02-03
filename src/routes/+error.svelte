@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import Button from '$lib/Button.svelte';
-	import Container from '$lib/Layout/Container.svelte';
 	import LL from '../i18n/i18n-svelte';
 
 	// Explicit error type detection
@@ -24,7 +23,7 @@
 </svelte:head>
 
 <!-- Explicit error display -->
-<Container>
+<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
 	<div class="error-content">
 		<h1 class="text-6xl font-bold mb-8 mt-24 text-white uppercase tracking-wider">
 			{errorTitle}
@@ -45,7 +44,7 @@
 			{/each}
 		</div>
 	</div>
-</Container>
+</div>
 
 <style>
 	.error-content {

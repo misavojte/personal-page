@@ -2,7 +2,6 @@
 	import HeaderNavbarHamburger from './HeaderNavbarHamburger.svelte';
 	import { page } from '$app/stores';
 
-	export let navItems: { name: string; href: string }[] = [];
 	export let open = false;
 
 	const handleHambugerClick = () => {

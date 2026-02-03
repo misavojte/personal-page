@@ -4,18 +4,15 @@
 	import { locale } from '../i18n/i18n-svelte';
 	import EventsOutputsTable from './EventsOutputsTable.svelte';
 	import { dateFormatter } from './utils/dateFormatter';
-	import Container from './Layout/Container.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
-	import SectionSubSection from './Layout/SectionSubSection.svelte';
-	import Icon from './Layout/Icon.svelte';
 	import Card from './Layout/Card.svelte';
 	import CardGroup from './Layout/CardGroup.svelte';
 
 	export let eventItem: EventDetail;
 </script>
 
-<Container>
+<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
 	<section class="mb-16 relative">
 		<div class="flex items-center mb-8">
 			<div>
@@ -68,4 +65,4 @@
 
 		<EventsOutputsTable contributions={eventItem.contributions} showLinkToEvent={false} />
 	</section>
-</Container>
+</div>

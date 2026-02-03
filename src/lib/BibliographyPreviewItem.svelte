@@ -3,7 +3,6 @@
 	import { locale } from '../i18n/i18n-svelte';
 	import type { BibliographyItemParsed } from './service/bibliographyService';
 	import { convertHttpToHtmlLink, makeAuthorBold, markdownToHtml } from './utils/markdownToHtml';
-	import { BODY_SMALL } from './styles/typography';
 	import Card from './Layout/Card.svelte';
 
 	export let item: BibliographyItemParsed;
@@ -23,7 +22,9 @@
 	metadata={year}
 	actionLabel={$LL.common.readMore()}
 >
-	<div class={BODY_SMALL + ' flex flex-col gap-0.5 mt-1'}>
+	<div
+		class="text-sm text-neutral-600 dark:text-neutral-400 leading-[1.65] flex flex-col gap-0.5 mt-1"
+	>
 		<div>{item.journal}</div>
 		<div>{item.shortAuthors}</div>
 	</div>

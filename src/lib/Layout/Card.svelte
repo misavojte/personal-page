@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { CARD_HEADING, BODY_SMALL, ACTION_LINK } from '../styles/typography';
 	import LL from '../../i18n/i18n-svelte';
 
 	/**
@@ -79,7 +78,9 @@
 
 				<!-- Title -->
 				{#if title}
-					<h3 class={CARD_HEADING}>
+					<h3
+						class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-1.5 transition-colors duration-200"
+					>
 						<span class="transition-colors duration-200 group-hover:text-primary">
 							{title}
 						</span>
@@ -99,7 +100,9 @@
 
 				<!-- Custom Slot or Description -->
 				{#if description}
-					<p class={BODY_SMALL + ' mb-2 line-clamp-3'}>
+					<p
+						class="text-sm text-neutral-600 dark:text-neutral-400 leading-[1.65] mb-2 line-clamp-3"
+					>
 						{description}
 					</p>
 				{/if}
@@ -110,8 +113,7 @@
 			<!-- Action -->
 			{#if showAction}
 				<div
-					class={ACTION_LINK +
-						' mt-3 sm:mt-4 transition-all duration-200 flex items-center group-hover:text-primary'}
+					class="inline-flex items-center text-primary-dark group-hover:text-primary text-sm font-medium mt-3 sm:mt-4 transition-all duration-200 flex items-center group-hover:text-primary"
 				>
 					<span class="mr-1">{actionLabel || $LL.common.actions.explore()}</span>
 					<svg
@@ -144,7 +146,9 @@
 
 			<!-- Title -->
 			{#if title}
-				<h3 class={CARD_HEADING}>
+				<h3
+					class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-1.5 transition-colors duration-200"
+				>
 					{title}
 				</h3>
 			{/if}
@@ -162,7 +166,7 @@
 
 			<!-- Custom Slot or Description -->
 			{#if description}
-				<p class={BODY_SMALL + ' mb-2'}>
+				<p class="text-sm text-neutral-600 dark:text-neutral-400 leading-[1.65] mb-2">
 					{description}
 				</p>
 			{/if}

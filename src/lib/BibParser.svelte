@@ -1,7 +1,5 @@
 <script lang="ts">
 	import { bibliography } from '$lib/data/bibliography';
-	import Container from '$lib/Layout/Container.svelte';
-	import Section from '$lib/Layout/Section.svelte';
 	import TitleSectionSub from '$lib/Layout/TitleSectionSub.svelte';
 	import Card from '$lib/Layout/Card.svelte';
 
@@ -508,8 +506,8 @@ Please respond in this exact JSON format:
 	$: gptPrompt = generateGptPrompt(item.title.en, item.abstract.en);
 </script>
 
-<Container>
-	<Section>
+<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
+	<section class="mb-16 md:mb-24 last:mb-0">
 		<Card interactive={false}>
 			<TitleSectionSub>1. Paste BibTeX</TitleSectionSub>
 			<textarea
@@ -551,9 +549,9 @@ Please respond in this exact JSON format:
 				{/if}
 			{/if}
 		</Card>
-	</Section>
+	</section>
 
-	<Section>
+	<section class="mb-16 md:mb-24 last:mb-0">
 		<div class="grid md:grid-cols-2 gap-6">
 			<Card interactive={false}>
 				<TitleSectionSub>2. Check & Edit Fields</TitleSectionSub>
@@ -689,9 +687,9 @@ Please respond in this exact JSON format:
 				</div>
 			</Card>
 		</div>
-	</Section>
+	</section>
 
-	<Section>
+	<section class="mb-16 md:mb-24 last:mb-0">
 		<Card interactive={false}>
 			<TitleSectionSub>3. ChatGPT Helper</TitleSectionSub>
 			<p class="text-sm text-neutral-400 mt-4 mb-4">
@@ -751,9 +749,9 @@ Please respond in this exact JSON format:
 				{/if}
 			</div>
 		</Card>
-	</Section>
+	</section>
 
-	<Section>
+	<section class="mb-16 md:mb-24 last:mb-0">
 		<Card interactive={false}>
 			<TitleSectionSub>4. Generated JSON</TitleSectionSub>
 			<pre
@@ -765,8 +763,8 @@ Please respond in this exact JSON format:
 				Copy to Clipboard
 			</button>
 		</Card>
-	</Section>
-</Container>
+	</section>
+</div>
 
 <style>
 	/* Tailwind is assumed to be globally available */

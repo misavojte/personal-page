@@ -1,9 +1,10 @@
 <script lang="ts">
-	import { HEADING_ONE } from '../styles/typography';
 	let className = '';
 	export { className as class };
 </script>
 
-<h1 class="{HEADING_ONE} uppercase {className}">
+<h1
+	class="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-800 dark:text-neutral-100 uppercase {className}"
+>
 	<slot></slot>
 </h1>

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Branding from './Branding.svelte';
 	import HeaderNavbar from './HeaderNavbar.svelte';
 	import HeaderNavbarLanguage from './HeaderNavbarLanguage.svelte';
 	import LL from '../i18n/i18n-svelte';
@@ -73,7 +72,13 @@
 	<!-- 3. Header Bar Content -->
 	<div class="header-container relative z-[30] h-full flex items-center justify-between px-6">
 		<div class="left-section flex items-center h-full">
-			<Branding />
+			<a class="flex gap-2 z-50 shrink-0 select-none items-center" href={$LL.LINK('/')}>
+				<div
+					class="text-sm logo font-bold text-primary text-balance uppercase leading-none inline-flex items-center"
+				>
+					{$LL.branding.title()}
+				</div>
+			</a>
 			<div class="h-6 w-px bg-slate-200 ml-6"></div>
 		</div>
 		<div class="right-section flex items-center h-full gap-4">
@@ -95,7 +100,7 @@
 
 			<!-- Mobile Menu Toggle -->
 			<div class="lg:hidden">
-				<HeaderNavbar {navItems} bind:open />
+				<HeaderNavbar bind:open />
 			</div>
 		</div>
 	</div>

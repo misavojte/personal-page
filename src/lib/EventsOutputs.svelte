@@ -2,12 +2,10 @@
 	import LL from '../i18n/i18n-svelte';
 	import { eventsArray } from '$lib/data/events';
 	import EventsOutputsTable from './EventsOutputsTable.svelte';
-	import Container from './Layout/Container.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
 	import type { PageMetadata } from './types';
 	import Card from './Layout/Card.svelte';
-	import Icon from './Layout/Icon.svelte';
 	// Define the page metadata
 	export const metadata: PageMetadata = {
 		title: $LL.events.output.title(),
@@ -33,7 +31,7 @@
 </script>
 
 <section class="mt-24 mb-24 relative">
-	<Container>
+	<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
 		<div class="relative">
 			<div class="flex items-center mb-8">
 				<div>
@@ -46,5 +44,5 @@
 				<EventsOutputsTable {contributions} />
 			</div>
 		</div>
-	</Container>
+	</div>
 </section>

@@ -1,13 +1,10 @@
 <script lang="ts">
 	import BibliographyPreview from './BibliographyPreview.svelte';
-	import Container from './Layout/Container.svelte';
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import type { BibliographyItemParsed } from './service/bibliographyService';
 	import LL from '../i18n/i18n-svelte';
 	import Card from './Layout/Card.svelte';
-	import Section from './Layout/Section.svelte';
-	import EducationTimeline from './EducationTimeline.svelte';
 	import CardGroup from './Layout/CardGroup.svelte';
 
 	export let items: BibliographyItemParsed[] = [];
@@ -50,11 +47,20 @@
 			description: $LL.education.bsc.description()
 		}
 	];
+
+	// Helper function to format the date range
+	function formatDateRange(item: (typeof educationItems)[0]): string {
+		if (item.endYear) {
+			return `${item.startYear} - ${item.endYear}`;
+		} else {
+			return `${item.startYear} - ${$LL.education.present()}`;
+		}
+	}
 </script>
 
 <!-- Bibliography Section -->
-<Section>
-	<Container>
+<section class="mb-16 md:mb-24 last:mb-0">
+	<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
 		<!-- Refined section header -->
 		<div class="mb-4 sm:mb-8">
 			<TitleSectionFact margin={false}>{$LL.bibliography.latest()}</TitleSectionFact>
@@ -64,12 +70,12 @@
 		<div class="relative">
 			<BibliographyPreview {items} />
 		</div>
-	</Container>
-</Section>
+	</div>
+</section>
 
 <!-- Academic Resources Section -->
-<Section>
-	<Container>
+<section class="mb-16 md:mb-24 last:mb-0">
+	<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
 		<!-- Refined section header -->
 		<div class="mb-4 sm:mb-6">
 			<TitleSectionFact margin={false}>{$LL.landing.other.other.title()}</TitleSectionFact>
@@ -166,19 +172,34 @@
 				</div>
 			</Card>
 		</CardGroup>
-	</Container>
-</Section>
+	</div>
+</section>
 
 <!-- Education Section -->
-<Section>
-	<Container>
+<section class="mb-16 md:mb-24 last:mb-0">
+	<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
 		<!-- Refined section header -->
 		<div class="mb-4 sm:mb-6">
 			<TitleSectionFact margin={false}>{$LL.landing.other.formalEducation.title()}</TitleSectionFact
 			>
 		</div>
 
-		<!-- Using the new Education Timeline component -->
-		<EducationTimeline {educationItems} />
-	</Container>
-</Section>
+		<div class="relative">
+			<div class="mt-4 sm:mt-6">
+				<CardGroup cols={1}>
+					{#each educationItems as item}
+						<div class="education-item">
+							<Card
+								interactive={false}
+								grouped={true}
+								title={item.degree + ' ' + item.field}
+								metadata={[formatDateRange(item), item.at + ' ' + item.location]}
+								description={item.description}
+							/>
+						</div>
+					{/each}
+				</CardGroup>
+			</div>
+		</div>
+	</div>
+</section>

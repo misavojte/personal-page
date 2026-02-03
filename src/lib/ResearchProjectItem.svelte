@@ -1,15 +1,12 @@
 <script lang="ts">
 	import LL from '../i18n/i18n-svelte';
 	import { locale } from '../i18n/i18n-svelte';
-	import Container from './Layout/Container.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
-	import SectionSubSection from './Layout/SectionSubSection.svelte';
 	import type { ResearchProjectParsed } from './service/researchProjectsService';
 	import type { BibliographyItemParsed } from './service/bibliographyService';
 	import { getLatestPublications } from './service/bibliographyService';
 	import BibliographyPreviewItem from './BibliographyPreviewItem.svelte';
-	import Icon from './Layout/Icon.svelte';
 	import CardGroup from './Layout/CardGroup.svelte';
 	import Card from './Layout/Card.svelte';
 
@@ -26,7 +23,7 @@
 	}
 </script>
 
-<Container>
+<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
 	<!-- Project Overview Section -->
 	<section class="mt-24 mb-16 relative">
 		<div class="flex items-center mb-8">
@@ -157,4 +154,4 @@
 			</CardGroup>
 		</section>
 	{/if}
-</Container>
+</div>

@@ -1,15 +1,12 @@
 <script lang="ts">
-	import Container from './Layout/Container.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
-	import Section from './Layout/Section.svelte';
 	import LL from '../i18n/i18n-svelte';
 	import { base } from '$app/paths';
-	import { BODY_REGULAR } from './styles/typography';
 	import Button from './Button.svelte';
 </script>
 
-<Section>
-	<Container>
+<section class="mb-16 md:mb-24 last:mb-0">
+	<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
 		<div class="flex flex-col md:flex-row items-center gap-6 sm:gap-8 md:gap-12">
 			<!-- Image on the left -->
 			<div
@@ -27,7 +24,7 @@
 				<TitleSectionFact margin={false}>
 					{$LL.landing.gazeplotter.title()}
 				</TitleSectionFact>
-				<p class={BODY_REGULAR}>
+				<p class="text-neutral-600 dark:text-neutral-300 leading-[1.7]">
 					{$LL.landing.gazeplotter.description()}
 				</p>
 				<div class="mt-2 flex justify-center md:justify-start">
@@ -37,5 +34,5 @@
 				</div>
 			</div>
 		</div>
-	</Container>
-</Section>
+	</div>
+</section>
