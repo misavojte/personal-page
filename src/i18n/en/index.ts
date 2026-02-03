@@ -14,6 +14,7 @@ const en = {
 		title: 'Michaela Vojtechovska',
 		subtitle: 'Eye-tracking researcher',
 		contact: 'Connect with me',
+		selectedPublication: 'Selected publication',
 		areas: {
 			apps: 'Gaze controlled apps',
 			tools: 'Analytical and visualisation tools',
@@ -47,7 +48,9 @@ const en = {
 			propertiesTitle: 'Publication properties',
 			otherPublications: 'See other publications',
 			originalLanguage: 'Original language',
-			reference: 'Citation'
+			reference: 'Citation',
+			contribution: 'Contribution',
+			questionsAddressed: 'Questions addressed'
 		},
 		list: {
 			title: 'List of publications'

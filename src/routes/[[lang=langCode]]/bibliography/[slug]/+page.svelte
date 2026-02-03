@@ -1,7 +1,11 @@
 <script lang="ts">
 	import BibliographyItem from '$lib/BibliographyItem.svelte';
 	import type { LangEntry } from '$lib/data/bibliography';
-	import { generateJsonSchemaArticle, wrapInJsonLd } from '$lib/service/jsonSchemaService';
+	import {
+		generateJsonSchemaArticle,
+		wrapInJsonLd,
+		generateFaqSchema
+	} from '$lib/service/jsonSchemaService';
 	import LL from '../../../../i18n/i18n-svelte';
 	export let data: {
 		publication: {
@@ -20,6 +24,8 @@
 				apacite: string;
 			};
 			lang: 'en' | 'cs';
+			contribution?: LangEntry[];
+			questions?: { q: LangEntry; a: LangEntry }[];
 		};
 		metadata: {
 			title: string;
@@ -42,19 +48,24 @@
 			data.publication.researchGate
 		)
 	);
+
+	$: faqScheme = data.publication.questions
+		? wrapInJsonLd(generateFaqSchema(data.publication.questions, data.publication.lang))
+		: '';
 </script>
 
 {@html jsonScheme}
+{@html faqScheme}
 
 <BibliographyItem
-	title={data.publication.title}
 	shortAuthors={data.publication.shortAuthors}
 	year={data.publication.year}
 	journal={data.publication.journal}
 	abstract={data.publication.abstract}
 	doi={data.publication.doi}
 	researchGate={data.publication.researchGate}
-	description={data.publication.description}
 	lang={data.publication.lang}
 	apacite={data.publication.citation.apacite}
+	contribution={data.publication.contribution}
+	questions={data.publication.questions}
 />

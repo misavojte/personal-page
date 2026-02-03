@@ -8,7 +8,7 @@
 	export let additionalClasses: string | undefined = undefined;
 
 	// Use the typography constants
-	$: classes = size === 'lg' ? BUTTON_LG : BUTTON_SM;
+	$: classes = (size === 'lg' ? BUTTON_LG : BUTTON_SM) + ' group';
 
 	$: if (isIcon) {
 		classes += ' aspect-square rounded-full p-0 flex items-center justify-center';

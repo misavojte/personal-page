@@ -390,3 +390,23 @@ export const generateContactSchema = (): string => {
 
 	return JSON.stringify(schema, null, 2);
 };
+
+export const generateFaqSchema = (
+	questions: { q: { en: string; cs: string }; a: { en: string; cs: string } }[],
+	lang: 'en' | 'cs'
+): string => {
+	const schema = {
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: questions.map((item) => ({
+			'@type': 'Question',
+			name: item.q[lang],
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: item.a[lang]
+			}
+		}))
+	};
+
+	return JSON.stringify(schema, null, 2);
+};

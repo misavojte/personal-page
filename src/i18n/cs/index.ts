@@ -19,6 +19,7 @@ const cs = {
 		title: 'Michaela Vojtěchovská',
 		subtitle: 'Eye-tracking výzkumnice',
 		contact: 'Kontaktujte mě',
+		selectedPublication: 'Vybraná publikace',
 		areas: {
 			apps: 'Aplikace ovládané očima',
 			tools: 'Analytické a vizualizační nástroje',
@@ -53,7 +54,9 @@ const cs = {
 			propertiesTitle: 'Vlastnosti publikace',
 			otherPublications: 'Prohlédnout ostatní',
 			originalLanguage: 'Původní jazyk',
-			reference: 'Citace'
+			reference: 'Citace',
+			contribution: 'Přínos',
+			questionsAddressed: 'Zodpovězené otázky'
 		},
 		list: {
 			title: 'Seznam publikací'

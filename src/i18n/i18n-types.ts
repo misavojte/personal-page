@@ -53,6 +53,10 @@ type RootTranslation = {
 		 * C​o​n​n​e​c​t​ ​w​i​t​h​ ​m​e
 		 */
 		contact: string
+		/**
+		 * S​e​l​e​c​t​e​d​ ​p​u​b​l​i​c​a​t​i​o​n
+		 */
+		selectedPublication: string
 		areas: {
 			/**
 			 * G​a​z​e​ ​c​o​n​t​r​o​l​l​e​d​ ​a​p​p​s
@@ -160,6 +164,14 @@ type RootTranslation = {
 			 * C​i​t​a​t​i​o​n
 			 */
 			reference: string
+			/**
+			 * C​o​n​t​r​i​b​u​t​i​o​n
+			 */
+			contribution: string
+			/**
+			 * Q​u​e​s​t​i​o​n​s​ ​a​d​d​r​e​s​s​e​d
+			 */
+			questionsAddressed: string
 		}
 		list: {
 			/**
@@ -810,6 +822,10 @@ export type TranslationFunctions = {
 		 * Connect with me
 		 */
 		contact: () => LocalizedString
+		/**
+		 * Selected publication
+		 */
+		selectedPublication: () => LocalizedString
 		areas: {
 			/**
 			 * Gaze controlled apps
@@ -915,6 +931,14 @@ export type TranslationFunctions = {
 			 * Citation
 			 */
 			reference: () => LocalizedString
+			/**
+			 * Contribution
+			 */
+			contribution: () => LocalizedString
+			/**
+			 * Questions addressed
+			 */
+			questionsAddressed: () => LocalizedString
 		}
 		list: {
 			/**

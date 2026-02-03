@@ -9,7 +9,7 @@
 	$: name = personal.name[l] || personal.name.en;
 </script>
 
-<footer class="mt-12 md:mt-16">
+<footer>
 	<div class="max-w-screen-lg mx-auto border-t-2 border-divider">
 		<div
 			class="max-w-md w-full mx-auto px-6 sm:max-w-4xl py-6 md:py-8 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0"

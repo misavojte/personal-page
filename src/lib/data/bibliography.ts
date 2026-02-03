@@ -12,6 +12,8 @@ type BibliographyItemFirst = {
 	year: number;
 	journal: string;
 	doi: string;
+	contribution?: LangEntry[];
+	questions?: { q: LangEntry; a: LangEntry }[];
 	citation: {
 		bibtex: string; // original bibtex for parsing
 		apacite: string; // citation in APA styles
@@ -50,7 +52,81 @@ export const bibliography: BibliographyItem[] = [
 				'Vojtechovska, M., Popelka, S., & Kubíček, P. (2025). Gaze controlled maps: scoping review of gaze-based interactions in geovisualisations. International Journal of Digital Earth, 2510563. https://doi.org/10.1080/17538947.2025.2510563'
 		},
 		researchGate:
-			'https://www.researchgate.net/publication/392165410_Gaze_controlled_maps_scoping_review_of_gaze-based_interactions_in_geovisualisations'
+			'https://www.researchgate.net/publication/392165410_Gaze_controlled_maps_scoping_review_of_gaze-based_interactions_in_geovisualisations',
+		contribution: [
+			{
+				en: 'First scoping review of gaze-based interactions in geovisualisation',
+				cs: 'První scoping review očních interakcí v geovizualizaci'
+			},
+			{
+				en: 'Synthesis of 54 gaze-based interactions across 26 empirical studies',
+				cs: 'Syntéza 54 očních interakcí v rámci 26 empirických studií'
+			},
+			{
+				en: 'Conceptual distinction between active and passive gaze-based interactions',
+				cs: 'Konceptuální rozlišení mezi aktivními a pasivními očními interakcemi'
+			},
+			{
+				en: 'Quantitative overview of tasks, hardware, and interaction modalities',
+				cs: 'Kvantitativní přehled úkolů, hardwaru a modalit interakce'
+			},
+			{
+				en: 'Identification of methodological gaps and future research directions',
+				cs: 'Identifikace metodologických mezer a směrů budoucího výzkumu'
+			}
+		],
+		questions: [
+			{
+				q: {
+					en: 'What are gaze-based interactions in geospatial visualisation?',
+					cs: 'Co jsou gaze-based interactions v geovizualizaci?'
+				},
+				a: {
+					en: 'Gaze-based interactions use eye movement data as an input channel to control or adapt interactive maps and spatial visualisations. Eye movements such as point-of-gaze, fixations, or gaze direction can trigger commands or drive interface changes without relying on manual input.',
+					cs: 'Gaze-based interactions (interakce založené na pohledu) využívají data o pohybech očí jako vstupní kanál pro ovládání nebo adaptaci interaktivních map a prostorových vizualizací. Oční pohyby, jako je point-of-gaze (aktuální bod pohledu), fixace nebo směr pohledu, mohou sloužit ke spouštění příkazů nebo k řízení změn uživatelského rozhraní bez nutnosti manuálního vstupu.'
+				}
+			},
+			{
+				q: {
+					en: 'How do active and passive gaze-based interactions differ?',
+					cs: 'Jaký je rozdíl mezi aktivními a pasivními gaze-based interactions?'
+				},
+				a: {
+					en: 'Active gaze-based interactions treat eye movements as intentional commands used to directly manipulate a map, such as zooming or selecting features. Passive gaze-based interactions monitor visual attention and adapt the interface automatically, for example by changing displayed detail or contextual information.',
+					cs: 'Aktivní gaze-based interactions chápou oční pohyby jako záměrné příkazy uživatele, které přímo slouží k manipulaci s mapou, například k přibližování, oddalování nebo výběru mapových prvků. Naproti tomu pasivní gaze-based interactions sledují vizuální pozornost uživatele a automaticky přizpůsobují rozhraní, například změnou úrovně detailu nebo zobrazovaného kontextového obsahu.'
+				}
+			},
+			{
+				q: {
+					en: 'What role does dwell time play in gaze-controlled interfaces?',
+					cs: 'Jakou roli hraje dwell time v rozhraních ovládaných pohledem?'
+				},
+				a: {
+					en: 'Dwell time refers to a minimum fixation duration required before a gaze-triggered action occurs. The technique helps reduce unintended activations but can introduce delays and visual fatigue if thresholds are not well balanced.',
+					cs: 'Dwell time (doba setrvání pohledu) označuje minimální délku fixace, která musí být splněna, aby došlo k aktivaci akce vyvolané pohledem. Tato technika pomáhá omezit neúmyslné aktivace, avšak při nevhodně nastavených prahových hodnotách může vést ke zpoždění interakce a ke zvýšené vizuální únavě.'
+				}
+			},
+			{
+				q: {
+					en: 'Which eye-tracking modalities are commonly used in gaze-enhanced maps?',
+					cs: 'Jaké modality eye-trackingu se nejčastěji používají v gaze-enhanced mapách?'
+				},
+				a: {
+					en: 'Most gaze-enhanced map systems rely on point-of-gaze data captured by remote eye-trackers, with fewer implementations using head-mounted or extended reality devices. Combined-modality setups may pair gaze with mouse, touch, foot input, or speech to improve control precision.',
+					cs: 'Většina systémů pro gaze-enhanced maps (mapy rozšířené o interakci pohledem) využívá point-of-gaze data získaná pomocí bezkontaktních (stolních) eye-trackerů, zatímco menší část implementací pracuje s head-mounted zařízeními nebo systémy pro extended reality (XR). Kombinované modality často propojují pohled s myší, dotykem, nožním ovládáním nebo řečí s cílem zvýšit přesnost a spolehlivost ovládání.'
+				}
+			},
+			{
+				q: {
+					en: 'What methodological challenges arise when evaluating gaze-based map interactions?',
+					cs: 'Jaké metodologické problémy se objevují při hodnocení gaze-based map interactions?'
+				},
+				a: {
+					en: 'Common challenges include tracker accuracy, calibration stability, unintended activations, and limited comparability across studies. Evaluation practices often vary, with many relying on informal feedback rather than standardised performance and user experience measures.',
+					cs: 'Mezi nejčastější metodologické výzvy patří přesnost eye-trackerů, stabilita kalibrace, neúmyslné aktivace a omezená srovnatelnost mezi jednotlivými studiemi. Hodnoticí postupy se výrazně liší a řada prací se opírá spíše o neformální zpětnou vazbu než o standardizovaná měření výkonu a uživatelské zkušenosti.'
+				}
+			}
+		]
 	},
 	{
 		id: 5,
@@ -73,12 +149,74 @@ export const bibliography: BibliographyItem[] = [
 		doi: '10.1145/3715669.3725875',
 		citation: {
 			bibtex:
-				"@inproceedings{10.1145/3715669.3725875,\nauthor = {Vojtechovska, Michaela and Muczkov\\'{a}, Mark\\'{e}ta and Popelka, Stanislav},\ntitle = {Exploring Gaze Re-Inspection Dynamics with Running Recurrence Quantification Analysis (RRQA)},\nyear = {2025},\nisbn = {9798400714870},\npublisher = {Association for Computing Machinery},\naddress = {New York, NY, USA},\nurl = {https://doi.org/10.1145/3715669.3725875},\ndoi = {10.1145/3715669.3725875},\nabstract = {Gaze behavior provides key insights into cognitive processes such as attention, perception, and decision-making. Traditional eye-tracking metrics—such as fixation durations—capture meaningful patterns but overlook re-fixation dynamics, which signal shifts in gaze strategies. Recurrence Quantification Analysis (RQA) detects such patterns but aggregates data across entire tasks, obscuring temporal variations. Sliding Window RQA (SWRQA) tracks recurrence over time, yet fixed window sizes struggle with short fixation sequences and long-span recurrences, limiting suitability for gaze data. To address these limitations, we present Running RQA (RRQA). This proof-of-concept computes standard RQA metrics at each fixation, enabling fine-grained temporal tracking of Recurrence Rate (REC), Determinism (DET), Laminarity (LAM), and Center of Recurrence Mass (CORM). We introduce three visualization techniques to map changes in RRQA metrics for per-fixation, multi-participant comparisons. An open-source web application enables researchers to upload, analyze, and explore gaze data with RRQA visualizations interactively, facilitating detailed investigations of re-examination behavior: https://osf.io/ptfe7/.},\nbooktitle = {Proceedings of the 2025 Symposium on Eye Tracking Research and Applications},\narticleno = {97},\nnumpages = {7},\nkeywords = {Recurrence Quantification Analysis, Recurrence Plot, Eye-tracking, Visualization},\nlocation = {\n},\nseries = {ETRA '25}\n}",
+				"@inproceedings{10.1145/3715669.3725875,\nauthor = {Vojtechovska, Michaela and Muczková, Markéta and Popelka, Stanislav},\ntitle = {Exploring Gaze Re-Inspection Dynamics with Running Recurrence Quantification Analysis (RRQA)},\nyear = {2025},\nisbn = {9798400714870},\npublisher = {Association for Computing Machinery},\naddress = {New York, NY, USA},\nurl = {https://doi.org/10.1145/3715669.3725875},\ndoi = {10.1145/3715669.3725875},\nabstract = {Gaze behavior provides key insights into cognitive processes such as attention, perception, and decision-making. Traditional eye-tracking metrics—such as fixation durations—capture meaningful patterns but overlook re-fixation dynamics, which signal shifts in gaze strategies. Recurrence Quantification Analysis (RQA) detects such patterns but aggregates data across entire tasks, obscuring temporal variations. Sliding Window RQA (SWRQA) tracks recurrence over time, yet fixed window sizes struggle with short fixation sequences and long-span recurrences, limiting suitability for gaze data. To address these limitations, we present Running RQA (RRQA). This proof-of-concept computes standard RQA metrics at each fixation, enabling fine-grained temporal tracking of Recurrence Rate (REC), Determinism (DET), Laminarity (LAM), and Center of Recurrence Mass (CORM). We introduce three visualization techniques to map changes in RRQA metrics for per-fixation, multi-participant comparisons. An open-source web application enables researchers to upload, analyze, and explore gaze data with RRQA visualizations interactively, facilitating detailed investigations of re-examination behavior: https://osf.io/ptfe7/.},\nbooktitle = {Proceedings of the 2025 Symposium on Eye Tracking Research and Applications},\narticleno = {97},\nnumpages = {7},\nkeywords = {Recurrence Quantification Analysis, Recurrence Plot, Eye-tracking, Visualization},\nlocation = {\n},\nseries = {ETRA '25}\n}",
 			apacite:
 				'Vojtechovska, M., Muczková, M., & Popelka, S. (2025). Exploring Gaze Re-Inspection Dynamics with Running Recurrence Quantification Analysis (RRQA). Proceedings of the 2025 Symposium on Eye Tracking Research and Applications, 7. https://doi.org/10.1145/3715669.3725875'
 		},
 		researchGate:
-			'https://www.researchgate.net/publication/392080584_Exploring_Gaze_Re-Inspection_Dynamics_with_Running_Recurrence_Quantification_Analysis_RRQA'
+			'https://www.researchgate.net/publication/392080584_Exploring_Gaze_Re-Inspection_Dynamics_with_Running_Recurrence_Quantification_Analysis_RRQA',
+		questions: [
+			{
+				q: {
+					en: 'What is recurrence quantification analysis in eye-tracking research?',
+					cs: 'Co je analýza kvantifikace rekurence (RQA) ve výzkumu sledování očí?'
+				},
+				a: {
+					en: 'Recurrence quantification analysis (RQA) is a nonlinear time-series method that quantifies how often and in what temporal structures gaze returns to previously viewed locations. In eye-tracking, RQA captures re-fixation patterns that are not visible through standard metrics such as fixation duration or transition counts.',
+					cs: 'Analýza kvantifikace rekurence (RQA) je nelineární metoda analýzy časových řad, která kvantifikuje, jak často a v jakých temporálních strukturách se pohled vrací na dříve prohlížená místa. Při sledování očí RQA zachycuje vzorce re-fixací, které nejsou patrné prostřednictvím standardních metrik, jako je doba trvání fixace nebo počet přechodů.'
+				}
+			},
+			{
+				q: {
+					en: 'Why is traditional RQA limited for analyzing gaze behavior over time?',
+					cs: 'Proč je tradiční RQA omezená pro analýzu chování pohledu v čase?'
+				},
+				a: {
+					en: 'Traditional RQA aggregates recurrence metrics across an entire fixation sequence, producing single summary values per trial or task. Such aggregation masks mid-task changes in viewing strategy, attentional shifts, or decision phases that unfold during interaction.',
+					cs: 'Tradiční RQA agreguje metriky rekurence v rámci celé sekvence fixací, čímž vytváří jediné souhrnné hodnoty pro pokus nebo úkol. Taková agregace maskuje změny ve strategii prohlížení, posuny pozornosti nebo rozhodovací fáze, které se odvíjejí v průběhu interakce.'
+				}
+			},
+			{
+				q: {
+					en: 'How does running recurrence quantification analysis differ from sliding-window approaches?',
+					cs: 'Jak se liší running recurrence quantification analysis (RRQA) od přístupů s klouzavým oknem?'
+				},
+				a: {
+					en: 'Running recurrence quantification analysis updates recurrence metrics at every fixation by progressively expanding the reference sequence rather than using a fixed-size window. Sliding-window approaches can miss long-span re-fixations or short strategic returns when window size is poorly matched to gaze dynamics.',
+					cs: 'Running recurrence quantification analysis aktualizuje metriky rekurence při každé fixaci postupným rozšiřováním referenční sekvence namísto použití okna o pevné velikosti. Přístupy s klouzavým oknem mohou přehlédnout dlouhodobé re-fixace nebo krátké strategické návraty, pokud velikost okna neodpovídá dynamice pohledu.'
+				}
+			},
+			{
+				q: {
+					en: 'What recurrence metrics are typically tracked in a fixation-level RQA framework?',
+					cs: 'Jaké metriky rekurence se typicky sledují v rámci RQA na úrovni fixací?'
+				},
+				a: {
+					en: 'Commonly tracked metrics include Recurrence Rate (frequency of returns), Determinism (repetition of fixation sequences), Laminarity (sustained or repeated attention to locations), and Center of Recurrence Mass (temporal concentration of re-fixations). Tracking these metrics per fixation yields time-resolved profiles instead of single values.',
+					cs: 'Běžně sledované metriky zahrnují míru rekurence (frekvence návratů), determinismus (opakování sekvencí fixací), laminaritu (setrvávající nebo opakovaná pozornost k daným místům) a těžiště rekurence (temporální koncentrace re-fixací). Sledování těchto metrik pro každou fixaci poskytuje časově rozlišené profily namísto jednotlivých hodnot.'
+				}
+			},
+			{
+				q: {
+					en: 'How is spatial recurrence defined when applying RQA to gaze data?',
+					cs: 'Jak je definována prostorová rekurence při aplikaci RQA na data očníhotrackingu?'
+				},
+				a: {
+					en: 'Spatial recurrence can be defined either by fixed spatial distance between fixation coordinates or by shared membership in predefined areas of interest. Distance-based definitions capture fine-grained visual detail re-checking, while AOI-based definitions emphasize goal-driven revisits to semantically meaningful regions.',
+					cs: 'Prostorová rekurence může být definována buď pevnou prostorovou vzdáleností mezi souřadnicemi fixací, nebo sdílenou příslušností k předem definovaným oblastem zájmu (AOI). Definice založené na vzdálenosti zachycují detailní kontrolu vizuálních detailů, zatímco definice založené na AOI zdůrazňují cílené návraty do sémanticky významných regionů.'
+				}
+			},
+			{
+				q: {
+					en: 'What visualization strategies can support interpretation of dynamic RQA metrics in eye-tracking data?',
+					cs: 'Jaké vizualizační strategie mohou podpořit interpretaci dynamických metrik RQA v datech sledování očí?'
+				},
+				a: {
+					en: 'Dynamic RQA metrics can be visualized by aligning metric values to fixation indices, producing time-resolved profiles that unfold with the gaze sequence. Sequential and layered visual encodings allow inspection of how recurrence structures evolve, rather than collapsing behavior into aggregate summaries.',
+					cs: 'Dynamické metriky RQA lze vizualizovat přiřazením hodnot metrik k indexům fixací, čímž vznikají časově rozlišené profily odvíjející se spolu s sekvencí pohledu. Sekvenční a vrstvené vizuální kódování umožňuje zkoumat vývoj struktur rekurence namísto redukce chování na agregované souhrny.'
+				}
+			}
+		]
 	},
 	{
 		id: 4,
@@ -106,7 +244,69 @@ export const bibliography: BibliographyItem[] = [
 				'Popelka, S., Dorusakova, J., Vanicek, T., & Vojtechovska, M. (2025). Mapping Democracy: An Eye-Tracking Analysis of Election Maps. Proceedings of the 2025 Symposium on Eye Tracking Research and Applications, 6. https://doi.org/10.1145/3715669.3725865'
 		},
 		researchGate:
-			'https://www.researchgate.net/publication/392080681_Mapping_Democracy_An_Eye-Tracking_Analysis_of_Election_Maps'
+			'https://www.researchgate.net/publication/392080681_Mapping_Democracy_An_Eye-Tracking_Analysis_of_Election_Maps',
+		questions: [
+			{
+				q: {
+					en: 'What role do election maps play in shaping public understanding of democratic outcomes?',
+					cs: 'Jakou roli hrají volební mapy při formování veřejného chápání demokratických výsledků?'
+				},
+				a: {
+					en: 'Election maps translate complex electoral data into spatial form, influencing how results, margins, and power distributions are perceived. Design choices such as aggregation level, symbolization, and interaction strongly affect interpretation, especially for non-expert audiences.',
+					cs: 'Volební mapy převádějí složitá volební data do prostorové podoby a ovlivňují tak vnímání výsledků, volebních zisků a rozdělení moci. Designová rozhodnutí, jako je úroveň agregace, styl symbolizace a možnosti interakce, výrazně ovlivňují interpretaci, zejména u laické veřejnosti.'
+				}
+			},
+			{
+				q: {
+					en: 'How can eye-tracking be used to evaluate the usability of interactive election maps?',
+					cs: 'Jak lze využít eye-tracking k hodnocení použitelnosti interaktivních volebních map?'
+				},
+				a: {
+					en: 'Eye-tracking reveals how users allocate visual attention across map elements such as legends, buttons, summaries, and data layers. Fixation sequences and timing provide evidence of which components attract attention, remain unnoticed, or cause confusion during interpretation tasks.',
+					cs: 'Sledování očí (eye-tracking) odhaluje, jak uživatelé rozdělují vizuální pozornost mezi prvky mapy, jako jsou legendy, tlačítka, souhrny a datové vrstvy. Sekvence fixací a jejich časování poskytují důkazy o tom, které komponenty přitahují pozornost, zůstávají nepovšimnuty nebo způsobují zmatení během interpretačních úloh.'
+				}
+			},
+			{
+				q: {
+					en: 'What are analytic and holistic cognitive styles in the context of map reading?',
+					cs: 'Co jsou analytické a holistické kognitivní styly v kontextu čtení map?'
+				},
+				a: {
+					en: 'Analytic cognitive style emphasizes detailed, component-focused processing, while holistic cognitive style prioritizes global structure and overall patterns. Differences in style can lead to distinct interaction strategies, such as varied reliance on legends, faster task completion, or differing exploration paths.',
+					cs: 'Analytický kognitivní styl klade důraz na detailní zpracování zaměřené na jednotlivé komponenty, zatímco holistický styl upřednostňuje globální strukturu a celkové vzorce. Rozdíly v kognitivním stylu mohou vést k odlišným strategiím interakce, například k různé míře spoléhání se na legendu, rychlejšímu plnění úkolů nebo k rozdílným cestám průzkumu mapy.'
+				}
+			},
+			{
+				q: {
+					en: 'Why are cartograms and correlation graphs frequently misinterpreted by map readers?',
+					cs: 'Proč jsou kartogramy a korelační grafy často chybně interpretovány čtenáři map?'
+				},
+				a: {
+					en: 'Cartograms distort geographic shape or area to encode non-spatial variables, which can conflict with learned expectations of geographic maps. Correlation graphs require statistical literacy to interpret axes and relationships, making both formats prone to misunderstanding without sufficient cartographic or data education.',
+					cs: 'Kartogramy deformují geografický tvar nebo plochu za účelem kódování neprostorových proměnných, což může být v rozporu s naučeným očekáváním od geografických map. Korelační grafy vyžadují statistickou gramotnost pro interpretaci os a vztahů, což činí oba formáty náchylné k nepochopení bez dostatečného kartografického nebo datového vzdělání.'
+				}
+			},
+			{
+				q: {
+					en: 'What methodological value does combining eye-tracking with think-aloud protocols provide?',
+					cs: 'Jakou metodologickou hodnotu přináší kombinace sledování očí s protokoly hlasitého přemýšlení?'
+				},
+				a: {
+					en: 'Eye-tracking captures where and when visual attention occurs, while think-aloud protocols reveal reasoning and interpretation strategies. The combination links observed gaze behavior with cognitive explanations, supporting deeper analysis of map comprehension processes.',
+					cs: 'Sledování očí zachycuje, kde a kdy dochází k vizuální pozornosti, zatímco protokoly hlasitého přemýšlení (think-aloud protocols) odhalují uvažování a interpretační strategie. Tato kombinace propojuje pozorované chování pohledu s kognitivním vysvětlením, což umožňuje hlubší analýzu procesů porozumění mapám.'
+				}
+			},
+			{
+				q: {
+					en: 'Which design factors most commonly hinder comprehension in interactive election maps?',
+					cs: 'Které designové faktory nejčastěji brání porozumění u interaktivních volebních map?'
+				},
+				a: {
+					en: 'Poorly labeled controls, visually inconspicuous interaction elements, and competing focal areas can prevent users from discovering key functionality. Inadequate prioritization of legends, summaries, or temporal controls further increases cognitive load and risk of misinterpretation.',
+					cs: 'Nevhodně označené ovládací prvky, vizuálně nevýrazné interaktivní elementy a soupeřící ohniska pozornosti mohou uživatelům bránit v objevování klíčových funkcí. Nedostatečná prioritizace legend, souhrnů nebo časových ovládacích prvků dále zvyšuje kognitivní zátěž a riziko chybné interpretace.'
+				}
+			}
+		]
 	},
 	{
 		id: 1,
@@ -219,7 +419,7 @@ series = {ETRA '24}
 		citation: {
 			bibtex: `
       @inproceedings{10.1145/3649902.3656490,
-        author = {Dost\'{a}lov\'{a}, Nicol and P\'{a}tkov\'{a} Da\v{n}sov\'{a}, Petra and Je\v{z}ek, Stanislav and Vojtechovska, Michaela and \v{S}a\v{s}inka, \v{C}en\v{e}k},
+        author = {Dostálová, Nicol and Pátková Daňsová, Petra and Ježek, Stanislav and Vojtechovska, Michaela and Šašinka, Čeněk},
         title = {Towards the Intervention of Dyslexia: a Complex Concept of Dyslexia Intervention System using Eye-Tracking},
         year = {2024},
         isbn = {9798400706073},
