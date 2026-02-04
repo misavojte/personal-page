@@ -8,7 +8,7 @@ type BibliographyItemFirst = {
 	lang: 'en' | 'cs';
 	title: LangEntry;
 	abstract: LangEntry;
-	description: LangEntry; // description of the publication in circa 50 words in accessible language for general public, ideally teen-friendly
+	description: LangEntry; // description of the publication in circa 50 words in accessible language for general public
 	year: number;
 	journal: string;
 	doi: string;
@@ -26,6 +26,127 @@ export type BibliographyItem = BibliographyItemFirst & {
 };
 
 export const bibliography: BibliographyItem[] = [
+	{
+		id: 7,
+		researchGate:
+			'https://www.researchgate.net/publication/400394735_A_Scoping_Review_of_Eye-Tracking_Studies_on_the_Usability_Evaluation_of_Interactive_Geovisualisations',
+		authors: ['Tomas Vanicek', 'Michaela Vojtechovska', 'Stanislav Popelka'],
+		lang: 'en',
+		title: {
+			en: 'A Scoping Review of Eye-Tracking Studies on the Usability Evaluation of Interactive Geovisualisations',
+			cs: 'Scoping review eye-trackingových studií hodnotících použitelnost interaktivních geovizualizací'
+		},
+		abstract: {
+			en: 'This scoping review synthesizes how eye-tracking has been used to evaluate the usability of interactive geovisualisations, addressing the lack of structured overviews in this field. Following the PRISMA-ScR framework, a systematic search was conducted in Web of Science, Scopus and the ACM Digital Library for publications from 2005 to early 2025. The search yielded 727 records; after removing duplicates, 685 entries were screened, and 87 studies met all eligibility criteria. The review analyses visualization types, usability task categories, participant characteristics, study designs and applied eye-tracking metrics. Results show a dominant focus on interactive 2D maps, widespread use of fixation-based measures and persistent methodological challenges linked to dynamic content, changing map scales and limited ecological validity. Most studies rely on small, homogeneous samples and lack standardized usability metrics. The review identifies key research gaps and provides methodological recommendations to support more robust, comparable and user-centred evaluations of interactive cartographic interfaces.',
+			cs: 'Tento scoping review shrnuje, jak se eye-tracking používá k hodnocení použitelnosti interaktivních geovizualizací, a reaguje na chybějící strukturované přehledy v této oblasti. Podle rámce PRISMA-ScR proběhlo systematické vyhledávání ve Web of Science, Scopus a ACM Digital Library pro publikace z let 2005 až začátku 2025. Vyhledávání přineslo 727 záznamů; po odstranění duplicit bylo prověřeno 685 položek a 87 studií splnilo kritéria. Review analyzuje typy vizualizací, kategorie úloh použitelnosti, charakteristiky účastníků, design studií a použité eye-trackingové metriky. Výsledky ukazují dominanci interaktivních 2D map, časté používání metrik založených na fixacích a přetrvávající metodické problémy spojené s dynamickým obsahem, změnami měřítka a omezenou ekologickou validitou. Většina studií pracuje s malými, homogenními vzorky a postrádá standardizované metriky použitelnosti. Review identifikuje klíčové mezery a nabízí metodická doporučení pro robustnější, lépe porovnatelné a uživatelsky orientované evaluace interaktivních kartografických rozhraní.'
+		},
+		description: {
+			en: 'Interactive maps change while people use them, which makes usability testing harder than for static graphics. This paper reviews 87 eye-tracking studies (2005–early 2025) that evaluated interactive geovisualisations. It shows what map types and tasks were tested, what gaze metrics were used, and where methods fall short—especially with dynamic content, zoom changes, small samples, and weak standardization.',
+			cs: 'Interaktivní mapy se během používání mění, takže jejich testování použitelnosti je složitější než u statické grafiky. Článek shrnuje 87 eye-trackingových studií (2005–začátek 2025), které hodnotily interaktivní geovizualizace. Ukazuje, jaké typy map a úloh se testovaly, jaké metriky pohledu se používaly a kde jsou slabiny metod—hlavně u dynamického obsahu, změn přiblížení, malých vzorků a nízké míry standardizace.'
+		},
+		year: 2026,
+		journal: 'International Journal of Human–Computer Interaction',
+		doi: '10.1080/10447318.2026.2618556',
+		contribution: [
+			{
+				en: 'Integrates cartography, human–computer interaction, and visual attention research by linking usability evaluation, interactive map design, and eye-movement analysis within a single analytical structure.',
+				cs: 'Propojuje výzkum kartografie, interakce člověk-počítač a vizuální pozornosti propojením hodnocení použitelnosti, designu interaktivních map a analýzy očních pohybů do jediné analytické struktury.'
+			},
+			{
+				en: 'Defines a domain-specific classification of interactive geovisualisation stimuli (2D maps, 3D environments, GIS platforms, mobile interfaces, immersive VR, and absent AR cases) and relates each category to observed usability and attention patterns.',
+				cs: 'Definuje doménově specifickou klasifikaci podnětů interaktivních geovizualizací (2D mapy, 3D prostředí, platformy GIS, mobilní rozhraní, imerzivní VR a chybějící případy AR) a vztahuje každou kategorii k pozorovaným vzorcům použitelnosti a pozornosti.'
+			},
+			{
+				en: 'Organizes task types in spatial usability experiments—navigation, search, exploration, analysis, comparison, planning, memory, and scenario-based workflows—and connects them to distinct cognitive and interaction demands.',
+				cs: 'Organizuje typy úloh v experimentech prostorové použitelnosti – navigace, vyhledávání, explorace, analýza, srovnání, plánování, paměť a scénářové pracovní postupy – a propojuje je s odlišnými kognitivními a interakčními nároky.'
+			},
+			{
+				en: 'Documents dominant analytical practices in gaze-based usability research, showing reliance on fixation metrics, static AOIs, and heatmaps, with limited use of trajectory analysis, dynamic regions, and multimodal data.',
+				cs: 'Dokumentuje dominantní analytické postupy ve výzkumu použitelnosti založeném na pohledu, ukazující závislost na metrikách fixací, statických AOI a heatmapách, s omezeným využitím analýzy trajektorií, dynamických regionů a multimodálních dat.'
+			},
+			{
+				en: 'Identifies recurring methodological constraints—homogeneous participant samples, short laboratory sessions, inconsistent demographic reporting, and weak usability standardization—that restrict cross-study comparison and generalization.',
+				cs: 'Identifikuje opakující se metodologická omezení – homogenní vzorky účastníků, krátké laboratorní sezení, nekonzistentní reportování demografických údajů a slabá standardizace použitelnosti – která omezují srovnání mezi studiemi a zobecnění.'
+			},
+			{
+				en: 'Traces the shift from desktop-based 2D experiments to mobile and immersive environments, showing how hardware changes affect research scope, analytical precision, and ecological validity.',
+				cs: 'Sleduje posun od 2D experimentů na desktopu k mobilním a imerzivním prostředím a ukazuje, jak změny hardwaru ovlivňují rozsah výzkumu, analytickou přesnost a ekologickou validitu.'
+			}
+		],
+		questions: [
+			{
+				q: {
+					en: 'What qualifies as an interactive geovisualisation in usability research?',
+					cs: 'Co se považuje za interaktivní geovizualizaci ve výzkumu použitelnosti?'
+				},
+				a: {
+					en: 'Interactive geovisualisations are digital spatial interfaces that allow users to manipulate maps through functions such as zooming, panning, filtering, layer control, and object selection. Such systems support user-driven exploration and task-oriented spatial analysis.',
+					cs: 'Interaktivní geovizualizace jsou digitální prostorová rozhraní, která umožňují uživatelům manipulovat s mapami pomocí funkcí jako přibližování, posun, filtrování, ovládání vrstev a výběr objektů. Takové systémy podporují uživatelem řízenou exploraci a úkolově orientovanou prostorovou analýzu.'
+				}
+			},
+			{
+				q: {
+					en: 'Which eye-tracking metrics are most commonly used to evaluate interactive maps?',
+					cs: 'Které eye-trackingové metriky se nejčastěji používají k hodnocení interaktivních map?'
+				},
+				a: {
+					en: 'The most frequently used metrics are fixation count and duration, scanpaths, Areas of Interest, Time to First Fixation, and saccadic measures. Heatmaps and gaze distribution visualizations are commonly applied to summarize attention patterns.',
+					cs: 'Nejčastěji používanými metrikami jsou počet a trvání fixací, scanpaths, oblasti zájmu (AOI), čas do první fixace a sakadické metriky. Heatmapy a vizualizace rozložení pohledu se běžně používají ke shrnutí vzorců pozornosti.'
+				}
+			},
+			{
+				q: {
+					en: 'Why is eye-tracking analysis difficult in dynamic geovisualisation environments?',
+					cs: 'Proč je analýza eye-trackingu obtížná v dynamických prostředích geovizualizací?'
+				},
+				a: {
+					en: 'Interactive maps continuously change scale, content, and layout, which complicates stable definition of analytical regions. Individual interaction paths often require manual alignment and annotation, increasing analytical effort.',
+					cs: 'Interaktivní mapy neustále mění měřítko, obsah a rozvržení, což komplikuje stabilní definici analytických regionů. Individuální interakční cesty často vyžadují manuální zarovnání a anotaci, což zvyšuje analytické úsilí.'
+				}
+			},
+			{
+				q: {
+					en: 'What types of tasks are typically used in usability evaluation of geovisualisations?',
+					cs: 'Jaké typy úloh se typicky používají při hodnocení použitelnosti geovizualizací?'
+				},
+				a: {
+					en: 'Common task categories include navigation, focused search, free exploration, analytical interpretation, comparison, planning, and memory-based orientation. Task selection determines which cognitive and interaction processes are examined.',
+					cs: 'Mezi běžné kategorie úloh patří navigace, cílené vyhledávání, volná explorace, analytická interpretace, srovnání, plánování a orientace založená na paměti. Výběr úlohy určuje, které kognitivní a interakční procesy jsou zkoumány.'
+				}
+			},
+			{
+				q: {
+					en: 'How are participant samples usually structured in eye-tracking studies of interactive maps?',
+					cs: 'Jak jsou obvykle strukturovány vzorky účastníků ve studiích eye-trackingu interaktivních map?'
+				},
+				a: {
+					en: 'Most studies rely on small to medium laboratory samples, commonly composed of university students or domain specialists. Demographic diversity and long-term participation are limited and inconsistently reported.',
+					cs: 'Většina studií spoléhá na malé až střední laboratorní vzorky, běžně složené z vysokoškolských studentů nebo doménových specialistů. Demografická diverzita a dlouhodobá účast jsou omezené a nekonzistentně reportované.'
+				}
+			},
+			{
+				q: {
+					en: 'How is eye-tracking typically combined with other usability evaluation methods?',
+					cs: 'Jak se eye-tracking typicky kombinuje s jinými metodami hodnocení použitelnosti?'
+				},
+				a: {
+					en: 'Eye-tracking is frequently combined with interaction logging, quantitative analysis, and task performance measures such as completion time and success rate. Standardized questionnaires such as SUS and NASA-TLX are used in only a small minority of studies.',
+					cs: 'Eye-tracking je často kombinován s logováním interakcí, kvantitativní analýzou a měřením výkonu v úloze, jako je čas dokončení a míra úspěšnosti. Standardizované dotazníky jako SUS a NASA-TLX jsou používány jen v malé menšině studií.'
+				}
+			}
+		],
+		citation: {
+			bibtex: `@article{Vanicek2026ScopingReviewGeovisualisations,
+  title   = {A Scoping Review of Eye-Tracking Studies on the Usability Evaluation of Interactive Geovisualisations},
+  author  = {Vanicek, Tomas and Vojtechovska, Michaela and Popelka, Stanislav},
+  journal = {International Journal of Human--Computer Interaction},
+  year    = {2026},
+  doi     = {10.1080/10447318.2026.2618556}
+}`,
+			apacite:
+				'Vanicek, T., Vojtechovska, M., & Popelka, S. (2026). A scoping review of eye-tracking studies on the usability evaluation of interactive geovisualisations. *International Journal of Human–Computer Interaction*. https://doi.org/10.1080/10447318.2026.2618556'
+		}
+	},
 	{
 		id: 6,
 		authors: ['Michaela Vojtechovska', 'Stanislav Popelka', 'Petr Kubíček'],
@@ -55,24 +176,28 @@ export const bibliography: BibliographyItem[] = [
 			'https://www.researchgate.net/publication/392165410_Gaze_controlled_maps_scoping_review_of_gaze-based_interactions_in_geovisualisations',
 		contribution: [
 			{
-				en: 'First scoping review of gaze-based interactions in geovisualisation',
-				cs: 'První scoping review interakcí založených na pohledu v geovizualizaci'
+				en: 'Systematic operationalization of gaze-based interactions in geovisualisation through a dual-axis classification framework based on input modality (gaze-only vs. combined) and intent–response relation (active vs. passive).',
+				cs: 'Systematická operacionalizace interakcí založených na pohledu v geovizualizaci prostřednictvím klasifikačního rámce s dvěma osami založeného na vstupní modalitě (pouze pohled vs. kombinovaná) a vztahu záměr–odpověď (aktivní vs. pasivní).'
 			},
 			{
-				en: 'Synthesis of 54 gaze-based interactions across 26 empirical studies',
-				cs: 'Syntéza 54 interakcí založených na pohledu v rámci 26 empirických studií'
+				en: 'Application of the PRISMA-ScR protocol to map cartographic gaze-based interaction research using explicitly defined inclusion criteria, iterative query refinement, and task-level data extraction.',
+				cs: 'Aplikace protokolu PRISMA-ScR pro mapování výzkumu kartografických interakcí založených na pohledu s využitím explicitně definovaných kritérií pro zařazení, iterativního zpřesňování dotazů a extrakce dat na úrovni úloh.'
 			},
 			{
-				en: 'Conceptual distinction between active and passive gaze-based interactions',
-				cs: 'Konceptuální rozlišení mezi aktivními a pasivními interakcemi založenými na pohledu'
+				en: 'Development of a structured typology of cartographic gaze-based interaction patterns (e.g., dwell activation, gaze-contingent rendering, gaze-informed adaptation) grounded in comparative synthesis across heterogeneous implementations.',
+				cs: 'Vývoj strukturované typologie vzorců kartografických interakcí založených na pohledu (např. aktivace prodlením, vykreslování závislé na pohledu, adaptace informovaná pohledem) založené na komparativní syntéze napříč heterogenními implementacemi.'
 			},
 			{
-				en: 'Quantitative overview of tasks, hardware, and interaction modalities',
-				cs: 'Kvantitativní přehled úkolů, hardwaru a modalit interakce'
+				en: 'Integration of multi-level data coding (article-level and interaction-level) to enable parallel analysis of hardware, eye-movement mechanisms, interaction techniques, and evaluation practices.',
+				cs: 'Integrace víceúrovňového kódování dat (na úrovni článku a na úrovni interakce) umožňující paralelní analýzu hardwaru, mechanismů očních pohybů, interakčních technik a hodnoticích postupů.'
 			},
 			{
-				en: 'Identification of methodological gaps and future research directions',
-				cs: 'Identifikace metodologických mezer a směrů budoucího výzkumu'
+				en: 'Design of an open-source, browser-based analytical dashboard for interactive exploration of categorized gaze-based interactions and associated methodological attributes.',
+				cs: 'Návrh open-source analytického dashboardu v prohlížeči pro interaktivní průzkum kategorizovaných interakcí založených na pohledu a souvisejících metodologických atributů.'
+			},
+			{
+				en: 'Identification of recurring limitations in map-based gaze-based interfaces, including tracking inaccuracy, calibration drift, unintended activation (Midas touch), visual fatigue, and disruption of natural gaze flow.',
+				cs: 'Identifikace opakujících se omezení v rozhraních map ovládaných pohledem, včetně nepřesnosti sledování, odchylky kalibrace, neúmyslné aktivace (Midas touch), vizuální únavy a narušení přirozeného toku pohledu.'
 			}
 		],
 		questions: [
@@ -155,6 +280,32 @@ export const bibliography: BibliographyItem[] = [
 		},
 		researchGate:
 			'https://www.researchgate.net/publication/392080584_Exploring_Gaze_Re-Inspection_Dynamics_with_Running_Recurrence_Quantification_Analysis_RRQA',
+		contribution: [
+			{
+				en: 'Formalization of Running Recurrence Quantification Analysis (RRQA) as an incremental (fixation-by-fixation) extension of Recurrence Quantification Analysis (RQA) for modeling temporal re-inspection dynamics in eye-movement sequences.',
+				cs: 'Formalizace Running Recurrence Quantification Analysis (RRQA) jako inkrementálního (fixace po fixaci) rozšíření RQA pro modelování dynamiky temporální re-inspekce v sekvencích očních pohybů.'
+			},
+			{
+				en: 'Definition of an algorithmic framework for continuously updating recurrence plots and standard RQA metrics (REC, DET, LAM, CORM) as growing vectors rather than aggregate descriptors, enabling time-resolved characterization of gaze structure.',
+				cs: 'Definice algoritmického rámce pro průběžnou aktualizaci rekurentních grafů a standardních metrik RQA (REC, DET, LAM, CORM) jako rostoucích vektorů namísto souhrnných deskriptorů, umožňující časově rozlišenou charakterizaci struktury pohledu.'
+			},
+			{
+				en: 'Integration of multiple recurrence definitions—fixed spatial distance and Areas of Interest (AOI-based recurrence)—to support both fine-grained spatial similarity and task-driven region-based analysis within a unified RRQA pipeline.',
+				cs: 'Integrace více definic rekurence – fixní prostorová vzdálenost a rekurence založená na oblastech zájmu (AOI) – pro podporu detailní prostorové podobnosti i úkolově orientované analýzy regionů v rámci sjednocené RRQA pipeline.'
+			},
+			{
+				en: 'Design of complementary visualization paradigms (Worm, Fence, and Horizon plots) for comparative and exploratory analysis of temporally evolving recurrence metrics across participants and stimuli.',
+				cs: 'Návrh doplňkových vizualizačních paradigmat (Worm, Fence a Horizon plots) pro komparativní a explorativní analýzu časově se vyvíjejících metrik rekurence napříč účastníky a stimuly.'
+			},
+			{
+				en: 'Conceptual framework for interpreting joint trajectories of recurrence metrics (e.g., DET×LAM, LAMₕ×LAMᵥ) as indicators of evolving gaze strategies and re-engagement patterns under varying task constraints.',
+				cs: 'Konceptuální rámec pro interpretaci společných trajektorií metrik rekurence (např. DET×LAM, LAMₕ×LAMᵥ) jako indikátorů vyvíjejících se strategií pohledu a vzorců opětovného zapojení pod různými úkolovými omezeními.'
+			},
+			{
+				en: 'Implementation of a browser-based analytical system architecture for local, privacy-preserving RRQA computation and interactive parameter control, supporting reproducible exploratory analysis of fixation sequences.',
+				cs: 'Implementace architektury analytického systému v prohlížeči pro lokální výpočet RRQA s ochranou soukromí a interaktivní kontrolou parametrů, podporující reprodukovatelnou explorativní analýzu sekvencí fixací.'
+			}
+		],
 		questions: [
 			{
 				q: {
@@ -245,6 +396,24 @@ export const bibliography: BibliographyItem[] = [
 		},
 		researchGate:
 			'https://www.researchgate.net/publication/392080681_Mapping_Democracy_An_Eye-Tracking_Analysis_of_Election_Maps',
+		contribution: [
+			{
+				en: 'Design and execution of a combined eye-tracking and think-aloud evaluation protocol tailored to interactive election maps, enabling synchronized analysis of visual attention and verbalized interpretation strategies.',
+				cs: 'Návrh a realizace kombinovaného protokolu pro vyhodnocení pomocí eye-trackingu a metody think-aloud, přizpůsobeného pro interaktivní volební mapy, umožňující synchronizovanou analýzu vizuální pozornosti a verbalizovaných interpretačních strategií.'
+			},
+			{
+				en: 'Application of the analytic–holistic cognitive style framework, operationalized via the Compound Figure Test (CFT), to differentiate patterns of map interaction and visual processing in an electoral visualization context.',
+				cs: 'Aplikace rámce analyticko-holistického kognitivního stylu, operacionalizovaného prostřednictvím testu složených figur (CFT), k rozlišení vzorců interakce s mapou a vizuálního zpracování v kontextu volebních vizualizací.'
+			},
+			{
+				en: 'Construction of a task-based experimental paradigm using a curated set of real-world election maps from multiple media sources to examine comprehension across heterogeneous interface designs.',
+				cs: 'Konstrukce experimentálního paradigmatu založeného na úlohách s využitím vybraného souboru reálných volebních map z více mediálních zdrojů za účelem zkoumání porozumění napříč různorodými návrhy rozhraní.'
+			},
+			{
+				en: 'Integration of region-of-interest (AOI) timelines and sequence visualizations with standard eye-tracking metrics to support comparative analysis between cognitive style groups.',
+				cs: 'Integrace časových os oblastí zájmu (AOI) a sekvenčních vizualizací se standardními metrikami eye-trackingu pro podporu srovnávací analýzy mezi skupinami dle kognitivního stylu.'
+			}
+		],
 		questions: [
 			{
 				q: {
