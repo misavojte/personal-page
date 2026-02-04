@@ -15,6 +15,8 @@
 				<img
 					src="{base}/gazeplotter.jpg"
 					alt="GazePlotter Dashboard"
+					width="1117"
+					height="725"
 					class="w-full h-auto object-cover"
 				/>
 			</div>

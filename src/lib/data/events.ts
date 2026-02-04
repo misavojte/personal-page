@@ -176,7 +176,7 @@ export const events: Record<string, EventContributionData> = {
 	c20252: {
 		title: {
 			en: 'The 2025 ACM Symposium on Eye Tracking Research & Applications ',
-			cs: 'Sympozium ACM o výzkumu a aplikacích sledování očí 2025'
+			cs: 'Sympozium ACM o výzkumu a aplikacích sledování pohybu očí 2025'
 		},
 		shortTitle: {
 			en: "ETRA'25",
@@ -184,7 +184,7 @@ export const events: Record<string, EventContributionData> = {
 		},
 		description: {
 			en: 'The ACM Symposium on Eye Tracking Research & Applications (ETRA) is a leading conference focused on the science and technology of eye tracking. It brings together researchers from diverse fields—including computer science, psychology, human-computer interaction, and neuroscience—to share advances in eye movement analysis, gaze-based interaction, and applied methodologies. ETRA plays a central role in shaping the direction of eye tracking research, supporting both foundational studies and real-world applications across academic and industrial domains.',
-			cs: 'Sympozium ACM o výzkumu a aplikacích sledování očí (ETRA) je přední konference zaměřená na vědu a technologii v oblasti sledování pohybu očí. Sdružuje výzkumníky z různých oborů – včetně informatiky, psychologie, interakce člověka s počítačem a neurověd – za účelem sdílení pokroků v analýze očních pohybů, interakcích řízených pohledem a aplikovaných metodologiích. ETRA hraje klíčovou roli v utváření směřování výzkumu sledování očí a podporuje jak základní studie, tak praktické aplikace ve vědě i průmyslu.'
+			cs: 'Sympozium ACM o výzkumu a aplikacích sledování pohybu očí (ETRA) je přední konference zaměřená na vědu a technologii v oblasti sledování pohybu očí. Sdružuje výzkumníky z různých oborů – včetně informatiky, psychologie, interakce člověka s počítačem a neurověd – za účelem sdílení pokroků v analýze očních pohybů, interakcích řízených pohledem a aplikovaných metodologiích. ETRA hraje klíčovou roli v utváření směřování výzkumu sledování pohybu očí a podporuje jak základní studie, tak praktické aplikace ve vědě i průmyslu.'
 		},
 		dateFrom: '2025-05-26',
 		dateTo: '2025-05-29',
@@ -202,7 +202,7 @@ export const events: Record<string, EventContributionData> = {
 			{
 				title: {
 					en: 'Exploring Gaze Re-Inspection Dynamics with Running Recurrence Quantification Analysis (RRQA)',
-					cs: 'Zkoumání dynamiky opětovného pohledu pomocí běžící rekurentní kvantifikační analýzy (RRQA)'
+					cs: 'Zkoumání dynamiky opětovného prohlížení pomocí běžící rekurentní kvantifikační analýzy (RRQA)'
 				},
 				authors: ['Michaela Vojtechovska', 'Markéta Muczková', 'Stanislav Popelka'],
 				contributionType: 'presentation',
@@ -242,7 +242,7 @@ export const events: Record<string, EventContributionData> = {
 		},
 		description: {
 			en: 'The fifteenth edition of the Cognitive School was a four-day seminar organized by the Department of Cognitive Psychology of the Institute of Psychology of the Czech Academy of Sciences. It provided space for meetings and discussions between experts in cognitive science and students from related fields. The Cognitive School is held annually at the turn of January and February. It offers expert lectures, student presentations, and opportunities for informal discussions. Over the years, it has become an established educational and discussion platform for young people interested in the study of mind, brain, and behavior.',
-			cs: 'Patnáctý ročník kognitivní školy byl čtyřdenním seminářem pořádaným Oddělením kognitivní psychologie Psychologického ústavu Akademie věd České republiky. Nabídla prostor pro setkávání a diskuze mezi odborníky na kognitivní vědy a studenty příbuzných oborů. Kognitivní škola se každoročně koná na přelomu ledna a února. Nabízí přednášky odborníků, studentské příspěvky i prostor pro neformální diskuze. Za dobu svého trvání se stala zavedenou vzdělávací a diskusní platformou pro mladé zájemce o výzkum mysli, mozku a chování.'
+			cs: 'Patnáctý ročník kognitivní školy byl čtyřdenním seminářem pořádaným Oddělením kognitivní psychologie Psychologického ústavu Akademie věd České republiky. Škola nabídla prostor pro setkávání a diskuze mezi odborníky na kognitivní vědy a studenty příbuzných oborů. Kognitivní škola se každoročně koná na přelomu ledna a února. Nabízí přednášky odborníků, studentské příspěvky i prostor pro neformální diskuze. Za dobu svého trvání se stala zavedenou vzdělávací a diskusní platformou pro mladé zájemce o výzkum mysli, mozku a chování.'
 		},
 		dateFrom: '2025-01-23',
 		dateTo: '2025-01-26',
@@ -739,7 +739,7 @@ export const events: Record<string, EventContributionData> = {
 		},
 		description: {
 			en: 'A joint symposium on the design and use of atlases, organized by the ICA Commissions on Atlases, Map Design, and User Experience, held in Olomouc, Czechia.',
-			cs: 'Společné sympozium komisí ICA pro atlasy, návrh map a UX o návrhu, designu a UX atlasů, konané v Olomouci, Česká republika.'
+			cs: 'Společné sympozium komisí ICA pro atlasy, návrh map a UX o designu a UX atlasů, konané v Olomouci, Česká republika.'
 		},
 		dateFrom: '2023-04-03',
 		dateTo: '2023-04-05',

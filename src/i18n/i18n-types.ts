@@ -113,16 +113,6 @@ type RootTranslation = {
 		 * A​c​a​d​e​m​i​c​ ​p​u​b​l​i​c​a​t​i​o​n​s​,​ ​f​r​o​m​ ​c​o​n​f​e​r​e​n​c​e​ ​p​a​p​e​r​s​ ​t​o​ ​j​o​u​r​n​a​l​ ​a​r​t​i​c​l​e​s​,​ ​w​h​e​r​e​ ​I​ ​a​m​ ​a​n​ ​a​u​t​h​o​r​ ​o​r​ ​c​o​-​a​u​t​h​o​r​.​ ​I​ ​w​r​i​t​e​ ​m​o​s​t​l​y​ ​o​n​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​o​r​ ​t​e​c​h​n​o​l​o​g​i​c​a​l​ ​a​s​p​e​c​t​s​ ​o​f​ ​c​o​g​n​i​t​i​v​e​ ​s​c​i​e​n​c​e​s​.
 		 */
 		description: string
-		parser: {
-			/**
-			 * B​i​b​l​i​o​g​r​a​p​h​y​ ​P​a​r​s​e​r
-			 */
-			title: string
-			/**
-			 * A​ ​t​o​o​l​ ​t​o​ ​p​a​r​s​e​ ​a​n​d​ ​f​o​r​m​a​t​ ​b​i​b​l​i​o​g​r​a​p​h​y​ ​e​n​t​r​i​e​s​ ​i​n​ ​v​a​r​i​o​u​s​ ​c​i​t​a​t​i​o​n​ ​s​t​y​l​e​s​.
-			 */
-			description: string
-		}
 		item: {
 			/**
 			 * P​u​b​l​i​c​a​t​i​o​n​ ​d​e​t​a​i​l
@@ -419,16 +409,6 @@ type RootTranslation = {
 		 * L​i​s​t​ ​o​f​ ​c​o​n​f​e​r​e​n​c​e​s​ ​w​h​e​r​e​ ​m​y​ ​c​o​l​l​e​a​g​u​e​s​ ​a​n​d​ ​I​ ​p​r​e​s​e​n​t​e​d​ ​o​u​r​ ​r​e​s​e​a​r​c​h​.​ ​I​ ​a​m​ ​e​i​t​h​e​r​ ​a​ ​s​p​e​a​k​e​r​ ​o​r​ ​a​ ​c​o​-​a​u​t​h​o​r​ ​o​f​ ​t​h​e​ ​p​r​e​s​e​n​t​e​d​ ​w​o​r​k​.
 		 */
 		description: string
-		parser: {
-			/**
-			 * C​o​n​f​e​r​e​n​c​e​ ​P​a​r​s​e​r
-			 */
-			title: string
-			/**
-			 * A​ ​t​o​o​l​ ​t​o​ ​p​a​r​s​e​ ​B​i​b​T​e​X​ ​e​n​t​r​i​e​s​ ​a​n​d​ ​o​r​g​a​n​i​z​e​ ​t​h​e​m​ ​i​n​t​o​ ​c​o​n​f​e​r​e​n​c​e​ ​e​v​e​n​t​s​ ​w​i​t​h​ ​c​o​n​t​r​i​b​u​t​i​o​n​s​.
-			 */
-			description: string
-		}
 		item: {
 			/**
 			 * C​o​n​f​e​r​e​n​c​e​ ​d​e​t​a​i​l
@@ -898,16 +878,6 @@ export type TranslationFunctions = {
 		 * Academic publications, from conference papers to journal articles, where I am an author or co-author. I write mostly on eye-tracking or technological aspects of cognitive sciences.
 		 */
 		description: () => LocalizedString
-		parser: {
-			/**
-			 * Bibliography Parser
-			 */
-			title: () => LocalizedString
-			/**
-			 * A tool to parse and format bibliography entries in various citation styles.
-			 */
-			description: () => LocalizedString
-		}
 		item: {
 			/**
 			 * Publication detail
@@ -1204,16 +1174,6 @@ export type TranslationFunctions = {
 		 * List of conferences where my colleagues and I presented our research. I am either a speaker or a co-author of the presented work.
 		 */
 		description: () => LocalizedString
-		parser: {
-			/**
-			 * Conference Parser
-			 */
-			title: () => LocalizedString
-			/**
-			 * A tool to parse BibTeX entries and organize them into conference events with contributions.
-			 */
-			description: () => LocalizedString
-		}
 		item: {
 			/**
 			 * Conference detail

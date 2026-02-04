@@ -22,7 +22,7 @@
 	<div
 		class="relative max-w-screen-lg mx-auto {layout === 'hero'
 			? 'flex flex-col justify-center pb-20 md:pb-0 md:h-full'
-			: 'border-b-2 border-divider py-12 sm:py-16 md:py-20'}"
+			: 'pt-12 sm:pt-16 md:pt-20 pb-20'}"
 	>
 		<div class="max-w-md w-full mx-auto px-6 sm:max-w-4xl md:h-full">
 			{#if layout === 'hero'}
@@ -70,35 +70,10 @@
 						<img
 							src={`${base}/vojtechovska_cat.png`}
 							alt="Michaela Vojtechovska"
+							width="860"
+							height="831"
 							class="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-full object-cover"
 						/>
-					</div>
-				</div>
-
-				<!-- Integrated scroll indicator and divider -->
-				<div class="absolute bottom-0 left-0 w-full flex flex-col items-center">
-					<div class="mb-2">
-						<span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary/50">
-							{$LL.hero.explore()}
-						</span>
-					</div>
-					<div class="w-full flex items-start justify-center">
-						<div class="flex-grow border-t-2 border-divider"></div>
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							width="30"
-							height="14"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							class="text-divider flex-shrink-0"
-							viewBox="0 0 30 14"
-						>
-							<path d="M0 1 L15 13 L30 1" />
-						</svg>
-						<div class="flex-grow border-t-2 border-divider"></div>
 					</div>
 				</div>
 			{:else if layout === 'page'}
@@ -135,6 +110,35 @@
 					</div>
 				</div>
 			{/if}
+
+			<!-- Integrated scroll indicator and divider -->
+			<div class="absolute bottom-0 left-0 w-full flex flex-col items-center">
+				{#if layout === 'hero'}
+					<div class="mb-2">
+						<span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary/50">
+							{$LL.hero.explore()}
+						</span>
+					</div>
+				{/if}
+				<div class="w-full flex items-start justify-center">
+					<div class="flex-grow border-t-2 border-divider"></div>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="30"
+						height="14"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="text-divider flex-shrink-0"
+						viewBox="0 0 30 14"
+					>
+						<path d="M0 1 L15 13 L30 1" />
+					</svg>
+					<div class="flex-grow border-t-2 border-divider"></div>
+				</div>
+			</div>
 		</div>
 	</div>
 </div>

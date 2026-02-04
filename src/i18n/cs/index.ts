@@ -21,7 +21,7 @@ const cs = {
 		contact: 'Kontaktujte mě',
 		selectedPublication: 'Vybraná publikace',
 		areas: {
-			apps: 'Aplikace ovládané očima',
+			apps: 'Aplikace ovládané pohledem',
 			tools: 'Analytické a vizualizační nástroje',
 			integration: 'Integrace eye-trackingu'
 		},
@@ -39,11 +39,6 @@ const cs = {
 		subtitle: 'Seznam akademických publikací',
 		description:
 			'Akademické publikace, od konferenčních příspěvků po články ve vědeckých časopisech, kde jsem autorkou nebo spoluautorkou. Zaměřuji se především na eye-tracking a technologické aspekty kognitivních věd.',
-		parser: {
-			title: 'Parser bibliografie',
-			description:
-				'Nástroj pro parsování a formátování bibliografických záznamů v různých citačních stylech.'
-		},
 		item: {
 			detail: 'Detail publikace',
 			abstract: 'Abstrakt',
@@ -51,13 +46,13 @@ const cs = {
 			year: 'Rok',
 			journal: 'Časopis',
 			links: 'Odkazy na plný text',
-			originalSource: 'Původní zdroj',
-			propertiesTitle: 'Vlastnosti publikace',
+			originalSource: 'Zdroj',
+			propertiesTitle: 'Detail publikace',
 			otherPublications: 'Prohlédnout ostatní',
 			originalLanguage: 'Původní jazyk',
 			reference: 'Citace',
 			contribution: 'Přínos',
-			questionsAddressed: 'Zodpovězené otázky'
+			questionsAddressed: 'Řešené otázky'
 		},
 		list: {
 			title: 'Seznam publikací'
@@ -140,11 +135,6 @@ const cs = {
 		listTitle: 'Seznam konferencí',
 		description:
 			'Seznam konferencí, kde jsem já a moji kolegové prezentovali náš výzkum. V uvedených konferencích jsem buď řečnice, nebo spoluatorka prezentované práce.',
-		parser: {
-			title: 'Parser konferencí',
-			description:
-				'Nástroj pro parsování BibTeX záznamů a organizaci do konferenčních událostí s příspěvky.'
-		},
 		item: {
 			detail: 'Detail konference',
 			propertiesTitle: 'Detail konference',
@@ -185,9 +175,9 @@ const cs = {
 	landing: {
 		aboutme: {
 			title: 'O mně',
-			subtitle: 'Ovládání aplikací očima',
+			subtitle: 'Ovládání aplikací pohledem',
 			content:
-				'Michaela Vojtěchovská se specializuje na výzkum eye‑trackingu se zaměřením na vývoj webových aplikací vylepšených interakcemi na bázi pohledu. Tyto aplikace mohou být buď ovládány pohledem uživatele, nebo se mu přizpůsobovat. V psychologických experimentech se používají ke studiu lidského chování a kognitivních procesů. V kartografii zlepšují použitelnost map a dalších geoprostorových aplikací.',
+				'Michaela Vojtěchovská se specializuje na výzkum eye‑trackingu se zaměřením na vývoj webových aplikací vylepšených interakcemi na bázi pohledu. Tyto aplikace mohou být buď ovládány pohledem uživatele, či se mu přizpůsobovat. V psychologických experimentech se používají ke studiu lidského chování a kognitivních procesů. V kartografii zlepšují použitelnost map a dalších geoprostorových aplikací.',
 			affiliation: {
 				title: 'Afilace',
 				description: 'Současné akademické a profesní vztahy',
@@ -247,7 +237,7 @@ const cs = {
 		filterStatus: 'Zobrazeny všechny výzkumné granty v chronologickém pořadí',
 		item: {
 			detail: 'Detail projektu',
-			propertiesTitle: 'Vlastnosti projektu',
+			propertiesTitle: 'Detail projektu',
 			propertiesCatchphrase: 'O projektu',
 			metadata: 'Metadata',
 			projectId: 'ID grantu',
@@ -263,7 +253,7 @@ const cs = {
 			involvementDuration: 'Délka zapojení',
 			fundingInfo: 'Informace o financování',
 			fundingAgency: 'Financující agentura',
-			fundingAmount: 'Částka grantu',
+			fundingAmount: 'Výše podpory',
 			projectUrl: 'URL projektu',
 			visitProject: 'Navštívit webové stránky projektu',
 			relatedPublications: 'Související publikace',

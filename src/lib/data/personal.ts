@@ -67,7 +67,7 @@ export const personal = {
 			},
 			description: {
 				en: 'Applying eye-tracking in web applications for gaze interactions',
-				cs: 'Využití eye-trackingu v webových aplikacích pro jejich ovládání zrakem'
+				cs: 'Využití eye-trackingu ve webových aplikacích pro jejich ovládání pohledem'
 			},
 			degree: {
 				en: 'Ph.D.',

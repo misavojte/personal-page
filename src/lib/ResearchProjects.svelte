@@ -2,7 +2,7 @@
 	import LL, { locale } from '../i18n/i18n-svelte';
 	import { getLatestResearchProjects } from './service/researchProjectsService';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
-	import TitleSectionCatchphrase from './Layout/TitleSectionCatchphrase.svelte';
+
 	import Card from './Layout/Card.svelte';
 	import CardGroup from './Layout/CardGroup.svelte';
 
@@ -12,10 +12,9 @@
 <section class="mb-16 md:mb-24 last:mb-0">
 	<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
 		<div class="relative">
-			<div class="flex items-center mb-8">
+			<div class="flex items-center mb-4">
 				<div>
-					<TitleSectionFact margin={false}>{$LL.researchProjects.title()}</TitleSectionFact>
-					<TitleSectionCatchphrase>{$LL.pagination.title(1, 1)}</TitleSectionCatchphrase>
+					<TitleSectionFact margin={false}>{$LL.pagination.title(1, 1)}</TitleSectionFact>
 				</div>
 			</div>
 
