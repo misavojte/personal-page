@@ -34,15 +34,15 @@ export const bibliography: BibliographyItem[] = [
 		lang: 'en',
 		title: {
 			en: 'A Scoping Review of Eye-Tracking Studies on the Usability Evaluation of Interactive Geovisualisations',
-			cs: 'Scoping review eye-trackingových studií hodnotících použitelnost interaktivních geovizualizací'
+			cs: 'Scoping review eye-tracking studií hodnotících použitelnost interaktivních geovizualizací'
 		},
 		abstract: {
 			en: 'This scoping review synthesizes how eye-tracking has been used to evaluate the usability of interactive geovisualisations, addressing the lack of structured overviews in this field. Following the PRISMA-ScR framework, a systematic search was conducted in Web of Science, Scopus and the ACM Digital Library for publications from 2005 to early 2025. The search yielded 727 records; after removing duplicates, 685 entries were screened, and 87 studies met all eligibility criteria. The review analyses visualization types, usability task categories, participant characteristics, study designs and applied eye-tracking metrics. Results show a dominant focus on interactive 2D maps, widespread use of fixation-based measures and persistent methodological challenges linked to dynamic content, changing map scales and limited ecological validity. Most studies rely on small, homogeneous samples and lack standardized usability metrics. The review identifies key research gaps and provides methodological recommendations to support more robust, comparable and user-centred evaluations of interactive cartographic interfaces.',
-			cs: 'Tento scoping review shrnuje, jak se eye-tracking používá k hodnocení použitelnosti interaktivních geovizualizací, a reaguje na chybějící strukturované přehledy v této oblasti. Podle rámce PRISMA-ScR proběhlo systematické vyhledávání ve Web of Science, Scopus a ACM Digital Library pro publikace z let 2005 až začátku 2025. Vyhledávání přineslo 727 záznamů; po odstranění duplicit bylo prověřeno 685 položek a 87 studií splnilo kritéria. Review analyzuje typy vizualizací, kategorie úloh použitelnosti, charakteristiky účastníků, design studií a použité eye-trackingové metriky. Výsledky ukazují dominanci interaktivních 2D map, časté používání metrik založených na fixacích a přetrvávající metodické problémy spojené s dynamickým obsahem, změnami měřítka a omezenou ekologickou validitou. Většina studií pracuje s malými, homogenními vzorky a postrádá standardizované metriky použitelnosti. Review identifikuje klíčové mezery a nabízí metodická doporučení pro robustnější, lépe porovnatelné a uživatelsky orientované evaluace interaktivních kartografických rozhraní.'
+			cs: 'Tento scoping review shrnuje, jak se eye-tracking používá k hodnocení použitelnosti interaktivních geovizualizací, a reaguje na chybějící strukturované přehledy v této oblasti. Podle rámce PRISMA-ScR proběhlo systematické vyhledávání ve Web of Science, Scopus a ACM Digital Library pro publikace z let 2005 až začátku 2025. Vyhledávání přineslo 727 záznamů; po odstranění duplicit bylo prověřeno 685 položek a 87 studií splnilo kritéria. Review analyzuje typy vizualizací, kategorie úloh použitelnosti, charakteristiky účastníků, design studií a použité eye-tracking metriky. Výsledky ukazují dominanci interaktivních 2D map, časté používání metrik založených na fixacích a přetrvávající metodické problémy spojené s dynamickým obsahem, změnami měřítka a omezenou ekologickou validitou. Většina studií pracuje s malými, homogenními vzorky a postrádá standardizované metriky použitelnosti. Review identifikuje klíčové mezery a nabízí metodická doporučení pro robustnější, lépe porovnatelné a uživatelsky orientované evaluace interaktivních kartografických rozhraní.'
 		},
 		description: {
 			en: 'Interactive maps change while people use them, which makes usability testing harder than for static graphics. This paper reviews 87 eye-tracking studies (2005–early 2025) that evaluated interactive geovisualisations. It shows what map types and tasks were tested, what gaze metrics were used, and where methods fall short—especially with dynamic content, zoom changes, small samples, and weak standardization.',
-			cs: 'Interaktivní mapy se během používání mění, takže jejich testování použitelnosti je složitější než u statické grafiky. Článek shrnuje 87 eye-trackingových studií (2005–začátek 2025), které hodnotily interaktivní geovizualizace. Ukazuje, jaké typy map a úloh se testovaly, jaké metriky pohledu se používaly a kde jsou slabiny metod—hlavně u dynamického obsahu, změn přiblížení, malých vzorků a nízké míry standardizace.'
+			cs: 'Interaktivní mapy se během používání mění, takže jejich testování použitelnosti je složitější než u statické grafiky. Článek shrnuje 87 eye-tracking studií (2005–začátek 2025), které hodnotily interaktivní geovizualizace. Ukazuje, jaké typy map a úloh se testovaly, jaké metriky pohledu se používaly a kde jsou slabiny metod—hlavně u dynamického obsahu, změn přiblížení, malých vzorků a nízké míry standardizace.'
 		},
 		year: 2026,
 		journal: 'International Journal of Human–Computer Interaction',
@@ -87,7 +87,7 @@ export const bibliography: BibliographyItem[] = [
 			{
 				q: {
 					en: 'Which eye-tracking metrics are most commonly used to evaluate interactive maps?',
-					cs: 'Které eye-trackingové metriky se nejčastěji používají k hodnocení interaktivních map?'
+					cs: 'Které eye-tracking metriky se nejčastěji používají k hodnocení interaktivních map?'
 				},
 				a: {
 					en: 'The most frequently used metrics are fixation count and duration, scanpaths, Areas of Interest, Time to First Fixation, and saccadic measures. Heatmaps and gaze distribution visualizations are commonly applied to summarize attention patterns.',
@@ -97,7 +97,7 @@ export const bibliography: BibliographyItem[] = [
 			{
 				q: {
 					en: 'Why is eye-tracking analysis difficult in dynamic geovisualisation environments?',
-					cs: 'Proč je analýza eye-trackingu obtížná v dynamických prostředích geovizualizací?'
+					cs: 'Proč je analýza eye-tracking obtížná v dynamických prostředích geovizualizací?'
 				},
 				a: {
 					en: 'Interactive maps continuously change scale, content, and layout, which complicates stable definition of analytical regions. Individual interaction paths often require manual alignment and annotation, increasing analytical effort.',
@@ -117,7 +117,7 @@ export const bibliography: BibliographyItem[] = [
 			{
 				q: {
 					en: 'How are participant samples usually structured in eye-tracking studies of interactive maps?',
-					cs: 'Jak jsou obvykle strukturovány vzorky účastníků ve studiích eye-trackingu interaktivních map?'
+					cs: 'Jak jsou obvykle strukturovány vzorky účastníků ve studiích eye-tracking interaktivních map?'
 				},
 				a: {
 					en: 'Most studies rely on small to medium laboratory samples, commonly composed of university students or domain specialists. Demographic diversity and long-term participation are limited and inconsistently reported.',
