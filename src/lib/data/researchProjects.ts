@@ -49,7 +49,7 @@ export const researchProjects: ResearchProject[] = [
 		},
 		identificationNumber: 'TQ01000037',
 		startDate: '2023-01-01', // Approximate based on "2023 - současnost"
-		endDate: 'present',
+		endDate: '2025-12-31',
 		fundingAgency: {
 			en: 'Technology Agency of the Czech Republic (TAČR)',
 			cs: 'Technologická agentura České republiky (TAČR)'
@@ -70,7 +70,7 @@ export const researchProjects: ResearchProject[] = [
 			},
 			type: 'internal',
 			startDate: '2023-01-01', // Approximate
-			endDate: 'present'
+			endDate: '2025-12-31'
 		}
 	},
 	{
@@ -167,7 +167,7 @@ export const researchProjects: ResearchProject[] = [
 		},
 		identificationNumber: 'IGA_FF_2024_032',
 		startDate: '2024-01-01', // Approximate based on "2024"
-		endDate: 'present',
+		endDate: '2025-12-31',
 		fundingAgency: {
 			en: 'Internal Grant Agency of Palacký University (IGA UP)',
 			cs: 'Interní grantová agentura Univerzity Palackého (IGA UP)'
@@ -187,7 +187,7 @@ export const researchProjects: ResearchProject[] = [
 			},
 			type: 'internal',
 			startDate: '2024-01-01', // Approximate
-			endDate: 'present'
+			endDate: '2025-12-31'
 		}
 	}
 ];

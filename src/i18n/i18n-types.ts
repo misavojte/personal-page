@@ -23,6 +23,20 @@ type RootTranslation = {
 	 * H​o​m​e
 	 */
 	home: string
+	about: {
+		/**
+		 * C​V
+		 */
+		title: string
+		/**
+		 * C​u​r​r​i​c​u​l​u​m​ ​V​i​t​a​e
+		 */
+		pageTitle: string
+		/**
+		 * P​r​i​n​t​ ​/​ ​S​a​v​e​ ​a​s​ ​P​D​F
+		 */
+		printCV: string
+	}
 	branding: {
 		/**
 		 * V​o​j​t​e​c​h​o​v​s​k​a
@@ -166,6 +180,11 @@ type RootTranslation = {
 			 * Q​u​e​s​t​i​o​n​s​ ​a​d​d​r​e​s​s​e​d
 			 */
 			questionsAddressed: string
+			/**
+			 * {​0​}​ ​o​t​h​e​r​ ​p​u​b​l​i​c​a​t​i​o​n​s
+			 * @param {unknown} 0
+			 */
+			otherPublicationsCount: RequiredParams<'0'>
 		}
 		list: {
 			/**
@@ -523,7 +542,7 @@ type RootTranslation = {
 	landing: {
 		aboutme: {
 			/**
-			 * A​b​o​u​t​ ​m​e
+			 * A​b​o​u​t​ ​M​i​c​h​a​e​l​a​ ​V​o​j​t​e​c​h​o​v​s​k​a
 			 */
 			title: string
 			/**
@@ -531,9 +550,13 @@ type RootTranslation = {
 			 */
 			subtitle: string
 			/**
-			 * M​i​c​h​a​e​l​a​ ​V​o​j​t​e​c​h​o​v​s​k​a​ ​s​p​e​c​i​a​l​i​z​e​s​ ​i​n​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​r​e​s​e​a​r​c​h​,​ ​f​o​c​u​s​i​n​g​ ​o​n​ ​t​h​e​ ​d​e​v​e​l​o​p​m​e​n​t​ ​o​f​ ​w​e​b​ ​a​p​p​l​i​c​a​t​i​o​n​s​ ​e​n​h​a​n​c​e​d​ ​w​i​t​h​ ​g​a​z​e​-​b​a​s​e​d​ ​i​n​t​e​r​a​c​t​i​o​n​s​.​ ​S​u​c​h​ ​a​p​p​l​i​c​a​t​i​o​n​s​ ​c​a​n​ ​b​e​ ​e​i​t​h​e​r​ ​c​o​n​t​r​o​l​l​e​d​ ​b​y​ ​t​h​e​ ​u​s​e​r​'​s​ ​g​a​z​e​ ​o​r​ ​a​d​a​p​t​ ​t​o​ ​i​t​.​ ​I​n​ ​p​s​y​c​h​o​l​o​g​y​ ​e​x​p​e​r​i​m​e​n​t​s​,​ ​t​h​e​y​ ​a​r​e​ ​u​s​e​d​ ​t​o​ ​s​t​u​d​y​ ​h​u​m​a​n​ ​b​e​h​a​v​i​o​r​ ​a​n​d​ ​c​o​g​n​i​t​i​v​e​ ​p​r​o​c​e​s​s​e​s​.​ ​I​n​ ​c​a​r​t​o​g​r​a​p​h​y​,​ ​t​h​e​y​ ​i​m​p​r​o​v​e​ ​t​h​e​ ​u​s​a​b​i​l​i​t​y​ ​o​f​ ​m​a​p​s​ ​a​n​d​ ​o​t​h​e​r​ ​g​e​o​s​p​a​t​i​a​l​ ​a​p​p​l​i​c​a​t​i​o​n​s​.
+			 * I​ ​s​p​e​c​i​a​l​i​z​e​ ​i​n​ ​e​y​e​-​t​r​a​c​k​i​n​g​ ​r​e​s​e​a​r​c​h​ ​a​n​d​ ​b​u​i​l​d​i​n​g​ ​w​e​b​ ​a​p​p​l​i​c​a​t​i​o​n​s​ ​t​h​a​t​ ​r​e​s​p​o​n​d​ ​t​o​ ​o​r​ ​a​r​e​ ​c​o​n​t​r​o​l​l​e​d​ ​b​y​ ​a​ ​u​s​e​r​'​s​ ​g​a​z​e​.​ ​I​ ​a​l​s​o​ ​c​o​-​f​o​u​n​d​e​d​ ​F​a​k​t​o​r​y​,​ ​z​.​s​.​,​ ​a​ ​s​t​u​d​e​n​t​ ​a​s​s​o​c​i​a​t​i​o​n​ ​f​o​c​u​s​e​d​ ​o​n​ ​d​a​t​a​-​d​r​i​v​e​n​ ​m​a​r​k​e​t​i​n​g​.​ ​O​u​t​s​i​d​e​ ​t​h​e​ ​l​a​b​ ​I​'​m​ ​h​a​p​p​i​e​s​t​ ​o​n​ ​a​ ​m​o​u​n​t​a​i​n​ ​t​r​a​i​l​ ​o​r​ ​o​n​ ​a​ ​l​o​n​g​ ​t​r​a​i​n​ ​r​i​d​e​.
 			 */
 			content: string
+			/**
+			 * V​i​e​w​ ​C​V
+			 */
+			more: string
 			affiliation: {
 				'1': {
 					/**
@@ -791,6 +814,20 @@ export type TranslationFunctions = {
 	 * Home
 	 */
 	home: () => LocalizedString
+	about: {
+		/**
+		 * CV
+		 */
+		title: () => LocalizedString
+		/**
+		 * Curriculum Vitae
+		 */
+		pageTitle: () => LocalizedString
+		/**
+		 * Print / Save as PDF
+		 */
+		printCV: () => LocalizedString
+	}
 	branding: {
 		/**
 		 * Vojtechovska
@@ -931,6 +968,10 @@ export type TranslationFunctions = {
 			 * Questions addressed
 			 */
 			questionsAddressed: () => LocalizedString
+			/**
+			 * {0} other publications
+			 */
+			otherPublicationsCount: (arg0: unknown) => LocalizedString
 		}
 		list: {
 			/**
@@ -1288,7 +1329,7 @@ export type TranslationFunctions = {
 	landing: {
 		aboutme: {
 			/**
-			 * About me
+			 * About Michaela Vojtechovska
 			 */
 			title: () => LocalizedString
 			/**
@@ -1296,9 +1337,13 @@ export type TranslationFunctions = {
 			 */
 			subtitle: () => LocalizedString
 			/**
-			 * Michaela Vojtechovska specializes in eye-tracking research, focusing on the development of web applications enhanced with gaze-based interactions. Such applications can be either controlled by the user's gaze or adapt to it. In psychology experiments, they are used to study human behavior and cognitive processes. In cartography, they improve the usability of maps and other geospatial applications.
+			 * I specialize in eye-tracking research and building web applications that respond to or are controlled by a user's gaze. I also co-founded Faktory, z.s., a student association focused on data-driven marketing. Outside the lab I'm happiest on a mountain trail or on a long train ride.
 			 */
 			content: () => LocalizedString
+			/**
+			 * View CV
+			 */
+			more: () => LocalizedString
 			affiliation: {
 				'1': {
 					/**

@@ -1,6 +1,12 @@
 import type { Translation } from '../i18n-types';
 
 const cs = {
+	home: 'Domů',
+	about: {
+		title: 'CV',
+		pageTitle: 'Curriculum Vitae',
+		printCV: 'Tisk / Uložit jako PDF'
+	},
 	branding: {
 		title: 'Vojtěchovská',
 		subtitle: 'Eye-tracking & kartografie'
@@ -9,11 +15,7 @@ const cs = {
 		actions: {
 			explore: 'Prozkoumat'
 		},
-		readMore: 'Číst více'
-	},
-	home: 'Domů',
-	footer: {
-		lastRevised: 'Poslední aktualizace {0}'
+		readMore: 'Číst dále'
 	},
 	hero: {
 		title: 'Michaela Vojtěchovská',
@@ -26,10 +28,10 @@ const cs = {
 			integration: 'Integrace eye-trackingu'
 		},
 		affiliation: 'Působí na Univerzitě Palackého v Olomouci',
-		explore: 'Zobrazit publikace & výzkumné nástroje'
+		explore: 'Zobrazit publikace a nástroje'
 	},
 	pagination: {
-		title: 'Stránka {0} z {1}'
+		title: 'Strana {0} z {1}'
 	},
 	bibliography: {
 		title: 'Bibliografie',
@@ -42,7 +44,7 @@ const cs = {
 		item: {
 			detail: 'Detail publikace',
 			abstract: 'Abstrakt',
-			authors: 'Autoři',
+			authors: 'Autoři a autorky',
 			year: 'Rok',
 			journal: 'Časopis',
 			links: 'Odkazy na plný text',
@@ -52,7 +54,8 @@ const cs = {
 			originalLanguage: 'Původní jazyk',
 			reference: 'Citace',
 			contribution: 'Přínos',
-			questionsAddressed: 'Řešené otázky'
+			questionsAddressed: 'Řešené otázky',
+			otherPublicationsCount: '{0} dalších publikací'
 		},
 		list: {
 			title: 'Seznam publikací'
@@ -65,15 +68,28 @@ const cs = {
 			street: 'Ulice',
 			city: 'Město',
 			zip: 'PSČ',
-			country: 'Stát'
+			country: 'Země'
 		},
-		emailNow: 'Poslat email',
-		howToReach: 'Kontakt na Michaelu Vojtěchovskou',
+		emailNow: 'Poslat e-mail',
+		howToReach: 'Kontaktujte Michaelu Vojtěchovskou',
 		primaryContact: 'Primární kontakt',
 		writeMessage: 'Napsat zprávu',
 		digitalCommunication: 'Profesní sítě',
-		physicalAddress: 'Pracoviště',
+		physicalAddress: 'Adresa kanceláře',
 		connectWithThePerson: 'Spojte se se mnou'
+	},
+	error: {
+		label: 'Chyba',
+		notFound: {
+			title: 'Stránka nenalezena',
+			text: 'Stránka, kterou hledáte, neexistuje.',
+			goBack: 'Zpět na hlavní stránku'
+		},
+		other: {
+			title: 'Došlo k chybě',
+			text: 'Při zpracování vašeho požadavku došlo k chybě.',
+			goBack: 'Zpět na hlavní stránku'
+		}
 	},
 	education: {
 		title: 'Vzdělání',
@@ -81,7 +97,7 @@ const cs = {
 		present: 'současnost',
 		more: 'Vzdělávání podrobněji',
 		phd: {
-			title: 'Real-time eye-tracking analýza v mapových aplikacích',
+			title: 'Dizertační práce: Real-time eye-tracking analýza v mapových aplikacích',
 			description: 'Využití eye-trackingu ve webových aplikacích pro jejich ovládání zrakem',
 			degree: 'Ph.D.',
 			field: 'Geoinformatika a kartografie',
@@ -89,7 +105,7 @@ const cs = {
 			location: 'Česko, EU'
 		},
 		msc: {
-			title: 'Tvorba nástroje pro generování sekvenčních grafů z eye-tracking dat',
+			title: 'Diplomová práce: Tvorba nástroje pro generování sekvenčních grafů z eye-tracking dat',
 			description: 'Programování webového nástroje pro vizualizaci eye-tracking dat',
 			field: 'Geoinformatika a kartografie',
 			degree: 'Mgr.',
@@ -105,7 +121,7 @@ const cs = {
 			location: 'Norsko, EU'
 		},
 		bsc: {
-			title: 'Modelování distribuce evropských druhů travinných porostů',
+			title: 'Bakalářská práce: Modelování distribuce evropských druhů travinných porostů',
 			description: 'Prostorové modelování rozšíření rostlin v Evropě',
 			field: 'Aplikovaná geografie',
 			degree: 'Bc.',
@@ -113,36 +129,26 @@ const cs = {
 			location: 'Česko, EU'
 		}
 	},
-	error: {
-		label: 'Chyba',
-		notFound: {
-			title: 'Stránka nenalezena',
-			text: 'Omlouváme se, ale stránka, kterou hledáte, nebyla nalezena.',
-			goBack: 'Zpět na domovskou stránku'
-		},
-		other: {
-			title: 'Došlo k chybě',
-			text: 'Při zpracování vašeho požadavku došlo k chybě.',
-			goBack: 'Zpět na domovskou stránku'
-		}
-	},
 	locale: {
-		cs: 'Čeština',
-		en: 'Angličtina'
+		cs: 'Česky',
+		en: 'Anglicky'
+	},
+	footer: {
+		lastRevised: 'Naposledy upraveno {0}'
 	},
 	events: {
 		title: 'Konference',
 		listTitle: 'Seznam konferencí',
 		description:
-			'Seznam konferencí, kde jsem já a moji kolegové prezentovali náš výzkum. V uvedených konferencích jsem buď řečnice, nebo spoluatorka prezentované práce.',
+			'Seznam konferencí, na kterých jsme s kolegy prezentovali náš výzkum. Jsem buď přednášející, nebo spoluautorkou prezentované práce.',
 		item: {
 			detail: 'Detail konference',
-			propertiesTitle: 'Detail konference',
-			propertiesCatchphrase: 'Více o konferenci',
+			propertiesTitle: 'Podrobnosti o konferenci',
+			propertiesCatchphrase: 'O konferenci',
 			organizer: 'Organizátor',
 			from: 'Datum od',
 			to: 'Datum do',
-			location: 'Místo konání',
+			location: 'Místo',
 			originalLanguage: 'Jazyk',
 			role: {
 				presenter: 'Prezentující',
@@ -174,10 +180,11 @@ const cs = {
 	},
 	landing: {
 		aboutme: {
-			title: 'O mně',
+			title: 'O Michaele Vojtěchovské',
 			subtitle: 'Ovládání aplikací pohledem',
 			content:
-				'Michaela Vojtěchovská se specializuje na výzkum eye‑trackingu se zaměřením na vývoj webových aplikací vylepšených interakcemi na bázi pohledu. Tyto aplikace mohou být buď ovládány pohledem uživatele, či se mu přizpůsobovat. V psychologických experimentech se používají ke studiu lidského chování a kognitivních procesů. V kartografii zlepšují použitelnost map a dalších geoprostorových aplikací.',
+				'Specializuji se na výzkum eye-trackingu a vývoj webových aplikací, které reagují na pohled uživatele nebo jsou jím přímo ovládány. Stála jsem také u zrodu studentského spolku Faktory, z.s., zaměřeného na data-driven marketing. Ve volném čase nejraději cestuji vlakem nebo chodím po horách.',
+			more: 'Zobrazit CV',
 			affiliation: {
 				title: 'Afilace',
 				description: 'Současné akademické a profesní vztahy',

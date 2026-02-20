@@ -8,54 +8,6 @@
 	import CardGroup from './Layout/CardGroup.svelte';
 
 	export let items: BibliographyItemParsed[] = [];
-
-	// Education data
-	const educationItems = [
-		{
-			startYear: '2023',
-			degree: $LL.education.phd.degree(),
-			field: $LL.education.phd.field(),
-			at: $LL.education.phd.at(),
-			location: $LL.education.phd.location(),
-			description: $LL.education.phd.description()
-		},
-		{
-			startYear: '2021',
-			endYear: '2023',
-			degree: $LL.education.msc.degree(),
-			field: $LL.education.msc.field(),
-			at: $LL.education.msc.at(),
-			location: $LL.education.msc.location(),
-			description: $LL.education.msc.description()
-		},
-		{
-			startYear: '2019',
-			endYear: '2019',
-			degree: $LL.education.erasmus.degree(),
-			field: $LL.education.erasmus.field(),
-			at: $LL.education.erasmus.at(),
-			location: $LL.education.erasmus.location(),
-			description: $LL.education.erasmus.description()
-		},
-		{
-			startYear: '2017',
-			endYear: '2021',
-			degree: $LL.education.bsc.degree(),
-			field: $LL.education.bsc.field(),
-			at: $LL.education.bsc.at(),
-			location: $LL.education.bsc.location(),
-			description: $LL.education.bsc.description()
-		}
-	];
-
-	// Helper function to format the date range
-	function formatDateRange(item: (typeof educationItems)[0]): string {
-		if (item.endYear) {
-			return `${item.startYear} - ${item.endYear}`;
-		} else {
-			return `${item.startYear} - ${$LL.education.present()}`;
-		}
-	}
 </script>
 
 <!-- Bibliography Section -->
@@ -172,34 +124,5 @@
 				</div>
 			</Card>
 		</CardGroup>
-	</div>
-</section>
-
-<!-- Education Section -->
-<section class="mb-16 md:mb-24 last:mb-0">
-	<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
-		<!-- Refined section header -->
-		<div class="mb-4 sm:mb-6">
-			<TitleSectionFact margin={false}>{$LL.landing.other.formalEducation.title()}</TitleSectionFact
-			>
-		</div>
-
-		<div class="relative">
-			<div class="mt-4 sm:mt-6">
-				<CardGroup cols={1}>
-					{#each educationItems as item}
-						<div class="education-item">
-							<Card
-								interactive={false}
-								grouped={true}
-								title={item.degree + ' ' + item.field}
-								metadata={[formatDateRange(item), item.at + ' ' + item.location]}
-								description={item.description}
-							/>
-						</div>
-					{/each}
-				</CardGroup>
-			</div>
-		</div>
 	</div>
 </section>

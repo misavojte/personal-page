@@ -3,6 +3,11 @@ import type { BaseTranslation } from '../i18n-types';
 const en = {
 	LINK: '{0}', // No prefix needed
 	home: 'Home',
+	about: {
+		title: 'CV',
+		pageTitle: 'Curriculum Vitae',
+		printCV: 'Print / Save as PDF'
+	},
 	branding: {
 		title: 'Vojtechovska',
 		subtitle: 'Eye-tracking & cartography'
@@ -47,7 +52,8 @@ const en = {
 			originalLanguage: 'Original language',
 			reference: 'Citation',
 			contribution: 'Contribution',
-			questionsAddressed: 'Questions addressed'
+			questionsAddressed: 'Questions addressed',
+			otherPublicationsCount: '{0} other publications'
 		},
 		list: {
 			title: 'List of publications'
@@ -89,7 +95,7 @@ const en = {
 		present: 'present',
 		more: 'Education in detail',
 		phd: {
-			title: 'Real-time eye-tracking in map applications',
+			title: 'Thesis: Real-time eye-tracking in map applications',
 			description: 'Applying eye-tracking in web applications for gaze interactions',
 			degree: 'Ph.D.',
 			field: 'Geoinformatics and Cartography',
@@ -97,7 +103,7 @@ const en = {
 			location: 'Czechia, EU'
 		},
 		msc: {
-			title: 'Development of a tool for generating sequence charts from eye-tracking data',
+			title: 'Thesis: Development of a tool for generating sequence charts from eye-tracking data',
 			description: 'Programming a web tool for visualizing eye-tracking data',
 			field: 'Geoinformatics and Cartography',
 			degree: 'M.Sc.',
@@ -113,7 +119,7 @@ const en = {
 			location: 'Norway, EU'
 		},
 		bsc: {
-			title: 'Modelling distribution of European grassland species',
+			title: 'Thesis: Modelling distribution of European grassland species',
 			description: 'Large-scale spatial modelling of species distribution',
 			field: 'Applied Geography',
 			degree: 'B.Sc.',
@@ -169,10 +175,11 @@ const en = {
 	},
 	landing: {
 		aboutme: {
-			title: 'About me',
+			title: 'About Michaela Vojtechovska',
 			subtitle: 'Controlling Apps with Eyes',
 			content:
-				"Michaela Vojtechovska specializes in eye-tracking research, focusing on the development of web applications enhanced with gaze-based interactions. Such applications can be either controlled by the user's gaze or adapt to it. In psychology experiments, they are used to study human behavior and cognitive processes. In cartography, they improve the usability of maps and other geospatial applications.",
+				"I specialize in eye-tracking research and building web applications that respond to or are controlled by a user's gaze. I also co-founded Faktory, z.s., a student association focused on data-driven marketing. Outside the lab I'm happiest on a mountain trail or on a long train ride.",
+			more: 'View CV',
 			affiliation: {
 				title: 'Affiliation',
 				description: 'Current academic and professional relationships',

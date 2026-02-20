@@ -24,6 +24,7 @@
 	// Navigation items
 	$: navItems = [
 		{ href: $LL.LINK('/'), name: $LL.home() },
+		{ href: $LL.LINK('/cv/'), name: $LL.about.title() },
 		{ href: $LL.LINK('/contact/'), name: $LL.contact.title() },
 		{ href: $LL.LINK('/bibliography/'), name: $LL.bibliography.title() },
 		{ href: $LL.LINK('/research-grants/'), name: $LL.researchProjects.title() },
