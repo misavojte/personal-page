@@ -1,12 +1,14 @@
 <script lang="ts">
 	import LL from '../i18n/i18n-svelte';
 	import { page } from '$app/stores';
+	import { browser } from '$app/environment';
 
 	export let currentPage: number;
 	export let totalPages: number;
 
 	// Helper to generate the URL with correct page parameter
 	function getPageUrl(pageNum: number | string) {
+		if (!browser) return '#';
 		const url = new URL($page.url);
 		url.searchParams.set('page', pageNum.toString());
 		return url.toString();
