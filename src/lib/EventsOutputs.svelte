@@ -3,6 +3,7 @@
 	import { eventsArray } from '$lib/data/events';
 	import EventsOutputsTable from './EventsOutputsTable.svelte';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
+	import ArchiveTemplate from './ArchiveTemplate.svelte';
 
 	import type { PageMetadata } from './types';
 	import Card from './Layout/Card.svelte';
@@ -30,18 +31,12 @@
 	);
 </script>
 
-<section class="mb-16 md:mb-24 last:mb-0 relative">
-	<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
-		<div class="relative">
-			<div class="flex items-center mb-4">
-				<div>
-					<TitleSectionFact margin={false}>{$LL.pagination.title(1, 1)}</TitleSectionFact>
-				</div>
-			</div>
-
-			<div class="outputs-container relative">
-				<EventsOutputsTable {contributions} />
-			</div>
-		</div>
+<ArchiveTemplate items={contributions} pageSize={10} let:paginatedItems>
+	<div slot="header" class="flex items-center">
+		<TitleSectionFact margin={false}>{$LL.events.output.table.title()}</TitleSectionFact>
 	</div>
-</section>
+
+	<div class="outputs-container relative">
+		<EventsOutputsTable contributions={paginatedItems} />
+	</div>
+</ArchiveTemplate>
