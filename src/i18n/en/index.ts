@@ -197,7 +197,7 @@ const en = {
 			title: 'About Michaela Vojtechovska',
 			subtitle: 'Controlling Apps with Eyes',
 			content:
-				"I specialize in eye-tracking research and building web applications that respond to or are controlled by a user's gaze. I also co-founded Faktory, z.s., a student association focused on data-driven marketing. Outside the lab I'm happiest on a mountain trail or on a long train ride.",
+				"As you can see above, I specialize in eye-tracking research and building web applications that respond to a user’s gaze. Beyond my academic work at Palacký and Masaryk Universities, I co-founded Faktory, z.s., a student association for data-driven marketing. When I'm not in the lab, I am usually exploring mountain trails or enjoying long train journeys.",
 			more: 'View CV',
 			affiliation: {
 				title: 'Affiliation',
@@ -243,7 +243,7 @@ const en = {
 		gazeplotter: {
 			title: 'GazePlotter: web-based eye-tracking analysis',
 			description:
-				'GazePlotter is a free, open-source web application for analyzing eye-tracking data directly in the browser. It allows inspection of fixation sequences, AOI-based measures, and temporal patterns without relying on proprietary desktop software.',
+				'I developed and tested GazePlotter, an open-source web application designed to make eye-tracking analysis more accessible, especially for beginners. It allows for quick inspection of fixation sequences, AOI-based measures, and temporal patterns directly in the browser, without the need for proprietary software (or coding).',
 			visit: 'Visit GazePlotter'
 		}
 	},

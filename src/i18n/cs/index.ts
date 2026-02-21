@@ -202,7 +202,7 @@ const cs = {
 			title: 'O Michaele Vojtěchovské',
 			subtitle: 'Ovládání aplikací pohledem',
 			content:
-				'Specializuji se na výzkum eye-trackingu a vývoj webových aplikací, které reagují na pohled uživatele nebo jsou jím přímo ovládány. Stála jsem také u zrodu studentského spolku Faktory, z.s., zaměřeného na data-driven marketing. Ve volném čase nejraději cestuji vlakem nebo chodím po horách.',
+				'Jak jste si mohli všimnout výše, specializuji se na výzkum eye-trackingu a vývoj aplikací ovládaných pohledem. Kromě akademického působení na Univerzitě Palackého a Masarykově univerzitě jsem také spoluzaložila studentský spolek Faktory, z.s. zaměřený na marketing. Volný čas nejraději trávím na horských stezkách nebo na dlouhých cestách vlakem.',
 			more: 'Zobrazit CV',
 			affiliation: {
 				title: 'Afilace',
@@ -250,7 +250,7 @@ const cs = {
 		gazeplotter: {
 			title: 'GazePlotter: webová eye-tracking analýza',
 			description:
-				'GazePlotter je bezplatná, open-source webová aplikace pro analýzu eye-trackingových dat přímo v prohlížeči. Umožňuje inspekci sekvencí fixací, AOI statistik a časových vzorců bez nutnosti spoléhat na proprietární desktopový software.',
+				'Vyvinula jsem a otestovala GazePlotter, open-source webovou aplikaci navrženou tak, aby zpřístupnila analýzu eye-trackingových dat i začátečníkům. Nástroj umožňuje rychlou inspekci sekvencí fixací, AOI statistik a časových vzorců přímo v prohlížeči, bez nutnosti instalace placeného softwaru (nebo kódování).',
 			visit: 'Navštívit GazePlotter'
 		}
 	},
