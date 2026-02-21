@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ArchiveRadioNav from './ArchiveRadioNav.svelte';
 	import ArchivePagination from './ArchivePagination.svelte';
+	import { page } from '$app/stores';
 
 	export let items: any[] = [];
 	export let pageSize: number = 10;
@@ -9,20 +10,15 @@
 	// Option to only show nav or hide nav
 	export let showNav: boolean = true;
 
-	let currentPage = 1;
-
 	$: totalPages = Math.max(1, Math.ceil(items.length / pageSize));
 
-	// Make sure we valid currentPage on items change or pageSize change
-	$: if (currentPage > totalPages) {
-		currentPage = totalPages;
-	}
+	// Reactively bind currentPage to the 'page' search param from the URL
+	$: currentPage = Math.min(
+		Math.max(1, parseInt($page.url.searchParams.get('page') || '1', 10)),
+		totalPages
+	);
 
 	$: paginatedItems = items.slice((currentPage - 1) * pageSize, currentPage * pageSize);
-
-	function handlePageChange(event: CustomEvent<number>) {
-		currentPage = event.detail;
-	}
 </script>
 
 <section class="mb-16 md:mb-24 last:mb-0">
@@ -41,7 +37,7 @@
 			</div>
 
 			{#if showPagination && items.length > 0}
-				<ArchivePagination {currentPage} {totalPages} on:pageChange={handlePageChange} />
+				<ArchivePagination {currentPage} {totalPages} />
 			{/if}
 		</div>
 	</div>
