@@ -24,20 +24,20 @@ import { validatePageMetadata } from '$lib/utils/pageMetadata';
 import type { PageMetadata } from '$lib/types';
 
 export const load: PageLoad = async ({ parent }) => {
-    const parentData = await parent();
-    
-    // Define page metadata
-    const metadata: PageMetadata = validatePageMetadata({
-        title: 'Your Page Title', // Required
-        breadcrumbName: 'Short Name', // Optional - different name for breadcrumbs
-        description: 'Page description for SEO', // Optional
-        canonical: 'https://example.com/custom-url' // Optional
-    });
-    
-    return {
-        ...parentData,
-        metadata
-    };
+	const parentData = await parent();
+
+	// Define page metadata
+	const metadata: PageMetadata = validatePageMetadata({
+		title: 'Your Page Title', // Required
+		breadcrumbName: 'Short Name', // Optional - different name for breadcrumbs
+		description: 'Page description for SEO', // Optional
+		canonical: 'https://example.com/custom-url' // Optional
+	});
+
+	return {
+		...parentData,
+		metadata
+	};
 };
 ```
 
@@ -47,13 +47,13 @@ For components that represent entire pages, you can export a metadata property:
 
 ```svelte
 <script lang="ts">
-    import type { PageMetadata } from '$lib/types';
-    
-    // Define the page metadata
-    export const metadata: PageMetadata = {
-        title: 'Component Page Title',
-        breadcrumbName: 'Component' // Optional
-    };
+	import type { PageMetadata } from '$lib/types';
+
+	// Define the page metadata
+	export const metadata: PageMetadata = {
+		title: 'Component Page Title',
+		breadcrumbName: 'Component' // Optional
+	};
 </script>
 ```
 
@@ -65,12 +65,12 @@ import type { PageLoad } from './$types';
 import { metadata } from '$lib/YourComponent.svelte';
 
 export const load: PageLoad = async ({ parent }) => {
-    const parentData = await parent();
-    
-    return {
-        ...parentData,
-        metadata
-    };
+	const parentData = await parent();
+
+	return {
+		...parentData,
+		metadata
+	};
 };
 ```
 
@@ -78,12 +78,12 @@ export const load: PageLoad = async ({ parent }) => {
 
 The page metadata includes:
 
-| Property | Type | Required | Description |
-|----------|------|----------|-------------|
-| title | string | Yes | The page title |
-| breadcrumbName | string | No | Alternative name for breadcrumbs |
-| description | string | No | Meta description for SEO |
-| canonical | string | No | Custom canonical URL |
+| Property       | Type   | Required | Description                      |
+| -------------- | ------ | -------- | -------------------------------- |
+| title          | string | Yes      | The page title                   |
+| breadcrumbName | string | No       | Alternative name for breadcrumbs |
+| description    | string | No       | Meta description for SEO         |
+| canonical      | string | No       | Custom canonical URL             |
 
 ## Integration with Layout
 
@@ -93,4 +93,4 @@ The metadata is automatically used by the layout system to:
 2. Generate proper breadcrumbs
 3. Add meta tags for SEO
 
-No additional configuration is needed once you've defined the metadata in your page loader. 
+No additional configuration is needed once you've defined the metadata in your page loader.

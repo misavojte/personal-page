@@ -17,6 +17,7 @@ Each page must define:
 - **breadcrumbName**: (optional) - Alternative name used in breadcrumb navigation if different from title
 
 Additional optional properties:
+
 - **description**: SEO meta description
 - **canonical**: Custom canonical URL
 
@@ -31,19 +32,22 @@ import { validatePageMetadata } from '$lib/utils/pageMetadata';
 import type { PageMetadata } from '$lib/types';
 
 export const load: PageLoad = async ({ parent, route }) => {
-    const parentData = await parent();
-    
-    // Define page metadata (title is mandatory)
-    const metadata: PageMetadata = validatePageMetadata({
-        title: 'Your Page Title',
-        breadcrumbName: 'Short Name', // Optional
-        description: 'Page description' // Optional
-    }, route.id);
-    
-    return {
-        ...parentData,
-        metadata
-    };
+	const parentData = await parent();
+
+	// Define page metadata (title is mandatory)
+	const metadata: PageMetadata = validatePageMetadata(
+		{
+			title: 'Your Page Title',
+			breadcrumbName: 'Short Name', // Optional
+			description: 'Page description' // Optional
+		},
+		route.id
+	);
+
+	return {
+		...parentData,
+		metadata
+	};
 };
 ```
 
@@ -54,15 +58,15 @@ If your page is primarily defined in a component file, use this pattern:
 ```svelte
 <!-- src/lib/YourComponent.svelte -->
 <script lang="ts">
-    import type { PageMetadata } from '$lib/types';
-    
-    // Define the page metadata (title is mandatory)
-    export const metadata: PageMetadata = {
-        title: 'Component Page Title',
-        breadcrumbName: 'Component' // Optional
-    };
-    
-    // Rest of your component script...
+	import type { PageMetadata } from '$lib/types';
+
+	// Define the page metadata (title is mandatory)
+	export const metadata: PageMetadata = {
+		title: 'Component Page Title',
+		breadcrumbName: 'Component' // Optional
+	};
+
+	// Rest of your component script...
 </script>
 
 <!-- Component template -->
@@ -76,12 +80,12 @@ import type { PageLoad } from './$types';
 import { metadata } from '$lib/YourComponent.svelte';
 
 export const load: PageLoad = async ({ parent }) => {
-    const parentData = await parent();
-    
-    return {
-        ...parentData,
-        metadata
-    };
+	const parentData = await parent();
+
+	return {
+		...parentData,
+		metadata
+	};
 };
 ```
 
@@ -92,33 +96,34 @@ For pages where you need to use reactive values from stores or user interactions
 ```svelte
 <!-- src/routes/[[lang=langCode]]/reactive-page/+page.svelte -->
 <script lang="ts">
-    import { onMount } from 'svelte';
-    import LL from '../../../i18n/i18n-svelte';
-    import { setPageMetadata, updatePageMetadata } from '$lib/stores/pageMetadata';
-    import YourStore from '$lib/stores/yourStore';
-    
-    // Set initial metadata on mount
-    onMount(() => {
-        setPageMetadata({
-            title: 'Initial Page Title',
-            breadcrumbName: 'Initial Name',
-            description: 'Initial description'
-        });
-    });
-    
-    // Reactively update metadata when store values change
-    $: if ($YourStore) {
-        updatePageMetadata({
-            title: `Updated Title: ${$YourStore.value}`,
-            description: `Updated description based on ${$YourStore.value}`
-        });
-    }
+	import { onMount } from 'svelte';
+	import LL from '../../../i18n/i18n-svelte';
+	import { setPageMetadata, updatePageMetadata } from '$lib/stores/pageMetadata';
+	import YourStore from '$lib/stores/yourStore';
+
+	// Set initial metadata on mount
+	onMount(() => {
+		setPageMetadata({
+			title: 'Initial Page Title',
+			breadcrumbName: 'Initial Name',
+			description: 'Initial description'
+		});
+	});
+
+	// Reactively update metadata when store values change
+	$: if ($YourStore) {
+		updatePageMetadata({
+			title: `Updated Title: ${$YourStore.value}`,
+			description: `Updated description based on ${$YourStore.value}`
+		});
+	}
 </script>
 
 <!-- Your page content -->
 ```
 
 This approach is especially useful when:
+
 - You need to use reactive store values in your metadata
 - The page title needs to change based on user interactions
 - You're working with dynamic data that affects the metadata
@@ -143,7 +148,7 @@ npm run check:metadata
 
 ```typescript
 const metadata = validatePageMetadata({
-    title: 'Contact Page'
+	title: 'Contact Page'
 });
 ```
 
@@ -151,10 +156,10 @@ const metadata = validatePageMetadata({
 
 ```typescript
 const metadata = validatePageMetadata({
-    title: 'Bibliography',
-    breadcrumbName: 'Papers',
-    description: 'Academic publications and research papers',
-    canonical: 'https://example.com/publications'
+	title: 'Bibliography',
+	breadcrumbName: 'Papers',
+	description: 'Academic publications and research papers',
+	canonical: 'https://example.com/publications'
 });
 ```
 
@@ -162,8 +167,8 @@ const metadata = validatePageMetadata({
 
 ```typescript
 const metadata = validatePageMetadata({
-    title: $LL.contact.title(),
-    description: $LL.contact.description()
+	title: $LL.contact.title(),
+	description: $LL.contact.description()
 });
 ```
 
@@ -175,14 +180,14 @@ import { derived } from 'svelte/store';
 import { myDataStore } from '$lib/stores/myData';
 
 const metadata = derived(myDataStore, ($myData) => ({
-    title: $myData ? `${$myData.name} - Details` : 'Loading...',
-    breadcrumbName: $myData?.shortName || 'Details',
-    description: $myData?.description || 'Loading page details...'
+	title: $myData ? `${$myData.name} - Details` : 'Loading...',
+	breadcrumbName: $myData?.shortName || 'Details',
+	description: $myData?.description || 'Loading page details...'
 }));
 
 // Then in your page.ts
 export const load = () => ({
-    metadata: metadata.get() // Get the initial value
+	metadata: metadata.get() // Get the initial value
 });
 
 // And in your page.svelte

@@ -30,11 +30,11 @@ import { setPageMetadata, updatePageMetadata } from '$lib/stores/pageMetadata';
 
 ```typescript
 onMount(() => {
-    setPageMetadata({
-        title: 'Initial Page Title',
-        breadcrumbName: 'Initial Name',
-        description: 'Initial description'
-    });
+	setPageMetadata({
+		title: 'Initial Page Title',
+		breadcrumbName: 'Initial Name',
+		description: 'Initial description'
+	});
 });
 ```
 
@@ -43,10 +43,10 @@ onMount(() => {
 ```typescript
 // Using a reactive statement
 $: if (yourReactiveValue) {
-    updatePageMetadata({
-        title: `Updated Title: ${yourReactiveValue}`,
-        description: `Updated description based on ${yourReactiveValue}`
-    });
+	updatePageMetadata({
+		title: `Updated Title: ${yourReactiveValue}`,
+		description: `Updated description based on ${yourReactiveValue}`
+	});
 }
 ```
 
@@ -55,38 +55,38 @@ $: if (yourReactiveValue) {
 ```svelte
 <!-- src/routes/[[lang=langCode]]/your-page/+page.svelte -->
 <script lang="ts">
-    import { onMount } from 'svelte';
-    import { setPageMetadata, updatePageMetadata } from '$lib/stores/pageMetadata';
-    
-    // Example of a reactive value
-    let counter = 0;
-    
-    // Set initial metadata
-    onMount(() => {
-        setPageMetadata({
-            title: 'Example Page',
-            breadcrumbName: 'Example',
-            description: 'This is an example page with reactive metadata'
-        });
-    });
-    
-    // Update metadata when counter changes
-    $: if (counter > 0) {
-        updatePageMetadata({
-            title: `Example Page (${counter})`,
-            description: `Example description - Counter: ${counter}`
-        });
-    }
-    
-    function incrementCounter() {
-        counter += 1;
-    }
+	import { onMount } from 'svelte';
+	import { setPageMetadata, updatePageMetadata } from '$lib/stores/pageMetadata';
+
+	// Example of a reactive value
+	let counter = 0;
+
+	// Set initial metadata
+	onMount(() => {
+		setPageMetadata({
+			title: 'Example Page',
+			breadcrumbName: 'Example',
+			description: 'This is an example page with reactive metadata'
+		});
+	});
+
+	// Update metadata when counter changes
+	$: if (counter > 0) {
+		updatePageMetadata({
+			title: `Example Page (${counter})`,
+			description: `Example description - Counter: ${counter}`
+		});
+	}
+
+	function incrementCounter() {
+		counter += 1;
+	}
 </script>
 
 <div>
-    <button on:click={incrementCounter}>
-        Increment Counter ({counter})
-    </button>
+	<button on:click={incrementCounter}>
+		Increment Counter ({counter})
+	</button>
 </div>
 ```
 
@@ -99,10 +99,10 @@ import { myStore } from '$lib/stores/myStore';
 
 // Update metadata whenever the store changes
 $: if ($myStore) {
-    updatePageMetadata({
-        title: `Page for ${$myStore.name}`,
-        description: $myStore.description
-    });
+	updatePageMetadata({
+		title: `Page for ${$myStore.name}`,
+		description: $myStore.description
+	});
 }
 ```
 
