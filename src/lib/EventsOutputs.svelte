@@ -32,8 +32,13 @@
 </script>
 
 <ArchiveTemplate items={contributions} pageSize={10} let:paginatedItems>
-	<div slot="header" class="flex items-center">
-		<TitleSectionFact margin={false}>{$LL.events.output.table.title()}</TitleSectionFact>
+	<div slot="header" class="flex items-center" let:currentPage let:totalPages>
+		<TitleSectionFact margin={false}
+			>{$LL.events.output.table.title()} ({$LL.pagination.title(
+				currentPage,
+				totalPages
+			)})</TitleSectionFact
+		>
 	</div>
 
 	<div class="outputs-container relative">

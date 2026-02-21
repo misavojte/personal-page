@@ -32,7 +32,7 @@
 	}
 </script>
 
-<div class="flex items-center justify-between w-full mt-8 mb-8">
+<div class="flex items-center justify-between w-full">
 	<!-- Previous Button -->
 	{#if currentPage > 1}
 		<a

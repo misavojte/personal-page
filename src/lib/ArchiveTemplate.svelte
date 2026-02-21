@@ -29,15 +29,23 @@
 
 		<div class="relative">
 			<div class="mb-4">
-				<slot name="header" />
+				<slot name="header" {currentPage} {totalPages} />
 			</div>
+
+			{#if showPagination && items.length > 0}
+				<div class="mb-6">
+					<ArchivePagination {currentPage} {totalPages} />
+				</div>
+			{/if}
 
 			<div class="archive-items-container">
 				<slot {paginatedItems} {currentPage} {totalPages} />
 			</div>
 
 			{#if showPagination && items.length > 0}
-				<ArchivePagination {currentPage} {totalPages} />
+				<div class="mt-8">
+					<ArchivePagination {currentPage} {totalPages} />
+				</div>
 			{/if}
 		</div>
 	</div>
