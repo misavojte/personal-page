@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
 	import LL, { locale as localeStore } from '../../../i18n/i18n-svelte';
-	import CvSection from './components/CvSection.svelte';
-	import CvEntry from './components/CvEntry.svelte';
-	import CvKv from './components/CvKv.svelte';
+	import CvSection from '$lib/CvSection.svelte';
+	import CvEntry from '$lib/CvEntry.svelte';
+	import CvKv from '$lib/CvKv.svelte';
 	import Button from '$lib/Button.svelte';
 
 	export let data;
