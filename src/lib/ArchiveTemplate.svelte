@@ -44,7 +44,7 @@
 
 			{#if showPagination && items.length > 0}
 				<div
-					class="mt-8 bg-slate-100 dark:bg-slate-800/60 shadow-sm rounded-xl p-4 sm:p-5 md:p-6 border border-white dark:border-slate-700"
+					class="mt-8 bg-neutral-200 dark:bg-neutral-800 rounded-xl p-4 sm:p-5 md:p-6 w-full flex justify-center items-center"
 				>
 					<ArchivePagination {currentPage} {totalPages} />
 				</div>

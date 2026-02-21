@@ -37,7 +37,7 @@
 	{#if currentPage > 1}
 		<a
 			href={getPageUrl(currentPage - 1)}
-			class="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 rounded-lg hover:bg-slate-200 hover:text-slate-900 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white transition-colors shadow-sm"
+			class="inline-flex items-center px-4 py-2 text-sm font-medium text-neutral-700 bg-neutral-100 rounded-lg hover:bg-neutral-300 hover:text-neutral-900 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700 dark:hover:text-white transition-colors shadow-sm"
 			aria-label="Previous Page"
 		>
 			<svg
@@ -56,7 +56,7 @@
 		</a>
 	{:else}
 		<span
-			class="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-400 bg-slate-50/50 rounded-lg dark:text-slate-500 dark:bg-slate-800/30 cursor-not-allowed border border-transparent"
+			class="inline-flex items-center px-4 py-2 text-sm font-medium text-neutral-400 bg-neutral-100/50 rounded-lg dark:text-neutral-500 dark:bg-neutral-800/30 cursor-not-allowed border border-transparent"
 		>
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
@@ -75,22 +75,22 @@
 	{/if}
 
 	<!-- Mobile Label (Visible only on very small screens) -->
-	<div class="sm:hidden text-sm font-medium text-slate-600 dark:text-slate-400">
-		<span class="text-slate-900 dark:text-white font-bold">{currentPage}</span> / {totalPages}
+	<div class="sm:hidden text-sm font-medium text-neutral-600 dark:text-neutral-400">
+		<span class="text-neutral-900 dark:text-white font-bold">{currentPage}</span> / {totalPages}
 	</div>
 
 	<!-- Page Numbers -->
 	<div class="hidden sm:flex items-center space-x-1 sm:space-x-2 flex-grow justify-center">
 		{#each visiblePages as p}
 			{#if p === '...'}
-				<span class="px-2 py-2 text-slate-400 dark:text-slate-500 font-medium">...</span>
+				<span class="px-2 py-2 text-neutral-500 dark:text-neutral-400 font-medium">...</span>
 			{:else}
 				<a
 					href={getPageUrl(p)}
 					class="min-w-[40px] h-10 px-3 inline-flex items-center justify-center rounded-lg text-sm font-medium transition-colors
 							{p === currentPage
-						? 'bg-slate-800 text-white dark:bg-slate-100 dark:text-slate-900 shadow-md ring-1 ring-slate-900/5 dark:ring-slate-100/5'
-						: 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white'}"
+						? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 shadow-sm ring-1 ring-neutral-900/5 dark:ring-neutral-100/5'
+						: 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-300/50 dark:hover:bg-neutral-700/50 hover:text-neutral-900 dark:hover:text-white'}"
 					aria-current={p === currentPage ? 'page' : undefined}
 				>
 					{p}
@@ -103,7 +103,7 @@
 	{#if currentPage < totalPages}
 		<a
 			href={getPageUrl(currentPage + 1)}
-			class="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 rounded-lg hover:bg-slate-200 hover:text-slate-900 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white transition-colors shadow-sm"
+			class="inline-flex items-center px-4 py-2 text-sm font-medium text-neutral-700 bg-neutral-100 rounded-lg hover:bg-neutral-300 hover:text-neutral-900 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700 dark:hover:text-white transition-colors shadow-sm"
 			aria-label="Next Page"
 		>
 			<span class="hidden sm:inline">Next</span>
@@ -122,7 +122,7 @@
 		</a>
 	{:else}
 		<span
-			class="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-400 bg-slate-50/50 rounded-lg dark:text-slate-500 dark:bg-slate-800/30 cursor-not-allowed"
+			class="inline-flex items-center px-4 py-2 text-sm font-medium text-neutral-400 bg-neutral-100/50 rounded-lg dark:text-neutral-500 dark:bg-neutral-800/30 cursor-not-allowed"
 		>
 			<span class="hidden sm:inline">Next</span>
 			<svg
