@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount, tick } from 'svelte';
 	import LL, { locale as localeStore } from '../../../i18n/i18n-svelte';
 	import Button from '$lib/Button.svelte';
 
@@ -70,16 +71,187 @@
 	function handlePrint() {
 		window.print();
 	}
+
+	/* ── Dynamic pagination ── */
+
+	/** A4 printable area in px: 29.7cm - 1.2cm top - 1.8cm bottom = 26.7cm */
+	const PAGE_CONTENT_HEIGHT_CM = 26.7;
+	/** Reserve space for the page-number footer */
+	const FOOTER_RESERVE_CM = 0.8;
+	const USABLE_HEIGHT_CM = PAGE_CONTENT_HEIGHT_CM - FOOTER_RESERVE_CM;
+
+	let contentEl: HTMLDivElement;
+	let pagesHTML: string[] = [];
+	let totalPages = 0;
+	let paginated = false;
+
+	function cmToPx(cm: number): number {
+		// 1cm ≈ 37.7953px
+		return cm * 37.7953;
+	}
+
+	function paginateContent() {
+		if (!contentEl) return;
+
+		const maxHeight = cmToPx(USABLE_HEIGHT_CM);
+		const children = Array.from(contentEl.children) as HTMLElement[];
+
+		const resultPages: string[] = [];
+		let currentPageHTML = '';
+		let currentHeight = 0;
+
+		function getFullHeight(el: HTMLElement) {
+			const rect = el.getBoundingClientRect();
+			const style = getComputedStyle(el);
+			return (
+				rect.height + parseFloat(style.marginTop || '0') + parseFloat(style.marginBottom || '0')
+			);
+		}
+
+		for (const child of children) {
+			const totalHeight = getFullHeight(child);
+
+			// 1. If it fits comfortably, or it's not a divisible section (like header block)
+			if (currentHeight + totalHeight <= maxHeight && !child.classList.contains('cv-section')) {
+				currentPageHTML += child.outerHTML;
+				currentHeight += totalHeight;
+				continue;
+			}
+
+			// 2. If it's a section, check if we can fit it whole
+			if (child.classList.contains('cv-section')) {
+				if (currentHeight + totalHeight <= maxHeight) {
+					currentPageHTML += child.outerHTML;
+					currentHeight += totalHeight;
+					continue;
+				}
+
+				// 3. Split the section
+				const header = child.querySelector('.cv-heading');
+				const rule = child.querySelector('.cv-rule');
+				const items = Array.from(
+					child.querySelectorAll('.cv-entry, .cv-kv, .cv-pub-item')
+				) as HTMLElement[];
+				const container = child.querySelector('.cv-kv-grid, .cv-pub-list');
+
+				let headerHeight = 0;
+				let headerHTML = '';
+				if (header) {
+					headerHeight += getFullHeight(header as HTMLElement);
+					headerHTML += header.outerHTML;
+				}
+				if (rule) {
+					headerHeight += getFullHeight(rule as HTMLElement);
+					headerHTML += rule.outerHTML;
+				}
+
+				let sectionStartedOnPage = false;
+
+				for (let i = 0; i < items.length; i++) {
+					const item = items[i];
+					const itemHeight = getFullHeight(item);
+
+					// If this is the start of the section on a NEW page, account for header
+					const neededHeight =
+						!sectionStartedOnPage && i === 0 ? headerHeight + itemHeight : itemHeight;
+
+					if (currentHeight + neededHeight > maxHeight && currentPageHTML !== '') {
+						// Close current section/container if open
+						if (sectionStartedOnPage) {
+							if (container) currentPageHTML += `</${container.tagName.toLowerCase()}>`;
+							currentPageHTML += '</section>';
+						}
+						resultPages.push(currentPageHTML);
+						currentPageHTML = '';
+						currentHeight = 0;
+						sectionStartedOnPage = false;
+					}
+
+					if (!sectionStartedOnPage) {
+						currentPageHTML += `<section class="${child.className}">`;
+						// ONLY add header if it's the very first part of the section
+						if (i === 0) {
+							currentPageHTML += headerHTML;
+							currentHeight += headerHeight;
+						}
+						if (container) {
+							currentPageHTML += `<${container.tagName.toLowerCase()} class="${container.className}">`;
+						}
+						sectionStartedOnPage = true;
+					}
+
+					currentPageHTML += item.outerHTML;
+					currentHeight += itemHeight;
+				}
+
+				if (sectionStartedOnPage) {
+					if (container) currentPageHTML += `</${container.tagName.toLowerCase()}>`;
+					currentPageHTML += '</section>';
+				}
+			} else {
+				// Fallback for non-section items (like header block) that don't fit current page
+				if (currentHeight + totalHeight > maxHeight && currentPageHTML !== '') {
+					resultPages.push(currentPageHTML);
+					currentPageHTML = '';
+					currentHeight = 0;
+				}
+				currentPageHTML += child.outerHTML;
+				currentHeight += totalHeight;
+			}
+		}
+
+		if (currentPageHTML !== '') {
+			resultPages.push(currentPageHTML);
+		}
+
+		pagesHTML = resultPages;
+		totalPages = resultPages.length;
+		paginated = true;
+	}
+
+	function isDesktop(): boolean {
+		return typeof window !== 'undefined' && window.innerWidth >= 832; // 52rem
+	}
+
+	onMount(() => {
+		tick().then(() => {
+			if (isDesktop()) {
+				paginateContent();
+			}
+		});
+
+		const onResize = () => {
+			if (isDesktop()) {
+				paginated = false;
+				pagesHTML = [];
+				// Force recalculation after Svelte re-renders the linear content
+				tick().then(() => paginateContent());
+			} else {
+				paginated = false;
+				pagesHTML = [];
+				totalPages = 0;
+			}
+		};
+
+		window.addEventListener('resize', onResize);
+		return () => window.removeEventListener('resize', onResize);
+	});
 </script>
 
 <!-- CV -->
 <div class="cv-wrapper">
 	<div class="cv-document">
-		<!-- ══════ PAGE 1 ══════ -->
-		<div class="cv-page text-gray-800">
-			<div class="text-center mb-6">
-				<h1 class="cv-name text-primary font-bold">{$LL.hero.title()}</h1>
-				<p class="text-gray-500 mb-1">{$LL.hero.subtitle()}</p>
+		<!--
+			Source-of-truth content: always rendered so we can measure it.
+			Hidden on desktop when paginated; visible on mobile / print fallback.
+		-->
+		<div
+			class="cv-content-source text-gray-800"
+			class:measured-hidden={paginated}
+			bind:this={contentEl}
+		>
+			<div class="cv-header-block text-center mb-8">
+				<h1 class="cv-name text-primary font-bold mb-1">{$LL.hero.title()}</h1>
 				<p class="cv-contacts text-gray-500">
 					<a href="mailto:{email}" class="text-gray-700 no-underline hover:underline">{email}</a>
 					<span class="mx-1 text-gray-400">·</span>
@@ -183,13 +355,6 @@
 				{/each}
 			</section>
 
-			<div class="cv-page-footer">
-				<span class="cv-page-num text-gray-400">1 / 2</span>
-			</div>
-		</div>
-
-		<!-- ══════ PAGE 2 ══════ -->
-		<div class="cv-page text-gray-800">
 			<section class="cv-section">
 				<h2 class="cv-heading text-primary font-bold">{$LL.bibliography.title()}</h2>
 				<hr class="cv-rule" />
@@ -258,11 +423,19 @@
 					</div>
 				</div>
 			</section>
-
-			<div class="cv-page-footer">
-				<span class="cv-page-num text-gray-400">2 / 2</span>
-			</div>
 		</div>
+
+		<!-- Paginated view: only rendered on desktop after measurement -->
+		{#if paginated}
+			{#each pagesHTML as pageHTML, pageIndex}
+				<div class="cv-page cv-page-dynamic text-gray-800">
+					{@html pageHTML}
+					<div class="cv-page-footer">
+						<span class="cv-page-num text-gray-400">{pageIndex + 1} / {totalPages}</span>
+					</div>
+				</div>
+			{/each}
+		{/if}
 	</div>
 </div>
 
@@ -302,12 +475,24 @@
 	 */
 
 	/* ── Global reset within CV: neutralise app.css base styles ── */
-	.cv-page h1:not(.cv-name),
-	.cv-page h2,
-	.cv-page p:not(.cv-contacts),
-	.cv-page span:not(.cv-page-num),
-	.cv-page div,
-	.cv-page li {
+	.cv-page :global(h1:not(.cv-name)),
+	.cv-page :global(h2),
+	.cv-page :global(p:not(.cv-contacts)),
+	.cv-page :global(span:not(.cv-page-num)),
+	.cv-page :global(div),
+	.cv-page :global(li) {
+		font-size: inherit;
+		line-height: inherit;
+		letter-spacing: inherit;
+	}
+
+	/* Same reset for the source container */
+	.cv-content-source h1:not(.cv-name),
+	.cv-content-source h2,
+	.cv-content-source p:not(.cv-contacts),
+	.cv-content-source span:not(.cv-page-num),
+	.cv-content-source div,
+	.cv-content-source li {
 		font-size: inherit;
 		line-height: inherit;
 		letter-spacing: inherit;
@@ -317,6 +502,21 @@
 	.cv-document {
 		-webkit-print-color-adjust: exact;
 		print-color-adjust: exact;
+		counter-reset: pub;
+	}
+
+	/* ── Source content container: styled like a page for measurement ── */
+	.cv-content-source {
+		position: relative;
+		box-sizing: border-box;
+		font-size: 13px;
+		line-height: 1.4;
+		letter-spacing: 0;
+	}
+
+	/* When paginated on desktop, hide the source and show the pages */
+	.measured-hidden {
+		display: none !important;
 	}
 
 	/* ── Page: A4 on desktop, fluid on mobile ── */
@@ -337,6 +537,15 @@
 			flex-direction: column;
 			align-items: center;
 			padding: 0 1rem;
+		}
+
+		.cv-content-source:not(.measured-hidden) {
+			/* If pagination hasn't happened yet, show source with page styling */
+			width: 21cm;
+			padding: 1.2cm 1.5cm 1.8cm;
+			border: 1px solid rgba(74, 111, 165, 0.2);
+			border-radius: 2px;
+			box-shadow: 0 1px 12px rgba(74, 111, 165, 0.08);
 		}
 
 		.cv-page {
@@ -361,9 +570,15 @@
 			padding: 0;
 		}
 
-		.cv-page {
+		/* On mobile, source is the visible content — no pagination */
+		.cv-content-source {
 			width: 100%;
 			padding: 1.5rem 1.25rem 2rem;
+		}
+
+		/* Hide paginated pages on mobile */
+		.cv-page-dynamic {
+			display: none;
 		}
 
 		.cv-page-footer {
@@ -371,90 +586,101 @@
 		}
 
 		/* Stack grids on narrow screens */
-		.cv-entry,
-		.cv-kv {
+		.cv-content-source :global(.cv-entry),
+		.cv-content-source :global(.cv-kv) {
 			grid-template-columns: 1fr;
 			gap: 4px;
 		}
 	}
 
 	/* ── Name — the ONE size exception ── */
-	.cv-name {
-		font-size: 24px; /* Slightly bigger as requested, but not 28px */
+	:global(.cv-name) {
+		font-size: 24px;
 		line-height: 1.2;
 		letter-spacing: 0.02em;
 	}
 
-	.cv-contacts {
+	:global(.cv-contacts) {
 		font-size: 11.5px;
 		font-style: italic;
 		line-height: 1.4;
 	}
 
 	/* ── Section heading — same 13px, just uppercase + tracked ── */
-	.cv-heading {
+	.cv-heading,
+	.cv-page :global(.cv-heading) {
 		text-transform: uppercase;
 		letter-spacing: 0.12em;
 		margin-bottom: 3px;
 	}
 
 	/* ── Section rule ── */
-	.cv-rule {
+	.cv-rule,
+	.cv-page :global(.cv-rule) {
 		border: none;
 		border-top: 1.5px solid rgba(74, 111, 165, 0.2);
 		margin: 0 0 8px;
 	}
 
 	/* ── Section spacing ── */
-	.cv-section {
-		margin-bottom: 22px;
+	.cv-section,
+	.cv-page :global(.cv-section) {
+		margin-bottom: 26px;
 	}
 
-	.cv-section:last-of-type {
+	.cv-section:last-of-type,
+	.cv-page :global(.cv-section:last-of-type) {
 		margin-bottom: 0;
 	}
 
 	/* ── Two-column entry grid (dates | content) ── */
-	.cv-entry {
+	.cv-entry,
+	.cv-page :global(.cv-entry) {
 		display: grid;
 		grid-template-columns: 5.8rem 1fr;
 		gap: 16px;
-		margin-bottom: 10px;
+		margin-bottom: 14px;
 	}
 
 	.cv-dates,
-	.cv-label {
+	.cv-label,
+	.cv-page :global(.cv-dates),
+	.cv-page :global(.cv-label) {
 		padding-top: 1px;
 	}
 
 	/* ── Two-column key/value grid (label | value) ── */
-	.cv-kv-grid {
+	.cv-kv-grid,
+	.cv-page :global(.cv-kv-grid) {
 		display: grid;
-		gap: 10px; /* Match cv-entry margin-bottom */
+		gap: 10px;
 	}
 
-	.cv-kv {
+	.cv-kv,
+	.cv-page :global(.cv-kv) {
 		display: grid;
 		grid-template-columns: 5.8rem 1fr;
 		gap: 16px;
 	}
 
 	/* ── Publication list ── */
-	.cv-pub-list {
+	.cv-pub-list,
+	.cv-page :global(.cv-pub-list) {
 		list-style: none;
 		padding: 0;
 		margin: 0;
-		counter-reset: pub;
 	}
 
-	.cv-pub-item {
+	.cv-pub-item,
+	.cv-page :global(.cv-pub-item) {
 		counter-increment: pub;
 		padding-left: 1.5rem;
-		margin-bottom: 6px;
+		margin-bottom: 7px;
 		line-height: 1.45;
 	}
 
-	.cv-pub-item::before {
+	.cv-pub-item::before,
+	.cv-page :global(.cv-pub-item::before) {
 		content: '[' counter(pub) ']';
 		position: absolute;
 		left: 0;
@@ -519,6 +745,7 @@
 			display: block !important;
 		}
 
+		/* In print, show paginated pages if available */
 		.cv-page {
 			width: 21cm;
 			height: 29.7cm;
@@ -529,10 +756,22 @@
 			border-radius: 0 !important;
 			margin: 0 !important;
 			page-break-after: always;
+			display: block !important;
 		}
 
 		.cv-page:last-child {
 			page-break-after: auto;
+		}
+
+		/* Hide source content in print when paginated */
+		.measured-hidden {
+			display: none !important;
+		}
+
+		/* If not paginated (fallback), show the source */
+		.cv-content-source:not(.measured-hidden) {
+			width: 21cm;
+			padding: 1.2cm 1.5cm 1.8cm;
 		}
 
 		.cv-page-footer {
@@ -541,20 +780,25 @@
 
 		/* Force 2-col grid in print (override mobile) */
 		.cv-entry,
-		.cv-kv {
+		.cv-kv,
+		.cv-page :global(.cv-entry),
+		.cv-page :global(.cv-kv) {
 			grid-template-columns: 5.8rem 1fr !important;
 			gap: 16px !important;
 		}
 
-		.cv-section {
+		.cv-section,
+		.cv-page :global(.cv-section) {
 			page-break-inside: avoid;
 		}
 
-		.cv-entry {
+		.cv-entry,
+		.cv-page :global(.cv-entry) {
 			page-break-inside: avoid;
 		}
 
-		.cv-pub-item {
+		.cv-pub-item,
+		.cv-page :global(.cv-pub-item) {
 			page-break-inside: avoid;
 		}
 
