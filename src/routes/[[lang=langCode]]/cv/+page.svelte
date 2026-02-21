@@ -1,66 +1,27 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
 	import LL, { locale as localeStore } from '../../../i18n/i18n-svelte';
+	import CvSection from './components/CvSection.svelte';
+	import CvEntry from './components/CvEntry.svelte';
+	import CvKv from './components/CvKv.svelte';
 	import Button from '$lib/Button.svelte';
 
 	export let data;
-	const { publications, projects, email, orcid } = data;
+	const {
+		publications,
+		projects,
+		email,
+		orcid,
+		educationItems,
+		mobilityItems,
+		focusAreas,
+		skills
+	} = data;
 
 	const orcidShort = orcid.replace('https://orcid.org/', '');
 	const website = 'vojtechovska.com';
 
 	$: locale = $localeStore as 'en' | 'cs';
-
-	$: educationItems = [
-		{
-			dates: '2023 – ' + $LL.education.present(),
-			degree: $LL.education.phd.degree(),
-			field: $LL.education.phd.field(),
-			institution: $LL.education.phd.at(),
-			location: $LL.education.phd.location(),
-			thesis: $LL.education.phd.title()
-		},
-		{
-			dates: '2021 – 2023',
-			degree: $LL.education.msc.degree(),
-			field: $LL.education.msc.field(),
-			institution: $LL.education.msc.at(),
-			location: $LL.education.msc.location(),
-			thesis: $LL.education.msc.title()
-		},
-		{
-			dates: '2017 – 2021',
-			degree: $LL.education.bsc.degree(),
-			field: $LL.education.bsc.field(),
-			institution: $LL.education.bsc.at(),
-			location: $LL.education.bsc.location(),
-			thesis: $LL.education.bsc.title()
-		}
-	];
-
-	$: mobilityItems = [
-		{
-			date: '2025',
-			label: $LL.education.lithuania.degree(),
-			institution: $LL.education.lithuania.at(),
-			location: $LL.education.lithuania.location(),
-			title: $LL.education.lithuania.title()
-		},
-		{
-			date: '2023',
-			label: $LL.education.blendedMobility.degree(),
-			institution: $LL.education.blendedMobility.at(),
-			location: $LL.education.blendedMobility.location(),
-			title: $LL.education.blendedMobility.title()
-		},
-		{
-			date: '2019',
-			label: $LL.education.erasmus.degree(),
-			institution: $LL.education.erasmus.at(),
-			location: $LL.education.erasmus.location(),
-			title: $LL.education.erasmus.title()
-		}
-	];
 
 	function formatProjectDates(start: string, end: string | 'present'): string {
 		const startYear = start.substring(0, 4);
@@ -246,134 +207,103 @@
 			Hidden on desktop when paginated; visible on mobile / print fallback.
 		-->
 		<div
-			class="cv-content-source text-gray-800"
+			class="cv-content-source text-slate-900"
 			class:measured-hidden={paginated}
 			bind:this={contentEl}
 		>
-			<div class="cv-header-block text-center mb-8">
-				<h1 class="cv-name text-primary font-bold mb-1">{$LL.hero.title()}</h1>
-				<p class="cv-contacts text-gray-500">
-					<a href="mailto:{email}" class="text-gray-700 no-underline hover:underline">{email}</a>
-					<span class="mx-1 text-gray-400">·</span>
+			<div class="cv-header-block flex flex-col items-center text-center mb-10 pt-2">
+				<h1 class="cv-name text-primary font-bold tracking-tight mb-2">{$LL.hero.title()}</h1>
+				<p class="cv-contacts text-slate-600 font-medium tracking-wide">
+					<a
+						href="mailto:{email}"
+						class="text-slate-800 no-underline transition-colors hover:text-primary hover:underline hover:underline-offset-2"
+						>{email}</a
+					>
+					<span class="mx-2 text-slate-300">|</span>
 					<a
 						href={orcid}
-						class="text-gray-700 no-underline hover:underline"
+						class="text-slate-800 no-underline transition-colors hover:text-primary hover:underline hover:underline-offset-2"
 						target="_blank"
 						rel="noopener">ORCID {orcidShort}</a
 					>
-					<span class="mx-1 text-gray-400">·</span>
+					<span class="mx-2 text-slate-300">|</span>
 					<a
 						href="https://{website}"
-						class="text-gray-700 no-underline hover:underline"
+						class="text-slate-800 no-underline transition-colors hover:text-primary hover:underline hover:underline-offset-2"
 						target="_blank"
 						rel="noopener">{website}</a
 					>
 				</p>
 			</div>
 
-			<section class="cv-section">
-				<h2 class="cv-heading text-primary font-bold">{$LL.landing.aboutme.focus.title()}</h2>
-				<hr class="cv-rule" />
+			<CvSection title={$LL.landing.aboutme.focus.title()}>
 				<div class="cv-kv-grid">
-					<div class="cv-kv">
-						<span class="cv-label font-bold text-gray-800"
-							>{$LL.landing.aboutme.focus[1].title()}</span
-						>
-						<span class="text-gray-500">{$LL.landing.aboutme.focus[1].content()}</span>
-					</div>
-					<div class="cv-kv">
-						<span class="cv-label font-bold text-gray-800"
-							>{$LL.landing.aboutme.focus[2].title()}</span
-						>
-						<span class="text-gray-500">{$LL.landing.aboutme.focus[2].content()}</span>
-					</div>
-					<div class="cv-kv">
-						<span class="cv-label font-bold text-gray-800"
-							>{$LL.landing.aboutme.focus[3].title()}</span
-						>
-						<span class="text-gray-500">{$LL.landing.aboutme.focus[3].content()}</span>
-					</div>
+					{#each focusAreas as focus}
+						<CvKv label={focus.title}>
+							{focus.content}
+						</CvKv>
+					{/each}
 				</div>
-			</section>
+			</CvSection>
 
-			<section class="cv-section">
-				<h2 class="cv-heading text-primary font-bold">{$LL.education.title()}</h2>
-				<hr class="cv-rule" />
+			<CvSection title={$LL.education.title()}>
 				{#each educationItems as item}
-					<div class="cv-entry">
-						<div class="cv-dates text-gray-500">{item.dates}</div>
-						<div>
-							<p class="font-bold text-gray-800">{item.degree} {item.field}</p>
-							<p class="text-gray-500">{item.institution}, {item.location}</p>
-							{#if item.thesis}
-								<p class="text-gray-500 mt-px"><em>{item.thesis}</em></p>
-							{/if}
-						</div>
-					</div>
+					<CvEntry dates={item.dates}>
+						<p class="font-bold text-gray-800">{item.degree} {item.field}</p>
+						<p class="text-gray-500">{item.institution}, {item.location}</p>
+						{#if item.thesis}
+							<p class="text-gray-500 mt-px"><em>{item.thesis}</em></p>
+						{/if}
+					</CvEntry>
 				{/each}
-			</section>
+			</CvSection>
 
-			<section class="cv-section">
-				<h2 class="cv-heading text-primary font-bold">
-					{locale === 'cs'
-						? 'Mezinárodní mobility a akademické pobyty'
-						: 'International Mobilities & Academic Stays'}
-				</h2>
-				<hr class="cv-rule" />
+			<CvSection
+				title={locale === 'cs'
+					? 'Mezinárodní mobility a akademické pobyty'
+					: 'International Mobilities & Academic Stays'}
+			>
 				{#each mobilityItems as mob}
-					<div class="cv-entry">
-						<div class="cv-dates text-gray-500">{mob.date}</div>
-						<div>
-							<p class="font-bold text-gray-800">{mob.label}</p>
-							<p class="text-gray-500">{mob.institution}, {mob.location}</p>
-							<p class="text-gray-500 mt-px"><em>{mob.title}</em></p>
-						</div>
-					</div>
+					<CvEntry dates={mob.date}>
+						<p class="font-bold text-gray-800">{mob.label}</p>
+						<p class="text-gray-500">{mob.institution}, {mob.location}</p>
+						<p class="text-gray-500 mt-px"><em>{mob.title}</em></p>
+					</CvEntry>
 				{/each}
-			</section>
+			</CvSection>
 
-			<section class="cv-section">
-				<h2 class="cv-heading text-primary font-bold">
-					{locale === 'cs' ? 'Zapojení do výzkumných projektů' : 'Research Project Involvement'}
-				</h2>
-				<hr class="cv-rule" />
+			<CvSection
+				title={locale === 'cs' ? 'Zapojení do výzkumných projektů' : 'Research Project Involvement'}
+			>
 				{#each projects as project}
-					<div class="cv-entry">
-						<div class="cv-dates text-gray-500">
-							{formatProjectDates(project.startDate, project.endDate)}
-						</div>
-						<div>
-							<p class="font-bold text-gray-800">{project.name[locale]}</p>
-							<p class="text-gray-500">
-								{project.fundingAgency[locale]} · {project.organizationName[locale]}
-							</p>
-							<p class="text-gray-500 mt-px">
-								<em>{project.myRole.title[locale]}</em>
-							</p>
-						</div>
-					</div>
+					<CvEntry dates={formatProjectDates(project.startDate, project.endDate)}>
+						<p class="font-bold text-gray-800">{project.name[locale]}</p>
+						<p class="text-gray-500">
+							{project.fundingAgency[locale]} · {project.organizationName[locale]}
+						</p>
+						<p class="text-gray-500 mt-px">
+							<em>{project.myRole.title[locale]}</em>
+						</p>
+					</CvEntry>
 				{/each}
-			</section>
+			</CvSection>
 
-			<section class="cv-section">
-				<h2 class="cv-heading text-primary font-bold">{$LL.bibliography.title()}</h2>
-				<hr class="cv-rule" />
+			<CvSection title={$LL.bibliography.title()}>
 				<ol class="cv-pub-list">
 					{#each publications as pub}
-						<li class="cv-pub-item relative text-gray-800">
+						<li class="cv-pub-item relative text-slate-900">
 							<span class="font-medium"
 								>{#each pub.shortAuthors as author, i}<span
-										class={author.isMe ? 'font-bold underline underline-offset-2' : ''}
-										>{author.name}</span
+										class={author.isMe ? 'font-bold text-primary' : ''}>{author.name}</span
 									>{i < pub.shortAuthors.length - 1 ? ', ' : ''}{/each}</span
 							>
 							({pub.year}).
-							<span class="text-gray-500">{pub.title.en}</span>.
-							<em class="text-gray-500">{pub.journal}</em>.
+							<span class="text-slate-700">{pub.title.en}</span>.
+							<em class="text-slate-700">{pub.journal}</em>.
 							{#if pub.doi}
 								<a
 									href="https://doi.org/{pub.doi}"
-									class="text-gray-500 underline underline-offset-2 hover:text-primary break-all"
+									class="text-slate-500 underline underline-offset-2 hover:text-primary transition-colors break-all"
 									target="_blank"
 									rel="noopener">doi:{pub.doi}</a
 								>
@@ -381,57 +311,28 @@
 						</li>
 					{/each}
 				</ol>
-			</section>
+			</CvSection>
 
-			<section class="cv-section">
-				<h2 class="cv-heading text-primary font-bold">
-					{locale === 'cs' ? 'Technické dovednosti' : 'Technical Skills'}
-				</h2>
-				<hr class="cv-rule" />
+			<CvSection title={locale === 'cs' ? 'Technické dovednosti' : 'Technical Skills'}>
 				<div class="cv-kv-grid">
-					<div class="cv-kv">
-						<span class="cv-label font-bold text-gray-800"
-							>{locale === 'cs' ? 'Programování' : 'Programming'}</span
-						>
-						<span class="text-gray-500">TypeScript, JavaScript, Python, R, HTML/CSS, SQL</span>
-					</div>
-					<div class="cv-kv">
-						<span class="cv-label font-bold text-gray-800"
-							>{locale === 'cs' ? 'Frameworky' : 'Frameworks'}</span
-						>
-						<span class="text-gray-500">SvelteKit, Svelte, Three.js</span>
-					</div>
-					<div class="cv-kv">
-						<span class="cv-label font-bold text-gray-800">Eye-tracking</span>
-						<span class="text-gray-500"
-							>Tobii Pro, OGAMA, GazePoint, Pupil Labs, Custom tool development</span
-						>
-					</div>
-					<div class="cv-kv">
-						<span class="cv-label font-bold text-gray-800">GIS</span>
-						<span class="text-gray-500">QGIS, ArcGIS, Leaflet, MapLibre</span>
-					</div>
-					<div class="cv-kv">
-						<span class="cv-label font-bold text-gray-800"
-							>{locale === 'cs' ? 'Jazyky' : 'Languages'}</span
-						>
-						<span class="text-gray-500"
-							>{locale === 'cs'
-								? 'Čeština (rodilá), Angličtina (C1)'
-								: 'Czech (native), English (C1)'}</span
-						>
-					</div>
+					{#each skills as skill}
+						<CvKv label={skill.label}>
+							{skill.content}
+						</CvKv>
+					{/each}
 				</div>
-			</section>
+			</CvSection>
 		</div>
 
 		<!-- Paginated view: only rendered on desktop after measurement -->
 		{#if paginated}
 			{#each pagesHTML as pageHTML, pageIndex}
-				<div class="cv-page cv-page-dynamic text-gray-800">
+				<div class="cv-page cv-page-dynamic text-slate-900">
 					{@html pageHTML}
 					<div class="cv-page-footer">
-						<span class="cv-page-num text-gray-400">{pageIndex + 1} / {totalPages}</span>
+						<span class="cv-page-num text-slate-400 font-medium tracking-wide"
+							>{pageIndex + 1} / {totalPages}</span
+						>
 					</div>
 				</div>
 			{/each}
@@ -487,12 +388,12 @@
 	}
 
 	/* Same reset for the source container */
-	.cv-content-source h1:not(.cv-name),
-	.cv-content-source h2,
-	.cv-content-source p:not(.cv-contacts),
-	.cv-content-source span:not(.cv-page-num),
-	.cv-content-source div,
-	.cv-content-source li {
+	.cv-content-source :global(h1:not(.cv-name)),
+	.cv-content-source :global(h2),
+	.cv-content-source :global(p:not(.cv-contacts)),
+	.cv-content-source :global(span:not(.cv-page-num)),
+	.cv-content-source :global(div),
+	.cv-content-source :global(li) {
 		font-size: inherit;
 		line-height: inherit;
 		letter-spacing: inherit;
@@ -607,7 +508,7 @@
 	}
 
 	/* ── Section heading — same 13px, just uppercase + tracked ── */
-	.cv-heading,
+	:global(.cv-heading),
 	.cv-page :global(.cv-heading) {
 		text-transform: uppercase;
 		letter-spacing: 0.12em;
@@ -615,7 +516,7 @@
 	}
 
 	/* ── Section rule ── */
-	.cv-rule,
+	:global(.cv-rule),
 	.cv-page :global(.cv-rule) {
 		border: none;
 		border-top: 1.5px solid rgba(74, 111, 165, 0.2);
@@ -623,18 +524,18 @@
 	}
 
 	/* ── Section spacing ── */
-	.cv-section,
+	:global(.cv-section),
 	.cv-page :global(.cv-section) {
 		margin-bottom: 26px;
 	}
 
-	.cv-section:last-of-type,
+	:global(.cv-section:last-of-type),
 	.cv-page :global(.cv-section:last-of-type) {
 		margin-bottom: 0;
 	}
 
 	/* ── Two-column entry grid (dates | content) ── */
-	.cv-entry,
+	:global(.cv-entry),
 	.cv-page :global(.cv-entry) {
 		display: grid;
 		grid-template-columns: 5.8rem 1fr;
@@ -642,21 +543,21 @@
 		margin-bottom: 14px;
 	}
 
-	.cv-dates,
-	.cv-label,
+	:global(.cv-dates),
+	:global(.cv-label),
 	.cv-page :global(.cv-dates),
 	.cv-page :global(.cv-label) {
 		padding-top: 1px;
 	}
 
 	/* ── Two-column key/value grid (label | value) ── */
-	.cv-kv-grid,
+	:global(.cv-kv-grid),
 	.cv-page :global(.cv-kv-grid) {
 		display: grid;
 		gap: 10px;
 	}
 
-	.cv-kv,
+	:global(.cv-kv),
 	.cv-page :global(.cv-kv) {
 		display: grid;
 		grid-template-columns: 5.8rem 1fr;
@@ -664,14 +565,14 @@
 	}
 
 	/* ── Publication list ── */
-	.cv-pub-list,
+	:global(.cv-pub-list),
 	.cv-page :global(.cv-pub-list) {
 		list-style: none;
 		padding: 0;
 		margin: 0;
 	}
 
-	.cv-pub-item,
+	:global(.cv-pub-item),
 	.cv-page :global(.cv-pub-item) {
 		counter-increment: pub;
 		padding-left: 1.5rem;
@@ -679,7 +580,7 @@
 		line-height: 1.45;
 	}
 
-	.cv-pub-item::before,
+	:global(.cv-pub-item::before),
 	.cv-page :global(.cv-pub-item::before) {
 		content: '[' counter(pub) ']';
 		position: absolute;
@@ -779,25 +680,25 @@
 		}
 
 		/* Force 2-col grid in print (override mobile) */
-		.cv-entry,
-		.cv-kv,
+		:global(.cv-entry),
+		:global(.cv-kv),
 		.cv-page :global(.cv-entry),
 		.cv-page :global(.cv-kv) {
 			grid-template-columns: 5.8rem 1fr !important;
 			gap: 16px !important;
 		}
 
-		.cv-section,
+		:global(.cv-section),
 		.cv-page :global(.cv-section) {
 			page-break-inside: avoid;
 		}
 
-		.cv-entry,
+		:global(.cv-entry),
 		.cv-page :global(.cv-entry) {
 			page-break-inside: avoid;
 		}
 
-		.cv-pub-item,
+		:global(.cv-pub-item),
 		.cv-page :global(.cv-pub-item) {
 			page-break-inside: avoid;
 		}

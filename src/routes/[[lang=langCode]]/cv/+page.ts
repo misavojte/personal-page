@@ -5,6 +5,7 @@ import type { Locales } from '../../../i18n/i18n-types';
 import { getLatestPublications } from '$lib/service/bibliographyService';
 import { researchProjects } from '$lib/data/researchProjects';
 import { email, orcid } from '$lib/data/socials';
+import { getCvData, getSkills } from './cvData';
 
 interface ParentData {
 	locale: string;
@@ -20,6 +21,9 @@ export const load = async ({ parent }: { parent: () => Promise<ParentData> }) =>
 	const publications = getLatestPublications();
 	const projects = researchProjects;
 
+	const { educationItems, mobilityItems, focusAreas } = getCvData(LL);
+	const skills = getSkills(locale as 'en' | 'cs');
+
 	const metadata: PageMetadata = validatePageMetadata({
 		title: LL.about.pageTitle(),
 		breadcrumbName: LL.about.title(),
@@ -32,6 +36,10 @@ export const load = async ({ parent }: { parent: () => Promise<ParentData> }) =>
 		publications,
 		projects,
 		email,
-		orcid
+		orcid,
+		educationItems,
+		mobilityItems,
+		focusAreas,
+		skills
 	};
 };
