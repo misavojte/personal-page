@@ -24,28 +24,23 @@
 	}
 </script>
 
-<div class="mb-8 w-full flex justify-center">
-	<div
-		class="inline-flex flex-wrap p-1 bg-neutral-100 dark:bg-neutral-800 rounded-2xl md:rounded-full border border-neutral-200 dark:border-neutral-700 max-w-full"
-		role="radiogroup"
-	>
-		{#each options as option (option.value)}
-			<label
-				class="relative px-4 py-2 text-sm font-medium rounded-full cursor-pointer transition-all flex-grow md:flex-grow-0 text-center
+<div class="w-full flex flex-wrap gap-2 sm:gap-3 justify-center md:justify-start" role="radiogroup">
+	{#each options as option (option.value)}
+		<label
+			class="relative px-4 py-2 text-sm font-medium rounded-full cursor-pointer transition-all flex-grow sm:flex-grow-0 text-center border
         {activeOption === option.value
-					? 'text-neutral-900 shadow-sm bg-white dark:bg-neutral-900 dark:text-white ring-1 ring-neutral-200/50 dark:ring-neutral-700'
-					: 'text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-200 hover:bg-neutral-200/50 dark:hover:bg-neutral-700/50'}"
-			>
-				<input
-					type="radio"
-					name="archive-nav"
-					value={option.value}
-					checked={activeOption === option.value}
-					on:change={handleChange}
-					class="sr-only"
-				/>
-				<span class="relative z-10">{option.label}</span>
-			</label>
-		{/each}
-	</div>
+				? 'bg-white dark:bg-neutral-900 border-neutral-300 dark:border-neutral-600 text-neutral-900 dark:text-white shadow-sm ring-1 ring-neutral-200 dark:ring-neutral-600'
+				: 'bg-transparent border-transparent text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200 hover:bg-neutral-200/50 dark:hover:bg-neutral-700/50'}"
+		>
+			<input
+				type="radio"
+				name="archive-nav"
+				value={option.value}
+				checked={activeOption === option.value}
+				on:change={handleChange}
+				class="sr-only"
+			/>
+			<span class="relative z-10">{option.label}</span>
+		</label>
+	{/each}
 </div>

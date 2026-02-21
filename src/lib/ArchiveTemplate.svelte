@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ArchiveRadioNav from './ArchiveRadioNav.svelte';
+	import ArchiveControlsCard from './ArchiveControlsCard.svelte';
 	import ArchivePagination from './ArchivePagination.svelte';
 	import { page } from '$app/stores';
 
@@ -23,19 +23,19 @@
 
 <section class="mb-16 md:mb-24 last:mb-0">
 	<div class="max-w-sm w-full mx-auto px-5 sm:px-6 md:px-8 sm:max-w-3xl flex-grow">
-		{#if showNav}
-			<ArchiveRadioNav />
-		{/if}
-
 		<div class="relative">
-			<div class="mb-4">
+			<div class="mb-5 sm:mb-6">
 				<slot name="header" {currentPage} {totalPages} />
 			</div>
 
-			{#if showPagination && items.length > 0}
-				<div class="mb-6">
-					<ArchivePagination {currentPage} {totalPages} />
-				</div>
+			<!-- Unified Controls Card holding Nav and Top Pagination -->
+			{#if showNav || (showPagination && items.length > 0)}
+				<ArchiveControlsCard
+					{currentPage}
+					{totalPages}
+					{showNav}
+					showPagination={showPagination && items.length > 0}
+				/>
 			{/if}
 
 			<div class="archive-items-container">
