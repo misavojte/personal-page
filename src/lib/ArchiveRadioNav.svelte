@@ -27,10 +27,10 @@
 <div class="w-full flex flex-wrap gap-2 sm:gap-3 justify-center md:justify-start" role="radiogroup">
 	{#each options as option (option.value)}
 		<label
-			class="relative px-4 py-2 text-sm font-medium rounded-full cursor-pointer transition-all flex-grow sm:flex-grow-0 text-center border
+			class="relative px-4 py-1.5 text-sm font-medium rounded-full cursor-pointer transition-all flex-grow sm:flex-grow-0 text-center
         {activeOption === option.value
-				? 'bg-white dark:bg-neutral-900 border-neutral-300 dark:border-neutral-600 text-neutral-900 dark:text-white shadow-sm ring-1 ring-neutral-200 dark:ring-neutral-600'
-				: 'bg-transparent border-transparent text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200 hover:bg-neutral-200/50 dark:hover:bg-neutral-700/50'}"
+				? 'bg-white/60 dark:bg-neutral-800 text-neutral-900 dark:text-white pointer-events-none'
+				: 'bg-transparent text-neutral-600 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200 hover:bg-white/30 dark:hover:bg-neutral-700/30'}"
 		>
 			<input
 				type="radio"

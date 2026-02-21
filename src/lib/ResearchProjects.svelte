@@ -39,7 +39,6 @@
 							`${item.myRole.title[$locale]} (${item.myRoleFormatted.typeLabel})`
 						]}
 						description={item.shortDescription[$locale]}
-						actionLabel={$LL.common.readMore()}
 					/>
 				{/each}
 			</CardGroup>

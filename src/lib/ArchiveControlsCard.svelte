@@ -8,11 +8,13 @@
 	export let showNav: boolean = true;
 </script>
 
-<div class="w-full bg-transparent rounded-xl overflow-hidden flex flex-col gap-[2px] sm:gap-1 mb-6">
+<div
+	class="w-full bg-transparent rounded-xl overflow-hidden flex flex-col gap-[1px] mb-6 shadow-sm"
+>
 	<!-- Top Navigation Pills -->
 	{#if showNav}
 		<div
-			class="bg-neutral-200 dark:bg-neutral-800 p-4 sm:p-5 md:p-6 w-full flex justify-center items-center relative"
+			class="py-2.5 px-4 sm:py-3.5 sm:px-5 md:py-4 md:px-6 w-full flex justify-center items-center bg-divider"
 		>
 			<ArchiveRadioNav />
 		</div>
@@ -21,7 +23,7 @@
 	<!-- Inline Top Pagination -->
 	{#if showPagination && totalPages > 1}
 		<div
-			class="bg-neutral-200 dark:bg-neutral-800 p-4 sm:p-5 md:p-6 w-full flex justify-center items-center"
+			class="py-2.5 px-4 sm:py-3.5 sm:px-5 md:py-4 md:px-6 w-full flex justify-center items-center bg-divider"
 		>
 			<ArchivePagination {currentPage} {totalPages} />
 		</div>

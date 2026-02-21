@@ -35,7 +35,6 @@
 						Boolean
 					)}
 					description={conference.description[$locale]}
-					actionLabel={$LL.events.output ? $LL.events.output.goTo() : 'View conference'}
 				/>
 			{/each}
 		</CardGroup>

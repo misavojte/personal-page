@@ -33,10 +33,6 @@
 					: undefined
 			: undefined}
 
-		{@const actionLabel = showLinkToEvent
-			? $LL.events.output.table.conferenceAvailable()
-			: $LL.events.output.table.publicationAvailable()}
-
 		<Card
 			additionalClasses="event-item"
 			interactive={interactive && !!finalHref}
@@ -44,10 +40,8 @@
 			href={finalHref}
 			title={contribution.title[$locale]}
 			metadata={metadataItems}
-			showAction={!!finalHref}
-			{actionLabel}
 		>
-			<div class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+			<div class="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
 				{contribution.apa($locale)}
 			</div>
 

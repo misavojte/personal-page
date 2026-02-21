@@ -43,14 +43,8 @@
 			</div>
 
 			{#if showPagination && totalPages > 1}
-				<div
-					class="mt-8 w-full bg-transparent rounded-xl overflow-hidden flex flex-col gap-[2px] sm:gap-1"
-				>
-					<div
-						class="bg-neutral-200 dark:bg-neutral-800 p-4 sm:p-5 md:p-6 w-full flex justify-center items-center"
-					>
-						<ArchivePagination {currentPage} {totalPages} />
-					</div>
+				<div class="mt-12 w-full flex justify-center items-center">
+					<ArchivePagination {currentPage} {totalPages} />
 				</div>
 			{/if}
 		</div>

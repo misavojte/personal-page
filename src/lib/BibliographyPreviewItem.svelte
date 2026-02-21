@@ -20,10 +20,9 @@
 	href={itemUrl}
 	title={item.title[$locale]}
 	metadata={year}
-	actionLabel={$LL.common.readMore()}
 >
 	<div
-		class="text-sm text-neutral-600 dark:text-neutral-400 leading-[1.65] flex flex-col gap-0.5 mt-1"
+		class="text-sm text-neutral-500 dark:text-neutral-400 leading-[1.65] flex flex-col gap-0.5 mt-1"
 	>
 		<div>{item.journal}</div>
 		<div class="flex flex-wrap gap-x-1">
