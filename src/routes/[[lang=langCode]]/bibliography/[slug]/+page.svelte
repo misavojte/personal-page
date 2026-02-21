@@ -7,10 +7,11 @@
 		generateFaqSchema
 	} from '$lib/service/jsonSchemaService';
 	import LL from '../../../../i18n/i18n-svelte';
+	import type { BibliographyAuthor } from '$lib/service/bibliographyService';
 	export let data: {
 		publication: {
 			title: LangEntry;
-			shortAuthors: string;
+			shortAuthors: BibliographyAuthor[];
 			authors: string[]; // not used in the component
 			year: string;
 			id: string;

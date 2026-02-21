@@ -1,8 +1,13 @@
 import { bibliography, type BibliographyItem } from '$lib/data/bibliography';
 
+export type BibliographyAuthor = {
+	name: string;
+	isMe: boolean;
+};
+
 export type BibliographyItemParsed = BibliographyItem & {
 	slug: string;
-	shortAuthors: string;
+	shortAuthors: BibliographyAuthor[];
 };
 
 export const getLatestPublications = (limit?: number): BibliographyItemParsed[] => {
@@ -26,16 +31,17 @@ const createSlug = (title: string, year: string): string => {
 };
 
 /**
- * Create a short author string from an array of authors
+ * Create a short author array from an array of authors
  * @param authors array of authors ['John Doe', 'Jane Doe']
- * @returns string 'Doe, J., Doe, J.'
+ * @returns array of { name: 'Doe, J.', isMe: boolean }
  */
-const createShortAuthors = (authors: string[]): string => {
-	const shortAuthors = authors
-		.map((author) => {
-			const [firstName, ...lastNames] = author.split(' ');
-			return `${firstName[0]}. ${lastNames.join(' ')}`;
-		})
-		.join(', ');
-	return shortAuthors;
+const createShortAuthors = (authors: string[]): BibliographyAuthor[] => {
+	return authors.map((author) => {
+		const [firstName, ...lastNames] = author.split(' ');
+		const name = `${firstName[0]}. ${lastNames.join(' ')}`;
+		return {
+			name,
+			isMe: author === 'Michaela Vojtechovska'
+		};
+	});
 };

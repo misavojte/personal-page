@@ -97,28 +97,47 @@ const cs = {
 		present: 'současnost',
 		more: 'Vzdělávání podrobněji',
 		phd: {
-			title: 'Dizertační práce: Real-time eye-tracking analýza v mapových aplikacích',
-			description: 'Využití eye-trackingu ve webových aplikacích pro jejich ovládání zrakem',
+			title: 'Real-time eye-tracking in map applications',
+			description: 'Využití eye-trackingu ve webových aplikacích pro interakci pohledem',
 			degree: 'Ph.D.',
 			field: 'Geoinformatika a kartografie',
 			at: 'Univerzita Palackého v Olomouci',
 			location: 'Česko, EU'
 		},
 		msc: {
-			title: 'Diplomová práce: Tvorba nástroje pro generování sekvenčních grafů z eye-tracking dat',
-			description: 'Programování webového nástroje pro vizualizaci eye-tracking dat',
+			title: 'Vývoj nástroje pro generování sekvenčních grafů z eye-trackingových dat',
+			description: 'Programování webového nástroje pro vizualizaci eye-trackingových dat',
 			field: 'Geoinformatika a kartografie',
 			degree: 'Mgr.',
 			at: 'Univerzita Palackého v Olomouci',
 			location: 'Česko, EU'
 		},
 		erasmus: {
-			title: 'Erasmus+ studijní pobyt na Univerzitě v Oslu',
-			degree: 'Erasmus+',
+			title: 'Glaciologický terénní výzkum a analýza dat ve fyzické geografii',
+			degree: 'Erasmus+ Study Exchange Programme',
 			field: 'Geovědy',
-			description: 'Terénní práce a analýza dat v oblasti glaciologie a geologie',
+			description:
+				'Zaměřeno na glaciální geomorfologii, mapování a analýzu environmentálních dat v severském prostředí',
 			at: 'Univerzita v Oslu',
 			location: 'Norsko, EU'
+		},
+		blendedMobility: {
+			title: 'Geoparticipace a řešení environmentálních problémů v inovativní pedagogice',
+			degree: 'Erasmus+ Blended Mobility Programme',
+			field: 'Geovědy',
+			description:
+				'Intenzivní kurz zaměřený na geoparticipaci, řešení environmentálních problémů a inovativní pedagogické metody',
+			at: 'Univerzita Malty',
+			location: 'Malta, EU'
+		},
+		lithuania: {
+			title: 'Implementace eye-tracking metod ve výzkumu didaktiky kartografie',
+			degree: 'Pozvání na výzkumný pobyt',
+			field: 'Kartografie',
+			description:
+				'Konzultace a praktická implementace eye-trackingu pro výzkum v oblasti didaktiky kartografie',
+			at: 'Kaunas University of Technology',
+			location: 'Litva, EU'
 		},
 		bsc: {
 			title: 'Bakalářská práce: Modelování distribuce evropských druhů travinných porostů',
@@ -205,12 +224,14 @@ const cs = {
 					content: 'Interakce na bázi pohledu, Diagnostický eye-tracking, Návrh experimentů'
 				},
 				'2': {
-					title: 'Webové aplikace',
-					content: 'Vývoj webových aplikací, Návrh uživatelského rozhraní, Uživatelská zkušenost'
+					title: 'UX',
+					content:
+						'Pragmatická a hedonická kvalita, Návrh uživatelského rozhraní, Uživatelská testování'
 				},
 				'3': {
 					title: 'Kartografie',
-					content: 'Návrh map, Geoprostorové aplikace, Prostorová kognice'
+					content:
+						'Návrh interaktivních map, Prostorová kognice, Vizuální analytika prostorových dat'
 				}
 			}
 		},

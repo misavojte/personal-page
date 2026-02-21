@@ -37,7 +37,7 @@
 	$: hasError = !!$page.error;
 
 	// Page information
-	$: pageTitle = getPageTitle(metadata);
+	$: pageTitle = hasError ? `${$LL.error.label()} ${$page.status || 500}` : metadata?.title || '';
 	$: canonical = (() => {
 		const raw = metadata?.canonical || `${domain}${$page.url.pathname}`;
 		return raw.endsWith('/') ? raw : raw + '/';

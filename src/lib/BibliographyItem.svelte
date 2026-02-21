@@ -4,6 +4,7 @@
 	import { getLatestPublications } from './service/bibliographyService';
 	import { locale } from '../i18n/i18n-svelte';
 	import type { LangEntry } from './data/bibliography';
+	import type { BibliographyAuthor } from './service/bibliographyService';
 	import TitleSectionFact from './Layout/TitleSectionFact.svelte';
 	import { convertHttpToHtmlLink, makeAuthorBold, markdownToHtml } from './utils/markdownToHtml';
 	import Button from './Button.svelte';
@@ -16,7 +17,7 @@
 
 	export let abstract: LangEntry;
 
-	export let shortAuthors: string;
+	export let shortAuthors: BibliographyAuthor[];
 
 	export let researchGate: string;
 
@@ -78,12 +79,15 @@
 					</p>
 				</Card>
 
-				<Card
-					grouped={true}
-					fullWidth={false}
-					title={$LL.bibliography.item.authors()}
-					description={shortAuthors}
-				/>
+				<Card grouped={true} fullWidth={false} title={$LL.bibliography.item.authors()}>
+					<div class="text-sm">
+						{#each shortAuthors as author, i}
+							<span class={author.isMe ? 'font-semibold underline underline-offset-2' : ''}
+								>{author.name}</span
+							>{i < shortAuthors.length - 1 ? ', ' : ''}
+						{/each}
+					</div>
+				</Card>
 				<Card
 					grouped={true}
 					fullWidth={false}

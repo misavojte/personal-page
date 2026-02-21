@@ -29,6 +29,9 @@ export const makeAuthorBold = (text: string): string => {
 
 export const makeStringsBold = (text: string, strings: string[]): string => {
 	return strings.reduce((acc, string) => {
-		return acc.replace(string, `<strong class="font-semibold">${string}</strong>`);
+		return acc.replace(
+			string,
+			`<strong class="font-semibold underline underline-offset-2">${string}</strong>`
+		);
 	}, text);
 };

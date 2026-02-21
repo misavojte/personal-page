@@ -95,7 +95,7 @@ const en = {
 		present: 'present',
 		more: 'Education in detail',
 		phd: {
-			title: 'Thesis: Real-time eye-tracking in map applications',
+			title: 'Real-time eye-tracking in map applications',
 			description: 'Applying eye-tracking in web applications for gaze interactions',
 			degree: 'Ph.D.',
 			field: 'Geoinformatics and Cartography',
@@ -103,7 +103,7 @@ const en = {
 			location: 'Czechia, EU'
 		},
 		msc: {
-			title: 'Thesis: Development of a tool for generating sequence charts from eye-tracking data',
+			title: 'Development of a tool for generating sequence charts from eye-tracking data',
 			description: 'Programming a web tool for visualizing eye-tracking data',
 			field: 'Geoinformatics and Cartography',
 			degree: 'M.Sc.',
@@ -111,12 +111,31 @@ const en = {
 			location: 'Czechia, EU'
 		},
 		erasmus: {
-			title: 'Erasmus+ exchange program at the University in Oslo',
-			degree: 'Erasmus+',
+			title: 'Glacial fieldwork and data analysis in physical geography',
+			degree: 'Erasmus+ Study Exchange Programme',
 			field: 'Geosciences',
-			description: 'Glacial fieldwork and data analysis in physical geography',
+			description:
+				'Focused on glacial geomorphology, mapping, and environmental data analysis in Nordic environments',
 			at: 'University of Oslo',
 			location: 'Norway, EU'
+		},
+		blendedMobility: {
+			title: 'Geoparticipation and environmental problem solving in innovative pedagogy',
+			degree: 'Erasmus+ Blended Mobility Programme',
+			field: 'Geosciences',
+			description:
+				'Intensive course focused on geoparticipation, environmental problem solving, and innovative pedagogical methods',
+			at: 'University of Malta',
+			location: 'Malta, EU'
+		},
+		lithuania: {
+			title: 'Implementation of eye-tracking methodology in cartography didactics research',
+			degree: 'Invited Research Stay',
+			field: 'Cartography',
+			description:
+				'Technical consultation and hands-on implementation of eye-tracking methods for educational cartography research',
+			at: 'Kaunas University of Technology',
+			location: 'Lithuania, EU'
 		},
 		bsc: {
 			title: 'Thesis: Modelling distribution of European grassland species',
@@ -200,12 +219,12 @@ const en = {
 					content: 'Gaze interactions, Diagnostic eye-tracking, Experiment design'
 				},
 				2: {
-					title: 'Web applications',
-					content: 'Web development, User interface design, User experience'
+					title: 'UX',
+					content: 'Pragmatic & hedonic quality, User interface design, User testing'
 				},
 				3: {
 					title: 'Cartography',
-					content: 'Map design, Geospatial applications, Spatial cognition'
+					content: 'Interactive map design, Spatial cognition, Visual analytics of spatial data'
 				}
 			}
 		},

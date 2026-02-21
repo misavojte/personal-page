@@ -4,6 +4,7 @@ import { i18nObject } from '../../../i18n/i18n-util';
 import type { Locales } from '../../../i18n/i18n-types';
 import { getLatestPublications } from '$lib/service/bibliographyService';
 import { researchProjects } from '$lib/data/researchProjects';
+import { email, orcid } from '$lib/data/socials';
 
 interface ParentData {
 	locale: string;
@@ -29,6 +30,8 @@ export const load = async ({ parent }: { parent: () => Promise<ParentData> }) =>
 		...parentData,
 		metadata,
 		publications,
-		projects
+		projects,
+		email,
+		orcid
 	};
 };

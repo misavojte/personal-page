@@ -26,7 +26,14 @@
 		class="text-sm text-neutral-600 dark:text-neutral-400 leading-[1.65] flex flex-col gap-0.5 mt-1"
 	>
 		<div>{item.journal}</div>
-		<div>{item.shortAuthors}</div>
+		<div class="flex flex-wrap gap-x-1">
+			{#each item.shortAuthors as author, i}
+				<span class={author.isMe ? 'underline underline-offset-2' : ''}>{author.name}</span>{i <
+				item.shortAuthors.length - 1
+					? ', '
+					: ''}
+			{/each}
+		</div>
 	</div>
 </Card>
 
