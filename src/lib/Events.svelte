@@ -11,9 +11,7 @@
 
 <ArchiveTemplate items={eventsArray} pageSize={10} let:paginatedItems>
 	<div slot="header" class="flex items-center" let:currentPage let:totalPages>
-		<TitleSectionFact margin={false}
-			>{$LL.events.listTitle()} ({$LL.pagination.title(currentPage, totalPages)})</TitleSectionFact
-		>
+		<TitleSectionFact margin={false}>{$LL.events.listTitle()}</TitleSectionFact>
 	</div>
 
 	<div class="events-container">

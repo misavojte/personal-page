@@ -2,7 +2,6 @@
 	import ArchiveControlsCard from './ArchiveControlsCard.svelte';
 	import ArchivePagination from './ArchivePagination.svelte';
 	import { page } from '$app/stores';
-	import { browser } from '$app/environment';
 
 	export let items: any[] = [];
 	export let pageSize: number = 10;
@@ -13,10 +12,8 @@
 
 	$: totalPages = Math.max(1, Math.ceil(items.length / pageSize));
 
-	// Reactively bind currentPage to the 'page' search param from the URL
-	$: currentPage = browser
-		? Math.min(Math.max(1, parseInt($page.url.searchParams.get('page') || '1', 10)), totalPages)
-		: 1;
+	// Reactively bind currentPage to the 'page' path param from the URL matcher
+	$: currentPage = Math.min(Math.max(1, parseInt($page.params.page || '1', 10)), totalPages);
 
 	$: paginatedItems = items.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 </script>

@@ -5,6 +5,7 @@
 	import LL from '../i18n/i18n-svelte';
 	import { domain } from '$lib/data/domain';
 	import { page } from '$app/stores';
+	import { building } from '$app/environment';
 	import type { BreadcrumbItem } from '$lib/types';
 	import {
 		extractPathWithoutLocale,
@@ -38,8 +39,14 @@
 
 	// Page information
 	$: pageTitle = hasError ? `${$LL.error.label()} ${$page.status || 500}` : metadata?.title || '';
+	$: pageNum = $page.params.page ? parseInt($page.params.page, 10) : 1;
+	$: pageSuffix = pageNum > 1 ? ` (${$LL.pagination.page(pageNum)})` : '';
+	$: tabTitle = pageTitle
+		? `${pageTitle}${pageSuffix} | ${$LL.branding.title()}`
+		: $LL.branding.title();
 	$: canonical = (() => {
-		const raw = metadata?.canonical || `${domain}${$page.url.pathname}`;
+		if (metadata?.canonical) return metadata.canonical;
+		const raw = `${domain}${$page.url.pathname}`;
 		return raw.endsWith('/') ? raw : raw + '/';
 	})();
 	$: description = metadata?.description || '';
@@ -161,7 +168,7 @@
 </script>
 
 <svelte:head>
-	<title>{pageTitle ? `${pageTitle} | ${$LL.branding.title()}` : $LL.branding.title()}</title>
+	<title>{tabTitle}</title>
 	{#if !hasError}
 		<link rel="canonical" href={canonical} />
 	{/if}
@@ -169,10 +176,7 @@
 		<meta name="description" content={effectiveDescription} />
 	{/if}
 	<!-- Basic Open Graph tags centralized -->
-	<meta
-		property="og:title"
-		content={pageTitle ? `${pageTitle} | ${$LL.branding.title()}` : $LL.branding.title()}
-	/>
+	<meta property="og:title" content={tabTitle} />
 	{#if effectiveDescription}
 		<meta property="og:description" content={effectiveDescription} />
 	{/if}
@@ -188,10 +192,7 @@
 		<meta property="og:locale:alternate" content="en_US" />
 	{/if}
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta
-		name="twitter:title"
-		content={pageTitle ? `${pageTitle} | ${$LL.branding.title()}` : $LL.branding.title()}
-	/>
+	<meta name="twitter:title" content={tabTitle} />
 	{#if effectiveDescription}
 		<meta name="twitter:description" content={effectiveDescription} />
 	{/if}

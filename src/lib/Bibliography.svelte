@@ -10,12 +10,7 @@
 
 <ArchiveTemplate items={publications} pageSize={10} let:paginatedItems>
 	<div slot="header" class="flex items-center" let:currentPage let:totalPages>
-		<TitleSectionFact margin={false}
-			>{$LL.bibliography.list.title()} ({$LL.pagination.title(
-				currentPage,
-				totalPages
-			)})</TitleSectionFact
-		>
+		<TitleSectionFact margin={false}>{$LL.bibliography.list.title()}</TitleSectionFact>
 	</div>
 
 	<div class="bibliography-container">

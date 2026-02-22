@@ -29,7 +29,8 @@ const en = {
 		explore: 'See publications & research tools'
 	},
 	pagination: {
-		title: 'Page {0} of {1}'
+		title: 'Page {0} of {1}',
+		page: 'Page {0}'
 	},
 	bibliography: {
 		title: 'Bibliography',
@@ -178,6 +179,7 @@ const en = {
 		output: {
 			goTo: 'See all conference outputs',
 			title: 'Conference outputs',
+			outputs: 'Outputs',
 			description:
 				'List of outputs from me and my colleagues, mostly presentations and posters, from the conference. Some of them are available as proceedings papers.',
 			table: {

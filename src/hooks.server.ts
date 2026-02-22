@@ -1,9 +1,10 @@
 import { detectLocale } from 'typesafe-i18n/detectors';
+import { extractLocaleFromPath } from '$lib/utils/layoutUtils';
 
 export function handle({ event, resolve }) {
 	const pathname = event.url.pathname;
-	const segments = pathname.split('/').filter(Boolean); // Split and filter out empty segments
-	const segment = segments.length > 0 ? segments[0] : 'en'; // Default to 'en' if no locale is found
+	const segment = extractLocaleFromPath(pathname);
+
 	//@ts-expect-error - SvelteKit doesn't have a type for the event object
 	const locale = detectLocale(() => [segment]);
 	return resolve(event, {

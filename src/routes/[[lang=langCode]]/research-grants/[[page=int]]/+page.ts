@@ -1,24 +1,33 @@
 import { validatePageMetadata } from '$lib/utils/pageMetadata';
 import type { PageMetadata } from '$lib/types';
-import { i18nObject } from '../../../i18n/i18n-util';
-import type { Locales } from '../../../i18n/i18n-types';
+import { i18nObject } from '../../../../i18n/i18n-util';
+import type { Locales } from '../../../../i18n/i18n-types';
 
 interface ParentData {
 	locale: string;
 	[key: string]: unknown;
 }
 
-export const load = async ({ parent }: { parent: () => Promise<ParentData> }) => {
+export const load = async ({
+	parent,
+	params
+}: {
+	parent: () => Promise<ParentData>;
+	params: { page?: string };
+}) => {
 	const parentData = await parent();
 	const { locale } = parentData;
 
 	// Get the LL object for the current locale
 	const LL = i18nObject(locale as Locales);
 
-	// Define page metadata with strict validation
+	// Define page metadata
+	const pageNum = parseInt(params.page || '1', 10);
+	const title = LL.researchProjects.title();
+
 	const metadata: PageMetadata = validatePageMetadata({
-		title: LL.researchProjects.title(),
-		breadcrumbName: LL.researchProjects.title(),
+		title,
+		breadcrumbName: pageNum > 1 ? LL.pagination.page(pageNum) : undefined,
 		description: LL.researchProjects.description()
 	});
 

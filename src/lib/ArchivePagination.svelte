@@ -6,12 +6,26 @@
 	export let currentPage: number;
 	export let totalPages: number;
 
-	// Helper to generate the URL with correct page parameter
+	// Helper to generate the URL with correct path-based page parameter
 	function getPageUrl(pageNum: number | string) {
-		if (!browser) return '#';
-		const url = new URL($page.url);
-		url.searchParams.set('page', pageNum.toString());
-		return url.toString();
+		const segments = $page.url.pathname.split('/').filter(Boolean);
+
+		// If the last segment is purely numerical (matching our `[[page=int]]` parameter), pop it off
+		if (segments.length > 0 && /^[1-9]\d*$/.test(segments[segments.length - 1])) {
+			segments.pop();
+		}
+
+		// Rebuild the base path
+		const basePath = `/${segments.join('/')}`;
+		const normalizedBase = basePath === '/' ? basePath : `${basePath}/`;
+
+		// If returning to page 1, strictly use the base archive root (e.g. /bibliography/).
+		// Otherwise push the new page numerical suffix to the path (e.g. /bibliography/2/).
+		if (pageNum === 1 || pageNum === '1') {
+			return normalizedBase;
+		}
+
+		return `${normalizedBase}${pageNum}/`;
 	}
 
 	// Calculate which pages to show in the pagination (e.g., 1, 2, 3, ..., 10)

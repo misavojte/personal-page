@@ -31,7 +31,8 @@ const cs = {
 		explore: 'Zobrazit publikace a nástroje'
 	},
 	pagination: {
-		title: 'Strana {0} z {1}'
+		title: 'Strana {0} z {1}',
+		page: 'Strana {0}'
 	},
 	bibliography: {
 		title: 'Bibliografie',
@@ -183,6 +184,7 @@ const cs = {
 		output: {
 			goTo: 'Zobrazit všechny výstupy z konference',
 			title: 'Výstupy z konference',
+			outputs: 'Výstupy',
 			description:
 				'Seznam výstupů ode mě a mých kolegů, většinou prezentace a postery, z akademických konferencí. Některé z nich jsou dostupné jako sborníkové příspěvky.',
 			table: {

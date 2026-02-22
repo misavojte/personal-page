@@ -12,12 +12,7 @@
 
 <ArchiveTemplate items={projects} pageSize={10} let:paginatedItems>
 	<div slot="header" class="flex items-center" let:currentPage let:totalPages>
-		<TitleSectionFact margin={false}
-			>{$LL.researchProjects.subtitle()} ({$LL.pagination.title(
-				currentPage,
-				totalPages
-			)})</TitleSectionFact
-		>
+		<TitleSectionFact margin={false}>{$LL.researchProjects.subtitle()}</TitleSectionFact>
 	</div>
 
 	<div class="research-projects-container">
