@@ -27,6 +27,128 @@ export type BibliographyItem = BibliographyItemFirst & {
 
 export const bibliography: BibliographyItem[] = [
 	{
+		id: 8,
+		researchGate: 'https://www.researchgate.net/publication/401958673_GazePlotter_An_open-source_solution_for_the_automatic_generation_of_scarf_plots_from_eye-tracking_data',
+		authors: ['Michaela Vojtechovska', 'Stanislav Popelka'],
+		lang: 'en',
+		title: {
+			en: 'GazePlotter: An open-source solution for the automatic generation of scarf plots from eye-tracking data',
+			cs: 'GazePlotter: Open-source řešení pro automatické generování scarf plotů z dat eye-trackingu'
+		},
+		abstract: {
+			en: 'Eye-tracking is widely used to study perception, learning, and decision-making, yet visualising temporally structured gaze behaviour remains challenging. Scarf plots (also known as sequence charts) help illustrate when and where participants focus attention, but existing tools are often proprietary, static, or require programming expertise. GazePlotter is an open-source, browser-based application designed to lower these barriers. GazePlotter automatically processes raw exports from six eye-tracking software tools, including Tobii Pro Lab and GazePoint Analysis, and generates interactive, customisable scarf plots. It supports dynamic areas of interest (AOIs), multiple timeline modes (absolute, relative, ordinal), and enables side-by-side comparisons across participants, groups, or stimuli. Complementary visualisations—such as bar charts and transition matrices—can be combined within interactive dashboards. The application runs entirely in the browser (available at https://gazeplotter.com), preserving data privacy and requiring no installation or registration. Its data pipeline—from import through parsing, AOI aggregation, and export—was validated against proprietary software outputs, with high agreement across key metrics. Parsing is memory-efficient and tested on multi-gigabyte datasets, with consistent functionality across Chrome, Firefox, Safari, and Edge. A task-based usability evaluation demonstrated successful task completion and positive perceived pragmatic and hedonic quality among participants with prior experience in eye-tracking methodology. By enabling non-programmers to create exploratory visualisations directly from raw exports, GazePlotter makes temporally structured gaze data accessible for reproducible, shareable visual analysis. Beyond eye-tracking, the same workflow generalises to any temporally ordered categorical sequence from a compatible CSV input.',
+			cs: 'Eye-tracking je široce využíván ke studiu vnímání, učení a rozhodování, avšak vizualizace časově strukturovaného chování pohledu zůstává náročná. Scarf ploty (označované také jako sekvenční grafy) pomáhají ilustrovat, kdy a kde účastníci soustředí pozornost, ale existující nástroje jsou často proprietární, statické nebo vyžadují programátorské znalosti. GazePlotter je open-source, prohlížečová aplikace navržená ke snižování těchto bariér. GazePlotter automaticky zpracovává surové exporty ze šesti softwarových nástrojů pro eye-tracking, včetně Tobii Pro Lab a GazePoint Analysis, a generuje interaktivní, přizpůsobitelné scarf ploty. Podporuje dynamické oblasti zájmu (AOI), více módů časové osy (absolutní, relativní, ordinální) a umožňuje srovnávání účastníků, skupin nebo stimulů vedle sebe. Doplňkové vizualizace—jako sloupcové grafy a přechodové matice—lze kombinovat v interaktivních dashboardech. Aplikace běží zcela v prohlížeči (dostupná na https://gazeplotter.com), zachovává soukromí dat a nevyžaduje instalaci ani registraci. Datový pipeline—od importu přes parsování a agregaci AOI až po export—byl validován vůči výstupům proprietárního softwaru s vysokou shodou klíčových metrik. Parsování je paměťově efektivní a testováno na vícegibabajtových datasetech s konzistentní funkčností napříč prohlížeči Chrome, Firefox, Safari a Edge. Uživatelské hodnocení prokázalo úspěšné splnění úloh a pozitivní vnímanou pragmatickou a hedonickou kvalitu mezi účastníky se zkušenostmi v metodologii eye-trackingu. Tím, že umožňuje neprogramátorům vytvářet průzkumné vizualizace přímo ze surových exportů, GazePlotter zpřístupňuje časově strukturovaná data pohledu pro reprodukovatelnou, sdílitelnou vizuální analýzu.'
+		},
+		description: {
+			en: 'GazePlotter is a free, browser-based tool that turns raw eye-tracking exports into interactive scarf plots without any programming. It supports six software formats, handles moving areas of interest in videos and dynamic stimuli, keeps all data private by processing everything locally, and was verified to match professional tools within one millisecond accuracy.',
+			cs: 'GazePlotter je bezplatný, prohlížečový nástroj, který přeměňuje surové exporty eye-trackingu na interaktivní scarf ploty bez jakéhokoli programování. Podporuje šest softwarových formátů, pracuje s pohybujícími se oblastmi zájmu ve videích a dynamických stimulech, zachovává soukromí veškerých dat lokálním zpracováním a byl ověřen s přesností jedné milisekundy vůči profesionálním nástrojům.'
+		},
+		year: 2026,
+		journal: 'Behavior Research Methods',
+		doi: '10.3758/s13428-026-02959-5',
+		contribution: [
+			{
+				en: 'Introduces a browser-based, installation-free platform that automatically recognises and parses raw exports from six major eye-tracking software tools—removing the need for custom preprocessing scripts or programming expertise.',
+				cs: 'Představuje prohlížečovou platformu bez nutnosti instalace, která automaticky rozpoznává a parsuje surové exporty ze šesti hlavních softwarových nástrojů pro eye-tracking—čímž odstraňuje potřebu vlastních skriptů nebo programátorských znalostí.'
+			},
+			{
+				en: 'Provides full support for dynamic AOIs that change position or visibility over time, with per-participant visibility layers, directly addressing a gap in all existing open-source scarf plot tools.',
+				cs: 'Poskytuje plnou podporu dynamických AOI, které v průběhu času mění polohu nebo viditelnost, s vrstvami viditelnosti pro jednotlivé účastníky, čímž přímo řeší mezeru všech existujících open-source nástrojů pro scarf ploty.'
+			},
+			{
+				en: 'Implements three timeline modes—absolute (ms), relative (normalised duration), and ordinal (segment order)—enabling flexible temporal interpretation without data re-export.',
+				cs: 'Implementuje tři módy časové osy—absolutní (ms), relativní (normalizovaná délka) a ordinální (pořadí segmentů)—umožňující flexibilní časovou interpretaci bez nutnosti nového exportu dat.'
+			},
+			{
+				en: 'Ensures privacy-preserving, fully client-side computation with no data transmission, supporting use in clinical, educational, and institutional contexts where gaze data must remain within trusted environments.',
+				cs: 'Zajišťuje ochranu soukromí prostřednictvím plně klientského zpracování bez přenosu dat, což podporuje využití v klinických, vzdělávacích a institucionálních kontextech, kde musí data pohledu zůstat v důvěryhodném prostředí.'
+			},
+			{
+				en: 'Validates AOI-level metrics against SMI BeGaze and Tobii Pro Lab within ±1 ms tolerance for temporal measures and exact match for fixation counts, confirming quantitative reliability alongside exploratory utility.',
+				cs: 'Validuje metriky na úrovni AOI vůči SMI BeGaze a Tobii Pro Lab s tolerancí ±1 ms pro časové míry a přesnou shodou pro počty fixací, čímž potvrzuje kvantitativní spolehlivost vedle průzkumné využitelnosti.'
+			},
+			{
+				en: 'Demonstrates positive user experience across 35 participants with a UEQ-S Overall score in the "Excellent" category and Hedonic Quality placing GazePlotter in the top 10% of the global benchmark dataset.',
+				cs: 'Demonstruje pozitivní uživatelskou zkušenost u 35 účastníků s celkovým skóre UEQ-S v kategorii „Vynikající" a hedonickou kvalitou řadící GazePlotter do 10 % nejlepších v globálním benchmarkovém datasetu.'
+			}
+		],
+		questions: [
+			{
+				q: {
+					en: 'What is a scarf plot and what analytical problem does it solve in eye-tracking research?',
+					cs: 'Co je scarf plot a jaký analytický problém řeší ve výzkumu eye-trackingu?'
+				},
+				a: {
+					en: 'A scarf plot (or sequence chart) represents gaze as colour-coded AOI segments aligned on a shared timeline and stacked by participant. It was introduced by Richardson and Dale (2005) to address limitations of heatmaps and aggregate metrics, which erase the chronological structure of attention. The article frames scarf plots as tools for first-pass interpretation—revealing when participants attend to specific elements, who does so, and in what order—making them particularly informative for process-oriented studies where the sequence and rhythm of information acquisition matter more than cumulative exposure.',
+					cs: 'Scarf plot (nebo sekvenční graf) zobrazuje pohled jako barevně kódované segmenty AOI seřazené na společné časové ose a vrstvené podle účastníků. Zavedli jej Richardson a Dale (2005) k překonání omezení heatmap a souhrnných metrik, které stírají chronologickou strukturu pozornosti. Článek rámuje scarf ploty jako nástroje pro prvotní interpretaci—odhalují, kdy účastníci věnují pozornost konkrétním prvkům, kdo tak činí a v jakém pořadí—což je činí zvláště informativními pro procesně orientované studie, kde sekvence a rytmus získávání informací hrají větší roli než kumulativní expozice.'
+				}
+			},
+			{
+				q: {
+					en: 'How can a remote usability study be instrumented directly inside a web application?',
+					cs: 'Jak lze vzdálenou studii použitelnosti instrumentovat přímo uvnitř webové aplikace?'
+				},
+				a: {
+					en: 'The article describes embedding a full evaluation protocol—informed consent, ten task prompts, and a UEQ-S questionnaire—into the application itself. Task success and completion times were captured in real time by hooking into the undo/redo event pipeline, so every logged action corresponded to a verified functional operation rather than self-reported behaviour. This instrumented approach eliminated the need for screen-sharing, external survey tools, or facilitator presence, enabling unmoderated remote collection of both behavioural and attitudinal data within a single session.',
+					cs: 'Článek popisuje vložení kompletního evaluačního protokolu—informovaného souhlasu, deseti úkolových výzev a dotazníku UEQ-S—přímo do aplikace. Úspěšnost a časy plnění úkolů byly zachyceny v reálném čase napojením na pipeline událostí undo/redo, takže každá zaznamenaná akce odpovídala ověřené funkční operaci, nikoliv sebehodnocení. Tento instrumentovaný přístup eliminoval potřebu sdílení obrazovky, externích dotazníkových nástrojů či přítomnosti facilitátora a umožnil nemoderovaný vzdálený sběr behaviorálních i postojových dat v rámci jediné relace.'
+				}
+			},
+			{
+				q: {
+					en: 'Why does temporal flattening in heatmaps misrepresent cognitive strategy?',
+					cs: 'Proč temporální zploštění v heatmapách zkresluje kognitivní strategii?'
+				},
+				a: {
+					en: 'Heatmaps compress the full chronological sequence of gaze into a single static density field, erasing the distinction between early orienting fixations and late evaluative ones. Spatial smoothing further masks individual variability—an outlier\'s intense focus can propagate as apparent group consensus. The article argues that without a temporal dimension, researchers cannot recover the order, rhythm, or phase structure of attention, which is precisely the information needed to infer strategy differences, learning progressions, or decision-stage transitions.',
+					cs: 'Heatmapy komprimují celou chronologickou sekvenci pohledu do jediného statického pole hustoty, čímž stírají rozdíl mezi počátečními orientačními fixacemi a pozdními hodnotícími. Prostorové vyhlazování dále maskuje individuální variabilitu—intenzivní zaměření jednoho odlehlého účastníka se může projevit jako zdánlivý skupinový konsensus. Článek argumentuje, že bez temporální dimenze nelze rekonstruovat pořadí, rytmus ani fázovou strukturu pozornosti, tedy právě informaci potřebnou k odvození rozdílů ve strategiích, průběhu učení nebo přechodech mezi rozhodovacími fázemi.'
+				}
+			},
+			{
+				q: {
+					en: 'How can browser-based streaming parse multi-gigabyte eye-tracking files without exhausting memory?',
+					cs: 'Jak může prohlížečové streamování parsovat vícegibabajtové soubory eye-trackingu bez vyčerpání paměti?'
+				},
+				a: {
+					en: 'Rather than loading entire exports into memory, the article describes a chunk-by-chunk processing pipeline built on the JavaScript ReadableStream API. Each chunk is parsed, transformed, and aggregated incrementally before the next is read. Parsing routines run in parallel Web Workers to avoid blocking the main thread. On a mid-range laptop, a 12.76 GB file (38 participants, 1 320 AOIs) was parsed in under four minutes with heap usage staying below 30 MB—demonstrating that processing time scales with file size while memory remains bounded.',
+					cs: 'Místo načítání celých exportů do paměti článek popisuje pipeline zpracovávající data po blocích, postavený na JavaScript ReadableStream API. Každý blok je parsován, transformován a agregován inkrementálně před načtením dalšího. Parsovací rutiny běží v paralelních Web Workerech, aby neblokovaly hlavní vlákno. Na notebooku střední třídy byl soubor o velikosti 12,76 GB (38 účastníků, 1 320 AOI) rozparsován za necelé čtyři minuty, přičemž využití haldy zůstalo pod 30 MB—to dokládá, že doba zpracování roste s velikostí souboru, zatímco paměť zůstává ohraničená.'
+				}
+			},
+			{
+				q: {
+					en: 'What validation strategy can confirm that an open-source eye-tracking tool produces metrics equivalent to proprietary software?',
+					cs: 'Jaká validační strategie může potvrdit, že open-source nástroj pro eye-tracking produkuje metriky ekvivalentní proprietárnímu softwaru?'
+				},
+				a: {
+					en: 'The article applies a four-layer validation pipeline: (1) exploratory inspection of raw parsed segments to catch format-specific edge cases such as off-by-one boundaries and overlapping AOI assignments; (2) unit tests formalising discovered edge cases for regression detection; (3) cross-browser end-to-end tests verifying interface fidelity across Chrome, Firefox, Safari, and Edge; and (4) metric-level benchmarking against SMI BeGaze and Tobii Pro Lab using strict tolerances (±1 ms for temporal metrics, exact match for counts). This layered approach isolates errors from low-level parsing through to high-level aggregation.',
+					cs: 'Článek aplikuje čtyřvrstvou validační pipeline: (1) explorativní inspekce surových parsovaných segmentů pro zachycení edge cases specifických pro formát, jako jsou chyby o jedničku nebo překrývající se přiřazení AOI; (2) unit testy formalizující objevené edge cases pro detekci regresí; (3) end-to-end testy napříč prohlížeči ověřující věrnost rozhraní v Chrome, Firefox, Safari a Edge; a (4) benchmarking metrik vůči SMI BeGaze a Tobii Pro Lab s přísnými tolerancemi (±1 ms pro časové metriky, přesná shoda pro počty). Tento vrstvený přístup izoluje chyby od nízkoúrovňového parsování až po vysokoúrovňovou agregaci.'
+				}
+			},
+			{
+				q: {
+					en: 'How do exportable dashboard states support reproducibility in exploratory gaze analysis?',
+					cs: 'Jak exportovatelné stavy dashboardu podporují reprodukovatelnost v explorativní analýze pohledu?'
+				},
+				a: {
+					en: 'The article highlights that exploratory no-code tools risk interpretive bias if analytic configurations are not documented. GazePlotter addresses this by exporting lightweight JSON files that capture the full analytic state—loaded data, layout positions, filter settings, visualisation parameters, and the software version. Collaborators can reopen the exact configuration on any device without reprocessing the original dataset. The article argues this state-level portability moves beyond static figure sharing toward verifiable, reproducible visual analysis, and recommends that researchers share dashboard files or explicitly report configurations when publishing results.',
+					cs: 'Článek zdůrazňuje, že explorativní no-code nástroje riskují interpretační zkreslení, pokud nejsou analytické konfigurace dokumentovány. GazePlotter to řeší exportem lehkých JSON souborů zachycujících kompletní analytický stav—načtená data, pozice rozložení, nastavení filtrů, parametry vizualizací a verzi softwaru. Spolupracovníci mohou znovu otevřít přesnou konfiguraci na libovolném zařízení bez opětovného zpracování původního datasetu. Článek argumentuje, že tato přenositelnost na úrovni stavu překračuje sdílení statických obrázků směrem k ověřitelné, reprodukovatelné vizuální analýze, a doporučuje výzkumníkům sdílet soubory dashboardů nebo explicitně reportovat konfigurace při publikování výsledků.'
+				}
+			}
+		],
+		citation: {
+			bibtex: `@article{Vojtechovska2026GazePlotter,
+  title   = {GazePlotter: An open-source solution for the automatic generation of scarf plots from eye-tracking data},
+  author  = {Vojtechovska, Michaela and Popelka, Stanislav},
+  journal = {Behavior Research Methods},
+  year    = {2026},
+  volume  = {58},
+  pages   = {85},
+  doi     = {10.3758/s13428-026-02959-5}
+}`,
+			apacite:
+				'Vojtechovska, M., & Popelka, S. (2026). GazePlotter: An open-source solution for the automatic generation of scarf plots from eye-tracking data. *Behavior Research Methods*, 58, 85. https://doi.org/10.3758/s13428-026-02959-5'
+		}
+	},
+	{
 		id: 7,
 		researchGate:
 			'https://www.researchgate.net/publication/400394735_A_Scoping_Review_of_Eye-Tracking_Studies_on_the_Usability_Evaluation_of_Interactive_Geovisualisations',
