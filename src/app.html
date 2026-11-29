@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="%lang%" class="h-full bg-background">
+	<head>
+		<meta charset="utf-8" />
+		<!-- The red ring: PNG for older browsers, SVG (lighter on dark tab bars) for the rest -->
+		<link rel="icon" href="%sveltekit.assets%/favicon.png" type="image/png" sizes="48x48" />
+		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover" class="bg-background text-neutral-800">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

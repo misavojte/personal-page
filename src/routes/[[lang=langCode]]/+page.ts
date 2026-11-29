@@ -1,0 +1,31 @@
+import { validatePageMetadata } from '$lib/utils/pageMetadata';
+import type { PageMetadata } from '$lib/types';
+import { i18nObject } from '../../i18n/i18n-util';
+import type { Locales } from '../../i18n/i18n-types';
+
+interface ParentData {
+	locale: string;
+	[key: string]: unknown;
+}
+
+export const load = async ({ parent }: { parent: () => Promise<ParentData> }) => {
+	const parentData = await parent();
+	const { locale } = parentData;
+
+	// Get the LL object for the current locale
+	const LL = i18nObject(locale as Locales);
+
+	// Define page metadata with strict validation
+	const metadata: PageMetadata = validatePageMetadata({
+		title: LL.hero.title() + ': ' + LL.hero.subtitle(),
+		breadcrumbName: LL.hero.title(),
+		description: LL.hero.summary()
+	});
+
+	return {
+		...parentData,
+		metadata
+	};
+};
+
+// prerender is set at layout level

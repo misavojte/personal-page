@@ -1,0 +1,391 @@
+@tailwind base;
+
+/*
+ * The site is set like a small book: one paper colour, one ink, one red,
+ * one typeface. The shared pieces of that book are the classes below
+ * (page, column, chapter head, prose, plate, tally, road, rule).
+ */
+@layer base {
+	:root {
+		--paper: #f8f6f0;
+		--ink: #1d2a30;
+		--ink-soft: #566269;
+		--line: rgba(29, 42, 48, 0.22);
+		--red: #a43e1e;
+	}
+
+	html {
+		font-family: theme('fontFamily.sans');
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+		scroll-behavior: smooth;
+	}
+
+	body {
+		background: var(--paper);
+		color: var(--ink);
+		font-size: 1.375rem; /* 22px: Garamond reads small */
+		line-height: 1.5;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-weight: 400;
+		line-height: 1.12;
+		text-wrap: balance;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--red);
+		outline-offset: 3px;
+	}
+
+	a,
+	button {
+		transition:
+			color 150ms ease,
+			background-color 150ms ease,
+			border-color 150ms ease,
+			transform 150ms ease;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+		a,
+		button {
+			transition: none;
+		}
+	}
+
+	@media (max-width: 900px) {
+		body {
+			font-size: 1.25rem; /* 20px */
+		}
+	}
+}
+
+@tailwind components;
+
+@layer components {
+	/* ---------- page and column ---------- */
+	.book-page {
+		max-width: 1120px;
+		margin-inline: auto;
+		padding-inline: 20px;
+	}
+	.book-col {
+		max-width: 640px;
+		margin-inline: auto;
+	}
+
+	/* ---------- links in running text ---------- */
+	.book-link,
+	.book-prose a {
+		color: var(--ink);
+		text-decoration: underline;
+		text-decoration-color: var(--red);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+	}
+	.book-link:hover,
+	.book-prose a:hover {
+		color: var(--red);
+	}
+	/* small secondary text and links */
+	.book-small {
+		font-size: 1.1875rem; /* 19px */
+		line-height: 1.45;
+		color: var(--ink-soft);
+	}
+
+	/* ---------- chapter: a dotted stretch of road, a numbered ring, a title ---------- */
+	.chapter {
+		padding-top: 88px;
+		scroll-margin-top: 0;
+	}
+	.chapter-head {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 18px;
+		margin-bottom: 30px;
+		text-align: center;
+	}
+	.chapter-head::before {
+		content: '';
+		width: 0;
+		height: 44px;
+		border-left: 2px dotted var(--red);
+	}
+	.chapter-head h2,
+	.chapter-head h1 {
+		font-size: 2.625rem; /* 42px */
+		line-height: 1.1;
+	}
+	.stop-ring {
+		width: 46px;
+		height: 46px;
+		border-radius: 50%;
+		border: 1.5px solid var(--red);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--red);
+		font-size: 1.25rem;
+		line-height: 1;
+		padding-bottom: 2px;
+		flex: none;
+	}
+	.stop-ring-sm {
+		width: 40px;
+		height: 40px;
+		font-size: 1.1875rem;
+	}
+	/* a section inside a page that is not a numbered chapter */
+	.section-title {
+		font-size: 1.875rem; /* 30px */
+		line-height: 1.15;
+		margin-bottom: 14px;
+	}
+
+	/* ---------- prose: justified, indented paragraphs, a red initial ---------- */
+	.book-prose p {
+		text-align: justify;
+		hyphens: auto;
+		-webkit-hyphens: auto;
+		/* no two-letter scraps at a line end or start ("jed-no", "do-opravdy"):
+		   only words of 7+ letters break, leaving at least 3 on each side */
+		hyphenate-limit-chars: 7 3 3;
+		-webkit-hyphenate-limit-before: 3;
+		-webkit-hyphenate-limit-after: 3;
+	}
+	.book-prose p + p {
+		text-indent: 1.5em;
+	}
+	.book-prose.dropcap > p:first-of-type::first-letter {
+		float: left;
+		font-size: 64px;
+		line-height: 0.8;
+		padding: 6px 9px 0 0;
+		color: var(--red);
+	}
+	.book-prose.dropcap > p:first-of-type + * {
+		clear: left;
+	}
+	.book-prose figure,
+	.book-prose .block {
+		margin-block: 30px;
+	}
+	.book-prose figure + p,
+	.book-prose .block + p,
+	.book-prose .tally + p {
+		text-indent: 0;
+	}
+
+	/* ---------- plates: pictures with an italic caption ---------- */
+	.plate img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	/* captions are set like the small fact lines under the crows: 15px, upright, soft ink */
+	.plate figcaption,
+	.caption {
+		margin-top: 10px;
+		font-size: 15px;
+		line-height: 1.35;
+		color: var(--ink-soft);
+		text-wrap: pretty;
+	}
+	.plate-center figcaption {
+		text-align: center;
+	}
+	.plate-frame img {
+		border: 1px solid var(--line);
+	}
+	/* wider than the text column, centred on it */
+	.plate-wide {
+		width: min(880px, 100vw - 40px);
+		margin-inline: calc((640px - min(880px, 100vw - 40px)) / 2);
+	}
+
+	/* ---------- tally: counts of things, each in a small ring ---------- */
+	.tally {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 22px 16px;
+		margin-block: 36px;
+		padding: 0;
+	}
+	.tally.one {
+		grid-template-columns: 1fr;
+	}
+	.tally + .tally {
+		margin-top: -8px;
+	}
+	.tally a {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 10px;
+		text-decoration: none;
+		text-align: center;
+		color: var(--ink);
+	}
+	.tally .stop-ring {
+		transition:
+			background-color 150ms ease,
+			color 150ms ease;
+	}
+	.tally .t {
+		font-size: 1.25rem;
+		line-height: 1.25;
+	}
+	.tally .nowrap {
+		white-space: nowrap;
+	}
+	.tally a:hover .stop-ring,
+	.tally a:focus-visible .stop-ring {
+		background: var(--red);
+		color: var(--paper);
+	}
+	.tally a:hover .t,
+	.tally a:focus-visible .t {
+		color: var(--red);
+	}
+
+	/* ---------- list rows: a quiet list of linked items, no boxes ---------- */
+	.book-rows {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	.book-rows > * + * {
+		margin-top: 18px;
+	}
+
+	/* ---------- pen-drawn rules ---------- */
+	.rule {
+		display: block;
+		width: 100%;
+		height: 8px;
+		overflow: visible;
+	}
+	.rule path {
+		fill: none;
+		stroke: var(--ink);
+		stroke-linecap: round;
+	}
+	.rule.short {
+		width: 84px;
+		margin-inline: auto;
+	}
+
+	@media (max-width: 900px) {
+		/* phones and tablets: chapters keep plenty of paper between them, so the page breathes */
+		.chapter {
+			padding-top: 104px;
+		}
+		.chapter-head {
+			margin-bottom: 36px;
+		}
+		.chapter-head h2,
+		.chapter-head h1 {
+			font-size: 2.125rem;
+		}
+		.plate-wide {
+			width: 100%;
+			margin-inline: 0;
+		}
+		.tally {
+			gap: 18px 8px;
+		}
+		.tally .t {
+			font-size: 1.0625rem;
+		}
+	}
+	/* tablets keep the justified book page; a phone column is too narrow for it */
+	@media (max-width: 560px) {
+		.book-prose p {
+			text-align: left;
+		}
+	}
+}
+
+@tailwind utilities;
+
+/* CardGroup: when a 2-col group has an odd number of children, let either the
+   first or the last one span both columns on desktop so there is no empty cell. */
+@media (min-width: 768px) {
+	.cg-extend-last > :last-child:nth-child(odd) {
+		grid-column: span 2 / span 2;
+	}
+	.cg-extend-first > :first-child:nth-last-child(odd) {
+		grid-column: span 2 / span 2;
+	}
+}
+
+/* ---------- crows: black shapes, thin lines, one red ring where the crow is looking ---------- */
+.crow {
+	display: block;
+	height: auto;
+	overflow: visible;
+}
+.cw-k {
+	fill: var(--ink);
+}
+.cw-p {
+	fill: var(--paper);
+}
+.cw-c,
+.cw-l,
+.cw-t,
+.cw-r {
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+.cw-c {
+	stroke: var(--paper);
+	stroke-width: 1;
+}
+.cw-l {
+	stroke: var(--ink);
+	stroke-width: 1.5;
+}
+.cw-t {
+	stroke: var(--ink);
+	stroke-width: 1.1;
+}
+.cw-r {
+	stroke: var(--red);
+	stroke-width: 1.5;
+}
+/* a plain title (page heads) has no dotted line and no ring */
+.chapter-head.plain::before {
+	display: none;
+}
+/* a chapter that opens with its crow has no dotted line and no ring */
+.chapter-head.with-crow {
+	gap: 22px;
+}
+.chapter-head.with-crow::before {
+	display: none;
+}
+.chapter-head .crow {
+	width: 168px;
+}
+@media (max-width: 900px) {
+	.chapter-head .crow {
+		width: 136px;
+	}
+}
